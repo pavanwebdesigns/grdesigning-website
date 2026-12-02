@@ -1,0 +1,58 @@
+---
+/** Code-built SchoolDesk dashboard mock — demo data only (§7.3). */
+---
+
+<div
+	class="relative flex h-full w-full overflow-hidden bg-surface text-ink"
+	data-schooldesk-demo
+	aria-hidden="true"
+>
+	<aside class="flex w-[28%] flex-col gap-[var(--space-2)] border-r border-line bg-paper p-[var(--space-3)]">
+		<p class="font-mono text-[0.55rem] uppercase tracking-[var(--tracking-label)] text-muted">SchoolDesk</p>
+		{
+			['Dashboard', 'Admissions', 'Fees', 'Attendance', 'Parents', 'Reports'].map((item, i) => (
+				<span
+					class:list={[
+						'rounded-[var(--radius-sm)] px-[var(--space-2)] py-[var(--space-1)] font-sans text-[0.6rem] font-semibold',
+						i === 0 ? 'bg-accent/15 text-accent' : 'text-muted',
+					]}
+				>
+					{item}
+				</span>
+			))
+		}
+	</aside>
+	<div class="flex min-w-0 flex-1 flex-col gap-[var(--space-3)] p-[var(--space-3)]">
+		<div class="flex items-center justify-between gap-[var(--space-2)]">
+			<p class="font-display text-[0.75rem] font-semibold tracking-[var(--tracking-display)]">Dashboard</p>
+			<span class="rounded-[var(--radius-pill)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[1px] font-mono text-[0.5rem] uppercase tracking-[var(--tracking-label)] text-accent">
+				Demo data
+			</span>
+		</div>
+		<div class="grid flex-1 grid-cols-2 gap-[var(--space-2)]">
+			{
+				[
+					{ label: 'Enquiries', value: '12' },
+					{ label: 'Fees due', value: '8' },
+					{ label: 'Present today', value: '94%' },
+					{ label: 'Notices', value: '3' },
+				].map((tile) => (
+					<div class="rounded-[var(--radius-sm)] border border-line bg-paper p-[var(--space-2)]">
+						<p class="font-mono text-[0.5rem] uppercase tracking-[var(--tracking-label)] text-muted">
+							{tile.label}
+						</p>
+						<p class="mt-[var(--space-1)] font-display text-[0.95rem] font-semibold">{tile.value}</p>
+					</div>
+				))
+			}
+		</div>
+		<div class="rounded-[var(--radius-sm)] border border-line bg-paper px-[var(--space-2)] py-[var(--space-2)]">
+			<p class="font-mono text-[0.5rem] uppercase tracking-[var(--tracking-label)] text-muted">
+				Recent enquiry
+			</p>
+			<p class="mt-[var(--space-1)] font-sans text-[0.6rem] text-ink">
+				Nursery · Asha R. · just now
+			</p>
+		</div>
+	</div>
+</div>

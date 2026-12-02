@@ -34,6 +34,35 @@ role: Product design & development
 stack:
   - '[CONFIRM]'
 status: pilot
+showcase:
+  frame: laptop
+  cards:
+    - title: Admission enquiries
+      body: Every enquiry tracked to admission.
+      icon: inbox
+      visual: toast
+      value: New enquiry · Nursery · just now
+      position: tl
+    - title: Fee tracking
+      body: See who paid and who's due.
+      icon: rupee
+      visual: progress
+      value: Term fees 72% collected (demo)
+      position: tr
+    - title: Daily attendance
+      body: Mark a class in seconds.
+      icon: check
+      visual: bars
+      position: bl
+    - title: Parents in the loop
+      body: Notices and updates in one place.
+      icon: users
+      position: br
+    - title: Import students from a file
+      body: No retyping registers.
+      icon: upload
+      position: r
 ---
 
 Screenshots must use demo data only. Do not name the pilot school or publish student counts until Naveen approves. Year marked for confirm in facts ([CONFIRM] on stack / outcome).
+

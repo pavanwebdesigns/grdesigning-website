@@ -78,7 +78,7 @@ showcase:
         - $ Paycheck
         - $ Mortgage
       position: br
-      hotspot: { x: 55, y: 50 }
+      hotspot: { x: 50, y: 50 }
     - title: Works offline
       body: Installable PWA with a service worker.
       icon: wifi-off

@@ -96,6 +96,9 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const fine = conditions.isFinePointer;
 
 	roots.forEach((root) => {
+		// Work index compact: CSS hover only — no connectors / timeline.
+		if (root.dataset.showcaseCompact === 'true') return;
+
 		const desktop = root.querySelector<HTMLElement>('[data-showcase-desktop]');
 		const mobile = root.querySelector<HTMLElement>('[data-showcase-mobile]');
 		const connectorsLayer = desktop?.querySelector<HTMLElement>('[data-showcase-connectors]');

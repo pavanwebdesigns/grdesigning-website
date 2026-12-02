@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import DeviceFrame from './DeviceFrame.astro';
 import FeatureCard from './FeatureCard.astro';
 import Hotspot from './Hotspot.astro';
+import SchoolDeskDemo from './SchoolDeskDemo.astro';
 
 type Card = {
 	title: string;
@@ -23,6 +24,10 @@ interface Props {
 	cards: Card[];
 	class?: string;
 	eager?: boolean;
+	/** Work index: frame + max 2 cards, no connectors/hotspots. */
+	compact?: boolean;
+	/** Slot demo UI when frame has no screenshot (SchoolDesk). */
+	demo?: 'schooldesk';
 }
 
 const {
@@ -33,107 +38,90 @@ const {
 	cards,
 	class: className = '',
 	eager = false,
+	compact = false,
+	demo,
 } = Astro.props;
 
+const visibleCards = compact ? cards.slice(0, 2) : cards;
 const total = cards.length;
+const showHotspots = !compact;
 ---
 
 <section
-	class:list={['project-showcase relative w-full', className]}
+	class:list={[
+		'project-showcase relative w-full',
+		compact && 'project-showcase--compact',
+		className,
+	]}
 	data-project-showcase
+	data-showcase-compact={compact ? 'true' : undefined}
 	aria-label={`${title} feature showcase`}
 >
-	{/* Desktop / tablet exploded layout */}
-	<div
-		class="showcase-desktop relative mx-auto hidden w-full max-w-[72rem] md:block"
-		data-showcase-desktop
-	>
-		<div
-			class="pointer-events-none absolute inset-0 z-[2] opacity-0"
-			aria-hidden="true"
-			data-showcase-connectors
-			data-connectors-ready="false"
-		>
-			<svg class="h-full w-full overflow-visible" data-showcase-svg>
-				{
-					cards.map((card, index) =>
-						card.hotspot ? (
-							<g data-showcase-connector-group data-showcase-index={String(index)}>
-								<path
-									fill="none"
-									stroke="color-mix(in srgb, var(--color-accent) 70%, transparent)"
-									stroke-width="1.5"
-									stroke-linecap="round"
-									data-showcase-connector
-									data-showcase-index={String(index)}
-								/>
-								<circle
-									r="2.5"
-									fill="var(--color-accent)"
-									opacity="0.7"
-									data-showcase-connector-dot
-									data-showcase-index={String(index)}
-								/>
-							</g>
-						) : null,
-					)
-				}
-			</svg>
-		</div>
+	{
+		!compact ? (
+			<>
+				{/* Desktop / tablet exploded layout */}
+				<div
+					class="showcase-desktop relative mx-auto hidden w-full max-w-[72rem] md:block"
+					data-showcase-desktop
+				>
+					<div
+						class="pointer-events-none absolute inset-0 z-[2] opacity-0"
+						aria-hidden="true"
+						data-showcase-connectors
+						data-connectors-ready="false"
+					>
+						<svg class="h-full w-full overflow-visible" data-showcase-svg>
+							{cards.map((card, index) =>
+								card.hotspot ? (
+									<g data-showcase-connector-group data-showcase-index={String(index)}>
+										<path
+											fill="none"
+											stroke="color-mix(in srgb, var(--color-accent) 70%, transparent)"
+											stroke-width="1.5"
+											stroke-linecap="round"
+											data-showcase-connector
+											data-showcase-index={String(index)}
+										/>
+										<circle
+											r="2.5"
+											fill="var(--color-accent)"
+											opacity="0.7"
+											data-showcase-connector-dot
+											data-showcase-index={String(index)}
+										/>
+									</g>
+								) : null,
+							)}
+						</svg>
+					</div>
 
-		<div class="showcase-frame-slot relative z-[1] mx-auto" data-showcase-frame-wrap>
-			<DeviceFrame
-				variant={frame}
-				src={screenshot}
-				alt={`${title} — product preview`}
-				url={url}
-				loading={eager ? 'eager' : 'lazy'}
-			>
-				<slot name="frame" />
-			</DeviceFrame>
-			{
-				cards.map((card, index) =>
-					card.hotspot ? <Hotspot x={card.hotspot.x} y={card.hotspot.y} index={index} /> : null,
-				)
-			}
-		</div>
+					<div class="showcase-frame-slot relative z-[1] mx-auto" data-showcase-frame-wrap>
+						<DeviceFrame
+							variant={frame}
+							src={screenshot}
+							alt={`${title} — product preview`}
+							url={url}
+							loading={eager ? 'eager' : 'lazy'}
+						>
+							{demo === 'schooldesk' && <SchoolDeskDemo />}
+							{
+								showHotspots &&
+									cards.map((card, index) =>
+										card.hotspot ? (
+											<Hotspot
+												slot="hotspots"
+												x={card.hotspot.x}
+												y={card.hotspot.y}
+												index={index}
+											/>
+										) : null,
+									)
+							}
+						</DeviceFrame>
+					</div>
 
-		{
-			cards.map((card, index) => (
-				<FeatureCard
-					title={card.title}
-					body={card.body}
-					icon={card.icon}
-					index={index}
-					visual={card.visual}
-					value={card.value}
-					items={card.items}
-					position={card.position}
-				/>
-			))
-		}
-	</div>
-
-	{/* Mobile: frame + scroll-snap cards, no connectors */}
-	<div class="md:hidden" data-showcase-mobile>
-		<div class="px-[var(--space-1)]">
-			<DeviceFrame
-				variant={frame}
-				src={screenshot}
-				alt={`${title} — product preview`}
-				url={url}
-				loading={eager ? 'eager' : 'lazy'}
-			>
-				<slot name="frame" />
-			</DeviceFrame>
-		</div>
-		<div
-			class="mt-[var(--space-6)] flex snap-x snap-mandatory gap-[var(--space-4)] overflow-x-auto pb-[var(--space-3)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-			data-showcase-mobile-track
-		>
-			{
-				cards.map((card, index) => (
-					<div class="snap-center pl-[var(--space-1)] first:pl-[var(--gutter)] last:pr-[var(--gutter)]">
+					{cards.map((card, index) => (
 						<FeatureCard
 							title={card.title}
 							body={card.body}
@@ -143,31 +131,97 @@ const total = cards.length;
 							value={card.value}
 							items={card.items}
 							position={card.position}
-							class="!static"
 						/>
+					))}
+				</div>
+
+				{/* Mobile: frame + scroll-snap cards */}
+				<div class="md:hidden" data-showcase-mobile>
+					<div class="px-[var(--space-1)]">
+						<DeviceFrame
+							variant={frame}
+							src={screenshot}
+							alt={`${title} — product preview`}
+							url={url}
+							loading={eager ? 'eager' : 'lazy'}
+						>
+							{demo === 'schooldesk' && <SchoolDeskDemo />}
+						</DeviceFrame>
 					</div>
-				))
-			}
-		</div>
-		<p
-			class="mt-[var(--space-2)] text-center font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
-			data-showcase-mobile-count
-			aria-live="polite"
-		>
-			1/{total}
-		</p>
-	</div>
+					<div
+						class="mt-[var(--space-6)] flex snap-x snap-mandatory gap-[var(--space-4)] overflow-x-auto pb-[var(--space-3)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+						data-showcase-mobile-track
+					>
+						{cards.map((card, index) => (
+							<div class="snap-center pl-[var(--space-1)] first:pl-[var(--gutter)] last:pr-[var(--gutter)]">
+								<FeatureCard
+									title={card.title}
+									body={card.body}
+									icon={card.icon}
+									index={index}
+									visual={card.visual}
+									value={card.value}
+									items={card.items}
+									position={card.position}
+									class="!static"
+								/>
+							</div>
+						))}
+					</div>
+					<p
+						class="mt-[var(--space-2)] text-center font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
+						data-showcase-mobile-count
+						aria-live="polite"
+					>
+						1/{total}
+					</p>
+				</div>
+			</>
+		) : (
+			<div
+				class="showcase-compact group/compact relative"
+				data-showcase-compact-root
+			>
+				<div class="relative z-[1]" data-showcase-frame-wrap>
+					<DeviceFrame
+						variant={frame}
+						src={screenshot}
+						alt={`${title} — product preview`}
+						url={url}
+						loading={eager ? 'eager' : 'lazy'}
+						class="transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover/compact:scale-[1.01]"
+					>
+						{demo === 'schooldesk' && <SchoolDeskDemo />}
+					</DeviceFrame>
+				</div>
+				<div class="mt-[var(--space-4)] hidden gap-[var(--space-3)] sm:grid sm:grid-cols-2">
+					{visibleCards.map((card, index) => (
+						<FeatureCard
+							title={card.title}
+							body={card.body}
+							icon={card.icon}
+							index={index}
+							visual={card.visual}
+							value={card.value}
+							items={card.items}
+							position={card.position}
+							class="!static transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] group-hover/compact:-translate-y-1"
+						/>
+					))}
+				</div>
+			</div>
+		)
+	}
 </section>
 
 <style>
 	.showcase-desktop {
-		/* Room for overlapping cards around a 62% frame */
 		min-height: 34rem;
 		padding-block: var(--space-10);
 	}
 
 	.showcase-frame-slot {
-		width: min(51.25rem, 62%); /* 820px */
+		width: min(51.25rem, 62%);
 	}
 
 	:global(.showcase-card[data-showcase-position='tl']) {
@@ -181,7 +235,6 @@ const total = cards.length;
 	}
 
 	:global(.showcase-card[data-showcase-position='l']) {
-		/* Avoid CSS transform so GSAP float/parallax can own it */
 		top: calc(50% - 5.5rem);
 		left: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
 	}
@@ -201,16 +254,8 @@ const total = cards.length;
 		right: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
 	}
 
-	/* Stat cards slightly narrower */
 	:global(.showcase-card[data-showcase-visual='stat']) {
-		width: 15rem; /* 240px */
-	}
-
-	@media (min-width: 768px) {
-		:global(.showcase-card[data-showcase-visual='stat']) {
-			/* keep absolute placement; width override */
-			width: 15rem;
-		}
+		width: 15rem;
 	}
 </style>
 

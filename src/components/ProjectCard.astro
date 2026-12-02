@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import DraftBadge from './DraftBadge.astro';
 import Tag from './Tag.astro';
 import ProjectCover from './visuals/ProjectCover.astro';
+import ProjectShowcase from './showcase/ProjectShowcase.astro';
 import { isDraftWork } from '../lib/content';
 import { serviceLabels, workStatusLabels, workTypeLabels } from '../lib/seo';
 
@@ -26,6 +27,11 @@ const { data } = project;
 const draft = isDraftWork(project);
 const displayIndex = String(index + 1).padStart(2, '0');
 const vtName = `project-${project.id}`;
+const showcase = data.showcase;
+const showcaseDemo =
+	project.id === 'schooldesk-erp' && !showcase?.screenshot
+		? ('schooldesk' as const)
+		: undefined;
 ---
 
 {
@@ -33,33 +39,52 @@ const vtName = `project-${project.id}`;
 		<article class="group relative flex flex-col gap-[var(--space-4)]" data-project-card>
 			<a
 				href={`/work/${project.id}/`}
-				class="relative block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline"
+				class:list={[
+					'relative block no-underline',
+					!showcase && 'overflow-hidden rounded-[var(--radius-lg)] bg-line',
+				]}
 				aria-label={`View case study: ${data.title}`}
 				data-astro-prefetch
 			>
-				<div class="overflow-hidden aspect-[16/10]" data-project-clip>
-					<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
-						<div
-							class="h-full w-full scale-[1.25] will-change-transform"
-							data-project-media
-							style={`view-transition-name: ${vtName}`}
-						>
-							<ProjectCover
-								client={data.client}
-								slug={project.id}
-								coverColor={data.coverColor}
-								class="h-full w-full"
-							/>
-						</div>
+				{showcase ? (
+					<div style={`view-transition-name: ${vtName}`}>
+						<ProjectShowcase
+							title={data.title}
+							frame={showcase.frame}
+							screenshot={showcase.screenshot}
+							url={showcase.url}
+							cards={showcase.cards}
+							demo={showcaseDemo}
+							compact
+						/>
 					</div>
-				</div>
-				<span
-					class="pointer-events-none absolute left-0 top-0 z-10 hidden h-24 w-24 items-center justify-center rounded-full bg-ink font-sans text-[length:var(--text-small)] font-semibold text-paper opacity-0 lg:inline-flex"
-					data-cursor-pill
-					aria-hidden="true"
-				>
-					View
-				</span>
+				) : (
+					<>
+						<div class="overflow-hidden aspect-[16/10]" data-project-clip>
+							<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+								<div
+									class="h-full w-full scale-[1.25] will-change-transform"
+									data-project-media
+									style={`view-transition-name: ${vtName}`}
+								>
+									<ProjectCover
+										client={data.client}
+										slug={project.id}
+										coverColor={data.coverColor}
+										class="h-full w-full"
+									/>
+								</div>
+							</div>
+						</div>
+						<span
+							class="pointer-events-none absolute left-0 top-0 z-10 hidden h-24 w-24 items-center justify-center rounded-full bg-ink font-sans text-[length:var(--text-small)] font-semibold text-paper opacity-0 lg:inline-flex"
+							data-cursor-pill
+							aria-hidden="true"
+						>
+							View
+						</span>
+					</>
+				)}
 			</a>
 
 			<div>

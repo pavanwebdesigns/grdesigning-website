@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 7b — Showcase everywhere (2 Dec 2026)
+
+- Fill `showcase` for playhubplace + schooldesk-erp (laptop + `SchoolDeskDemo`, demo data); skip little-daffodils (no screenshot)
+- Home Selected work: full showcase per featured project, alternating text alignment
+- Work index: compact showcase (frame + ≤2 cards, no connectors/hotspots, hover lift)
+- WorkUtilities hotspots re-checked on fold screenshot: privacy pill ~45%/37%, Popular chips ~50%/50%
+- Hotspots slot on DeviceFrame clip so % match screenshot area
+
 ## Phase 7a polish — Showcase layout (2 Dec 2026)
 
 - Larger centred frame (`min(820px, 62%)`); cards ~280px overlapping frame edges (max 2/side)

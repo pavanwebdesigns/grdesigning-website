@@ -31,6 +31,35 @@ stack:
   - Vite
   - 'Tailwind [CONFIRM current stack]'
 status: live
+showcase:
+  frame: browser
+  screenshot: ../../assets/work/playhubplace/desktop-1440-fold.webp
+  url: https://playhubplace.com
+  cards:
+    - title: Instant search
+      body: Find a game in a keystroke.
+      icon: search
+      position: tl
+      hotspot: { x: 50, y: 4 }
+    - title: ~20 categories
+      body: Action, Puzzle, Brain & Memory…
+      icon: list
+      visual: chips
+      items:
+        - Action
+        - Puzzle
+        - Brain & Memory
+      position: l
+      hotspot: { x: 8, y: 60 }
+    - title: Play instantly
+      body: No download, no sign-up.
+      icon: bolt
+      position: tr
+    - title: Curated collections
+      body: One-thumb, two players, 5-minute games.
+      icon: sparkle
+      position: br
 ---
 
 Games come from a partner feed; we built the platform. Feature on Home only if GA4 shows strong real traffic ([CONFIRM] in outcome).
+

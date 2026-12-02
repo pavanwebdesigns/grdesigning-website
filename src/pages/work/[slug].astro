@@ -130,6 +130,11 @@ if (gallery.length > 0) {
 						screenshot={data.showcase.screenshot}
 						url={data.showcase.url}
 						cards={data.showcase.cards}
+						demo={
+							project.id === 'schooldesk-erp' && !data.showcase.screenshot
+								? 'schooldesk'
+								: undefined
+						}
 						eager
 					/>
 				</div>

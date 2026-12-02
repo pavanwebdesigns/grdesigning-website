@@ -2,9 +2,14 @@
 import type { CollectionEntry } from 'astro:content';
 import Button from '../Button.astro';
 import Container from '../Container.astro';
+import DraftBadge from '../DraftBadge.astro';
 import ProjectCard from '../ProjectCard.astro';
+import ProjectShowcase from '../showcase/ProjectShowcase.astro';
 import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
+import Tag from '../Tag.astro';
+import { isDraftWork } from '../../lib/content';
+import { serviceLabels, workStatusLabels, workTypeLabels } from '../../lib/seo';
 
 interface Props {
 	projects: CollectionEntry<'work'>[];
@@ -28,14 +33,118 @@ const { projects } = Astro.props;
 				</div>
 
 				<div class="mt-[var(--space-12)] flex flex-col gap-[var(--space-16)] lg:gap-[var(--space-24)]">
-					{projects.map((project, i) => (
-						<ProjectCard
-							project={project}
-							index={i}
-							featuredLayout={i === 0}
-							alternate={i > 0 && i % 2 === 0}
-						/>
-					))}
+					{projects.map((project, i) => {
+						const { data } = project;
+						const draft = isDraftWork(project);
+						const displayIndex = String(i + 1).padStart(2, '0');
+						const textRight = i % 2 === 1;
+						const showcase = data.showcase;
+						const demo =
+							project.id === 'schooldesk-erp' && !showcase?.screenshot
+								? ('schooldesk' as const)
+								: undefined;
+
+						if (showcase) {
+							return (
+								<article
+									class:list={[
+										'flex flex-col gap-[var(--space-8)]',
+										textRight && 'lg:items-end',
+									]}
+									data-project-card
+								>
+									<div
+										class:list={[
+											'max-w-xl',
+											textRight && 'lg:text-right lg:self-end',
+										]}
+									>
+										<div
+											class:list={[
+												'flex flex-wrap items-center gap-[var(--space-3)]',
+												textRight && 'lg:justify-end',
+											]}
+										>
+											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												({displayIndex})
+											</p>
+											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												{data.client}
+											</p>
+											<span
+												class="font-mono text-[length:var(--text-label)] text-muted"
+												aria-hidden="true"
+											>
+												·
+											</span>
+											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												{data.year}
+											</p>
+											{draft && <DraftBadge />}
+										</div>
+										<h3
+											class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
+											data-reveal
+										>
+											<a
+												href={`/work/${project.id}/`}
+												class="text-ink no-underline hover:text-accent"
+												data-astro-prefetch
+											>
+												{data.title}
+											</a>
+										</h3>
+										<p class="mt-[var(--space-3)] text-[length:var(--text-body)] text-muted">
+											{data.summary}
+										</p>
+										<div
+											class:list={[
+												'mt-[var(--space-4)] flex flex-wrap gap-[var(--space-2)]',
+												textRight && 'lg:justify-end',
+											]}
+										>
+											<Tag>{workTypeLabels[data.type]}</Tag>
+											<Tag>{workStatusLabels[data.status]}</Tag>
+											{data.services.map((s) => (
+												<Tag>{serviceLabels[s] ?? s}</Tag>
+											))}
+										</div>
+										<div
+											class:list={[
+												'mt-[var(--space-6)]',
+												textRight && 'lg:flex lg:justify-end',
+											]}
+										>
+											<Button href={`/work/${project.id}/`} variant="ghost">
+												View case study
+											</Button>
+										</div>
+									</div>
+
+									<div class="w-full">
+										<ProjectShowcase
+											title={data.title}
+											frame={showcase.frame}
+											screenshot={showcase.screenshot}
+											url={showcase.url}
+											cards={showcase.cards}
+											demo={demo}
+											eager={i === 0}
+										/>
+									</div>
+								</article>
+							);
+						}
+
+						return (
+							<ProjectCard
+								project={project}
+								index={i}
+								featuredLayout={i === 0}
+								alternate={i > 0 && i % 2 === 0}
+							/>
+						);
+					})}
 				</div>
 			</Container>
 		</Section>
