@@ -6,15 +6,19 @@ const enquiries = [
 	{ name: 'Aarav', klass: 'Nursery', status: 'Call back' },
 	{ name: 'Meera', klass: 'LKG', status: 'Tour booked' },
 	{ name: 'Ishan', klass: 'UKG', status: 'New' },
+	{ name: 'Ananya', klass: 'Nursery', status: 'Visited' },
 ];
 
-const today = [
-	{ day: 'Mon', pct: 92 },
-	{ day: 'Tue', pct: 96 },
-	{ day: 'Wed', pct: 94 },
-	{ day: 'Thu', pct: 90 },
-	{ day: 'Fri', pct: 94 },
+/** Demo week; Fri = today (accent). */
+const week = [
+	{ day: 'Mon', pct: 88 },
+	{ day: 'Tue', pct: 94 },
+	{ day: 'Wed', pct: 91 },
+	{ day: 'Thu', pct: 96 },
+	{ day: 'Fri', pct: 94, today: true },
 ];
+
+const barMax = 28; // px
 ---
 
 <div
@@ -51,7 +55,6 @@ const today = [
 		</div>
 
 		<div class="grid grid-cols-4 gap-[var(--space-2)]">
-			{/* Enquiries + sparkline */}
 			<div class="rounded-[var(--radius-sm)] border border-line bg-paper p-[var(--space-2)]">
 				<p class="font-mono text-[0.45rem] uppercase tracking-[var(--tracking-label)] text-muted">Enquiries</p>
 				<p class="mt-[2px] font-display text-[0.85rem] font-semibold leading-none">12</p>
@@ -66,7 +69,6 @@ const today = [
 				</svg>
 			</div>
 
-			{/* Fees due + mini bars */}
 			<div class="rounded-[var(--radius-sm)] border border-line bg-paper p-[var(--space-2)]">
 				<p class="font-mono text-[0.45rem] uppercase tracking-[var(--tracking-label)] text-muted">Fees due</p>
 				<p class="mt-[2px] font-display text-[0.85rem] font-semibold leading-none">8</p>
@@ -79,7 +81,6 @@ const today = [
 				</div>
 			</div>
 
-			{/* Attendance ring */}
 			<div class="rounded-[var(--radius-sm)] border border-line bg-paper p-[var(--space-2)]">
 				<p class="font-mono text-[0.45rem] uppercase tracking-[var(--tracking-label)] text-muted">Present</p>
 				<div class="mt-[2px] flex items-center gap-[var(--space-2)]">
@@ -101,7 +102,6 @@ const today = [
 				</div>
 			</div>
 
-			{/* Notices dots */}
 			<div class="rounded-[var(--radius-sm)] border border-line bg-paper p-[var(--space-2)]">
 				<p class="font-mono text-[0.45rem] uppercase tracking-[var(--tracking-label)] text-muted">Notices</p>
 				<p class="mt-[2px] font-display text-[0.85rem] font-semibold leading-none">3</p>
@@ -118,10 +118,10 @@ const today = [
 				<p class="font-mono text-[0.45rem] uppercase tracking-[var(--tracking-label)] text-muted">
 					Recent enquiries
 				</p>
-				<ul class="mt-[var(--space-1)] flex flex-1 flex-col justify-between gap-[2px]">
+				<ul class="mt-[var(--space-1)] flex flex-col">
 					{
 						enquiries.map((row) => (
-							<li class="flex items-center justify-between gap-[var(--space-1)] border-t border-line/70 pt-[3px] first:border-t-0 first:pt-0">
+							<li class="flex h-9 items-center justify-between gap-[var(--space-1)] border-b border-line last:border-b-0">
 								<span class="truncate font-sans text-[0.55rem] text-ink">
 									{row.name}
 									<span class="text-muted"> · {row.klass}</span>
@@ -133,23 +133,39 @@ const today = [
 						))
 					}
 				</ul>
+				<p class="mt-auto pt-[var(--space-1)] font-mono text-[0.45rem] uppercase tracking-[var(--tracking-label)] text-muted">
+					View all →
+				</p>
 			</div>
 
 			<div class="col-span-2 flex flex-col rounded-[var(--radius-sm)] border border-line bg-paper p-[var(--space-2)]">
 				<p class="font-mono text-[0.45rem] uppercase tracking-[var(--tracking-label)] text-muted">Today</p>
-				<div class="mt-[var(--space-1)] flex flex-1 items-end justify-between gap-[3px]">
+				<div class="mt-[var(--space-2)] flex flex-1 items-end justify-between gap-[4px]">
 					{
-						today.map((d) => (
-							<div class="flex flex-1 flex-col items-center gap-[2px]">
+						week.map((d) => (
+							<div class="flex flex-1 flex-col items-center gap-[3px]">
 								<span
-									class="w-full rounded-[1px] bg-accent/70"
-									style={`height: ${Math.max(18, d.pct * 0.35)}%`}
+									class:list={[
+										'w-full max-w-[10px] rounded-[1px]',
+										d.today ? 'bg-accent' : 'bg-ink/20',
+									]}
+									style={`height: ${Math.round((d.pct / 100) * barMax)}px`}
 								/>
-								<span class="font-mono text-[0.4rem] text-muted">{d.day}</span>
+								<span
+									class:list={[
+										'font-mono text-[0.4rem]',
+										d.today ? 'font-semibold text-accent' : 'text-muted',
+									]}
+								>
+									{d.day}
+								</span>
 							</div>
 						))
 					}
 				</div>
+				<p class="mt-[var(--space-2)] font-mono text-[0.4rem] leading-snug tracking-[var(--tracking-label)] text-muted">
+					Attendance this week (demo)
+				</p>
 			</div>
 		</div>
 	</div>

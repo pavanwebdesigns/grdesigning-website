@@ -12,14 +12,27 @@ interface Props {
 	src?: ImageMetadata;
 	alt: string;
 	url?: string;
+	/** in-development projects show "Preview" instead of a staging URL. */
+	status?: 'live' | 'pilot' | 'in-development';
 	class?: string;
 	loading?: 'lazy' | 'eager';
 }
 
-const { variant, src, alt, url, class: className = '', loading = 'lazy' } = Astro.props;
-const host = url
+const {
+	variant,
+	src,
+	alt,
+	url,
+	status,
+	class: className = '',
+	loading = 'lazy',
+} = Astro.props;
+
+const isPreview = status === 'in-development';
+const host = !isPreview && url
 	? url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 	: undefined;
+const barLabel = isPreview ? 'Preview' : (host ?? 'preview');
 ---
 
 {
@@ -38,8 +51,13 @@ const host = url
 				<span class="size-2.5 rounded-full bg-paper/35" />
 				<span class="size-2.5 rounded-full bg-paper/25" />
 				<span class="size-2.5 rounded-full bg-paper/15" />
-				<span class="ml-[var(--space-3)] flex min-w-0 flex-1 items-center rounded-[var(--radius-pill)] bg-paper/10 px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] text-paper/70">
-					<span class="truncate">{host ?? 'preview'}</span>
+				<span
+					class:list={[
+						'ml-[var(--space-3)] flex min-w-0 flex-1 items-center rounded-[var(--radius-pill)] bg-paper/10 px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)]',
+						isPreview ? 'text-paper/45' : 'text-paper/70',
+					]}
+				>
+					<span class="truncate">{barLabel}</span>
 				</span>
 			</div>
 			<div class="relative aspect-[16/10] overflow-hidden bg-line" data-showcase-frame-clip>

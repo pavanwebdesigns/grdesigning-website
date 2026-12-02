@@ -59,7 +59,9 @@ showcase:
       body: Branch data file → static pages.
       icon: code
       visual: code
-      value: 'branches/moosapet.json → /moosapet/'
+      value: |-
+        branches/moosapet.json
+        → /moosapet/
       position: bl
     - title: Auto-deploy
       body: Push to GitHub, live in minutes.

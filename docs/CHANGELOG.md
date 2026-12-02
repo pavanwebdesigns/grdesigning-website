@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 7d — Small showcase polish (2 Dec 2026)
+
+- SchoolDesk demo: compact 4-row Recent enquiries + “View all →”; Today 5-bar chart with accent on Friday + caption
+- Browser chrome: `in-development` shows muted “Preview” instead of staging URL
+- Code feature card wraps so the full path line stays visible
+
 ## Phase 7c — Showcase fixes (2 Dec 2026)
 
 - Little Daffodils: capture staging fold (hide PREVIEW), `status: in-development`, outcome for pending launch, showcase from SHOWCASE_CARDS; `initials: LD`

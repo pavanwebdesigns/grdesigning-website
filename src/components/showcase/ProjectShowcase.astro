@@ -21,6 +21,7 @@ interface Props {
 	frame: 'browser' | 'laptop' | 'phone';
 	screenshot?: ImageMetadata;
 	url?: string;
+	status?: 'live' | 'pilot' | 'in-development';
 	cards: Card[];
 	class?: string;
 	eager?: boolean;
@@ -35,6 +36,7 @@ const {
 	frame,
 	screenshot,
 	url,
+	status,
 	cards,
 	class: className = '',
 	eager = false,
@@ -102,6 +104,7 @@ const showHotspots = !compact;
 							src={screenshot}
 							alt={`${title} — product preview`}
 							url={url}
+							status={status}
 							loading={eager ? 'eager' : 'lazy'}
 						>
 							{demo === 'schooldesk' && <SchoolDeskDemo />}
@@ -143,6 +146,7 @@ const showHotspots = !compact;
 							src={screenshot}
 							alt={`${title} — product preview`}
 							url={url}
+							status={status}
 							loading={eager ? 'eager' : 'lazy'}
 						>
 							{demo === 'schooldesk' && <SchoolDeskDemo />}
@@ -188,6 +192,7 @@ const showHotspots = !compact;
 						src={screenshot}
 						alt={`${title} — product preview`}
 						url={url}
+						status={status}
 						loading={eager ? 'eager' : 'lazy'}
 						class="transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover/compact:scale-[1.01]"
 					>
