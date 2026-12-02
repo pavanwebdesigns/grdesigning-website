@@ -326,6 +326,22 @@ Commit: `Phase 3c: about, contact, 404, privacy`. STOP.
 
 ---
 
+## PHASE 3.1 — Inner pages polish from browser review (Claude, 2 Dec 2026)
+
+Read `AGENTS.md`. Fix ONLY these items, then commit as `Phase 3.1: inner pages polish`.
+
+1. **WhatsApp fallback message encoding.** The prefilled text currently encodes spaces as `+` (URLSearchParams style), e.g. `Hi+GR+Designing`. WhatsApp can show the `+` literally. Build the URL as `https://wa.me/{number}?text=` + `encodeURIComponent(message)` (spaces → `%20`, new lines → `%0A`).
+2. **Human-readable values in that message.** Currently `Service: apps`, `Budget: under-50k`. Use the visible labels: `Service: Apps, Portals & CRM`, `Budget: Under ₹50k`, `Timeline: 1–3 months`. Order: Name, Company, Email, Phone/WhatsApp, Service, Budget, Timeline, Message.
+3. **Feedback after opening WhatsApp.** Nothing appears on the page after submit. Show an inline status (`role="status"`): "WhatsApp opened with your details — press Send there. Didn't open? Email us at info@grdesigning.com" (email link prefilled with the same text via `mailto:` subject + body). Keep the form values.
+4. **Specific error messages** instead of "This field is required.": Name → "Please enter your name", Email → "Please enter your email" / "That email doesn't look right", Phone → "Please enter a phone or WhatsApp number" (10+ digits), Budget → "Please choose a budget range", Message → "Tell us a little about the project".
+5. **"usually within one business day"** under the Start a project H1 is a promise. Mark it PLACEHOLDER (drafts badge) until Pavan/Kiran confirm it.
+6. **About page:** (a) remove the empty gap with a lone DRAFT badge between the hero and "Our story"; (b) on the timeline, the first label ("Studio begins") hangs off the left edge of the panel — left-align the first label to its dot and right-align the last label ("Today").
+7. **Service page hero visual is too small** (~280px wide at 1440). Make it `min(520px, 40vw)` wide on ≥ 1024px, keep 4:3.
+
+Acceptance: verify each item visually at 1440 and 375; build clean both ways.
+
+---
+
 ## PHASE 3.5 — Real portfolio entries (Claude, 2 Dec 2026)
 
 Run after 3c. Read `AGENTS.md`, spec D12 + D13, and `docs/CASE_STUDIES.md` (rules are strict: honest labels, permission flag, demo data only, quality gate for live links).
