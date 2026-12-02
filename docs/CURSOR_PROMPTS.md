@@ -585,3 +585,38 @@ Problem: Actions publishes to `deploy-staging` correctly, but Hostinger often do
 4. Commit `Phase 4f: reliable Hostinger deploy`, push.
 
 Pavan (1 min): GitHub repo → Settings → Secrets and variables → Actions → New repository secret → Name `HOSTINGER_WEBHOOK_URL`, value = the webhook URL from hPanel → Git → Auto Deployment. Then re-run the latest Actions job and check the site updates without a manual Deploy.
+
+---
+
+## PHASE 8 — Nav, Contact, Blog, Footer (Claude, 2 Dec 2026)
+
+Read `AGENTS.md`. Font stays Bricolage Grotesque (8.0 skipped). Run order: Phase 6b → 6c → 8a → 8b → 8c. Three runs; commit + push + wait for Actions green + STOP after each.
+
+### 8.0 — Heading font swap — SKIPPED (2 Dec 2026: Pavan decided to keep Bricolage Grotesque; revisit after Kiran's feedback)
+- A: Instrument Serif (400 + italic) via `@fontsource/instrument-serif`; italic used for 1–2 emphasis words per heading (hero: "design", "enjoy").
+- B: Fraunces variable (`@fontsource-variable/fraunces`, opsz axis 144 for display, 500 weight).
+- C: Archivo variable with width axis (`@fontsource-variable/archivo`, wdth 125, 500), uppercase display only for H1/H2, normal case for H3.
+Change ONLY the `--font-display` token + `fonts.css` (Latin subset, preload the display file); keep Manrope body + JetBrains Mono labels. Re-tune `--tracking-display` and `--leading-display` for the new face; re-check hero fits above the fold at 1440×900 / 1024×768 and line masks don't clip. Remove Bricolage. Commit `Phase 8.0: heading font`.
+
+### 8a — Navigation
+- Desktop links: Home · Work · Services ▾ · Industries ▾ · About · Blog · Contact (show "Blog" only when ≥ 4 non-draft posts exist — build a `hasBlog` check; until then it is hidden in nav and footer) — plus the WhatsApp icon + "Start a project". Keep the pill style. If it gets crowded at 1024–1280px, collapse to: Home · Work · Services ▾ · About · More ▾ (Industries, Blog, Contact).
+- Icons: NOT on desktop top-level links (keeps it clean). DO add Tabler-style line icons (inline SVG, 18px, `aria-hidden`) to: every item in the Services/Industries mega-menu, and every link in the mobile menu sheet (home, briefcase, layout-grid, building, users, notebook, mail).
+- Active state stays the accent dot.
+
+### 8b — Contact page + Blog
+**/contact/** (general contact, different from the project brief):
+- H1 "Let's talk", two big cards side by side: "Start a project →" (to `/start-a-project/`) and "General enquiry" (short form: name, email/phone, message → same WhatsApp/endpoint logic as the project form).
+- Contact block: phone, WhatsApp, email, office address with a "Open in Google Maps" link (no iframe), office hours (PLACEHOLDER + drafts badge), response-time line (PLACEHOLDER).
+- LocalBusiness JSON-LD with address + geo (PLACEHOLDER geo until confirmed).
+**/blog/** (SEO):
+- Content collection `blog` (MDX): title, description, date, updated?, tags[], cover (optional code-built cover via ProjectCover-style generator), author (Kiran | Pavan), draft (bool; drafts never in production).
+- `/blog/` index: featured latest post + grid, tag filter chips, reading time.
+- `/blog/[slug]/`: max 68ch article, table of contents (sticky on desktop), code blocks, callouts, "Related posts", CTA block at the end, Article JSON-LD, OG image, RSS feed `/rss.xml`, sitemap entries.
+- Seed with 4 DRAFT posts (titles only + outline, body PLACEHOLDER) from `docs/BLOG_PLAN.md`.
+
+### 8c — Footer redesign
+The current giant "GR Designing" wordmark looks plain. New footer (on ink background):
+- Top: big CTA line "Have a project in mind?" + Start a project button + WhatsApp.
+- Middle: 4 columns — Studio (About, Work, Blog, Contact), Services (4 with icons), Industries (Education), Contact (phone, email, address).
+- Bottom: the wordmark as a **split treatment** — "GR" filled in accent + "Designing" outlined (1px stroke, paper colour), full width, cropped by the bottom edge of the page (only the top ~70% visible), letters rise in on enter (existing M20). Under it a mono row: © year · Since {FOUNDING_YEAR} · Hyderabad · Privacy.
+- Mobile: columns stack, wordmark scales to fit width.
