@@ -387,3 +387,20 @@ Goal: a private-ish staging link (Vercel, free) that shows drafts, is never inde
 4. (Pavan) Create a PRIVATE GitHub repo `pavanwebdesigns/grdesigning-website` and push: `git remote add origin https://github.com/pavanwebdesigns/grdesigning-website.git && git push -u origin main`.
 5. (Pavan) vercel.com → Add New Project → import that repo → Framework: Astro (auto) → Environment Variables: `PUBLIC_SITE_ENV=staging`, `PUBLIC_INCLUDE_DRAFTS=true` → Deploy. Project name e.g. `grdesigning-staging`.
 6. (Pavan) Share the `*.vercel.app` link with Kiran + the questions in `docs/CONTENT_FROM_KIRAN.md`.
+
+---
+
+## PHASE 4b — Staging on Hostinger instead of Vercel (Claude, 2 Dec 2026)
+
+Decision (Pavan): use Hostinger (already paid, same setup as Little Daffodils). Hostinger's Git deploy only copies files — it does not run `npm run build` — so GitHub Actions builds the site and pushes the built `dist/` to a separate branch; Hostinger auto-deploys that branch. No FTP passwords stored anywhere. Read `AGENTS.md`.
+
+Cursor:
+1. `.github/workflows/deploy-staging.yml`: on push to `main` (and manual `workflow_dispatch`): checkout → setup Node 22 with npm cache → `npm ci` → `npm run build` with env `PUBLIC_SITE_ENV=staging`, `PUBLIC_INCLUDE_DRAFTS=true` → publish the contents of `dist/` to branch `deploy-staging` (force-push, orphan history, e.g. `peaceiris/actions-gh-pages@v4` with `publish_branch: deploy-staging`, `publish_dir: ./dist`, `force_orphan: true`, using the default `GITHUB_TOKEN` with `permissions: contents: write`).
+2. `public/.htaccess` (Apache, Hostinger): `ErrorDocument 404 /404.html`; `DirectoryIndex index.html`; force HTTPS; redirect URLs without a trailing slash to the slash version (site uses `trailingSlash: 'always'`); long cache headers for `/_astro/*` (immutable, 1 year), short for HTML. No rule may break `/404.html` or the staging `robots.txt`.
+3. README Deploy section: replace the Vercel steps with the Hostinger steps below.
+4. Build both ways; commit as `Phase 4b: Hostinger staging deploy` and push.
+
+Pavan (Hostinger, ~15 min):
+5. hPanel → Domains → create subdomain e.g. `gr.iampavan.com` (any staging name).
+6. hPanel → Advanced → Git → repository `git@github.com:pavanwebdesigns/grdesigning-website.git`, **branch `deploy-staging`**, directory = the subdomain's folder. Copy Hostinger's SSH key → GitHub repo → Settings → Deploy keys → add (read-only). Enable Auto Deployment (copy the webhook URL → GitHub repo → Settings → Webhooks → add).
+7. Wait for the first Actions run (GitHub → Actions tab, green tick), then Deploy in Hostinger once. Open the subdomain → STAGING pill must be visible.

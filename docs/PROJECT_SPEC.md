@@ -14,7 +14,7 @@ Status legend: ✅ decided · 🟡 provisional (build with it, may change) · �
 | D4 | Drop non-design services (firm/ISO/TM registration, bulk SMS, domain/hosting as a headline service) | 🟡 confirm with Kiran |
 | D5 | Founding year shown on site | ⛔ (old site says 2010–11; we say "12 years") |
 | D6 | Visual identity (logo, colours, fonts) | 🟡 provisional tokens below; Kiran's Figma replaces them |
-| D7 | Hosting/deploy (Hostinger FTP via GitHub Actions vs Cloudflare Pages) | ⛔ need to know where grdesigning.com is hosted |
+| D7 | Hosting: STAGING/demo on Pavan's Hostinger subdomain (GitHub Actions → `deploy-staging` branch → Hostinger Git). PRODUCTION grdesigning.com is managed by Kiran (not our Hostinger) — decide later with Kiran: (a) Kiran gives hosting access and we deploy the same static build there, or (b) Kiran points grdesigning.com DNS to our Hostinger. Either way: KEEP existing MX/email DNS records (info@grdesigning.com must not break) and add the old-URL 301 redirects | 🟡 staging decided; production with Kiran |
 | D8 | Enquiry form backend (PHP mailer on Hostinger vs Web3Forms) | follows D7 |
 | D9 | Real projects, logos, testimonials, numbers | ⛔ see `docs/CONTENT_FROM_KIRAN.md` |
 | D10 | Design concept "Calm canvas, bold voice" (§0.1) | ✅ |
