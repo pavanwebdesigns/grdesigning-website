@@ -255,5 +255,67 @@ Run AFTER 2.8 is committed. Read `AGENTS.md` and spec §7.2 carefully (decision 
 
 ---
 
-## PHASE 3 — Inner pages
-(Claude will write this after reviewing Phase 2 output.)
+## PHASE 3 — Inner pages (Claude, 2 Dec 2026)
+
+Read `AGENTS.md`, spec §0.1 (concept), §3 (sitemap), §4.2–4.6 (page specs), §7 + §7.2 (motion, code-built visuals, D12: no stock/AI images). Reuse existing components and motion modules (SectionLabel, line reveals M2, ServiceVisual, ProjectCover, ProcessIcon, LogoMarquee, CTASection, StatCounter). Same quality bar as Home: calm canvas, ONE bold moment per section, exaggerated hierarchy. Do it in 3 runs (3a, 3b, 3c); commit after each and STOP after each run so it can be reviewed in the browser.
+
+Shared for every inner page:
+- Page hero: SectionLabel (e.g. `Work`), giant H1 (`clamp(3rem, 8vw, 8rem)`, line-mask reveal), one-line intro in muted text, a 1px rule underneath. Header is the normal sticky header (not transparent).
+- Final CTA block (reuse `CTASection`) at the bottom of every inner page except Start a project.
+- BreadcrumbList JSON-LD on every inner page; unique title + description.
+
+### 3a — Work index + Case study template
+**/work/**
+- Hero: H1 "Selected work", intro "Products, websites and brands we've designed and built."
+- Filter chips: All · UI/UX · Websites · Apps & Portals · Branding — each with a count in mono (`(3)`); chips with 0 projects are hidden. Selected chip = ink fill. Filtering is client-side with GSAP Flip (M12, 0.6s); the URL updates to `?filter=apps` with `history.replaceState` and the filter is restored on load. Keyboard: chips are a `role="radiogroup"`.
+- Grid: 2 columns ≥ 768px, 1 column below; first item spans both columns. Uses `ProjectCard` + `ProjectCover` with the M16 clip reveal.
+- Empty state (no publishable work in production): short text "Our case studies are being prepared." + CTA. Never fake projects.
+
+**/work/[slug]/** (case study template, spec §4.3)
+- Hero: SectionLabel `Case study`, H1 = project title, meta row in mono (Client · Year · Industry), service tags, optional "Visit live site ↗". Big `ProjectCover` (16:9) under it.
+- Desktop: sticky left mini table of contents (Overview, Challenge, Approach, Solution, Results) that highlights the active section while scrolling (ScrollTrigger `onToggle`), hidden on mobile.
+- Sections in order: Overview (summary, 2 columns: text + facts list), Challenge, Approach, Solution (gallery from front-matter images in full-bleed and 2-col rows with M16 reveal — if the gallery is empty, render nothing; NEVER fake client UI), Results (big stat numbers, only if present), Testimonial (only if a verified one is linked), Next project (full-width card with its ProjectCover, giant title, hover reveal).
+- Shared-element page transition: the project cover on the card and on the case study hero use the same `view-transition-name: project-{slug}` so the cover morphs between pages (native cross-document View Transitions, spec M10). Add `@view-transition { navigation: auto; }` globally with a 300ms fade+rise default; disable under reduced motion.
+- JSON-LD: CreativeWork (name, creator = GR Designing, dateCreated = year, about = industry).
+Commit: `Phase 3a: work index + case study`. STOP.
+
+### 3b — Services index + Service page template
+**/services/**
+- Hero: H1 "Design + Build", intro = spec §2 one-liner.
+- 4 large rows (alternating text left/right ≥ 1024px): mono label DESIGN/BUILD + index, H2 title, intro, 4 includes, "Explore →", and the matching `ServiceVisual` (large, 4:3). Rows reveal with M2 headings; visuals pause off-screen as on Home.
+
+**/services/[slug]/** (spec §4.4)
+- Hero: SectionLabel = DESIGN/BUILD, H1 = service title, intro, primary CTA "Start a project" (pre-selects this service via `?service=apps` on the form), the ServiceVisual large on the right (≥ 1024px) / below (mobile).
+- "What's included": all includes in a 2–3 column grid of small cards with a mono index and one line each.
+- Related work: projects whose `services` include this key (ProjectCard grid); hide the section if none.
+- How we work: compact version of the 5 process steps with ProcessIcons (no pinning here).
+- FAQs: native `<details>/<summary>` accordion, one open at a time, smooth height animation (CSS `interpolate-size: allow-keywords` with a JS fallback), plus/minus icon rotates. FAQPage JSON-LD from the same data.
+- JSON-LD: Service (name, provider = GR Designing, areaServed = Hyderabad, India).
+Commit: `Phase 3b: services`. STOP.
+
+### 3c — About, Start a project, 404, Privacy
+**/about/** (spec §4.5)
+- Hero: H1 "A design & development studio in Hyderabad." + intro.
+- Story: the animated timeline (reuse About teaser timeline, bigger) from {FOUNDING_YEAR} to now with 3–4 milestone labels (PLACEHOLDER text, drafts flag).
+- What we believe: 4 principles as large numbered rows (e.g. "Clarity over decoration", "Design and code in one team", "Honest timelines", "Built to last") — PLACEHOLDER-marked copy.
+- Team: cards for Kiran and Pavan with role lines (PLACEHOLDER), code-built monogram avatars (initials in a clay shape) until real photos arrive — leave a clear slot for one real team photo (spec D12 exception).
+- Clients marquee (reuse; hidden rules unchanged) + CTA.
+
+**/start-a-project/** (spec §4.6)
+- Two columns ≥ 1024px: form left (8 cols), contact card right (4 cols, sticky): phone, WhatsApp, email, address, hours.
+- Form fields exactly as spec §4.6. Service and Budget and Timeline as pill-style radio groups (real `<input type="radio">`, visually pills). `?service=` pre-selects the service.
+- Validation: on submit and on blur; messages under each field linked with `aria-describedby`; focus moves to the first invalid field; required markers.
+- Submit: POST JSON to `import.meta.env.PUBLIC_FORM_ENDPOINT`. If that variable is NOT set, the submit button label becomes "Send via WhatsApp" and submitting opens WhatsApp with all the form answers prefilled (and shows an "Or email us" link). Never show a fake "sent" success. Honeypot field. Loading state on the button; inline success state (with the person's name) when the endpoint returns 2xx; inline error with retry otherwise.
+
+**/404** — H1 "Page not found", the three hero clay shapes "tipped over" (static on reduced motion, gentle wobble otherwise), links to Home / Work / Start a project.
+
+**/privacy/** — readable long-form page (max 68ch): sections What we collect (form fields), Why, How long we keep it, Your rights, Contact. Mark the whole text `PLACEHOLDER — to be reviewed` (drafts badge). No claims we can't back up.
+
+Commit: `Phase 3c: about, contact, 404, privacy`. STOP.
+
+### Acceptance (every run)
+- `npm run build` clean both ways; JS ≤ 90 KB gz per page (report the largest page).
+- No horizontal overflow at 375 / 1024 / 1440. Keyboard reachable, visible focus. Reduced motion: everything visible, no transitions.
+- No PLACEHOLDER text missing a drafts badge on the page where it appears.
+- Update `docs/CHANGELOG.md`.
+
