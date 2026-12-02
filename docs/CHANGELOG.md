@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 6b polish (2 Dec 2026)
+
+- Outline “design”: paper fill + ink stroke (no grid strikethrough)
+- Clay shapes: ≤~25% edge overlap; mobile one 64px bottom-left shape
+- Mobile Launch frame: headline + CTA + 2 cards; toast at bottom
+- Hero top padding mobile = header + 24px; staging pill bottom-left on mobile
+
 ## Phase 6b — Hero v2 layout (2 Dec 2026)
 
 - Centred hero: badge pill (SchoolDesk), outline “design” + accent “build”, enjoy underline, CTAs, mono meta

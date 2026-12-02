@@ -1,9 +1,13 @@
 ---
 /**
- * "The Build" browser frame — Phase 6b static Launch state only.
- * Animated Wireframe→Launch timeline lands in Phase 6c.
+ * "The Build" browser frame — Launch state (static in 6b; animated layers in 6c).
  * Fictional brand "Lumen Café" (demo copy only).
  */
+const cards = [
+	{ title: 'House blend', body: 'Chocolate · citrus' },
+	{ title: 'Pour-over', body: 'Single origin' },
+	{ title: 'Pastry', body: 'Baked each morning' },
+];
 ---
 
 <figure
@@ -14,6 +18,7 @@
 	{/* Chrome */}
 	<div
 		class="flex items-center gap-[var(--space-2)] border-b border-line bg-surface px-[var(--space-4)] py-[var(--space-3)]"
+		data-hb-chrome
 	>
 		<span class="size-2.5 rounded-full bg-ink/25" />
 		<span class="size-2.5 rounded-full bg-ink/18" />
@@ -21,7 +26,13 @@
 		<div
 			class="ml-[var(--space-3)] flex min-w-0 flex-1 items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border border-line bg-paper px-[var(--space-3)] py-[var(--space-1)]"
 		>
-			<svg class="size-3 shrink-0 text-muted" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+			<svg
+				class="size-3 shrink-0 text-muted"
+				viewBox="0 0 16 16"
+				fill="none"
+				aria-hidden="true"
+				data-hb-lock
+			>
 				<path
 					d="M8 1.5a4 4 0 0 0-1.4 7.75V11h2.8V9.25A4 4 0 0 0 8 1.5Z"
 					stroke="currentColor"
@@ -30,9 +41,16 @@
 				/>
 				<path d="M5.5 13.5h5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
 			</svg>
-			<span class="truncate font-mono text-[length:var(--text-label)] text-ink">lumencafe.in</span>
+			<span
+				class="truncate font-mono text-[length:var(--text-label)] text-ink"
+				data-hb-url
+				data-hb-url-final="lumencafe.in"
+			>
+				lumencafe.in
+			</span>
 			<span
 				class="ml-auto shrink-0 rounded-[var(--radius-pill)] bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] px-[var(--space-2)] py-[1px] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-accent"
+				data-hb-live
 			>
 				Live
 			</span>
@@ -47,45 +65,74 @@
 		</div>
 	</div>
 
-	{/* Launch page */}
-	<div class="relative aspect-[4/5] overflow-hidden bg-surface md:aspect-[16/10]">
+	{/* Page canvas */}
+	<div class="relative aspect-[4/5] overflow-hidden bg-surface md:aspect-[16/10]" data-hb-stage>
 		{/* Site nav */}
-		<div class="flex items-center justify-between border-b border-line px-[var(--space-4)] py-[var(--space-3)] md:px-[var(--space-6)]">
-			<span class="font-display text-[length:var(--text-small)] font-semibold tracking-[var(--tracking-display)]"
+		<div
+			class="flex items-center justify-between border-b border-line px-[var(--space-4)] py-[var(--space-3)] md:px-[var(--space-6)]"
+			data-hb-nav
+		>
+			<span
+				class="font-display text-[length:var(--text-small)] font-semibold tracking-[var(--tracking-display)]"
+				data-hb-brand
 				>Lumen Café</span
 			>
-			<div class="flex gap-[var(--space-3)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+			<div
+				class="flex gap-[var(--space-3)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
+			>
 				<span>Menu</span>
 				<span class="hidden sm:inline">Hours</span>
 				<span>Visit</span>
 			</div>
 		</div>
 
-		<div class="grid h-[calc(100%-2.75rem)] grid-cols-1 md:grid-cols-12 md:gap-[var(--space-4)] md:p-[var(--space-6)]">
-			{/* Hero copy + cup */}
-			<div class="flex flex-col justify-between p-[var(--space-4)] md:col-span-7 md:p-0">
+		<div
+			class="grid h-[calc(100%-2.75rem)] grid-cols-1 md:grid-cols-12 md:gap-[var(--space-4)] md:p-[var(--space-6)]"
+			data-hb-body
+		>
+			<div class="flex flex-col justify-between p-[var(--space-4)] md:col-span-7 md:p-0" data-hb-hero>
 				<div>
-					<p class="font-display text-[clamp(1.35rem,3.2vw,2.35rem)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink">
+					<p
+						class="font-display text-[clamp(1.35rem,3.2vw,2.35rem)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
+						data-hb-headline
+					>
 						Slow coffee, fast mornings.
 					</p>
-					<p class="mt-[var(--space-3)] max-w-[32ch] text-[length:var(--text-small)] text-muted">
+					<p
+						class="mt-[var(--space-3)] hidden max-w-[32ch] text-[length:var(--text-small)] text-muted md:block"
+						data-hb-sub
+					>
 						Neighbourhood roastery — pour-overs, pastry, and a quiet corner for the first hour of the day.
 					</p>
 					<span
 						class="mt-[var(--space-4)] inline-flex rounded-[var(--radius-pill)] bg-accent px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-label)] font-semibold text-paper"
+						data-hb-cta
 					>
 						Order ahead
 					</span>
 				</div>
 
-				{/* Clay cup illustration */}
-				<div class="relative mx-auto mt-[var(--space-6)] h-28 w-28 md:mx-0 md:mt-[var(--space-8)] md:h-36 md:w-36">
+				{/* Clay cup — desktop only in Launch polish; animation may reveal on md+ */}
+				<div
+					class="relative mx-auto mt-[var(--space-6)] hidden h-28 w-28 md:mx-0 md:mt-[var(--space-8)] md:block md:h-36 md:w-36"
+					data-hb-cup
+				>
 					<div
 						class="absolute inset-x-[18%] top-[8%] h-[12%] rounded-[999px] bg-accent/25"
 						style="box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 10%, transparent)"
 					/>
-					<svg class="absolute left-1/2 top-0 h-10 w-8 -translate-x-1/2 text-accent/50" viewBox="0 0 24 40" fill="none">
-						<path d="M8 38c2-8 0-14 2-22M16 38c-1-9 2-15 0-24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+					<svg
+						class="absolute left-1/2 top-0 h-10 w-8 -translate-x-1/2 text-accent/50"
+						viewBox="0 0 24 40"
+						fill="none"
+						data-hb-steam
+					>
+						<path
+							d="M8 38c2-8 0-14 2-22M16 38c-1-9 2-15 0-24"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+						/>
 					</svg>
 					<div
 						class="absolute inset-x-[12%] bottom-[8%] top-[28%] rounded-[28%] bg-paper"
@@ -95,15 +142,20 @@
 				</div>
 			</div>
 
-			{/* Cards */}
-			<div class="grid grid-cols-3 gap-[var(--space-2)] border-t border-line p-[var(--space-4)] md:col-span-5 md:grid-cols-1 md:border-t-0 md:p-0">
+			<div
+				class="grid grid-cols-2 gap-[var(--space-2)] border-t border-line p-[var(--space-4)] md:col-span-5 md:grid-cols-1 md:border-t-0 md:p-0"
+				data-hb-cards
+			>
 				{
-					[
-						{ title: 'House blend', body: 'Chocolate · citrus' },
-						{ title: 'Pour-over', body: 'Single origin' },
-						{ title: 'Pastry', body: 'Baked each morning' },
-					].map((card) => (
-						<div class="rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)]">
+					cards.map((card, i) => (
+						<div
+							class:list={[
+								'rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)]',
+								i === 2 && 'hidden md:block',
+							]}
+							data-hb-card
+							data-hb-card-index={String(i)}
+						>
 							<p class="font-display text-[length:var(--text-small)] font-semibold">{card.title}</p>
 							<p class="mt-[var(--space-1)] font-mono text-[length:var(--text-label)] text-muted">{card.body}</p>
 						</div>
@@ -112,9 +164,10 @@
 			</div>
 		</div>
 
-		{/* Launch overlays */}
+		{/* Perf ring — desktop */}
 		<div
-			class="pointer-events-none absolute bottom-[var(--space-4)] left-[var(--space-4)] flex items-center gap-[var(--space-3)] rounded-[var(--radius-md)] border border-line bg-paper px-[var(--space-3)] py-[var(--space-2)] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+			class="pointer-events-none absolute bottom-[var(--space-4)] left-[var(--space-4)] hidden items-center gap-[var(--space-3)] rounded-[var(--radius-md)] border border-line bg-paper px-[var(--space-3)] py-[var(--space-2)] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] md:flex"
+			data-hb-perf
 		>
 			<svg class="size-9 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
 				<circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-line)" stroke-width="3" />
@@ -127,18 +180,23 @@
 					stroke-width="3"
 					stroke-linecap="round"
 					stroke-dasharray="86 88"
+					data-hb-perf-ring
 				/>
 			</svg>
 			<div>
 				<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 					Perf
 				</p>
-				<p class="font-display text-[length:var(--text-h3)] font-semibold leading-none">98</p>
+				<p class="font-display text-[length:var(--text-h3)] font-semibold leading-none" data-hb-perf-num>
+					98
+				</p>
 			</div>
 		</div>
 
+		{/* Toast — bottom on mobile, top-right on desktop */}
 		<div
-			class="pointer-events-none absolute right-[var(--space-4)] top-[4.5rem] max-w-[14rem] rounded-[var(--radius-md)] border border-line bg-paper px-[var(--space-3)] py-[var(--space-2)] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+			class="pointer-events-none absolute bottom-[var(--space-4)] left-[var(--space-4)] right-[var(--space-4)] max-w-[14rem] rounded-[var(--radius-md)] border border-line bg-paper px-[var(--space-3)] py-[var(--space-2)] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] md:bottom-auto md:left-auto md:right-[var(--space-4)] md:top-[4.5rem]"
+			data-hb-toast
 		>
 			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 				Just now

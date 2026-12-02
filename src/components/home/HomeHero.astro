@@ -14,7 +14,7 @@ const markParts = headline.split(markWord);
 ---
 
 <section
-	class="hero-v2 relative overflow-x-clip pt-[calc(var(--header-height)+var(--space-10))] pb-[var(--section-padding-y)] lg:pt-[calc(var(--header-height)+var(--space-12))]"
+	class="hero-v2 relative overflow-x-clip pt-[calc(var(--header-height)+var(--space-6))] pb-[var(--section-padding-y)] md:pt-[calc(var(--header-height)+var(--space-10))] lg:pt-[calc(var(--header-height)+var(--space-12))]"
 	data-home-hero
 	aria-labelledby="home-hero-title"
 >
@@ -144,7 +144,8 @@ const markParts = headline.split(markWord);
 	}
 
 	.hero-word--design {
-		color: transparent;
+		color: var(--color-paper);
+		-webkit-text-fill-color: var(--color-paper);
 		-webkit-text-stroke: 1.5px var(--color-ink);
 		paint-order: stroke fill;
 	}

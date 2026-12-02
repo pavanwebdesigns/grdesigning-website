@@ -1,15 +1,17 @@
 ---
 /**
  * Clay shapes around The Build frame (Phase 6b).
- * Design = rounded square, Code = circle, Brand = pill — sit partly outside frame corners.
+ * Overlap frame EDGE by ≤ ~25% of shape size; never cover URL bar / headline / toast.
+ * Mobile (< 768px): one 64px shape at bottom-left only.
  */
 ---
 
 <div class="pointer-events-none absolute inset-0 z-[2]" data-hero-shapes aria-hidden="true">
-	{/* Top-left — design */}
+	{/* Top-left — design (desktop) */}
 	<div
-		class="absolute left-[-6%] top-[-8%] h-[28%] w-[22%] max-md:left-[-4%] max-md:top-[-4%] max-md:h-[18%] max-md:w-[28%]"
+		class="absolute left-[-3.5%] top-[-5%] hidden h-[7.5rem] w-[7.5rem] md:block"
 		data-hero-drift
+		data-hero-shape-slot="tl"
 	>
 		<div class="h-full w-full" data-hero-parallax data-parallax="14">
 			<div class="hero-shape hero-shape--design h-full w-full rounded-[28%]" data-hero-shape>
@@ -18,10 +20,11 @@
 		</div>
 	</div>
 
-	{/* Right — code */}
+	{/* Right — code (desktop) */}
 	<div
-		class="absolute right-[-5%] top-[28%] h-[24%] w-[18%] max-md:right-[-6%] max-md:top-[22%] max-md:h-[16%] max-md:w-[22%]"
+		class="absolute right-[-3%] top-[42%] hidden h-[6.5rem] w-[6.5rem] md:block"
 		data-hero-drift
+		data-hero-shape-slot="r"
 	>
 		<div class="h-full w-full" data-hero-parallax data-parallax="20">
 			<div class="hero-shape hero-shape--code h-full w-full rounded-full" data-hero-shape>
@@ -30,10 +33,11 @@
 		</div>
 	</div>
 
-	{/* Bottom-left — brand */}
+	{/* Bottom-left — brand (desktop + sole mobile shape) */}
 	<div
-		class="absolute bottom-[-6%] left-[8%] h-[16%] w-[30%] max-md:bottom-[-4%] max-md:left-[4%] max-md:h-[12%] max-md:w-[40%]"
+		class="absolute bottom-[-3%] left-[6%] h-16 w-16 md:bottom-[-4%] md:left-[10%] md:h-[4.5rem] md:w-[11rem]"
 		data-hero-drift
+		data-hero-shape-slot="bl"
 	>
 		<div class="h-full w-full" data-hero-parallax data-parallax="8">
 			<div class="hero-shape hero-shape--brand h-full w-full rounded-[999px]" data-hero-shape>

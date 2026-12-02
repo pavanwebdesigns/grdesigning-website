@@ -5,7 +5,7 @@ import { isStaging } from '../lib/site-env';
 {
 	isStaging && (
 		<p
-			class="pointer-events-none fixed z-[55] rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-mono text-[0.625rem] font-normal uppercase tracking-[var(--tracking-label)] text-accent max-lg:left-[var(--space-2)] max-lg:top-[var(--space-2)] lg:bottom-[var(--space-4)] lg:left-[var(--space-4)] lg:px-[var(--space-3)] lg:py-[var(--space-2)] lg:text-[length:var(--text-label)]"
+			class="pointer-events-none fixed z-[55] rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-mono text-[0.625rem] font-normal uppercase tracking-[var(--tracking-label)] text-accent max-lg:bottom-[calc(var(--space-4)+env(safe-area-inset-bottom,0px))] max-lg:left-[var(--space-2)] lg:bottom-[var(--space-4)] lg:left-[var(--space-4)] lg:px-[var(--space-3)] lg:py-[var(--space-2)] lg:text-[length:var(--text-label)]"
 			role="status"
 		>
 			STAGING — not the live site
