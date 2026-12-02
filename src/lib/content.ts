@@ -47,3 +47,7 @@ export async function getPublishableBlog(): Promise<CollectionEntry<'blog'>[]> {
 	});
 	return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
+
+export function isDraftBlog(entry: CollectionEntry<'blog'>): boolean {
+	return entry.data.draft;
+}

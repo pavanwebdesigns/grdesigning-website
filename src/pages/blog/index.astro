@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ProjectCover from '../../components/visuals/ProjectCover.astro';
+import { allTags, formatBlogDate, readingTimeMinutes } from '../../lib/blog';
+import { getPublishableBlog, isDraftBlog } from '../../lib/content';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const posts = await getPublishableBlog();
+const featured = posts[0];
+const rest = posts.slice(1);
+const tags = allTags(posts);
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Blog', path: '/blog/' },
+]);
+---
+
+<BaseLayout
+	title="Blog"
+	description="Notes from GR Designing on websites, product design, and building for Hyderabad businesses."
+	noindex={posts.length === 0}
+>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+	<PageHero label="Blog" labelIndex="01" title="Notes from the studio">
+		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
+			Practical writing on design, builds, and running digital products — published when it’s finished.
+		</p>
+	</PageHero>
+
+	<Section aria-labelledby="blog-list-heading">
+		<Container>
+			<h2 id="blog-list-heading" class="sr-only">Articles</h2>
+
+			{
+				posts.length === 0 ? (
+					<p class="text-muted">Posts are on the way. Check back soon.</p>
+				) : (
+					<>
+						{tags.length > 0 && (
+							<div
+								class="mb-[var(--space-10)] flex flex-wrap gap-[var(--space-2)]"
+								data-blog-filters
+								role="group"
+								aria-label="Filter by tag"
+							>
+								<button
+									type="button"
+									class="blog-chip is-active rounded-[var(--radius-pill)] border border-ink bg-ink px-[var(--space-4)] py-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper"
+									data-blog-filter=""
+									aria-pressed="true"
+								>
+									All
+								</button>
+								{tags.map((tag) => (
+									<button
+										type="button"
+										class="blog-chip rounded-[var(--radius-pill)] border border-line bg-transparent px-[var(--space-4)] py-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
+										data-blog-filter={tag}
+										aria-pressed="false"
+									>
+										{tag}
+									</button>
+								))}
+							</div>
+						)}
+
+						{featured && (
+							<article
+								class="mb-[var(--space-12)] grid gap-[var(--space-8)] border-b border-line pb-[var(--space-12)] lg:grid-cols-12"
+								data-blog-card
+								data-tags={featured.data.tags.join(',')}
+							>
+								<a
+									href={`/blog/${featured.id}/`}
+									class="group relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-md)] border border-line lg:col-span-7"
+								>
+									{featured.data.cover ? (
+										<img
+											src={featured.data.cover.src}
+											alt=""
+											width={featured.data.cover.width}
+											height={featured.data.cover.height}
+											class="h-full w-full object-cover"
+										/>
+									) : (
+										<ProjectCover title={featured.data.title} slug={featured.id} class="h-full w-full" />
+									)}
+								</a>
+								<div class="flex flex-col justify-center lg:col-span-5">
+									<div class="flex flex-wrap items-center gap-[var(--space-3)]">
+										<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+											Featured · {formatBlogDate(featured.data.date)} ·{' '}
+											{readingTimeMinutes(featured.body)} min
+										</p>
+										{isDraftBlog(featured) && <DraftBadge />}
+									</div>
+									<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
+										<a href={`/blog/${featured.id}/`} class="text-ink no-underline hover:text-accent">
+											{featured.data.title}
+										</a>
+									</h3>
+									<p class="mt-[var(--space-3)] text-muted">{featured.data.description}</p>
+									<p class="mt-[var(--space-4)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										{featured.data.author}
+										{featured.data.tags.length > 0 && ` · ${featured.data.tags.join(' · ')}`}
+									</p>
+								</div>
+							</article>
+						)}
+
+						<ul class="grid list-none gap-[var(--space-10)] p-0 md:grid-cols-2 lg:grid-cols-3">
+							{rest.map((post) => (
+								<li data-blog-card data-tags={post.data.tags.join(',')}>
+									<article class="flex h-full flex-col gap-[var(--space-4)]">
+										<a
+											href={`/blog/${post.id}/`}
+											class="relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-md)] border border-line"
+										>
+											{post.data.cover ? (
+												<img
+													src={post.data.cover.src}
+													alt=""
+													width={post.data.cover.width}
+													height={post.data.cover.height}
+													class="h-full w-full object-cover"
+												/>
+											) : (
+												<ProjectCover title={post.data.title} slug={post.id} class="h-full w-full" />
+											)}
+										</a>
+										<div class="flex flex-wrap items-center gap-[var(--space-2)]">
+											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												{formatBlogDate(post.data.date)} · {readingTimeMinutes(post.body)} min
+											</p>
+											{isDraftBlog(post) && <DraftBadge />}
+										</div>
+										<h3 class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+											<a href={`/blog/${post.id}/`} class="text-ink no-underline hover:text-accent">
+												{post.data.title}
+											</a>
+										</h3>
+										<p class="text-[length:var(--text-small)] text-muted">{post.data.description}</p>
+									</article>
+								</li>
+							))}
+						</ul>
+					</>
+				)
+			}
+		</Container>
+	</Section>
+</BaseLayout>
+
+<script>
+	const root = document.querySelector('[data-blog-filters]');
+	if (root) {
+		const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-blog-filter]')];
+		const cards = [...document.querySelectorAll<HTMLElement>('[data-blog-card]')];
+
+		const setFilter = (value: string) => {
+			chips.forEach((chip) => {
+				const active = (chip.dataset.blogFilter ?? '') === value;
+				chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+				chip.classList.toggle('is-active', active);
+				chip.classList.toggle('bg-ink', active);
+				chip.classList.toggle('text-paper', active);
+				chip.classList.toggle('border-ink', active);
+				chip.classList.toggle('text-muted', !active);
+				chip.classList.toggle('border-line', !active);
+				chip.classList.toggle('bg-transparent', !active);
+			});
+			cards.forEach((card) => {
+				const tags = (card.dataset.tags ?? '').split(',').filter(Boolean);
+				const show = !value || tags.includes(value);
+				card.hidden = !show;
+			});
+		};
+
+		chips.forEach((chip) => {
+			chip.addEventListener('click', () => setFilter(chip.dataset.blogFilter ?? ''));
+		});
+	}
+</script>

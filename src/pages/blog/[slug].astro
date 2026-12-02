@@ -1,0 +1,275 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import Container from '../../components/Container.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ProjectCover from '../../components/visuals/ProjectCover.astro';
+import { site } from '../../data/site';
+import {
+	extractToc,
+	formatBlogDate,
+	readingTimeMinutes,
+	relatedPosts,
+} from '../../lib/blog';
+import { getPublishableBlog, isDraftBlog } from '../../lib/content';
+import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+	const posts = await getPublishableBlog();
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { data, body } = post;
+const draft = isDraftBlog(post);
+const minutes = readingTimeMinutes(body);
+const toc = extractToc(body);
+const all = await getPublishableBlog();
+const related = relatedPosts(post, all);
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Blog', path: '/blog/' },
+	{ name: data.title, path: `/blog/${post.id}/` },
+]);
+
+const articleLd = articleJsonLd({
+	title: data.title,
+	description: data.description,
+	path: `/blog/${post.id}/`,
+	date: data.date,
+	updated: data.updated,
+	author: data.author,
+});
+---
+
+<BaseLayout
+	title={data.title}
+	description={data.description}
+	ogType="article"
+	noindex={draft}
+>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+
+	<PageHero label="Blog" title={data.title}>
+		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)] text-muted">
+			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)]">
+				{formatBlogDate(data.date)}
+				{data.updated && ` · Updated ${formatBlogDate(data.updated)}`}
+				{' · '}
+				{minutes} min read · {data.author}
+			</p>
+			{draft && <DraftBadge />}
+		</div>
+		{
+			data.tags.length > 0 && (
+				<ul class="mt-[var(--space-4)] flex list-none flex-wrap gap-[var(--space-2)] p-0">
+					{data.tags.map((tag) => (
+						<li class="rounded-[var(--radius-pill)] border border-line px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							{tag}
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</PageHero>
+
+	{
+		!data.cover && (
+			<Container class="pb-[var(--space-10)]">
+				<div class="aspect-[21/9] overflow-hidden rounded-[var(--radius-md)] border border-line">
+					<ProjectCover title={data.title} slug={post.id} class="h-full w-full" />
+				</div>
+			</Container>
+		)
+	}
+
+	{
+		data.cover && (
+			<Container class="pb-[var(--space-10)]">
+				<img
+					src={data.cover.src}
+					alt=""
+					width={data.cover.width}
+					height={data.cover.height}
+					class="w-full rounded-[var(--radius-md)] border border-line"
+				/>
+			</Container>
+		)
+	}
+
+	<Section aria-labelledby="article-heading">
+		<Container>
+			<h2 id="article-heading" class="sr-only">Article</h2>
+			<div class="grid gap-[var(--space-12)] lg:grid-cols-12 lg:gap-[var(--space-16)]">
+				{
+					toc.length > 0 && (
+						<nav class="hidden lg:col-span-3 lg:block" aria-label="On this page" data-case-toc>
+							<ul class="sticky top-[calc(var(--header-height)+var(--space-6))] list-none space-y-[var(--space-3)] p-0">
+								{toc.map((item) => (
+									<li>
+										<a
+											href={`#${item.id}`}
+											data-case-toc-link
+											data-active="false"
+											class="case-toc-link font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted no-underline transition-colors duration-[var(--duration-fast)] data-[active=true]:text-ink data-[active=true]:underline"
+										>
+											{item.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</nav>
+					)
+				}
+
+				<article class:list={['blog-prose max-w-[68ch]', toc.length > 0 ? 'lg:col-span-9' : 'lg:col-span-10 lg:col-start-2']}>
+					<Content />
+				</article>
+			</div>
+		</Container>
+	</Section>
+
+	{
+		related.length > 0 && (
+			<Section aria-labelledby="related-heading">
+				<Container>
+					<h2
+						id="related-heading"
+						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						Related posts
+					</h2>
+					<ul class="mt-[var(--space-8)] grid list-none gap-[var(--space-8)] p-0 md:grid-cols-3">
+						{related.map((item) => (
+							<li>
+								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									{formatBlogDate(item.data.date)}
+								</p>
+								<a
+									href={`/blog/${item.id}/`}
+									class="mt-[var(--space-2)] inline-block font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink no-underline hover:text-accent"
+								>
+									{item.data.title}
+								</a>
+							</li>
+						))}
+					</ul>
+				</Container>
+			</Section>
+		)
+	}
+
+	<Section aria-labelledby="blog-cta-heading">
+		<Container>
+			<div class="rounded-[var(--radius-lg)] border border-line bg-surface px-[var(--space-8)] py-[var(--space-10)] text-center">
+				<h2
+					id="blog-cta-heading"
+					class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+					data-reveal
+				>
+					Have a project in mind?
+				</h2>
+				<p class="mx-auto mt-[var(--space-3)] max-w-[40ch] text-muted">
+					Tell us what you’re building — we’ll reply with next steps.
+				</p>
+				<div class="mt-[var(--space-6)] flex flex-wrap justify-center gap-[var(--space-4)]">
+					<Button href={site.cta.href} variant="primary" magnetic>
+						{site.cta.label}
+					</Button>
+					<Button href={site.whatsappHref} variant="secondary">
+						WhatsApp
+					</Button>
+				</div>
+			</div>
+		</Container>
+	</Section>
+</BaseLayout>
+
+<style is:global>
+	.blog-prose {
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+		color: var(--color-ink);
+	}
+
+	.blog-prose > * + * {
+		margin-top: var(--space-5);
+	}
+
+	.blog-prose h2 {
+		margin-top: var(--space-12);
+		scroll-margin-top: calc(var(--header-height) + var(--space-6));
+		font-family: var(--font-display);
+		font-size: var(--text-h2);
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
+		line-height: var(--leading-display);
+	}
+
+	.blog-prose h3 {
+		margin-top: var(--space-8);
+		scroll-margin-top: calc(var(--header-height) + var(--space-6));
+		font-family: var(--font-display);
+		font-size: var(--text-h3);
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.blog-prose a {
+		color: var(--color-accent);
+		text-underline-offset: 0.2em;
+	}
+
+	.blog-prose strong {
+		font-weight: 600;
+	}
+
+	.blog-prose ul,
+	.blog-prose ol {
+		padding-left: var(--space-6);
+	}
+
+	.blog-prose li + li {
+		margin-top: var(--space-2);
+	}
+
+	.blog-prose blockquote {
+		margin-inline: 0;
+		border-left: 3px solid var(--color-accent);
+		background: var(--color-surface);
+		padding: var(--space-4) var(--space-5);
+		color: var(--color-ink);
+	}
+
+	.blog-prose pre {
+		overflow-x: auto;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-md);
+		background: var(--color-ink);
+		color: var(--color-paper);
+		padding: var(--space-5);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+	}
+
+	.blog-prose code {
+		font-family: var(--font-mono);
+		font-size: 0.92em;
+	}
+
+	.blog-prose :not(pre) > code {
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
+		padding: 0.1em 0.35em;
+	}
+</style>

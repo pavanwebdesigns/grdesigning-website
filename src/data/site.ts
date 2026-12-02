@@ -25,7 +25,13 @@ export const site = {
 		mapsUrl:
 			'https://maps.google.com/?q=Gumidelli+Commercial+Complex+Old+Airport+Road+Begumpet+Hyderabad',
 	},
+	/** Confirm with Kiran before publishing LocalBusiness geo. */
+	geo: {
+		latitude: 'PLACEHOLDER',
+		longitude: 'PLACEHOLDER',
+	},
 	hours: 'PLACEHOLDER — confirm with Kiran',
+	responseTime: 'PLACEHOLDER — usually within one business day',
 	socials: [
 		{ label: 'Behance', href: 'PLACEHOLDER', active: false },
 		{ label: 'Dribbble', href: 'PLACEHOLDER', active: false },

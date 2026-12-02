@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 8b — Contact page + Blog (2 Dec 2026)
+
+- `/contact/`: Let’s talk, Start a project + General enquiry cards, studio details, LocalBusiness JSON-LD (PLACEHOLDER geo/hours/response)
+- Blog collection (MDX): 4 draft posts from BLOG_PLAN; `/blog/` index (featured + grid + tag chips); `/blog/[slug]/` (68ch, sticky TOC, related, CTA); Article JSON-LD; `/rss.xml`
+- Deps: `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/markdown-remark` + `rehype-slug` (unified processor)
+
 ## Phase 8a.1 — Hero priority + mega thumbs (2 Dec 2026)
 
 - Hero + SplitText static in base motion chunk; other lazy modules after hero start / `requestIdleCallback` (base ~55.7 KB gz)

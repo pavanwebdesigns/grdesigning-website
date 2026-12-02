@@ -1,0 +1,147 @@
+---
+/**
+ * Short general enquiry (Contact page) — name, email or phone, message.
+ * Same WhatsApp / endpoint path as the project form.
+ */
+import Button from './Button.astro';
+import { site } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const hasEndpoint = Boolean(endpoint);
+---
+
+<form
+	class="enquiry-form relative flex flex-col gap-[var(--space-6)]"
+	data-enquiry-form
+	data-endpoint={endpoint}
+	data-whatsapp={site.whatsappHref}
+	data-email={site.email}
+	novalidate
+>
+	<div>
+		<label class="field-label" for="enquiry-name">
+			Name <span class="text-accent" aria-hidden="true">*</span>
+		</label>
+		<input
+			class="field-input"
+			id="enquiry-name"
+			name="name"
+			type="text"
+			autocomplete="name"
+			required
+			aria-describedby="error-enquiry-name"
+		/>
+		<p class="field-error" id="error-enquiry-name" data-error-for="name" hidden></p>
+	</div>
+
+	<div>
+		<label class="field-label" for="enquiry-contact">
+			Email or phone <span class="text-accent" aria-hidden="true">*</span>
+		</label>
+		<input
+			class="field-input"
+			id="enquiry-contact"
+			name="contact"
+			type="text"
+			autocomplete="email"
+			required
+			aria-describedby="error-enquiry-contact"
+		/>
+		<p class="field-error" id="error-enquiry-contact" data-error-for="contact" hidden></p>
+	</div>
+
+	<div>
+		<label class="field-label" for="enquiry-message">
+			Message <span class="text-accent" aria-hidden="true">*</span>
+		</label>
+		<textarea
+			class="field-input min-h-[8rem] resize-y"
+			id="enquiry-message"
+			name="message"
+			rows="5"
+			required
+			aria-describedby="error-enquiry-message"
+		></textarea>
+		<p class="field-error" id="error-enquiry-message" data-error-for="message" hidden></p>
+	</div>
+
+	<div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+		<label for="enquiry-website">Website</label>
+		<input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+	</div>
+
+	<div class="flex flex-wrap items-center gap-[var(--space-4)]">
+		<Button
+			type="submit"
+			variant="primary"
+			class="min-w-[12rem]"
+			data-label-default="Send message"
+			data-label-whatsapp="Send via WhatsApp"
+		>
+			{hasEndpoint ? 'Send message' : 'Send via WhatsApp'}
+		</Button>
+		<p
+			class="text-[length:var(--text-small)] text-muted"
+			data-form-email-alt
+			hidden={hasEndpoint}
+		>
+			Or email us at{' '}
+			<a class="text-accent no-underline hover:underline" href={site.emailHref}>{site.email}</a>
+		</p>
+	</div>
+
+	<p
+		class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-4)] py-[var(--space-3)] text-[length:var(--text-small)] text-ink"
+		data-form-status
+		role="status"
+		hidden
+	></p>
+</form>
+
+<div
+	class="rounded-[var(--radius-md)] border border-line bg-surface p-[var(--space-8)]"
+	data-enquiry-success
+	hidden
+>
+	<p class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+		Thanks, <span data-success-name></span>.
+	</p>
+	<p class="mt-[var(--space-3)] text-muted">We’ve received your message and will get back to you soon.</p>
+</div>
+
+<style>
+	.field-label {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.field-input {
+		margin-top: var(--space-2);
+		width: 100%;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
+		padding: var(--space-3) var(--space-4);
+		font: inherit;
+		color: var(--color-ink);
+	}
+
+	.field-input:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	.field-input[aria-invalid='true'] {
+		border-color: var(--color-accent);
+	}
+
+	.field-error {
+		margin-top: var(--space-2);
+		font-size: var(--text-small);
+		color: var(--color-accent);
+	}
+</style>

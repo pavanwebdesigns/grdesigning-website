@@ -1,6 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
+import rehypeSlug from 'rehype-slug';
 import tailwindcss from '@tailwindcss/vite';
 
 const isStaging = process.env.PUBLIC_SITE_ENV === 'staging';
@@ -14,8 +17,13 @@ export default defineConfig({
 		prefetchAll: false,
 		defaultStrategy: 'hover',
 	},
+	markdown: {
+		processor: unified({
+			rehypePlugins: [rehypeSlug],
+		}),
+	},
 	// Staging: do not emit / link a sitemap (Phase 4).
-	integrations: isStaging ? [] : [sitemap()],
+	integrations: isStaging ? [mdx()] : [mdx(), sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
 	},

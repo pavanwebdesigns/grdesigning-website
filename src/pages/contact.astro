@@ -1,51 +1,159 @@
 ---
-/**
- * Contact stub for Phase 8a nav links. Full page lands in Phase 8b.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Container from '../components/Container.astro';
-import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
+import Container from '../components/Container.astro';
+import DraftBadge from '../components/DraftBadge.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
 import { site } from '../data/site';
-import { breadcrumbJsonLd } from '../lib/seo';
+import { breadcrumbJsonLd, localBusinessJsonLd } from '../lib/seo';
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
 	{ name: 'Contact', path: '/contact/' },
 ]);
+
+const hoursPlaceholder = site.hours.includes('PLACEHOLDER');
+const responsePlaceholder = site.responseTime.includes('PLACEHOLDER');
 ---
 
 <BaseLayout
 	title="Contact"
-	description="Get in touch with GR Designing — design & development studio in Hyderabad."
+	description="Talk to GR Designing in Hyderabad — start a project, send a general enquiry, or visit the Begumpet studio."
 >
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd())} />
 
 	<PageHero label="Contact" labelIndex="01" title="Let's talk">
 		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
-			Full contact page arrives next. Meanwhile, start a project or reach us directly.
+			Whether you have a brief ready or just a question — pick a path below.
 		</p>
-		<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-4)]">
-			<Button href={site.cta.href} variant="primary" magnetic>
-				{site.cta.label}
-			</Button>
-			<Button href={site.whatsappHref} variant="secondary">
-				WhatsApp
-			</Button>
-		</div>
 	</PageHero>
 
-	<Container class="pb-[var(--section-padding-y)]">
-		<ul class="flex list-none flex-col gap-[var(--space-3)] p-0 font-sans text-[length:var(--text-small)]">
-			<li>
-				<a href={site.phoneHref} class="link-draw no-underline">{site.phone}</a>
-			</li>
-			<li>
-				<a href={site.emailHref} class="link-draw no-underline">{site.email}</a>
-			</li>
-			<li class="text-muted">
-				{site.address.line1}, {site.address.line2}, {site.address.line3}
-			</li>
-		</ul>
-	</Container>
+	<Section aria-labelledby="contact-paths-heading">
+		<Container>
+			<h2 id="contact-paths-heading" class="sr-only">How to reach us</h2>
+			<div class="grid gap-[var(--space-6)] lg:grid-cols-2">
+				<a
+					href={site.cta.href}
+					class="group flex flex-col justify-between gap-[var(--space-8)] rounded-[var(--radius-lg)] border border-line bg-surface p-[var(--space-8)] text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
+				>
+					<div>
+						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							Project
+						</p>
+						<p class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
+							Start a project
+							<span class="text-accent transition-transform duration-[var(--duration-fast)] group-hover:translate-x-1" aria-hidden="true">
+								→
+							</span>
+						</p>
+						<p class="mt-[var(--space-3)] max-w-[36ch] text-muted">
+							Goals, timeline, budget — the full brief form.
+						</p>
+					</div>
+					<span class="font-sans text-[length:var(--text-small)] font-semibold text-accent">
+						Open the brief
+					</span>
+				</a>
+
+				<div
+					class="flex flex-col gap-[var(--space-6)] rounded-[var(--radius-lg)] border border-line bg-paper p-[var(--space-8)]"
+					id="general-enquiry"
+				>
+					<div>
+						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							General
+						</p>
+						<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
+							General enquiry
+						</h3>
+						<p class="mt-[var(--space-3)] max-w-[36ch] text-muted">
+							A short note is enough — partnerships, press, or anything else.
+						</p>
+					</div>
+					<EnquiryForm />
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section aria-labelledby="contact-details-heading">
+		<Container>
+			<div class="grid gap-[var(--space-10)] border-t border-line pt-[var(--space-12)] lg:grid-cols-12">
+				<div class="lg:col-span-4">
+					<h2
+						id="contact-details-heading"
+						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						Studio details
+					</h2>
+					<p class="mt-[var(--space-3)] inline-flex flex-wrap items-center gap-[var(--space-2)] text-muted">
+						{site.responseTime}
+						{responsePlaceholder && <DraftBadge />}
+					</p>
+				</div>
+
+				<ul class="grid list-none gap-[var(--space-8)] p-0 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-2">
+					<li>
+						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							Phone
+						</p>
+						<a class="mt-[var(--space-2)] inline-block font-semibold text-ink no-underline hover:text-accent" href={site.phoneHref}>
+							{site.phone}
+						</a>
+					</li>
+					<li>
+						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							WhatsApp
+						</p>
+						<div class="mt-[var(--space-2)]">
+							<Button href={site.whatsappHref} variant="secondary">Message on WhatsApp</Button>
+						</div>
+					</li>
+					<li>
+						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							Email
+						</p>
+						<a class="mt-[var(--space-2)] inline-block font-semibold text-ink no-underline hover:text-accent" href={site.emailHref}>
+							{site.email}
+						</a>
+					</li>
+					<li>
+						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							Office
+						</p>
+						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">
+							{site.address.line1}<br />
+							{site.address.line2}<br />
+							{site.address.line3}
+						</p>
+						<a
+							class="mt-[var(--space-2)] inline-block font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:underline"
+							href={site.address.mapsUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Open in Google Maps
+						</a>
+					</li>
+					<li>
+						<div class="flex flex-wrap items-center gap-[var(--space-2)]">
+							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+								Hours
+							</p>
+							{hoursPlaceholder && <DraftBadge />}
+						</div>
+						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{site.hours}</p>
+					</li>
+				</ul>
+			</div>
+		</Container>
+	</Section>
 </BaseLayout>
+
+<script>
+	import '../scripts/enquiry-form';
+</script>

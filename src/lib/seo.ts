@@ -103,3 +103,61 @@ export function faqPageJsonLd(faqs: Array<{ question: string; answer: string }>)
 		})),
 	};
 }
+
+export function localBusinessJsonLd() {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'LocalBusiness',
+		name: site.name,
+		url: site.url,
+		email: site.email,
+		telephone: site.phone,
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: `${site.address.line1}, ${site.address.line2}`,
+			addressLocality: 'Hyderabad',
+			addressRegion: 'Telangana',
+			postalCode: '500016',
+			addressCountry: 'IN',
+		},
+		geo: {
+			'@type': 'GeoCoordinates',
+			latitude: site.geo.latitude,
+			longitude: site.geo.longitude,
+		},
+		openingHours: site.hours,
+		areaServed: {
+			'@type': 'City',
+			name: 'Hyderabad',
+		},
+	};
+}
+
+export function articleJsonLd(input: {
+	title: string;
+	description: string;
+	path: string;
+	date: Date;
+	updated?: Date;
+	author: 'Kiran' | 'Pavan';
+}) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: input.title,
+		description: input.description,
+		datePublished: input.date.toISOString(),
+		dateModified: (input.updated ?? input.date).toISOString(),
+		author: {
+			'@type': 'Person',
+			name: input.author,
+		},
+		publisher: {
+			'@type': 'Organization',
+			name: site.name,
+			url: site.url,
+		},
+		mainEntityOfPage: new URL(input.path, site.url).href,
+		url: new URL(input.path, site.url).href,
+	};
+}
