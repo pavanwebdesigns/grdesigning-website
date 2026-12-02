@@ -13,7 +13,7 @@ const panelId = `${id}-panel`;
 <div class="md:hidden" data-mobile-menu data-menu-id={id}>
 	<button
 		type="button"
-		class="inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-3)] font-sans text-[length:var(--text-small)] font-semibold text-ink"
+		class="relative z-[62] inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-3)] font-sans text-[length:var(--text-small)] font-semibold text-ink"
 		aria-controls={panelId}
 		aria-expanded="false"
 		data-menu-toggle
@@ -24,7 +24,7 @@ const panelId = `${id}-panel`;
 
 	<div
 		id={panelId}
-		class="fixed inset-0 z-50 hidden flex-col bg-paper px-[var(--gutter)] pb-[var(--space-10)] pt-[calc(var(--header-height)+var(--space-6))]"
+		class="fixed inset-x-0 bottom-0 top-[var(--header-height)] z-50 hidden flex-col bg-paper px-[var(--gutter)] pb-[var(--space-10)] pt-[var(--space-6)]"
 		role="dialog"
 		aria-modal="true"
 		aria-label="Site navigation"
@@ -66,16 +66,17 @@ const panelId = `${id}-panel`;
 			const closeLabel = root.querySelector<HTMLElement>('[data-menu-label-close]');
 			if (!toggle || !panel) return;
 
-			let lastFocus: HTMLElement | null = null;
 			let previouslyFocused: Element | null = null;
 
 			const focusableSelector =
 				'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
-			const getFocusable = () =>
-				Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+			const getFocusable = () => {
+				const inPanel = Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector)).filter(
 					(el) => !el.hasAttribute('disabled') && el.offsetParent !== null,
 				);
+				return [toggle, ...inPanel];
+			};
 
 			const setExpanded = (open: boolean) => {
 				toggle.setAttribute('aria-expanded', String(open));
@@ -83,14 +84,13 @@ const panelId = `${id}-panel`;
 				panel.classList.toggle('hidden', !open);
 				panel.classList.toggle('flex', open);
 				document.body.style.overflow = open ? 'hidden' : '';
+				document.documentElement.dataset.menuOpen = open ? 'true' : 'false';
 				openLabel?.classList.toggle('hidden', open);
 				closeLabel?.classList.toggle('hidden', !open);
 
 				if (open) {
 					previouslyFocused = document.activeElement;
-					lastFocus = toggle;
-					const focusables = getFocusable();
-					(focusables[0] ?? panel).focus();
+					toggle.focus();
 				} else if (previouslyFocused instanceof HTMLElement) {
 					previouslyFocused.focus();
 				}

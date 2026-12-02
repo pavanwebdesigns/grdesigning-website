@@ -4,7 +4,7 @@ import Container from '../Container.astro';
 import DraftBadge from '../DraftBadge.astro';
 import { getHeroMeta, home } from '../../data/home';
 import { includeDrafts } from '../../lib/drafts';
-import HeroVisual from './HeroVisual.astro';
+import HeroShapes from './HeroShapes.astro';
 
 const meta = getHeroMeta();
 const { headline, markWord, subline, primaryCta, secondaryCta } = home.hero;
@@ -23,8 +23,8 @@ function formatMeta(item: { label: string; value: string }) {
 	aria-labelledby="home-hero-title"
 >
 	<Container>
-		<div class="grid items-center gap-[var(--space-10)] lg:grid-cols-12 lg:gap-[var(--space-12)]">
-			<div class="lg:col-span-7">
+		<div class="grid items-end gap-[var(--space-10)] lg:grid-cols-12 lg:gap-[var(--space-12)]">
+			<div class="lg:col-span-10">
 				{
 					includeDrafts && (
 						<p class="mb-[var(--space-4)]">
@@ -34,7 +34,7 @@ function formatMeta(item: { label: string; value: string }) {
 				}
 				<h1
 					id="home-hero-title"
-					class="max-w-[14ch] font-display text-[length:var(--text-h1)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
+					class="max-w-[12ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
 					data-hero-title
 				>
 					{
@@ -69,10 +69,15 @@ function formatMeta(item: { label: string; value: string }) {
 						)
 					}
 				</h1>
+			</div>
 
-				<p class="mt-[var(--space-6)] max-w-xl text-muted">{subline}</p>
+			<div class="lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1">
+				<HeroShapes />
+			</div>
 
-				<div class="mt-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-4)]">
+			<div class="flex flex-col gap-[var(--space-6)] lg:col-span-7 lg:flex-row lg:items-end lg:justify-between">
+				<p class="max-w-md text-muted">{subline}</p>
+				<div class="flex flex-wrap items-center gap-[var(--space-4)]">
 					<Button href={primaryCta.href} variant="primary" magnetic>
 						{primaryCta.label}
 					</Button>
@@ -80,24 +85,54 @@ function formatMeta(item: { label: string; value: string }) {
 						{secondaryCta.label}
 					</Button>
 				</div>
-
-				{
-					meta.length > 0 && (
-						<p class="mt-[var(--space-10)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-							{meta.map((item, i) => (
-								<>
-									{i > 0 && <span aria-hidden="true"> · </span>}
-									<span>{formatMeta(item)}</span>
-								</>
-							))}
-						</p>
-					)
-				}
 			</div>
 
-			<div class="lg:col-span-5">
-				<HeroVisual />
-			</div>
+			{
+				meta.length > 0 && (
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted lg:col-span-7">
+						{meta.map((item, i) => (
+							<>
+								{i > 0 && <span aria-hidden="true"> · </span>}
+								<span>{formatMeta(item)}</span>
+							</>
+						))}
+					</p>
+				)
+			}
 		</div>
 	</Container>
+
+	<p
+		class="pointer-events-none absolute bottom-[var(--space-6)] left-1/2 hidden -translate-x-1/2 flex-col items-center gap-[var(--space-2)] md:flex"
+		aria-hidden="true"
+		data-scroll-hint
+	>
+		<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+			Scroll
+		</span>
+		<span class="block h-8 w-px origin-top bg-ink/40" data-scroll-hint-line></span>
+	</p>
 </section>
+
+<style>
+	@keyframes scroll-hint {
+		0% {
+			transform: scaleY(0.35);
+			opacity: 0.35;
+		}
+		50% {
+			transform: scaleY(1);
+			opacity: 1;
+		}
+		100% {
+			transform: scaleY(0.35);
+			opacity: 0.35;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		[data-scroll-hint-line] {
+			animation: scroll-hint 1.6s var(--ease-in-out) infinite;
+		}
+	}
+</style>

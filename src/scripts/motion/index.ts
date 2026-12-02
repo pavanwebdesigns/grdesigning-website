@@ -1,6 +1,10 @@
 import { gsap, type MotionConditions } from './gsap';
 import { destroyLenis, initLenis } from './lenis';
 import * as hero from './hero';
+import * as heroShapes from './hero-shapes';
+import * as velocityMarquee from './velocity-marquee';
+import * as workReveals from './work-reveals';
+import * as bgMorph from './bg-morph';
 import * as reveals from './reveals';
 import * as servicesStack from './services-stack';
 import * as process from './process';
@@ -14,6 +18,10 @@ type ModuleInit = (conditions: MotionConditions) => (() => void) | void;
 /** Modules registered per Step 0; each runs only when its selector exists. */
 const modules: Array<{ name: string; selector: string; init: ModuleInit }> = [
 	{ name: 'hero', selector: '[data-hero-title]', init: hero.init },
+	{ name: 'hero-shapes', selector: '[data-hero-shapes]', init: heroShapes.init },
+	{ name: 'velocity-marquee', selector: '[data-velocity-marquee]', init: velocityMarquee.init },
+	{ name: 'work-reveals', selector: '[data-project-clip]', init: workReveals.init },
+	{ name: 'bg-morph', selector: '[data-bg-morph]', init: bgMorph.init },
 	{ name: 'reveals', selector: '[data-reveal]', init: reveals.init },
 	{ name: 'services-stack', selector: '[data-service-stack]', init: servicesStack.init },
 	{ name: 'process', selector: '[data-process]', init: process.init },

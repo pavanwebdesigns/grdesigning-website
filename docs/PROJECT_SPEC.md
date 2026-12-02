@@ -180,8 +180,15 @@ Global: Lenis smooth scroll (desktop only, `lerp: 0.1`; disabled on touch device
 | M13 | Hand-drawn marks | SVG stroke draw (stroke-dashoffset) on key words, 0.8s | enters viewport, once | mark shown static |
 | M11 | Header | hide on scroll down / show on scroll up | scroll | same (no motion, instant) |
 | M12 | Work filter | GSAP Flip on filter change | click | instant |
+| M14 | Hero shapes | Drop/scale in after title (`back.out`), idle float, cursor parallax, scrub drift on leave | after M1 / scroll / hover | static composition |
+| M15 | Velocity marquee | Continuous translate; timeScale + skew from scroll velocity (max 6°) | always + scroll | static row |
+| M16 | Work image reveal | clip-path inset + scale 1.25→1; inner yPercent parallax scrub | enters viewport / scrub | static image |
+| M17 | Background morph | Body `backgroundColor` paper↔ink via ScrollTrigger onToggle (≤0.6s) at Services + Final CTA | section enter/leave | instant switch |
+| M18 | Horizontal process | Pinned horizontal scroll of steps (desktop) | scroll | vertical list |
+| M19 | Button / link micro | Button text roll + link underline draw (CSS) | hover | none |
+| M20 | Footer wordmark | Giant wordmark char rise (SplitText) | footer enters | static |
 
-Rules: animate only `transform` and `opacity` (and clip-path for M3). No scroll-jacking. No animation on content above the fold that delays LCP beyond 1s.
+Rules: animate only `transform` and `opacity` (and clip-path for M3/M16). No scroll-jacking. No animation on content above the fold that delays LCP beyond 1s.
 
 ### 7.1 2D & 3D layers ✅ (2 Dec 2026)
 

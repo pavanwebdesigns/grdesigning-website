@@ -10,21 +10,21 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	cards.forEach((card) => {
 		const pill = card.querySelector<HTMLElement>('[data-cursor-pill]');
-		const image = card.querySelector<HTMLElement>('[data-project-image]');
+		const media = card.querySelector<HTMLElement>('[data-project-media]');
 		if (!pill) return;
 
-		gsap.set(pill, { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.9 });
+		gsap.set(pill, { xPercent: -50, yPercent: -50, opacity: 0, scale: 0 });
 		const xTo = gsap.quickTo(pill, 'x', { duration: 0.35, ease: 'power3.out' });
 		const yTo = gsap.quickTo(pill, 'y', { duration: 0.35, ease: 'power3.out' });
 
 		const onEnter = () => {
-			gsap.to(pill, { opacity: 1, scale: 1, duration: 0.2, ease: 'power2.out' });
-			if (image) gsap.to(image, { scale: 1.04, duration: 0.5, ease: 'power2.out' });
+			gsap.to(pill, { opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(1.6)' });
+			if (media) gsap.to(media, { scale: 1.04, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
 		};
 
 		const onLeave = () => {
-			gsap.to(pill, { opacity: 0, scale: 0.9, duration: 0.2, ease: 'power2.out' });
-			if (image) gsap.to(image, { scale: 1, duration: 0.5, ease: 'power2.out' });
+			gsap.to(pill, { opacity: 0, scale: 0, duration: 0.2, ease: 'power2.in' });
+			if (media) gsap.to(media, { scale: 1, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
 		};
 
 		const onMove = (event: PointerEvent) => {
@@ -42,7 +42,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			card.removeEventListener('pointerleave', onLeave);
 			card.removeEventListener('pointermove', onMove);
 			gsap.set(pill, { clearProps: 'all' });
-			if (image) gsap.set(image, { clearProps: 'transform' });
+			if (media) gsap.set(media, { clearProps: 'transform' });
 		});
 	});
 

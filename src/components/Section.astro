@@ -6,6 +6,9 @@ interface Props {
 	ink?: boolean;
 	pad?: boolean;
 	'aria-labelledby'?: string;
+	'data-bg-morph'?: string;
+	'data-process'?: string | boolean;
+	'data-services-section'?: string | boolean;
 }
 
 const {
@@ -15,12 +18,18 @@ const {
 	ink = false,
 	pad = true,
 	'aria-labelledby': ariaLabelledby,
+	'data-bg-morph': dataBgMorph,
+	'data-process': dataProcess,
+	'data-services-section': dataServicesSection,
 } = Astro.props;
 ---
 
 <Tag
 	id={id}
 	aria-labelledby={ariaLabelledby}
+	data-bg-morph={dataBgMorph}
+	data-process={dataProcess === true ? '' : dataProcess || undefined}
+	data-services-section={dataServicesSection === true ? '' : dataServicesSection || undefined}
 	class:list={[
 		pad && 'py-[var(--section-padding-y)]',
 		ink ? 'bg-ink text-paper' : 'bg-paper text-ink',

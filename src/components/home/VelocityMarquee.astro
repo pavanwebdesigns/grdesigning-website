@@ -1,0 +1,31 @@
+---
+const phrase = 'UI/UX DESIGN ✦ WEBSITES ✦ BRANDING ✦';
+const half = Array.from({ length: 4 }, (_, i) => ({
+	text: phrase,
+	outline: i % 2 === 1,
+}));
+---
+
+<section class="overflow-x-clip border-y border-line py-[var(--space-6)]" aria-hidden="true" data-velocity-marquee>
+	<div class="flex w-max will-change-transform" data-velocity-track>
+		{
+			[0, 1].map(() => (
+				<span class="flex shrink-0" data-velocity-half>
+					{half.map((item) => (
+						<span
+							class:list={[
+								'whitespace-nowrap px-[var(--space-4)] font-display font-semibold leading-none tracking-[var(--tracking-display)]',
+								'text-[clamp(4rem,12vw,11rem)]',
+								item.outline
+									? 'text-transparent [-webkit-text-stroke:1px_var(--color-ink)]'
+									: 'text-ink',
+							]}
+						>
+							{item.text}
+						</span>
+					))}
+				</span>
+			))
+		}
+	</div>
+</section>

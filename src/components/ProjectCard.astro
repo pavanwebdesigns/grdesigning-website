@@ -8,9 +8,11 @@ import { isDraftWork } from '../lib/content';
 interface Props {
 	project: CollectionEntry<'work'>;
 	alternate?: boolean;
+	index?: number;
+	featuredLayout?: boolean;
 }
 
-const { project, alternate = false } = Astro.props;
+const { project, alternate = false, index = 0, featuredLayout = false } = Astro.props;
 const { data } = project;
 const draft = isDraftWork(project);
 const serviceLabels: Record<string, string> = {
@@ -18,46 +20,59 @@ const serviceLabels: Record<string, string> = {
 	web: 'Web',
 	branding: 'Branding',
 };
+const displayIndex = String(index + 1).padStart(2, '0');
 ---
 
 <article
 	class:list={[
-		'group relative grid gap-[var(--space-6)] lg:grid-cols-12 lg:items-center lg:gap-[var(--space-10)]',
-		alternate && 'lg:[&>*:first-child]:order-2',
+		'group relative grid gap-[var(--space-6)] lg:items-center lg:gap-[var(--space-10)]',
+		featuredLayout ? 'lg:grid-cols-1' : 'lg:grid-cols-12',
+		!featuredLayout && alternate && 'lg:[&>*:first-child]:order-2',
 	]}
 	data-project-card
 >
 	<a
 		href={`/work/${project.id}/`}
-		class="relative col-span-full block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline lg:col-span-7"
+		class:list={[
+			'relative block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline',
+			featuredLayout ? 'col-span-full' : 'col-span-full lg:col-span-7',
+		]}
 		aria-label={`View case study: ${data.title}`}
 	>
-		<div class="aspect-[16/10] overflow-hidden">
-			<div class="h-full w-full will-change-transform" data-project-image>
-				<Picture
-					src={data.cover}
-					alt={`PLACEHOLDER cover for ${data.title}`}
-					width={1600}
-					height={1000}
-					widths={[640, 960, 1280]}
-					sizes="(min-width: 1024px) 55vw, 100vw"
-					formats={['avif', 'webp']}
-					loading="lazy"
-					class="h-full w-full object-cover"
-				/>
+		<div
+			class:list={['overflow-hidden', featuredLayout ? 'aspect-video' : 'aspect-[16/10]']}
+			data-project-clip
+		>
+			<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+				<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
+					<Picture
+						src={data.cover}
+						alt={`PLACEHOLDER cover for ${data.title}`}
+						width={1600}
+						height={1000}
+						widths={[640, 960, 1280, 1600]}
+						sizes={featuredLayout ? '100vw' : '(min-width: 1024px) 55vw, 100vw'}
+						formats={['avif', 'webp']}
+						loading="lazy"
+						class="h-full w-full object-cover"
+					/>
+				</div>
 			</div>
 		</div>
 		<span
-			class="pointer-events-none absolute left-0 top-0 z-10 hidden rounded-[var(--radius-pill)] bg-ink px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-paper opacity-0 lg:inline-flex"
+			class="pointer-events-none absolute left-0 top-0 z-10 hidden h-24 w-24 items-center justify-center rounded-full bg-ink font-sans text-[length:var(--text-small)] font-semibold text-paper opacity-0 lg:inline-flex"
 			data-cursor-pill
 			aria-hidden="true"
 		>
-			View case study
+			View
 		</span>
 	</a>
 
-	<div class="col-span-full lg:col-span-5">
+	<div class:list={[featuredLayout ? 'col-span-full max-w-3xl' : 'col-span-full lg:col-span-5']}>
 		<div class="flex flex-wrap items-center gap-[var(--space-3)]">
+			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+				({displayIndex})
+			</p>
 			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 				{data.client}
 			</p>
@@ -67,7 +82,10 @@ const serviceLabels: Record<string, string> = {
 			</p>
 			{draft && <DraftBadge />}
 		</div>
-		<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+		<h3
+			class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
+			data-reveal
+		>
 			<a href={`/work/${project.id}/`} class="text-ink no-underline hover:text-accent">
 				{data.title}
 			</a>

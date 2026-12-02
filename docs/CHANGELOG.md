@@ -1,5 +1,16 @@
 # Changelog
 
+## Phase 2.5a — Signature UI & motion (partial) (2 Dec 2026)
+
+Step 0 blockers + items 1–4 only (items 5–9 deferred).
+
+- Step 0: mobile menu Close stays visible above overlay; WhatsApp FAB hides while menu open; Final CTA ellipse encloses “project” behind glyphs
+- Hero (M14): `display-xl` layout, `HeroShapes` clay trio (intro / float / parallax / scrub), scroll cue
+- Velocity marquee (M15) between hero and selected work
+- Selected work (M16): featured full-width first card, clip-path + scale reveal, image parallax, cursor pill grows from 0
+- Background morph (M17) on Services + Final CTA
+- Spec §7: appended M14–M20
+
 ## Phase 2 — Home sections 6–10 (2 Dec 2026)
 
 - Numbers (M7): `StatCounter` with count-up; drafts show unverified stats + DRAFT badge; hidden in prod if none verified

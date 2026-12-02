@@ -27,9 +27,14 @@ const { projects } = Astro.props;
 					</Button>
 				</div>
 
-				<div class="mt-[var(--space-12)] flex flex-col gap-[var(--space-16)]">
+				<div class="mt-[var(--space-12)] flex flex-col gap-[var(--space-16)] lg:gap-[var(--space-24)]">
 					{projects.map((project, i) => (
-						<ProjectCard project={project} alternate={i % 2 === 1} />
+						<ProjectCard
+							project={project}
+							index={i}
+							featuredLayout={i === 0}
+							alternate={i > 0 && i % 2 === 0}
+						/>
 					))}
 				</div>
 			</Container>

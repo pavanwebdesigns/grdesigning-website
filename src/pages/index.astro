@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
+import VelocityMarquee from '../components/home/VelocityMarquee.astro';
 import HomeSelectedWork from '../components/home/HomeSelectedWork.astro';
 import LogoMarquee from '../components/home/LogoMarquee.astro';
 import ServiceStack from '../components/home/ServiceStack.astro';
@@ -20,6 +21,7 @@ const description = `${site.tagline}. UX research, interface design, websites an
 
 <BaseLayout title="Home" description={description} transparentHeader>
 	<HomeHero />
+	<VelocityMarquee />
 	<HomeSelectedWork projects={projects} />
 	<LogoMarquee />
 	<ServiceStack services={services} />

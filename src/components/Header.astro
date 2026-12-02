@@ -14,7 +14,7 @@ const pathname = Astro.url.pathname;
 
 <header
 	class:list={[
-		'z-40 h-[var(--header-height)] w-full transition-[background-color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+		'z-[60] h-[var(--header-height)] w-full transition-[background-color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
 		transparentOverHero
 			? 'fixed left-0 right-0 top-0 border-b border-transparent bg-transparent data-[solid=true]:border-line data-[solid=true]:bg-paper/95 data-[solid=true]:backdrop-blur'
 			: 'sticky top-0 border-b border-line bg-paper/95 backdrop-blur',
@@ -23,7 +23,7 @@ const pathname = Astro.url.pathname;
 	data-transparent={transparentOverHero || undefined}
 	data-solid={transparentOverHero ? 'false' : 'true'}
 >
-	<Container class="flex h-full items-center justify-between gap-[var(--space-4)]">
+	<Container class="relative z-[61] flex h-full items-center justify-between gap-[var(--space-4)]">
 		<a
 			href="/"
 			class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink no-underline"
@@ -70,6 +70,12 @@ const pathname = Astro.url.pathname;
 		const transparent = header.dataset.transparent === 'true';
 
 		const update = () => {
+			if (document.documentElement.dataset.menuOpen === 'true') {
+				header.style.transform = 'translateY(0)';
+				hidden = false;
+				return;
+			}
+
 			const y = window.scrollY;
 			const goingDown = y > lastY && y > 80;
 			const goingUp = y < lastY;
