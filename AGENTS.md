@@ -17,7 +17,7 @@ Project: GR Designing studio website (grdesigning.com). Full spec: `docs/PROJECT
 
 ## Safety rules
 - NEVER delete or empty existing files/components unless the prompt explicitly says "delete". If a prompt limits scope ("do ONLY X"), leave everything else untouched.
-- Before starting any phase, check `git status`. If there are uncommitted changes, STOP and ask Pavan to commit first.
+- Before starting any phase, check `git status`. Uncommitted changes ONLY inside `docs/` or `AGENTS.md` are Claude's spec updates: commit them first yourself as `docs: spec update` and continue. Any other uncommitted change → STOP and ask Pavan to commit first.
 
 ## Code rules
 - Components in `src/components/` (PascalCase `.astro`). One component = one job.

@@ -97,5 +97,87 @@ Read `AGENTS.md`. Fix ONLY the items below. Do not change anything else.
 
 ---
 
+## PHASE 2.2 — Fixes from browser QA (Claude, 2 Dec 2026)
+
+Tested in a real browser at 1024×768 and 375×812 (mobile emulation). Read `AGENTS.md`. Fix ONLY these items, do not touch anything else.
+
+1. **Mobile menu has no visible close control (blocker).** When the menu is open, the overlay covers the header, so the logo and the toggle disappear; touch users cannot close it (Escape works only for keyboards). Fix: keep the header bar (logo + toggle) above the overlay (`z-index`), the toggle visibly reads "Close" while open, overlay content starts below the header. Hide the floating WhatsApp button while the menu is open. Keep focus trap, Escape, scroll lock and focus-return (these already work).
+2. **Final CTA circle looks like a strikethrough.** The hand-drawn ellipse around "project" passes through the middle of the letters on desktop and mobile, so it reads as "~~project~~". Fix: an ellipse path that fully ENCLOSES the word (≈0.2em clearance top/bottom, ≈0.35em left/right; SVG positioned with negative inset around the word), drawn BEHIND the glyphs (word wrapper `position: relative; isolation: isolate`, SVG `z-index: -1`), stroke ≈2px, slight open gap where the stroke starts/ends so it looks hand-drawn. Check it at 375px and 1024px.
+3. **Draft stats show "0+".** Unverified stats with value 0 render "0+ projects" etc. — looks broken to anyone reviewing staging. In drafts mode show "—" for any stat without a real value (keep the DRAFT badge). Never render 0 as a stat. In production unverified stats stay hidden (unchanged).
+4. **Focus ring invisible on primary buttons.** Primary buttons are accent-coloured and the focus outline is also accent. Use an ink-coloured outline (`--color-ink`, 2px, offset 3px) for primary buttons; on dark sections use paper colour. Check contrast ≥ 3:1 against the surroundings.
+5. **Process on mobile: missing line.** Spec says vertical list with a static line. Add a 1px vertical line (`--color-line`, accent dot per step) on the left of the steps below 1024px.
+6. **Floating WhatsApp button covers content on mobile.** Make it icon-only (52×52 circle, WhatsApp glyph as inline SVG, `aria-label="Chat on WhatsApp"`), respect `env(safe-area-inset-bottom)`, and hide it while the mobile menu is open.
+7. From code review: testimonial prev/next must use `behavior: 'auto'` when `prefers-reduced-motion: reduce`; counters cleanup must set each counter back to its final value (so a matchMedia revert mid-animation never leaves a half number).
+
+### Acceptance
+- At 375px: open menu → Close is visible and works by tap; WhatsApp button hidden while open.
+- Final CTA: the word "project" is fully readable inside the ellipse.
+- `npm run build` clean both ways; report files changed + JS gz size; commit as `Phase 2.2: browser QA fixes`.
+
+---
+
+## PHASE 2.5 — Signature UI & motion upgrade (Claude, 2 Dec 2026)
+
+Goal: the Home page currently looks like a clean template. Make it feel like an award-level studio site — "Calm canvas, bold voice" (spec §0.1): calm layout, ONE bold moment per section, exaggerated hierarchy, purposeful motion. Read `AGENTS.md` and spec §0.1, §5, §7 first. Keep every existing section; upgrade them. Performance rules still apply (transform/opacity/clip-path only, JS ≤ 90 KB gz, everything visible with reduced motion / no JS).
+
+### Step 0 — two blockers from QA (do first, ~5 min)
+Phase 2.2 items 1 (mobile menu close) and 2 (CTA circle reads as strikethrough). Leave the other 2.2 items for later.
+
+### 1. Hero — make it the "bold voice"
+- H1 uses `--text-display-xl` (up to 8rem), spans up to 10 of 12 columns, `max-width: 12ch`. Sub-line + CTAs + meta move into a row underneath (sub-line left, CTAs right on desktop).
+- Replace the blurry poster with **`HeroShapes.astro`** — an interim 2D version of the 3D concept (spec §7.1): three soft "clay" shapes built in SVG/CSS (a rounded square = Design, a circle = Code, a pill/arch = Brand) in paper/ink/accent tones with soft inner shadows and a subtle grain texture.
+  - On load (after the title lines finish): shapes drop/scale in with a gentle elastic ease (`back.out(1.4)`, stagger 0.12).
+  - Idle: very slow float (y ±8px, rotate ±3°, 6–8s, sine.inOut, yoyo) — each shape different timing.
+  - Desktop + fine pointer: cursor parallax (each shape moves 6–20px opposite the cursor, `gsap.quickTo`).
+  - On scroll out of the hero: shapes drift apart and fade slightly (scrub).
+  - Reduced motion: static composition. This component will later be replaced by the Stage A video — keep it self-contained in the same aspect-ratio slot.
+- Add a small "scroll" indicator (mono label + 1px line that loops downward) at the bottom of the hero; hide on mobile.
+
+### 2. Scroll-velocity marquee (new, between Hero and Selected work)
+- Full-bleed line of giant outline/filled text: `UI/UX DESIGN ✦ WEBSITES ✦ BRANDING ✦` (display font, `clamp(4rem, 12vw, 11rem)`), alternating filled ink and outlined (`-webkit-text-stroke: 1px`).
+- Moves continuously left; speed and direction react to scroll velocity (`ScrollTrigger` `getVelocity()` → `gsap.quickTo` on timeScale, skew up to 6° while scrolling fast, settle back).
+- `aria-hidden="true"` (decorative). Reduced motion: static row.
+
+### 3. Selected work — cinematic image reveals
+- Cards larger: first card full container width (16:9), the rest alternate 7/5 columns.
+- Image reveal on scroll: `clip-path: inset(100% 0 0 0)` → `inset(0)` with the image inside scaling 1.25 → 1 (1.2s, `power3.out`), once.
+- Inner parallax: image `yPercent` -8 → 8 scrubbed while the card crosses the viewport (image is 116% tall inside an overflow-hidden frame).
+- Project title uses the line-mask reveal (same as M2); index number `(01)` in mono next to the title.
+- Keep the cursor pill; make it a 96px circle with "View" text that grows from 0 on enter.
+
+### 4. Background colour morph between sections
+- Instead of hard paper→ink edges, the page background morphs: as the Services section enters (top at 60% viewport), `body` background tweens paper → ink and text colour flips; reverses when leaving (scrubbed, ≤ 0.6s feel). Same for the Final CTA. Use CSS custom properties on `<body>` driven by ScrollTrigger (`onToggle` + gsap.to, not scrub on every frame for colour). Reduced motion: instant switch.
+
+### 5. Services — stronger hierarchy
+- Each card: huge outlined number (`01`) top-right at `clamp(4rem, 9vw, 8rem)`, title at h2 size, includes in 2 columns with mono bullets.
+- Increase text contrast on dark cards (body text ≥ 4.5:1 on ink).
+- Hover (desktop): card lifts 4px, icon rotates 8°, "Explore →" arrow slides 6px.
+
+### 6. Process — pinned horizontal scroll (desktop only)
+- ≥ 1024px: section pins and the 5 steps move horizontally as you scroll vertically (each step a 40vw panel with a giant number, title, text; the progress line fills along). Use one ScrollTrigger with `pin: true`, `scrub: 1`, `end: () => '+=' + track.scrollWidth`. `invalidateOnRefresh: true`.
+- < 1024px and reduced motion: the existing vertical list (with the static line from 2.2 item 5).
+
+### 7. Micro-interactions (global)
+- Buttons: text "roll" on hover (label duplicated, first moves up, second comes from below, 0.35s) — CSS only, inside an overflow-hidden span. Keep magnetic.
+- Text links (nav, footer, "Explore"): underline draws left→right on hover, retracts right on leave (CSS `background-size` trick).
+- Nav: current page indicator is a small accent dot, not an underline.
+
+### 8. Footer — giant wordmark
+- Below the footer columns: "GR Designing" at `clamp(4rem, 15vw, 16rem)`, full width, letters rise in with a stagger when the footer enters (SplitText chars, mask). Year + "Since {year}" in mono under it.
+
+### 9. Texture
+- Very subtle film-grain overlay on paper sections (tiny tiled PNG/SVG noise, 3–4% opacity, `pointer-events: none`, `position: fixed`). Not on dark sections.
+
+### Add to spec
+Append these to the motion table in `docs/PROJECT_SPEC.md` §7 as M14 (hero shapes), M15 (velocity marquee), M16 (image clip reveal + parallax), M17 (background morph), M18 (horizontal process), M19 (button text roll / link underline), M20 (footer wordmark).
+
+### Acceptance
+- `npm run build` clean both ways; JS ≤ 90 KB gz (report sizes).
+- No horizontal overflow at 375 / 1024 / 1440 (the velocity marquee must be clipped by its own container).
+- Reduced motion: all content visible, no movement, no pinning.
+- Commit as `Phase 2.5: signature UI & motion`.
+
+---
+
 ## PHASE 3 — Inner pages
 (Claude will write this after reviewing Phase 2 output.)
