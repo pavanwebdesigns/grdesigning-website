@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 3.8 — Case study copy v1 (2 Dec 2026)
+
+- Apply Summary / Challenge / Approach / Outcome / Facts from `docs/CASE_STUDY_COPY.md` to work projects 1–6 (permissionConfirmed unchanged)
+- Optional `outcome` on work schema; case pages render it; `[CONFIRM …]` notes show as DraftBadge-styled markers
+- About: DRAFT “What you always get” list (staging / drafts flag)
+
 ## Phase 4d — Fix mobile motion init (2 Dec 2026)
 
 - `gsap.matchMedia` adds always-matching `isMobile: (max-width: 1023px)` so phones run `initMotion`

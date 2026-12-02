@@ -6,26 +6,31 @@ industry: Entertainment / Games
 services:
   - web
 summary: >-
-  PLACEHOLDER — Free browser-games site with ~20 categories, a partner game feed,
-  and Git auto-deploy. We built the platform; games come from a partner feed.
+  A free browser-games platform with around 20 categories and curated
+  collections — no downloads, no sign-up.
 cover: ./placeholder-work-2.png
 coverColor: '#5c2a4a'
 gallery: []
 challenge: >-
-  PLACEHOLDER — Ship a fast, SEO-friendly games catalog that can grow with a
-  partner feed without hand-editing every title.
+  Browser-game sites are often slow, cluttered and full of pop-ups. We wanted a
+  clean, fast catalogue that works well on phones.
 approach: >-
-  PLACEHOLDER — Platform build: catalog, categories, search, performance, SEO and
-  auto-deploy. Games themselves come from a partner feed — described honestly,
-  not as original game design.
+  We built the platform — catalogue, categories, collections, game pages, SEO
+  and performance — on top of a partner game feed, with automatic deploys from
+  GitHub.
+outcome: >-
+  Live catalogue across ~20 categories. [CONFIRM: monthly visitors from GA4
+  before adding any number]
 featured: false
 order: 6
 permissionConfirmed: true
 type: product
 role: Design & development
 stack:
-  - PLACEHOLDER — confirm stack
+  - React
+  - Vite
+  - 'Tailwind [CONFIRM current stack]'
 status: live
 ---
 
-PLACEHOLDER — Clean up duplicated games across sections and label mismatches before adding a live link. Feature on Home only if GA4 shows strong real traffic.
+Games come from a partner feed; we built the platform. Feature on Home only if GA4 shows strong real traffic ([CONFIRM] in outcome).

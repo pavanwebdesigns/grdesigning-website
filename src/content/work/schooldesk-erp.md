@@ -2,31 +2,38 @@
 # TODO: add pilot school name + real numbers after Naveen's OK
 title: SchoolDesk ERP
 client: GR Designing
-year: 2025
+year: 2026
 industry: Education / School administration
 services:
   - apps
   - ui-ux
 summary: >-
-  PLACEHOLDER — School administration ERP covering admissions & enquiries, fees,
-  attendance, parents and analytics — piloted with a Hyderabad preschool.
+  A school administration ERP for small schools and preschools — admissions &
+  enquiries, fees, attendance, parents and analytics in one place.
 cover: ./placeholder-work-1.png
 coverColor: '#1f4b45'
 gallery: []
 challenge: >-
-  PLACEHOLDER — Schools needed one place for admissions, fees, attendance and
-  parent communication without juggling spreadsheets.
+  Small schools run admissions, fee follow-ups and attendance across registers,
+  spreadsheets and WhatsApp. Owners can't see at a glance who has paid, who is
+  absent or which enquiry needs a call back.
 approach: >-
-  PLACEHOLDER — Design and build a modular ERP for school ops, piloted with a
-  real campus so workflows stay honest.
+  We started with what small schools need most and built those modules deeply
+  instead of shipping every module half-done. Every screen was designed around
+  the school office's daily routine. Student data can be imported from a file
+  instead of typed in. It runs as a hosted product on the school's own admin
+  domain, so the school never deals with servers.
+outcome: >-
+  Running as a pilot with a Hyderabad preschool. [CONFIRM: pilot status, modules
+  live today, and whether the school can be named]
 featured: true
 order: 1
 permissionConfirmed: true
 type: product
-role: Design & development
+role: Product design & development
 stack:
-  - PLACEHOLDER — confirm stack
+  - '[CONFIRM]'
 status: pilot
 ---
 
-PLACEHOLDER — Case study narrative for SchoolDesk ERP. Screenshots must use demo data only. Do not name the pilot school or publish student counts until Naveen approves.
+Screenshots must use demo data only. Do not name the pilot school or publish student counts until Naveen approves. Year marked for confirm in facts ([CONFIRM] on stack / outcome).

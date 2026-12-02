@@ -7,28 +7,29 @@ industry: Enterprise AI services
 services:
   - web
 summary: >-
-  Marketing website for an enterprise AI-solutions company: home, seven solution
-  pages (Document, Customer Service, Healthcare, Fintech, Legal, Compliance & Risk,
-  Intelligent Operations), blog, team and a contact form.
+  A marketing website for an enterprise AI-solutions company, with seven
+  solution pages, a blog and a team page.
 cover: ./placeholder-work-1.png
 coverColor: '#1a2744'
 gallery: []
 challenge: >-
-  PLACEHOLDER — Challenge text for NeuralNext (Pavan to write).
+  [CONFIRM — what the client needed and what existed before]
 approach: >-
-  PLACEHOLDER — Approach text for NeuralNext (Pavan to write).
+  Built in Next.js with a dedicated page for each solution area (Document,
+  Customer Service, Healthcare, Fintech, Legal, Compliance & Risk, Intelligent
+  Operations), a blog, team page and a contact form backed by an API route.
+  [CONFIRM: design by you or the client?]
+outcome: '[CONFIRM]'
 featured: false
 order: 8
 permissionConfirmed: false
 type: client
-role: Development
+role: 'Development [CONFIRM]'
 stack:
   - Next.js 13
   - React
   - Redux
-  - Contact form API route
-  - Self-hosted Node deploy
 status: live
 ---
 
-PLACEHOLDER — Role listed as Development until Pavan confirms design vs development. Courtesy “listing as past work” message to the client before `permissionConfirmed: true`. No live link — current live copy is not ours to vouch for. Screenshots only from the delivered build, not the live site. SECURITY: tell the client to revoke the GitHub PAT in `DEPLOYSCRIPT-SH` and remove it from git history.
+Courtesy “listing as past work” message to the client before `permissionConfirmed: true`. No live link — current live copy is not ours to vouch for. Screenshots only from the delivered build, not the live site. SECURITY: tell the client to revoke the GitHub PAT in `DEPLOYSCRIPT-SH` and remove it from git history. Year also needs confirm ([CONFIRM] notes in challenge / approach / outcome / role).

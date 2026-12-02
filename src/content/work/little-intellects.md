@@ -6,26 +6,32 @@ industry: Education / Preschool
 services:
   - web
 summary: >-
-  PLACEHOLDER — New website for a 2-branch preschool: branch-aware content, blog
-  for SEO, franchise enquiry page, and monthly maintenance.
+  A new website for a two-branch preschool in Hyderabad, with a blog for search
+  visibility and a franchise enquiry page.
 cover: ./placeholder-work-2.png
 coverColor: '#3a2f28'
 gallery: []
 challenge: >-
-  PLACEHOLDER — A growing preschool needed a site that could speak for each branch
-  and support franchise enquiries without a heavy CMS.
+  The school had outgrown its previous site. It needed both branches presented
+  clearly, a way to attract parents through search, and a page to capture
+  franchise enquiries.
 approach: >-
-  PLACEHOLDER — Branch-aware content architecture, SEO blog, franchise enquiry
-  flow, and ongoing monthly maintenance.
+  We customised a children's-education HTML theme, wrote the first version of
+  the content, and presented both branches without a single fixed address. We
+  added a blog for SEO and a franchise enquiry page, and we look after the site
+  through monthly maintenance so content keeps growing.
+outcome: >-
+  Live on littleintellects.in, with ongoing blog and content updates. [CONFIRM:
+  any enquiry or traffic numbers + a 1–2 line quote from Naveen]
 featured: true
 order: 4
 permissionConfirmed: false
 type: client
 role: Theme customisation & development
 stack:
-  - HTML5 theme (Kiddino)
+  - HTML5 theme
   - GitHub → Hostinger auto-deploy
 status: live
 ---
 
-PLACEHOLDER — Needs Naveen’s OK before `permissionConfirmed: true`. Ask Naveen for a 1–2 line testimonial when ready.
+Needs Naveen’s OK before `permissionConfirmed: true`. Ask Naveen for a 1–2 line testimonial when ready ([CONFIRM] in outcome).

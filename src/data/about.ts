@@ -60,6 +60,19 @@ export const aboutPage = {
 		label: 'PLACEHOLDER — Team photo',
 		note: 'Real studio / team photo lands here (D12 exception).',
 	},
+	/** Trust list — DRAFT until Kiran confirms each item. */
+	alwaysGet: {
+		title: 'What you always get',
+		items: [
+			'Clear written quote',
+			'Weekly progress updates',
+			'You own your domain and content',
+			'Handover notes',
+			'Post-launch support period',
+		],
+		confirmNote:
+			'[CONFIRM each with Kiran — only list what you will really do]',
+	},
 } as const;
 
 export function getAboutMilestones() {

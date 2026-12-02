@@ -7,17 +7,25 @@ services:
   - web
   - apps
 summary: >-
-  PLACEHOLDER — Free online PDF, image, finance and developer tools for India and
-  US users (₹ and $).
+  131 free online tools for everyday work — PDF, image, finance and developer
+  tools — for users in India and the US.
 cover: ./placeholder-work-1.png
 coverColor: '#2a3f5f'
 gallery: []
 challenge: >-
-  PLACEHOLDER — People need fast, trustworthy browser tools without installing
-  software — for both Indian and US contexts.
+  People handle personal documents (ID photos, PDFs, salary details) on tool
+  sites they don't trust. We wanted tools that are fast, private where possible,
+  and correct for both ₹ and $ users.
 approach: >-
-  PLACEHOLDER — Build and ship a tools platform covering PDF, image, finance and
-  developer utilities, with currency-aware experiences for ₹ and $.
+  Most tools run entirely in the browser — including AI background removal and
+  PDF merge/split/watermark — so files never leave the device. Heavier jobs
+  (like PDF-to-Word) go to a separate PDF service and are deleted after
+  processing. India-specific tools (Aadhaar/PAN/passport photo sizes, CTC and
+  EMI calculators) sit alongside US calculators. The site works offline as a PWA
+  and calculators are covered by automated tests.
+outcome: >-
+  131 tools live, with each tool clearly marked as in-browser or
+  server-processed. [CONFIRM after the privacy-label fix is live]
 results:
   - label: Free tools
     value: '131'
@@ -25,15 +33,17 @@ featured: true
 order: 3
 permissionConfirmed: true
 type: product
-role: Design & development
+role: Product design & development
 stack:
   - Next.js
-  - In-browser AI background removal (onnxruntime-web)
-  - In-browser PDF processing (pdf-lib, pdf.js, Ghostscript WASM)
-  - PDF service on Railway
+  - onnxruntime-web
+  - pdf-lib
+  - pdf.js
+  - Ghostscript WASM
+  - Railway PDF service
   - PWA
   - Jest
 status: live
 ---
 
-PLACEHOLDER — Do not add a live link until quality gate passes: (a) privacy claim vs server-side PDF tools, (b) “131+ tools” claim vs listed tools, (c) raw meta text on the page.
+Do not add a live link until the privacy-label fix is confirmed live ([CONFIRM] in outcome).

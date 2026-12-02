@@ -19,6 +19,8 @@ const work = defineCollection({
 			gallery: z.array(image()).default([]),
 			challenge: z.string(),
 			approach: z.string(),
+			/** Prose outcome; keep any `[CONFIRM …]` notes intact for staging. */
+			outcome: z.string().optional(),
 			results: z
 				.array(
 					z.object({

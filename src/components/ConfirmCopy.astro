@@ -1,0 +1,25 @@
+---
+import DraftBadge from './DraftBadge.astro';
+import { splitConfirmNotes } from '../lib/confirm-text';
+
+interface Props {
+	text: string;
+	class?: string;
+	as?: 'p' | 'span' | 'dd';
+}
+
+const { text, class: className = '', as: Tag = 'p' } = Astro.props;
+const parts = splitConfirmNotes(text);
+---
+
+<Tag class={className}>
+	{
+		parts.map((part) =>
+			part.type === 'confirm' ? (
+				<DraftBadge label={part.value} class="mx-[0.25em] align-baseline normal-case" />
+			) : (
+				part.value
+			),
+		)
+	}
+</Tag>

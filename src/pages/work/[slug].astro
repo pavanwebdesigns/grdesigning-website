@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/Container.astro';
 import CTASection from '../../components/home/CTASection.astro';
+import ConfirmCopy from '../../components/ConfirmCopy.astro';
 import DraftBadge from '../../components/DraftBadge.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
@@ -11,6 +12,7 @@ import Tag from '../../components/Tag.astro';
 import DeviceFrame from '../../components/visuals/DeviceFrame.astro';
 import ProjectCover from '../../components/visuals/ProjectCover.astro';
 import { getPublishableWork, isDraftWork } from '../../lib/content';
+import { hasConfirmNote } from '../../lib/confirm-text';
 import {
 	breadcrumbJsonLd,
 	creativeWorkJsonLd,
@@ -44,6 +46,7 @@ const testimonial =
 const gallery = data.gallery ?? [];
 const shots = getWorkScreenshots(project.id);
 const hasShots = shots.hasAny;
+const hasOutcome = Boolean(data.outcome?.trim());
 const hasResults = Boolean(data.results && data.results.length > 0);
 const hasSolution = hasShots || gallery.length > 0;
 
@@ -52,6 +55,7 @@ const toc = [
 	{ id: 'challenge', label: 'Challenge' },
 	{ id: 'approach', label: 'Approach' },
 	...(hasSolution ? [{ id: 'solution', label: 'Solution' }] : []),
+	...(hasOutcome ? [{ id: 'outcome', label: 'Outcome' }] : []),
 	...(hasResults ? [{ id: 'results', label: 'Results' }] : []),
 ];
 
@@ -181,7 +185,7 @@ if (gallery.length > 0) {
 							Overview
 						</h2>
 						<div class="mt-[var(--space-6)] grid gap-[var(--space-8)] md:grid-cols-2">
-							<p class="text-muted">{data.summary}</p>
+							<ConfirmCopy text={data.summary} class="text-muted" />
 							<dl class="grid gap-[var(--space-4)]">
 								<div>
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
@@ -217,7 +221,17 @@ if (gallery.length > 0) {
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										Role
 									</dt>
-									<dd class="mt-[var(--space-1)] font-semibold">{data.role}</dd>
+									{
+										hasConfirmNote(data.role) ? (
+											<ConfirmCopy
+												text={data.role}
+												as="dd"
+												class="mt-[var(--space-1)] font-semibold"
+											/>
+										) : (
+											<dd class="mt-[var(--space-1)] font-semibold">{data.role}</dd>
+										)
+									}
 								</div>
 								<div>
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
@@ -233,7 +247,15 @@ if (gallery.length > 0) {
 											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 												Stack
 											</dt>
-											<dd class="mt-[var(--space-1)] font-semibold">{data.stack.join(', ')}</dd>
+											{hasConfirmNote(data.stack.join(', ')) ? (
+												<ConfirmCopy
+													text={data.stack.join(', ')}
+													as="dd"
+													class="mt-[var(--space-1)] font-semibold"
+												/>
+											) : (
+												<dd class="mt-[var(--space-1)] font-semibold">{data.stack.join(', ')}</dd>
+											)}
 										</div>
 									)
 								}
@@ -245,14 +267,14 @@ if (gallery.length > 0) {
 						<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
 							Challenge
 						</h2>
-						<p class="mt-[var(--space-4)] max-w-2xl text-muted">{data.challenge}</p>
+						<ConfirmCopy text={data.challenge} class="mt-[var(--space-4)] max-w-2xl text-muted" />
 					</section>
 
 					<section id="approach" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
 						<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
 							Approach
 						</h2>
-						<p class="mt-[var(--space-4)] max-w-2xl text-muted">{data.approach}</p>
+						<ConfirmCopy text={data.approach} class="mt-[var(--space-4)] max-w-2xl text-muted" />
 						<div class="prose mt-[var(--space-6)] max-w-2xl text-ink">
 							<Content />
 						</div>
@@ -351,6 +373,20 @@ if (gallery.length > 0) {
 					}
 
 					{
+						hasOutcome && data.outcome && (
+							<section id="outcome" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+								<h2
+									class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+									data-reveal
+								>
+									Outcome
+								</h2>
+								<ConfirmCopy text={data.outcome} class="mt-[var(--space-4)] max-w-2xl text-muted" />
+							</section>
+						)
+					}
+
+					{
 						hasResults && data.results && (
 							<section id="results" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
 								<h2
@@ -362,12 +398,26 @@ if (gallery.length > 0) {
 								<ul class="mt-[var(--space-8)] grid list-none grid-cols-1 gap-[var(--space-8)] p-0 sm:grid-cols-2">
 									{data.results.map((result) => (
 										<li>
-											<p class="font-display text-[length:var(--text-display-xl)] font-semibold leading-none tracking-[var(--tracking-display)]">
-												{result.value}
-											</p>
-											<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-												{result.label}
-											</p>
+											{hasConfirmNote(result.value) ? (
+												<ConfirmCopy
+													text={result.value}
+													class="font-display text-[length:var(--text-display-xl)] font-semibold leading-none tracking-[var(--tracking-display)]"
+												/>
+											) : (
+												<p class="font-display text-[length:var(--text-display-xl)] font-semibold leading-none tracking-[var(--tracking-display)]">
+													{result.value}
+												</p>
+											)}
+											{hasConfirmNote(result.label) ? (
+												<ConfirmCopy
+													text={result.label}
+													class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
+												/>
+											) : (
+												<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+													{result.label}
+												</p>
+											)}
 										</li>
 									))}
 								</ul>
