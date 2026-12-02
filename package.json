@@ -25,6 +25,7 @@
   },
   "description": "GR Designing studio website",
   "devDependencies": {
-    "playwright": "^1.65.2"
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6"
   }
 }

@@ -458,3 +458,56 @@ Commit `Phase 5b: education industry page`. STOP.
 ## PHASE 3.8 — Apply case study copy (Claude, 2 Dec 2026)
 
 Read `AGENTS.md` and `docs/CASE_STUDY_COPY.md`. For each project 1–6, put Summary/Challenge/Approach/Outcome/Facts into the matching `src/content/work/*.md` (replace PLACEHOLDER text). Keep every `[CONFIRM …]` note as a visible DRAFT marker on staging (render `[CONFIRM …]` inside a small DraftBadge-styled span; strip nothing). Do not change `permissionConfirmed`. Add a "What you always get" block to About using the list in that file, marked DRAFT. Commit as `Phase 3.8: case study copy v1`.
+
+---
+
+## PHASE 3.9 — Screenshot assets: optimise + clean (Claude, 2 Dec 2026) — run BEFORE Phase 6
+
+The screenshot run produced 2880px PNGs of 0.1–11 MB each (~50 MB total). Do not commit raw PNGs. Read `AGENTS.md`.
+1. Update `scripts/screenshots.mjs` to save **WebP** (sharp, quality 82, effort 5) instead of PNG; full-page shots capped at 6000px height (crop below).
+2. Convert the existing PNGs in `src/assets/work/{workutilities,little-intellects,playhubplace}/` to WebP with the same settings, delete the PNGs, update each `manifest.json`.
+3. **Delete `src/assets/work/little-daffodils/` entirely.** Review found the live domain still shows the OLD site (not our redesign), captured mid-slider-crossfade (two photos overlapping). Set its config URL to the redesign staging (`https://school.iampavan.com`, note "confirm this is the new design") so Pavan can re-capture later.
+4. Commit everything (docs + assets) as `Phase 3.9: screenshot assets (webp)` and push. Report total size of `src/assets/work/`.
+
+---
+
+## PHASE 6 — Header v2 + Hero v2 "The Build" (Claude, 2 Dec 2026)
+
+Spec D14. Reference shared by Pavan: a centred SaaS hero (badge pill → big headline → sub-line → 2 CTAs → large product frame below). Copy the STRUCTURE only. Keep our tokens (paper/ink/one accent, Bricolage/Manrope/JetBrains Mono, clay shapes). No purple gradients, no stock avatars, no fake product data. Read `AGENTS.md`, spec §0.1, §7, §7.2 first. Three runs; commit + push + STOP after each.
+
+### 6a — Header v2 (floating pill nav)
+- Layout: logo left · links centre (Work, Services ▾, Industries ▾, About) · right: WhatsApp icon button + "Start a project" primary.
+- Logo: code-built "GR" monogram (reuse the branding-visual G construction) + wordmark "GR Designing". Monogram rotates 90° on hover.
+- On load: full-width transparent bar. After 80px scroll: it morphs into a floating pill — `max-width: 1100px`, centred, `top: 12px`, radius pill, paper at 80% + `backdrop-filter: blur(14px)` (the ONLY glass on the site), 1px line border, soft shadow. Morph = GSAP tween of width/padding/radius 0.4s (no layout jump: header height stays reserved). Hide-on-scroll-down / show-on-up stays.
+- Services ▾ mega-menu (desktop): 4 columns, one per service — mono DESIGN/BUILD label, title, one line, tiny ServiceVisual thumbnail (static final frame, no loop) — plus a bottom row "Not sure? Start a project →". Opens on hover (150ms intent delay) and on click/Enter; Esc closes; focus trapped while open; `aria-expanded`.
+- Industries ▾: one item for now — "Education — websites + school ERP" → `/industries/education/` (page comes in Phase 5b; until then the item shows "Coming soon" and is not a link).
+- Active page: small accent dot under the link. Links: underline-draw hover (M19).
+- Mobile: same pill look; menu opens a full-screen sheet with big links, services as an accordion, CTA + WhatsApp at the bottom; staggered link reveal 40ms.
+- Remove the STAGING pill overlap: move it to the TOP-left inside the header area on mobile (small, 10px mono), keep bottom-left on desktop.
+
+### 6b — Hero v2 layout (static first, no build animation yet)
+Order (centred, `max-width: 980px` text column):
+1. **Badge pill**: `New` (accent fill) + "School ERP for preschools — see how it works →" linking to `/work/schooldesk-erp/`. Subtle shine sweep every 6s.
+2. **H1** (display font, centred, `clamp(2.75rem, 7vw, 6.5rem)`, 2–3 lines): "We **design** and **build** digital products people actually enjoy using." — "design" set in outline style (`-webkit-text-stroke: 1.5px ink`, transparent fill), "build" in accent fill; keep the hand-drawn underline on "enjoy". Line-mask reveal (M1).
+3. Sub-line (muted, max 60ch, centred).
+4. CTAs centred: "Start a project" (primary, magnetic) + "See our work" (secondary).
+5. Mono meta row centred: `Hyderabad · Design + Build · Websites, apps, portals, CRMs`.
+6. **The Build frame** (below the CTAs): a large browser window, `width: min(1160px, 94vw)`, aspect 16:10 desktop / 4:5 mobile, radius lg, 1px line border, big soft shadow. Chrome: 3 dots, URL bar (mono text), tabs. For 6b render ONLY its final "Launch" state statically (see 6c) so layout, LCP and CLS can be reviewed.
+7. Background: a faint blueprint grid (1px lines every 48px, 6% ink, radial mask fading out) behind the hero + one large soft accent glow (radial gradient, 10% accent) behind the frame. The three clay shapes from the old hero now sit partly outside the frame corners (top-left, right, bottom-left), overlapping its edge, with cursor parallax (desktop) and slow float.
+8. Scroll: on desktop the frame starts tilted `rotateX(18deg) scale(0.92)` with perspective 1200px and flattens to 0 / 1 as it scrolls into full view (scrub). Mobile/reduced motion: flat.
+- The H1 stays the LCP element (frame must not be LCP). No CLS: reserve the frame's aspect-ratio box.
+- Delete the old HeroShapes box (shapes now live around the frame).
+
+### 6c — "The Build" animation (inside the frame)
+A GSAP timeline (`src/scripts/motion/hero-build.ts`, lazy-loaded, starts 300ms after the H1 reveal finishes, pauses off-screen). All content is code-built, fictional brand "Lumen Café" (NOT a real client), demo copy only. A stage indicator sits under the frame: 4 mono chips `01 Wireframe · 02 Design · 03 Build · 04 Launch` with a progress bar that fills per stage; the active chip turns ink. Total ~12s, then hold 3s, crossfade (0.6s) back to stage 1 and loop (max 3 loops, then stay on Launch with a small "↻ Replay" button).
+
+- **01 Wireframe (0–2.5s):** a design cursor (arrow + "Kiran" name tag in accent) drags grey blocks into place one by one: nav bar, hero block, image placeholder (X box), three cards, footer. Dashed layout guides flash as blocks snap.
+- **02 Design (2.5–5.5s):** blocks gain real styling: paper background, a café hero headline types in ("Slow coffee, fast mornings."), the image placeholder becomes a code-built illustration (clay cup + steam lines drawing), cards get colour, a colour-swatch popover appears from the cursor and the accent is picked (swatch → page colour updates).
+- **03 Build (5.5–9s):** the frame splits: a code panel (dark, 38% width) slides in from the right; JetBrains Mono lines type quickly (`<Hero title=… />`, `<MenuCard … />`, `npm run build ✓`), and each line that "renders" makes the matching block on the left pulse once. A second cursor tag "Pavan" (ink) is in the code panel. Then the code panel slides away.
+- **04 Launch (9–12s):** URL bar types `lumencafe.in`, a lock icon appears, a green "Live" pill pops, a performance ring counts 0 → 98, and a toast slides in: "New order enquiry · just now". Confetti-free, calm.
+- Mobile (< 768px): same 4 stages, simpler: no split code panel (code appears as a bottom sheet over the page), fewer blocks, 8s total.
+- Reduced motion: static Launch state + chips all complete, no loop.
+- Performance: transforms/opacity/clip-path only; ≤ 12 KB gz for `hero-build` chunk; no layout thrash (absolute-positioned layers inside the frame); pause via IntersectionObserver.
+- Accessibility: the frame is `aria-hidden="true"`; a visually-hidden sentence describes it ("Animation showing a website being designed, built and launched").
+
+Acceptance (each run): build clean both ways; H1 + CTAs above the fold at 1440×900 and 1024×768 (frame may start below); no overflow at 375; Lighthouse mobile Perf ≥ 90 on `/`; commit + push.

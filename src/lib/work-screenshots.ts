@@ -22,10 +22,15 @@ export function getWorkScreenshots(slug: string): WorkScreenshots {
 		if (!normalized.includes(`/work/${slug}/`)) continue;
 		const file = normalized.split('/').pop() ?? '';
 		const img = mod.default;
-		if (file === 'desktop-1440-fold.png') result.desktopFold = img;
-		else if (file === 'desktop-1440-full.png') result.desktopFull = img;
-		else if (file === 'mobile-390-fold.png') result.mobileFold = img;
-		else if (file === 'mobile-390-full.png') result.mobileFull = img;
+		if (file === 'desktop-1440-fold.webp' || file === 'desktop-1440-fold.png') {
+			result.desktopFold = img;
+		} else if (file === 'desktop-1440-full.webp' || file === 'desktop-1440-full.png') {
+			result.desktopFull = img;
+		} else if (file === 'mobile-390-fold.webp' || file === 'mobile-390-fold.png') {
+			result.mobileFold = img;
+		} else if (file === 'mobile-390-full.webp' || file === 'mobile-390-full.png') {
+			result.mobileFull = img;
+		}
 	}
 
 	result.hasAny = Boolean(

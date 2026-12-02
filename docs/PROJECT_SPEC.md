@@ -20,6 +20,7 @@ Status legend: ✅ decided · 🟡 provisional (build with it, may change) · �
 | D10 | Design concept "Calm canvas, bold voice" (§0.1) | ✅ |
 | D12 | No stock/AI images; all decorative visuals are code-built animations (§7.2). Real work screenshots + one team photo later | ✅ |
 | D13 | Portfolio = team's own real projects (client + own products), honest labels, permission + quality gate; plan in `docs/CASE_STUDIES.md` | ✅ |
+| D14 | Hero v2 (2 Dec 2026): centred hero + "The Build" animation — a large browser frame under the headline that builds a website live (Wireframe → Design → Build → Launch). Replaces the 3D video plan (D11 Stage A/B on hold). Header v2: floating pill nav with Services mega-menu. Reference structure only (centred hero, badge pill, product frame) — NOT its purple SaaS styling; our tokens stay | ✅ |
 | D11 | 2D everywhere (SVG+GSAP, few Lottie); 3D hero Stage A video at launch, Stage B Three.js after launch (§7.1) | ✅ (3D look needs Kiran approval) |
 
 ---

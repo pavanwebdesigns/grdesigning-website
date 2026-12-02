@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 3.9 — Screenshot assets WebP (2 Dec 2026)
+
+- `scripts/screenshots.mjs`: WebP (sharp q82 effort 5); full-page height capped at 6000px
+- Convert workutilities / little-intellects / playhubplace PNGs → WebP; delete raw PNGs
+- Remove `little-daffodils/` captures (wrong live site); config URL → `https://school.iampavan.com`
+
 ## Phase 3.8 — Case study copy v1 (2 Dec 2026)
 
 - Apply Summary / Challenge / Approach / Outcome / Facts from `docs/CASE_STUDY_COPY.md` to work projects 1–6 (permissionConfirmed unchanged)

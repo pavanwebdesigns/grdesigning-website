@@ -7,19 +7,24 @@
  *   node scripts/screenshots.mjs --only workutilities,playhubplace
  *
  * Reads scripts/screenshots.config.json. Skips projects with an empty `url`.
- * Writes into src/assets/work/{slug}/:
- *   desktop-1440-fold.png, desktop-1440-full.png,
- *   mobile-390-fold.png,   mobile-390-full.png
+ * Writes WebP into src/assets/work/{slug}/:
+ *   desktop-1440-fold.webp, desktop-1440-full.webp,
+ *   mobile-390-fold.webp,   mobile-390-full.webp
+ * Full-page shots are cropped to max 6000px height.
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import sharp from 'sharp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const configPath = path.join(__dirname, 'screenshots.config.json');
+
+/** Full-page image height cap (CSS px × DPR can exceed this). */
+const FULL_PAGE_MAX_HEIGHT = 6000;
 
 function parseOnly(argv) {
 	const flag = argv.find((a) => a.startsWith('--only='));
@@ -29,6 +34,28 @@ function parseOnly(argv) {
 		return argv[idx + 1].split(',').map((s) => s.trim()).filter(Boolean);
 	}
 	return null;
+}
+
+/**
+ * @param {Buffer} buffer
+ * @param {string} outPath
+ * @param {{ maxHeight?: number }} [opts]
+ */
+async function saveWebp(buffer, outPath, opts = {}) {
+	const maxHeight = opts.maxHeight ?? Infinity;
+	const meta = await sharp(buffer).metadata();
+	let pipeline = sharp(buffer);
+
+	if (meta.height && meta.height > maxHeight && meta.width) {
+		pipeline = sharp(buffer).extract({
+			left: 0,
+			top: 0,
+			width: meta.width,
+			height: maxHeight,
+		});
+	}
+
+	await pipeline.webp({ quality: 82, effort: 5 }).toFile(outPath);
 }
 
 async function hideCookieBanners(page, selectors) {
@@ -65,15 +92,15 @@ async function captureProject(browser, project, config) {
 		{
 			name: 'desktop',
 			viewport: config.viewports.desktop,
-			fold: 'desktop-1440-fold.png',
-			full: 'desktop-1440-full.png',
+			fold: 'desktop-1440-fold.webp',
+			full: 'desktop-1440-full.webp',
 			isMobile: false,
 		},
 		{
 			name: 'mobile',
 			viewport: config.viewports.mobile,
-			fold: 'mobile-390-fold.png',
-			full: 'mobile-390-full.png',
+			fold: 'mobile-390-fold.webp',
+			full: 'mobile-390-full.webp',
 			isMobile: true,
 		},
 	];
@@ -98,8 +125,11 @@ async function captureProject(browser, project, config) {
 		const foldPath = path.join(outDir, job.fold);
 		const fullPath = path.join(outDir, job.full);
 
-		await page.screenshot({ path: foldPath, fullPage: false, type: 'png' });
-		await page.screenshot({ path: fullPath, fullPage: true, type: 'png' });
+		const foldBuf = await page.screenshot({ fullPage: false, type: 'png' });
+		const fullBuf = await page.screenshot({ fullPage: true, type: 'png' });
+
+		await saveWebp(foldBuf, foldPath);
+		await saveWebp(fullBuf, fullPath, { maxHeight: FULL_PAGE_MAX_HEIGHT });
 
 		await context.close();
 	}
@@ -109,10 +139,10 @@ async function captureProject(browser, project, config) {
 		url: project.url,
 		capturedAt: new Date().toISOString(),
 		files: [
-			'desktop-1440-fold.png',
-			'desktop-1440-full.png',
-			'mobile-390-fold.png',
-			'mobile-390-full.png',
+			'desktop-1440-fold.webp',
+			'desktop-1440-full.webp',
+			'mobile-390-fold.webp',
+			'mobile-390-full.webp',
 		],
 	};
 	await writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, '\t') + '\n');
