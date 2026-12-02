@@ -627,3 +627,14 @@ The current giant "GR Designing" wordmark looks plain. New footer (on ink backgr
 - Middle: 4 columns — Studio (About, Work, Blog, Contact), Services (4 with icons), Industries (Education), Contact (phone, email, address).
 - Bottom: the wordmark as a **split treatment** — "GR" filled in accent + "Designing" outlined (1px stroke, paper colour), full width, cropped by the bottom edge of the page (only the top ~70% visible), letters rise in on enter (existing M20). Under it a mono row: © year · Since {FOUNDING_YEAR} · Hyderabad · Privacy.
 - Mobile: columns stack, wordmark scales to fit width.
+
+---
+
+## PHASE 6d — Build animation polish (Claude, 2 Dec 2026)
+
+Reviewed `388abb9` live at 1440×900 and 375×812. The 4 stages work (Kiran cursor wireframe → café design → Pavan code panel → lumencafe.in LIVE + 98 + toast). Fix only these; commit `Phase 6d: build animation polish`, push, STOP.
+
+1. **Composition is empty.** In Design/Launch the café page is a headline + button top-left and a huge empty white area; the cup illustration is tiny at the bottom-left and half hidden. Make the café page look like a real hero: left column = headline, one-line sub ("Neighbourhood roastery — pour-overs, pastry, a quiet corner."), button, then a LARGE code-built cup illustration (≈ 45% of the left column height) with drawn steam; right column cards slightly narrower (≈ 34%).
+2. **Clay shapes still cover content.** Top-left shape hides the café logo ("…men Café") and the start of the URL bar; the orange pill bottom-left hides the perf ring "98"; the black circle overlaps the card edges. Rule: shapes sit OUTSIDE the frame rectangle except for ≤ 20% of their own size, and never over the URL bar, logo, perf ring or toast. Mobile: only one 56px shape, bottom-right outside the frame.
+3. **Stage chips cut off at 1440×900.** The frame is taller than the viewport, so the chips are below the fold when the frame is in view. Cap the frame: `aspect-ratio: 16/9` on desktop and `max-height: calc(100vh - 220px)` (content scales inside), so frame + chips fit in one screen.
+4. **Mobile pacing.** At 375px the Wireframe stage still shows after ~8s. Use the 8s mobile timeline from the spec (Wireframe ≤ 1.5s).
