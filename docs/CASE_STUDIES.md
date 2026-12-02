@@ -35,3 +35,30 @@ Decision (Pavan): use the team's own real projects as the portfolio. Real screen
 - 3 lines each: Challenge / Approach / Outcome (in Pavan's words; Claude edits).
 - Facts: year, client/industry, role (design / development / both), stack (Astro, HTML, Node, etc.).
 - 1 real number if available + 1 testimonial if possible.
+
+## Batch 2 — past client sites from the Work drive (Claude, 2 Dec 2026)
+
+Pavan shared 11 folders from `/Volumes/Work/…` (more coming). Claude rendered each locally and checked live domains.
+**Rule for this batch:** every entry goes in with `permissionConfirmed: false` (= DRAFT, staging only) until Pavan confirms (a) who the client was — direct / via Webmobilez / white-label for another agency, and (b) that showing it is OK. White-label or employer work is NOT shown as GR Designing work.
+
+Two tiers so the portfolio is not diluted:
+- **Featured** = full case study page + showcase (max 8 on /work/ in total).
+- **Archive** = compact card in a "More client work" grid on /work/ only: name, industry, one line, type/status pill, live link (if it passes the quality gate) or "Preview" screenshot. No detail page.
+
+| # | Project (local folder) | What it is | Build | Live check (2 Dec) | Tier | Blockers |
+|---|---|---|---|---|---|---|
+| 9 | **O'Luna Restaurant POS** (`Osole/osole restaurant`) | Restaurant operations suite: Waiter app (floor view, menu & order, cart, confirmation, table actions), Kitchen Display (queue, order detail, history), Admin (overview, menu management, staff roster, financial report, branch settings). Two branches (O'Luna, O'Sole), staff PIN login, waiter → kitchen live sync | Custom UI, HTML + Tailwind + JS, ApexCharts/Plotly | Local "client presentation demo" | **Featured** candidate (best proof for Apps, Portals & CRM) | Is it a real client pitch or a concept? Label it honestly ("Client demo" / "Concept"). Needs a `concept` status |
+| 10 | **FK Healthcare Services** (`FK Healthcare/FK_website`) | Hospital licensing, compliance & revenue-cycle services company | Custom HTML, 5 pages + contact mailer | Unknown (no domain in code) | Archive (or Featured for Healthcare) | Live URL? |
+| 11 | **Digital Strategiez** (`charan/website`) | Digital marketing agency, Troy, Michigan (USA) | HTML + Bootstrap + GSAP + Swiper, 13 pages | LIVE — digitalstrategiez.com | Archive (international client) | Local logo says "Synapse digital media" — confirm brand; run quality gate on live site |
+| 12 | **PEERLEARNZ** (`Satish/Website_HTML`) | Hyderabad ed-tech: tech classes in schools, Grades 1–10; programs, packages & pricing, book-a-demo | HTML + Bootstrap + Swiper, 11 pages | LIVE — peerlearnz.com | Archive + link from `/industries/education/` | Quality gate on live site |
+| 13 | **Lorven Realty** (`Akram/Larven Realty/website`) | Smart-home construction company: packages, cost calculator, projects | HTML + Bootstrap, one long page | Unknown (lorvenrealty.com did not answer) | Archive | Live? Calculator works? |
+| 14 | **Saanvi Group** (`Saanvi/Saanvi Group`) | Multi-vertical corporate group: infrastructure, healthcare tech, EV mobility, corporate services, Singapore holdings — 28 pages | HTML + Tailwind + Swiper | NOT live — saanvigroup.com redirects to a domain-for-sale page | Archive, screenshots only, status "Unreleased" | Never link the domain |
+| 15 | **Amma Devi Foundation** (`Amma Devi Foundation/Amma Devi Website`) | NGO caring for children in Malakpet, Hyderabad: causes, volunteer, donate | **Theme-based** (ThemeForest NGO theme) → describe as "theme customisation + development" | Unknown (gmail only) | Archive | Live? Real photos OK to show (children — need the NGO's OK) |
+
+**Update after Pavan's answers (2 Dec 2026, 23:57):**
+- **Vedas Rapsh Tech** (`Chandra/HTML Website`) → ADD as #16, archive, `build: theme`, screenshots only, NO `liveUrl` (the live site has since been changed by the client). Industry: IT training.
+- **Atla Imports & Exports** (`Subba Reddy/HTML`) → ADD as #17, archive, `build: theme`, screenshots only, NO `liveUrl`. Screenshot rule: capture only sections with real copy (products, certificates, services); skip the hero, which has placeholder text. Industry: Import & export.
+- **WebArrow Design Solutions** (`WebArrow/HTML/HTML`) → this is **Pavan's own earlier studio** (Google Business Profile owned by Pavan since at least Dec 2022; webarrow.in). It is NOT a client project, so it does NOT go in the work grid. Instead: About page line — "Pavan has run his own web studio, WebArrow Design Solutions, since 2022" — and projects built under WebArrow count as Pavan's own past work (label: "Pavan's work, before GR Designing" where relevant). Open decision for Pavan + Kiran: keep WebArrow as a separate brand, or fold it into GR Designing (point webarrow.in + the Google profile to GR).
+- **EveryDay Selling** (`vector sell/web html`) → never show (licence risk). Final.
+
+**Trust signal unlocked (truthful, no client names needed):** an "Industries we've built for" strip — Education, Healthcare, Real estate & construction, Restaurants, NGOs, Marketing agencies, Corporate groups, Fintech/tax. Use only industries that have at least one confirmed project.

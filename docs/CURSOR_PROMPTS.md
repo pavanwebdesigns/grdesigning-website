@@ -646,3 +646,20 @@ Reviewed `388abb9` live at 1440×900 and 375×812. The 4 stages work (Kiran curs
 2. **Clay shapes still cover content.** Top-left shape hides the café logo ("…men Café") and the start of the URL bar; the orange pill bottom-left hides the perf ring "98"; the black circle overlaps the card edges. Rule: shapes sit OUTSIDE the frame rectangle except for ≤ 20% of their own size, and never over the URL bar, logo, perf ring or toast. Mobile: only one 56px shape, bottom-right outside the frame.
 3. **Stage chips cut off at 1440×900.** The frame is taller than the viewport, so the chips are below the fold when the frame is in view. Cap the frame: `aspect-ratio: 16/9` on desktop and `max-height: calc(100vh - 220px)` (content scales inside), so frame + chips fit in one screen.
 4. **Mobile pacing.** At 375px the Wireframe stage still shows after ~8s. Use the 8s mobile timeline from the spec (Wireframe ≤ 1.5s).
+
+## PHASE 8d — Work archive tier + batch-2 projects (Claude, 2 Dec 2026)
+
+Read `docs/CASE_STUDIES.md` → "Batch 2". Commit as `Phase 8d: work archive + batch 2`.
+
+1. **Schema** (`src/content.config.ts`, work):
+   - Add `tier: z.enum(['featured','archive']).default('featured')`.
+   - Add `'concept'` to the `status` enum. Pill text: "Client demo" (`concept`), browser bar shows "Demo".
+   - Add `build: z.enum(['custom','theme']).default('custom')`. When `theme`, the card/case study must say "Theme customisation + development" — never "custom design".
+   - For `tier: 'archive'`: `challenge`, `approach` become optional (use `.optional()` + a refine that requires them only when tier is featured). Archive entries get NO `[slug]` page (filter them out of `getStaticPaths`).
+2. **Entries** — create `src/content/work/` files for #9–#17 (Batch 2 table + #16 Rapsh, #17 Atla from the update notes), all with `permissionConfirmed: false`. Use only facts in the table; any unknown (year, live URL, role) → leave a `[CONFIRM …]` note in the summary, never invent. #14 Saanvi: no `liveUrl`. #9 O'Luna: `tier: featured`, `status: concept`, `type: client`, services `apps, ui-ux`, showcase frame `laptop` with cards: "Waiter → Kitchen live sync", "Floor view with table status", "Kitchen Display queue", "Multi-branch financials". Others: `tier: archive`.
+3. **Screenshots** — extend `scripts/screenshots.mjs` with a `--local <folder> <file>` mode that opens the site from `/Volumes/Work/...` via `file://` (network ON so CDN CSS loads), hides preloaders, waits 2.5 s, saves desktop 1440×900 + mobile 390×844 WebP. For O'Luna: log in through the UI (pick first staff, PIN 0000, Start Shift) and capture Waiter Floor View, Waiter Menu & Order, KDS Queue, Admin Financial Report. Never capture real personal data.
+4. **/work/ page** — below the featured grid add "More client work": compact cards (3-col desktop, 1-col mobile) — screenshot thumb, name, industry, one line, pills (type · status · "Theme" if build=theme), and either "Visit site ↗" (only if `liveUrl`) or nothing. Same hover/tilt motion as existing cards but lighter. DRAFT badge shows on staging as usual.
+5. **Education page** — on `/industries/education/` add PEERLEARNZ to the related-work list (draft rules apply).
+5b. **About page** — add one line to the founder/team section: "Pavan has run his own web studio, WebArrow Design Solutions, since 2022." [CONFIRM start year with Pavan — Gmail shows the profile existed by Dec 2022; it may be older]. No WebArrow card in /work/.
+6. **Industries strip** (Home, below logos/trust area): "Industries we've built for" — derive the list from `industry` of entries that are visible in the current build (so production only shows confirmed ones). Text chips with small icons, no logos.
+7. Do NOT touch any existing entry, the hero, nav, or footer. `npm run build` must pass with `PUBLIC_INCLUDE_DRAFTS=true` and without. Commit, push, stop.
