@@ -12,7 +12,6 @@ import { breadcrumbJsonLd, serviceLabels } from '../../lib/seo';
 const projects = await getPublishableWork();
 
 const serviceFilterDefs = [
-	{ key: 'all', label: 'All' },
 	{ key: 'ui-ux', label: serviceLabels['ui-ux'] },
 	{ key: 'web', label: serviceLabels.web },
 	{ key: 'apps', label: serviceLabels.apps },
@@ -20,24 +19,29 @@ const serviceFilterDefs = [
 ] as const;
 
 const typeFilterDefs = [
-	{ key: 'all', label: 'All' },
 	{ key: 'client', label: 'Client work' },
 	{ key: 'product', label: 'Our products' },
 ] as const;
 
-const serviceCounts: Record<string, number> = { all: projects.length };
+const serviceCounts: Record<string, number> = {};
 for (const key of ['ui-ux', 'web', 'apps', 'branding'] as const) {
 	serviceCounts[key] = projects.filter((p) => p.data.services.includes(key)).length;
 }
 
 const typeCounts: Record<string, number> = {
-	all: projects.length,
 	client: projects.filter((p) => p.data.type === 'client').length,
 	product: projects.filter((p) => p.data.type === 'product').length,
 };
 
-const serviceChips = serviceFilterDefs.filter((f) => f.key === 'all' || serviceCounts[f.key] > 0);
-const typeChips = typeFilterDefs.filter((f) => f.key === 'all' || typeCounts[f.key] > 0);
+const serviceChips = serviceFilterDefs.filter((f) => serviceCounts[f.key] > 0);
+const typeChips = typeFilterDefs.filter((f) => typeCounts[f.key] > 0);
+
+const chipClass = [
+	'work-filter-chip inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+	'border-line bg-transparent text-ink',
+	'data-[active=true]:border-ink data-[active=true]:bg-ink data-[active=true]:text-paper',
+	'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+];
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
@@ -74,66 +78,76 @@ const description =
 					</div>
 				) : (
 					<>
-						<div class="flex flex-col gap-[var(--space-6)]" data-work-filter>
-							<div
-								class="flex flex-wrap gap-[var(--space-2)]"
-								role="radiogroup"
-								aria-label="Filter projects by type"
-								data-work-filter-group="type"
+						<div
+							class="flex flex-wrap items-center gap-[var(--space-2)]"
+							data-work-filter
+							role="toolbar"
+							aria-label="Filter projects"
+						>
+							<button
+								type="button"
+								aria-pressed="true"
+								data-filter-chip="all"
+								data-filter-kind="all"
+								data-active="true"
+								class:list={chipClass}
+								tabindex={0}
 							>
-								{typeChips.map((chip, i) => (
+								All
+								<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
+									({projects.length})
+								</span>
+							</button>
+
+							{
+								typeChips.map((chip) => (
 									<button
 										type="button"
 										role="radio"
-										aria-checked={chip.key === 'all' ? 'true' : 'false'}
+										aria-checked="false"
 										data-filter-chip={chip.key}
 										data-filter-kind="type"
-										data-active={chip.key === 'all' ? 'true' : 'false'}
-										class:list={[
-											'work-filter-chip inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-											'border-line bg-transparent text-ink',
-											'data-[active=true]:border-ink data-[active=true]:bg-ink data-[active=true]:text-paper',
-											'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-										]}
-										tabindex={i === 0 ? 0 : -1}
+										data-active="false"
+										class:list={chipClass}
+										tabindex={-1}
 									>
 										{chip.label}
 										<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
 											({typeCounts[chip.key]})
 										</span>
 									</button>
-								))}
-							</div>
+								))
+							}
 
-							<div
-								class="flex flex-wrap gap-[var(--space-2)]"
-								role="radiogroup"
-								aria-label="Filter projects by service"
-								data-work-filter-group="service"
-							>
-								{serviceChips.map((chip, i) => (
+							{
+								serviceChips.length > 0 && (
+									<span
+										class="mx-[var(--space-1)] hidden h-5 w-px shrink-0 bg-line sm:block"
+										aria-hidden="true"
+										data-work-filter-divider
+									/>
+								)
+							}
+
+							{
+								serviceChips.map((chip) => (
 									<button
 										type="button"
 										role="radio"
-										aria-checked={chip.key === 'all' ? 'true' : 'false'}
+										aria-checked="false"
 										data-filter-chip={chip.key}
 										data-filter-kind="service"
-										data-active={chip.key === 'all' ? 'true' : 'false'}
-										class:list={[
-											'work-filter-chip inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-											'border-line bg-transparent text-ink',
-											'data-[active=true]:border-ink data-[active=true]:bg-ink data-[active=true]:text-paper',
-											'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-										]}
-										tabindex={i === 0 ? 0 : -1}
+										data-active="false"
+										class:list={chipClass}
+										tabindex={-1}
 									>
 										{chip.label}
 										<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
 											({serviceCounts[chip.key]})
 										</span>
 									</button>
-								))}
-							</div>
+								))
+							}
 						</div>
 
 						<p

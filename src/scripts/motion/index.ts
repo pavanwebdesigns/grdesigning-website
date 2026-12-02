@@ -85,6 +85,8 @@ export function initMotion(): void {
 	mm.add(
 		{
 			isDesktop: '(min-width: 1024px)',
+			// Always-true on phones so the callback runs when desktop/fine/reduce are all false.
+			isMobile: '(max-width: 1023px)',
 			isFinePointer: '(pointer: fine)',
 			reduceMotion: '(prefers-reduced-motion: reduce)',
 		},

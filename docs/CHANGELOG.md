@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 4d — Fix mobile motion init (2 Dec 2026)
+
+- `gsap.matchMedia` adds always-matching `isMobile: (max-width: 1023px)` so phones run `initMotion`
+- Work index: single filter row `All · Client/Products | services` (one All)
+
 ## Phase 4c — Fix staging CI (2 Dec 2026)
 
 - Align CI/local on Node 24 (`.nvmrc`, Actions); keep `engines.node` `>=22.12.0`

@@ -4,30 +4,44 @@ import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
 
 /** M12 — Work index filters (type + service) with GSAP Flip + URL sync.
- *  Flip only card wrappers — never cover internals (scale: false, nested: false). */
+ *  One chip row: All · types | services. Flip only card wrappers. */
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const root = document.querySelector<HTMLElement>('[data-work-filter]');
 	if (!root) return;
 
+	const allChip = root.querySelector<HTMLButtonElement>('[data-filter-kind="all"]');
 	const typeChips = gsap.utils.toArray<HTMLButtonElement>(
 		root.querySelectorAll('[data-filter-kind="type"]'),
 	);
 	const serviceChips = gsap.utils.toArray<HTMLButtonElement>(
 		root.querySelectorAll('[data-filter-kind="service"]'),
 	);
+	const chips = [allChip, ...typeChips, ...serviceChips].filter(
+		(c): c is HTMLButtonElement => Boolean(c),
+	);
 	const cards = gsap.utils.toArray<HTMLElement>(document.querySelectorAll('[data-work-item]'));
 	const empty = document.querySelector<HTMLElement>('[data-work-empty-filter]');
-	if ((typeChips.length === 0 && serviceChips.length === 0) || cards.length === 0) return;
+	if (chips.length === 0 || cards.length === 0) return;
 
 	let activeType = 'all';
 	let activeService = 'all';
 
-	const setChipState = (chips: HTMLButtonElement[], value: string) => {
-		chips.forEach((chip) => {
-			const active = chip.dataset.filterChip === value;
-			chip.setAttribute('aria-checked', active ? 'true' : 'false');
+	const setChipState = () => {
+		const bothAll = activeType === 'all' && activeService === 'all';
+		if (allChip) {
+			allChip.dataset.active = bothAll ? 'true' : 'false';
+			allChip.setAttribute('aria-pressed', bothAll ? 'true' : 'false');
+		}
+		typeChips.forEach((chip) => {
+			const active = chip.dataset.filterChip === activeType;
 			chip.dataset.active = active ? 'true' : 'false';
+			chip.setAttribute('aria-checked', active ? 'true' : 'false');
+		});
+		serviceChips.forEach((chip) => {
+			const active = chip.dataset.filterChip === activeService;
+			chip.dataset.active = active ? 'true' : 'false';
+			chip.setAttribute('aria-checked', active ? 'true' : 'false');
 		});
 	};
 
@@ -57,8 +71,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	};
 
 	const applyFilter = (animate: boolean) => {
-		setChipState(typeChips, activeType);
-		setChipState(serviceChips, activeService);
+		setChipState();
 
 		const matches = cards.filter((card) => {
 			const typeOk = activeType === 'all' || card.dataset.workType === activeType;
@@ -119,46 +132,44 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		: 'all';
 	applyFilter(false);
 
-	const bindGroup = (chips: HTMLButtonElement[], kind: 'type' | 'service') => {
-		const onClick = (event: Event) => {
-			const chip = event.currentTarget as HTMLButtonElement;
-			const value = chip.dataset.filterChip ?? 'all';
-			if (kind === 'type') activeType = value;
-			else activeService = value;
-			applyFilter(true);
-			syncUrl();
-		};
-
-		const onKey = (event: KeyboardEvent) => {
-			if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-			event.preventDefault();
-			const visible = chips.filter((c) => c.offsetParent !== null);
-			const current = visible.findIndex((c) => c.getAttribute('aria-checked') === 'true');
-			if (current < 0) return;
-			const next =
-				event.key === 'ArrowRight'
-					? visible[(current + 1) % visible.length]
-					: visible[(current - 1 + visible.length) % visible.length];
-			next?.focus();
-			next?.click();
-		};
-
-		chips.forEach((chip) => {
-			chip.addEventListener('click', onClick);
-			chip.addEventListener('keydown', onKey);
-		});
-
-		return () => {
-			chips.forEach((chip) => {
-				chip.removeEventListener('click', onClick);
-				chip.removeEventListener('keydown', onKey);
-			});
-		};
+	const onClick = (event: Event) => {
+		const chip = event.currentTarget as HTMLButtonElement;
+		const kind = chip.dataset.filterKind;
+		const value = chip.dataset.filterChip ?? 'all';
+		if (kind === 'all') {
+			activeType = 'all';
+			activeService = 'all';
+		} else if (kind === 'type') {
+			activeType = value;
+		} else if (kind === 'service') {
+			activeService = value;
+		}
+		applyFilter(true);
+		syncUrl();
 	};
 
-	const cleanups = [bindGroup(typeChips, 'type'), bindGroup(serviceChips, 'service')];
+	const onKey = (event: KeyboardEvent) => {
+		if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+		event.preventDefault();
+		const current = chips.findIndex((c) => c === document.activeElement);
+		const idx = current < 0 ? 0 : current;
+		const next =
+			event.key === 'ArrowRight'
+				? chips[(idx + 1) % chips.length]
+				: chips[(idx - 1 + chips.length) % chips.length];
+		next?.focus();
+		next?.click();
+	};
+
+	chips.forEach((chip) => {
+		chip.addEventListener('click', onClick);
+		chip.addEventListener('keydown', onKey);
+	});
 
 	return () => {
-		cleanups.forEach((fn) => fn());
+		chips.forEach((chip) => {
+			chip.removeEventListener('click', onClick);
+			chip.removeEventListener('keydown', onKey);
+		});
 	};
 }
