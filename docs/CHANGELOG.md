@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 6b — Hero v2 layout (2 Dec 2026)
+
+- Centred hero: badge pill (SchoolDesk), outline “design” + accent “build”, enjoy underline, CTAs, mono meta
+- Static “The Build” Launch frame (Lumen Café demo) with reserved aspect; clay shapes at frame corners
+- Blueprint grid + accent glow; badge shine; desktop tilt→flat scrub; shapes parallax/float
+- Old boxed HeroShapes aspect container removed (shapes live around the frame)
+
 ## Phase 4f — Reliable Hostinger deploy (2 Dec 2026)
 
 - `deploy-staging` publish: `force_orphan: false` (fast-forward pulls)

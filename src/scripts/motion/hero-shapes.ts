@@ -3,12 +3,13 @@ import { HERO_COMPLETE } from './hero';
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const root = document.querySelector<HTMLElement>('[data-hero-shapes]');
-	if (!root) return;
+	const stage = document.querySelector<HTMLElement>('[data-hero-build-stage]');
+	const tilt = document.querySelector<HTMLElement>('[data-hero-build-tilt]');
+	if (!root && !tilt) return;
 
-	const shapes = gsap.utils.toArray<HTMLElement>('[data-hero-shape]', root);
-	const drifts = gsap.utils.toArray<HTMLElement>('[data-hero-drift]', root);
-	const layers = gsap.utils.toArray<HTMLElement>('[data-hero-parallax]', root);
-	if (shapes.length === 0) return;
+	const shapes = root ? gsap.utils.toArray<HTMLElement>('[data-hero-shape]', root) : [];
+	const drifts = root ? gsap.utils.toArray<HTMLElement>('[data-hero-drift]', root) : [];
+	const layers = root ? gsap.utils.toArray<HTMLElement>('[data-hero-parallax]', root) : [];
 
 	const cleanups: Array<() => void> = [];
 	let introPlayed = false;
@@ -16,7 +17,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	let safetyTimer = 0;
 
 	const playIntro = () => {
-		if (introPlayed) return;
+		if (introPlayed || shapes.length === 0) return;
 		introPlayed = true;
 
 		if (conditions.reduceMotion) {
@@ -54,22 +55,25 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	};
 
 	if (conditions.reduceMotion) {
-		gsap.set(shapes, { clearProps: 'all' });
-		gsap.set(drifts, { clearProps: 'all' });
-		gsap.set(layers, { clearProps: 'all' });
+		if (shapes.length) gsap.set(shapes, { clearProps: 'all' });
+		if (drifts.length) gsap.set(drifts, { clearProps: 'all' });
+		if (layers.length) gsap.set(layers, { clearProps: 'all' });
+		if (tilt) gsap.set(tilt, { clearProps: 'transform' });
 		return;
 	}
 
-	gsap.set(shapes, { autoAlpha: 0, y: 48, scale: 0.72 });
+	if (shapes.length) {
+		gsap.set(shapes, { autoAlpha: 0, y: 48, scale: 0.72 });
 
-	const onHeroComplete = () => playIntro();
-	window.addEventListener(HERO_COMPLETE, onHeroComplete);
-	cleanups.push(() => window.removeEventListener(HERO_COMPLETE, onHeroComplete));
+		const onHeroComplete = () => playIntro();
+		window.addEventListener(HERO_COMPLETE, onHeroComplete);
+		cleanups.push(() => window.removeEventListener(HERO_COMPLETE, onHeroComplete));
 
-	safetyTimer = window.setTimeout(() => {
-		if (!introPlayed) playIntro();
-	}, 1600);
-	cleanups.push(() => window.clearTimeout(safetyTimer));
+		safetyTimer = window.setTimeout(() => {
+			if (!introPlayed) playIntro();
+		}, 1600);
+		cleanups.push(() => window.clearTimeout(safetyTimer));
+	}
 
 	const hero = document.querySelector<HTMLElement>('[data-home-hero]');
 	if (hero && drifts.length > 0) {
@@ -97,7 +101,41 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		});
 	}
 
-	if (conditions.isDesktop && conditions.isFinePointer && layers.length > 0) {
+	// Desktop: frame starts tilted and flattens as it enters view.
+	if (tilt && conditions.isDesktop) {
+		gsap.set(tilt, {
+			rotateX: 18,
+			scale: 0.92,
+			transformOrigin: 'center top',
+			force3D: true,
+		});
+
+		const flatten = gsap.to(tilt, {
+			rotateX: 0,
+			scale: 1,
+			ease: 'none',
+			paused: true,
+		});
+
+		const stTilt = ScrollTrigger.create({
+			trigger: stage ?? tilt,
+			start: 'top 85%',
+			end: 'top 35%',
+			scrub: true,
+			onUpdate: (self) => {
+				flatten.progress(self.progress);
+			},
+		});
+
+		cleanups.push(() => {
+			stTilt.kill();
+			flatten.kill();
+			gsap.set(tilt, { clearProps: 'transform' });
+		});
+	}
+
+	const parallaxRoot = stage ?? root;
+	if (conditions.isDesktop && conditions.isFinePointer && layers.length > 0 && parallaxRoot) {
 		const proxies = layers.map((layer) => {
 			const amount = Number(layer.dataset.parallax || 12);
 			const xTo = gsap.quickTo(layer, 'x', { duration: 0.6, ease: 'power3.out' });
@@ -106,7 +144,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		});
 
 		const onMove = (event: PointerEvent) => {
-			const rect = root.getBoundingClientRect();
+			const rect = parallaxRoot.getBoundingClientRect();
 			const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
 			const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
 			proxies.forEach(({ amount, xTo, yTo }) => {
@@ -122,19 +160,19 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			});
 		};
 
-		root.addEventListener('pointermove', onMove);
-		root.addEventListener('pointerleave', onLeave);
+		parallaxRoot.addEventListener('pointermove', onMove);
+		parallaxRoot.addEventListener('pointerleave', onLeave);
 		cleanups.push(() => {
-			root.removeEventListener('pointermove', onMove);
-			root.removeEventListener('pointerleave', onLeave);
+			parallaxRoot.removeEventListener('pointermove', onMove);
+			parallaxRoot.removeEventListener('pointerleave', onLeave);
 		});
 	}
 
 	return () => {
 		floatTweens.forEach((t) => t.kill());
 		cleanups.forEach((fn) => fn());
-		gsap.set(shapes, { clearProps: 'all' });
-		gsap.set(drifts, { clearProps: 'all' });
-		gsap.set(layers, { clearProps: 'all' });
+		if (shapes.length) gsap.set(shapes, { clearProps: 'all' });
+		if (drifts.length) gsap.set(drifts, { clearProps: 'all' });
+		if (layers.length) gsap.set(layers, { clearProps: 'all' });
 	};
 }

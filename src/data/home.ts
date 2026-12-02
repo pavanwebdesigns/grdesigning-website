@@ -10,6 +10,12 @@ export const home = {
 			'UI/UX, websites, apps, portals, CRMs and brand identity — designed and built by one team in Hyderabad.',
 		primaryCta: { label: 'Start a project', href: '/start-a-project/' },
 		secondaryCta: { label: 'See our work', href: '/work/' },
+		badge: {
+			chip: 'New',
+			label: 'School ERP for preschools — see how it works →',
+			href: '/work/schooldesk-erp/',
+		},
+		metaRow: 'Hyderabad · Design + Build · Websites, apps, portals, CRMs',
 	},
 	/** Used by hero meta; verified stats only show when flagged true */
 	stats: [

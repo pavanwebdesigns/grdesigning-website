@@ -1,52 +1,42 @@
 ---
 /**
- * Interim 2D "clay" shapes for the hero (Stage A video later).
- * Design = rounded square, Code = circle, Brand = pill/arch.
- * Crisp edges; softness only via shadow + inner highlight gradient.
+ * Clay shapes around The Build frame (Phase 6b).
+ * Design = rounded square, Code = circle, Brand = pill — sit partly outside frame corners.
  */
 ---
 
-<div
-	class="hero-shapes relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-line/30 lg:aspect-[4/5]"
-	data-hero-shapes
-	aria-hidden="true"
->
-	<svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.04]" aria-hidden="true">
-		<filter id="hero-grain">
-			<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-		</filter>
-		<rect width="100%" height="100%" filter="url(#hero-grain)" />
-	</svg>
-
-	<div class="absolute left-[8%] top-[18%] h-[42%] w-[38%]" data-hero-drift>
+<div class="pointer-events-none absolute inset-0 z-[2]" data-hero-shapes aria-hidden="true">
+	{/* Top-left — design */}
+	<div
+		class="absolute left-[-6%] top-[-8%] h-[28%] w-[22%] max-md:left-[-4%] max-md:top-[-4%] max-md:h-[18%] max-md:w-[28%]"
+		data-hero-drift
+	>
 		<div class="h-full w-full" data-hero-parallax data-parallax="14">
-			<div
-				class="hero-shape hero-shape--design h-full w-full rounded-[28%]"
-				data-hero-shape
-				style="transform-origin: center"
-			>
+			<div class="hero-shape hero-shape--design h-full w-full rounded-[28%]" data-hero-shape>
 				<span class="sr-only">Design</span>
 			</div>
 		</div>
 	</div>
-	<div class="absolute right-[10%] top-[12%] h-[36%] w-[36%]" data-hero-drift>
+
+	{/* Right — code */}
+	<div
+		class="absolute right-[-5%] top-[28%] h-[24%] w-[18%] max-md:right-[-6%] max-md:top-[22%] max-md:h-[16%] max-md:w-[22%]"
+		data-hero-drift
+	>
 		<div class="h-full w-full" data-hero-parallax data-parallax="20">
-			<div
-				class="hero-shape hero-shape--code h-full w-full rounded-full"
-				data-hero-shape
-				style="transform-origin: center"
-			>
+			<div class="hero-shape hero-shape--code h-full w-full rounded-full" data-hero-shape>
 				<span class="sr-only">Code</span>
 			</div>
 		</div>
 	</div>
-	<div class="absolute bottom-[12%] left-[28%] h-[28%] w-[48%]" data-hero-drift>
+
+	{/* Bottom-left — brand */}
+	<div
+		class="absolute bottom-[-6%] left-[8%] h-[16%] w-[30%] max-md:bottom-[-4%] max-md:left-[4%] max-md:h-[12%] max-md:w-[40%]"
+		data-hero-drift
+	>
 		<div class="h-full w-full" data-hero-parallax data-parallax="8">
-			<div
-				class="hero-shape hero-shape--brand h-full w-full rounded-[999px]"
-				data-hero-shape
-				style="transform-origin: center"
-			>
+			<div class="hero-shape hero-shape--brand h-full w-full rounded-[999px]" data-hero-shape>
 				<span class="sr-only">Brand</span>
 			</div>
 		</div>
@@ -55,7 +45,6 @@
 
 <style>
 	.hero-shape {
-		filter: none;
 		isolation: isolate;
 	}
 
