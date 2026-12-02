@@ -32,6 +32,8 @@ const work = defineCollection({
 			cover: image(),
 			/** Generative cover wash colour until a real screenshot exists (§7.2). */
 			coverColor: z.string().optional(),
+			/** Override generative cover initials; default = first letters of the first two title words. */
+			initials: z.string().min(1).max(3).optional(),
 			gallery: z.array(image()).default([]),
 			challenge: z.string(),
 			approach: z.string(),

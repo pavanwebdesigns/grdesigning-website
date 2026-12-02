@@ -84,6 +84,25 @@ async function hideCookieBanners(page, selectors) {
 	});
 }
 
+/** Hide staging/preview badges so portfolio shots look clean. */
+async function hidePreviewBadges(page) {
+	await page.evaluate(() => {
+		const candidates = Array.from(
+			document.querySelectorAll('body *'),
+		).filter((el) => {
+			if (!(el instanceof HTMLElement)) return false;
+			const text = (el.textContent || '').trim();
+			if (!/^(PREVIEW|STAGING|DEMO)$/i.test(text)) return false;
+			if (el.children.length > 2) return false;
+			return true;
+		});
+		candidates.forEach((el) => {
+			el.style.setProperty('display', 'none', 'important');
+			el.setAttribute('data-screenshot-hidden', 'preview-badge');
+		});
+	});
+}
+
 async function captureProject(browser, project, config) {
 	const outDir = path.join(root, config.outDir, project.slug);
 	await mkdir(outDir, { recursive: true });
@@ -121,6 +140,8 @@ async function captureProject(browser, project, config) {
 		await page.goto(project.url, { waitUntil: 'networkidle', timeout: 90_000 });
 		await page.waitForTimeout(config.settleMs ?? 1000);
 		await hideCookieBanners(page, config.cookieBannerSelectors ?? []);
+		await hidePreviewBadges(page);
+		await page.waitForTimeout(200);
 
 		const foldPath = path.join(outDir, job.fold);
 		const fullPath = path.join(outDir, job.full);

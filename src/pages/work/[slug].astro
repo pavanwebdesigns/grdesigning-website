@@ -156,9 +156,10 @@ if (gallery.length > 0) {
 								style={`view-transition-name: ${vtName}`}
 							>
 								<ProjectCover
-									client={data.client}
+									title={data.title}
 									slug={project.id}
 									coverColor={data.coverColor}
+									initials={data.initials}
 									class="h-full w-full"
 								/>
 							</div>
@@ -484,9 +485,10 @@ if (gallery.length > 0) {
 									style={`view-transition-name: project-${next.id}`}
 								>
 									<ProjectCover
-										client={next.data.client}
+										title={next.data.title}
 										slug={next.id}
 										coverColor={next.data.coverColor}
+										initials={next.data.initials}
 										class="h-full w-full"
 									/>
 								</div>

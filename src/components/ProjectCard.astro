@@ -68,9 +68,10 @@ const showcaseDemo =
 									style={`view-transition-name: ${vtName}`}
 								>
 									<ProjectCover
-										client={data.client}
+										title={data.title}
 										slug={project.id}
 										coverColor={data.coverColor}
+										initials={data.initials}
 										class="h-full w-full"
 									/>
 								</div>
@@ -149,9 +150,10 @@ const showcaseDemo =
 							style={`view-transition-name: ${vtName}`}
 						>
 							<ProjectCover
-								client={data.client}
+								title={data.title}
 								slug={project.id}
 								coverColor={data.coverColor}
+								initials={data.initials}
 								class="h-full w-full"
 							/>
 						</div>

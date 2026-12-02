@@ -5,15 +5,25 @@
  */
 
 interface Props {
-	client: string;
+	/** Project title — used for default initials (first two words). */
+	title: string;
 	slug: string;
 	coverColor?: string;
+	/** Optional override (e.g. front-matter `initials`). */
+	initials?: string;
 	class?: string;
 }
 
-const { client, slug, coverColor = 'var(--color-accent)', class: className = '' } = Astro.props;
+const {
+	title,
+	slug,
+	coverColor = 'var(--color-accent)',
+	initials: initialsProp,
+	class: className = '',
+} = Astro.props;
 
-function clientInitials(name: string): string {
+/** First letters of the first two words of the title (e.g. "Little Daffodils Preschool" → "LD"). */
+function titleInitials(name: string): string {
 	const cleaned = name
 		.replace(/^PLACEHOLDER\s*[—–-]?\s*/i, '')
 		.replace(/^PLACEHOLDER\s+/i, '')
@@ -21,7 +31,7 @@ function clientInitials(name: string): string {
 	const words = cleaned.split(/\s+/).filter(Boolean);
 	if (words.length === 0) return '?';
 	if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-	return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+	return (words[0][0] + words[1][0]).toUpperCase();
 }
 
 function hashSeed(input: string): number {
@@ -33,7 +43,7 @@ function hashSeed(input: string): number {
 	return h >>> 0;
 }
 
-const initials = clientInitials(client);
+const initials = (initialsProp?.trim() || titleInitials(title)).slice(0, 3);
 const seed = hashSeed(slug);
 const layout = seed % 3;
 

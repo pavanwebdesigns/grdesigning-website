@@ -1,6 +1,15 @@
 # Changelog
 
+## Phase 7c — Showcase fixes (2 Dec 2026)
+
+- Little Daffodils: capture staging fold (hide PREVIEW), `status: in-development`, outcome for pending launch, showcase from SHOWCASE_CARDS; `initials: LD`
+- Optional work `initials` front-matter; ProjectCover defaults to first letters of first two title words (fixes "LP")
+- SchoolDesk demo dashboard: KPI mini visuals, recent enquiries list, Today attendance strip, Demo data label
+- Home Selected work: max 3 showcases (SchoolDesk → WorkUtilities → Little Intellects) + prominent View all work
+- Home height (scroll): 1440×900 **13119 → 12650** px; 375×812 **12124 → 11771** px
+
 ## Phase 7b — Showcase everywhere (2 Dec 2026)
+
 
 - Fill `showcase` for playhubplace + schooldesk-erp (laptop + `SchoolDeskDemo`, demo data); skip little-daffodils (no screenshot)
 - Home Selected work: full showcase per featured project, alternating text alignment
