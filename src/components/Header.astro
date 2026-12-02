@@ -188,19 +188,23 @@ function oneLine(intro: string) {
 						hidden
 						data-dropdown-panel
 					>
-						<div class="flex items-start gap-[var(--space-3)]">
+						<a
+							href="/industries/education/"
+							class="flex items-start gap-[var(--space-3)] rounded-[var(--radius-sm)] p-[var(--space-2)] text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:bg-surface"
+							data-dropdown-link
+						>
 							<span class="mt-[2px] text-accent">
 								<NavIcon name="school" />
 							</span>
-							<div>
-								<p class="font-sans text-[length:var(--text-small)] font-semibold text-ink">
+							<span>
+								<span class="block font-sans text-[length:var(--text-small)] font-semibold">
 									Education — websites + school ERP
-								</p>
-								<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									Coming soon
-								</p>
-							</div>
-						</div>
+								</span>
+								<span class="mt-[var(--space-2)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									Preschools & schools
+								</span>
+							</span>
+						</a>
 					</div>
 				</div>
 
@@ -272,15 +276,19 @@ function oneLine(intro: string) {
 					>
 						<ul class="flex list-none flex-col gap-[var(--space-1)] p-0">
 							<li>
-								<div class="rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)]">
-									<p class="flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink">
+								<a
+									href="/industries/education/"
+									class="flex flex-col rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline hover:bg-surface"
+									data-dropdown-link
+								>
+									<span class="flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold">
 										<NavIcon name="school" class="text-accent" />
-										Industries
-									</p>
-									<p class="mt-[var(--space-1)] pl-[calc(1.125rem+var(--space-2))] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										Education — coming soon
-									</p>
-								</div>
+										Education
+									</span>
+									<span class="mt-[var(--space-1)] pl-[calc(1.125rem+var(--space-2))] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Websites + school ERP
+									</span>
+								</a>
 							</li>
 							{
 								showBlog && (

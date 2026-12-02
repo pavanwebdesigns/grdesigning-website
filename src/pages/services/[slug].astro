@@ -81,10 +81,17 @@ const startHref = `/start-a-project/?service=${data.key}`;
 						{data.title}
 					</h1>
 					<p class="mt-[var(--space-4)] max-w-xl text-muted">{data.intro}</p>
-					<div class="mt-[var(--space-8)]">
+					<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-4)]">
 						<Button href={startHref} variant="primary" magnetic>
 							Start a project
 						</Button>
+						{
+							data.key === 'apps' && (
+								<Button href="/industries/education/" variant="secondary">
+									Education for schools
+								</Button>
+							)
+						}
 					</div>
 				</div>
 				<div class="w-full lg:col-span-6 lg:ml-auto lg:w-[min(520px,40vw)]">

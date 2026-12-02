@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import Container from '../../components/Container.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Section from '../../components/Section.astro';
+import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
+import { site } from '../../data/site';
+import { getPublishableWork, isDraftWork } from '../../lib/content';
+import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from '../../lib/seo';
+
+const all = await getPublishableWork();
+const education = all.filter((p) => /education/i.test(p.data.industry));
+
+const schools = education.map((p) => ({
+	name: p.data.client,
+	draft: isDraftWork(p),
+	href: `/work/${p.id}/`,
+	product: p.data.type === 'product',
+	title: p.data.title,
+}));
+
+const faqs = [
+	{
+		question: 'How do you handle student data privacy?',
+		answer:
+			'PLACEHOLDER — Data stays on infrastructure you control (or agree to). Access roles, audit logs, and no selling of student data. Confirm retention and hosting region with Kiran before publish.',
+	},
+	{
+		question: 'Who owns the data?',
+		answer:
+			'PLACEHOLDER — The school owns student and fee data. We build and support the system; we do not claim ownership of school records.',
+	},
+	{
+		question: 'How long does setup take?',
+		answer:
+			'PLACEHOLDER — Typical SchoolDesk pilot is weeks, not months, once student lists and fee structures are ready. Website timelines depend on content and branches.',
+	},
+	{
+		question: 'Do you train staff?',
+		answer:
+			'PLACEHOLDER — Yes — short live walkthroughs for admin and teachers, plus written steps. Exact sessions TBD with Kiran.',
+	},
+	{
+		question: 'Is it one-time or monthly?',
+		answer:
+			'PLACEHOLDER — Websites are usually project + optional care. SchoolDesk pricing mixes setup and ongoing support — confirm real ranges before publish.',
+	},
+];
+
+const websiteIncludes = [
+	'Branch pages with local contact and maps',
+	'Admissions enquiry form (WhatsApp / email)',
+	'Blog for search and parent updates',
+	'Gallery / events link-outs',
+	'Hosting handoff and light maintenance',
+];
+
+const erpIncludes = [
+	'Admissions & enquiry pipeline',
+	'Fee tracking and reminders',
+	'Daily attendance',
+	'Parent updates',
+	'Simple analytics for the office',
+];
+
+const demoHref = '/start-a-project/?service=apps&industry=education';
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Industries', path: '/industries/education/' },
+	{ name: 'Education', path: '/industries/education/' },
+]);
+
+const serviceLd = {
+	...serviceJsonLd({
+		name: 'School websites and SchoolDesk ERP',
+		description:
+			'Websites and school ERP for preschools and schools in Hyderabad — admissions, fees, attendance, and parent updates.',
+		path: '/industries/education/',
+	}),
+	audience: {
+		'@type': 'EducationalOrganization',
+		name: 'Preschools and schools',
+	},
+};
+
+const faqLd = faqPageJsonLd(faqs);
+const faqsDraft = true;
+---
+
+<BaseLayout
+	title="Education — websites & school ERP"
+	description="Websites and SchoolDesk ERP for preschools and schools in Hyderabad. Admissions, fees, attendance, and sites parents can trust."
+>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+	<PageHero
+		label="Industries"
+		labelIndex="01"
+		title="Websites and school ERP for preschools and schools in Hyderabad"
+	>
+		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
+			From branch sites parents actually use, to SchoolDesk for enquiries, fees and attendance — built with Hyderabad schools.
+		</p>
+		<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-4)]">
+			<Button href={demoHref} variant="primary" magnetic>
+				Book a free 20-minute demo
+			</Button>
+			<Button href={site.whatsappHref} variant="secondary">
+				WhatsApp
+			</Button>
+		</div>
+	</PageHero>
+
+	<Section aria-labelledby="what-schools-get-heading">
+		<Container>
+			<h2
+				id="what-schools-get-heading"
+				class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+				data-reveal
+			>
+				What schools get
+			</h2>
+			<div class="mt-[var(--space-10)] grid gap-[var(--space-10)] lg:grid-cols-2">
+				<div class="border-t border-line pt-[var(--space-6)]">
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						School website
+					</p>
+					<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+						A site that works for admissions
+					</h3>
+					<ul class="mt-[var(--space-6)] list-none space-y-[var(--space-3)] p-0">
+						{
+							websiteIncludes.map((item) => (
+								<li class="flex gap-[var(--space-3)] text-[length:var(--text-small)] text-ink">
+									<span class="text-accent" aria-hidden="true">
+										·
+									</span>
+									{item}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+				<div class="border-t border-line pt-[var(--space-6)]">
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						SchoolDesk ERP
+					</p>
+					<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+						The office, in one place
+					</h3>
+					<ul class="mt-[var(--space-6)] list-none space-y-[var(--space-3)] p-0">
+						{
+							erpIncludes.map((item) => (
+								<li class="flex gap-[var(--space-3)] text-[length:var(--text-small)] text-ink">
+									<span class="text-accent" aria-hidden="true">
+										·
+									</span>
+									{item}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section aria-labelledby="education-demo-heading">
+		<Container>
+			<div class="grid items-center gap-[var(--space-10)] lg:grid-cols-12">
+				<div class="lg:col-span-5">
+					<h2
+						id="education-demo-heading"
+						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						SchoolDesk at a glance
+					</h2>
+					<p class="mt-[var(--space-4)] text-muted">
+						Demo data only — fee bars, attendance, and a new enquiry toast. The real product is tailored to each school.
+					</p>
+					<div class="mt-[var(--space-8)]">
+						<Button href={demoHref} variant="primary" magnetic>
+							Book a free 20-minute demo
+						</Button>
+					</div>
+				</div>
+				<div class="lg:col-span-7">
+					<ServiceVisual variant="apps" class="aspect-[4/3] w-full max-w-none" />
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	{
+		education.length > 0 && (
+			<Section aria-labelledby="education-proof-heading">
+				<Container>
+					<h2
+						id="education-proof-heading"
+						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						Education work
+					</h2>
+					<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-[var(--space-8)]">
+						{education.map((project, i) => (
+							<ProjectCard project={project} index={i} grid />
+						))}
+					</div>
+				</Container>
+			</Section>
+		)
+	}
+
+	{
+		schools.length > 0 && (
+			<Section aria-labelledby="schools-heading">
+				<Container>
+					<h2
+						id="schools-heading"
+						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						Schools we’ve worked with
+					</h2>
+					<ul class="mt-[var(--space-8)] flex list-none flex-wrap gap-[var(--space-4)] p-0">
+						{schools.map((school) => (
+							<li class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border border-line px-[var(--space-4)] py-[var(--space-2)]">
+								<a href={school.href} class="font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:text-accent">
+									{school.product ? school.title : school.name}
+								</a>
+								{school.draft && <DraftBadge />}
+							</li>
+						))}
+					</ul>
+				</Container>
+			</Section>
+		)
+	}
+
+	<Section aria-labelledby="education-faqs-heading">
+		<Container narrow>
+			<div class="flex flex-wrap items-center gap-[var(--space-3)]">
+				<h2
+					id="education-faqs-heading"
+					class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+					data-reveal
+				>
+					FAQs
+				</h2>
+				{faqsDraft && <DraftBadge />}
+			</div>
+			<div class="faq-accordion mt-[var(--space-8)]" data-faq-accordion>
+				{
+					faqs.map((faq, i) => (
+						<details class="faq-item group border-t border-line" {...(i === 0 ? { open: true } : {})}>
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-[var(--space-4)] py-[var(--space-5)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] [&::-webkit-details-marker]:hidden">
+								<span>{faq.question}</span>
+								<span class="faq-icon relative h-5 w-5 shrink-0 text-accent" aria-hidden="true">
+									<span class="absolute left-1/2 top-1/2 h-0.5 w-3 -translate-x-1/2 -translate-y-1/2 bg-current" />
+									<span class="faq-icon__vert absolute left-1/2 top-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] group-open:rotate-90 group-open:scale-y-0" />
+								</span>
+							</summary>
+							<p class="pb-[var(--space-6)] text-muted">{faq.answer}</p>
+						</details>
+					))
+				}
+			</div>
+		</Container>
+	</Section>
+
+	<Section aria-labelledby="education-cta-heading">
+		<Container>
+			<div class="rounded-[var(--radius-lg)] border border-line bg-surface px-[var(--space-8)] py-[var(--space-10)] text-center">
+				<h2
+					id="education-cta-heading"
+					class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+					data-reveal
+				>
+					Book a free 20-minute demo
+				</h2>
+				<p class="mx-auto mt-[var(--space-3)] max-w-[42ch] text-muted">
+					Tell us about your school — we’ll show SchoolDesk and how a site can support admissions.
+				</p>
+				<div class="mt-[var(--space-6)] flex flex-wrap justify-center gap-[var(--space-4)]">
+					<Button href={demoHref} variant="primary" magnetic>
+						Start a project
+					</Button>
+					<Button href={site.whatsappHref} variant="secondary">
+						WhatsApp
+					</Button>
+				</div>
+			</div>
+		</Container>
+	</Section>
+</BaseLayout>

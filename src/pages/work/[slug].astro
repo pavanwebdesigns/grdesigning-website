@@ -111,10 +111,20 @@ if (gallery.length > 0) {
 			<Tag>{workStatusLabels[data.status]}</Tag>
 			{data.services.map((s) => <Tag>{serviceLabels[s] ?? s}</Tag>)}
 			{
+				/education/i.test(data.industry) && (
+					<a
+						href="/industries/education/"
+						class="font-sans text-[length:var(--text-small)] font-semibold text-ink underline decoration-accent underline-offset-2 hover:text-accent"
+					>
+						Education industry
+					</a>
+				)
+			}
+			{
 				data.liveUrl && (
 					<a
 						href={data.liveUrl}
-						class="font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:underline"
+						class="font-sans text-[length:var(--text-small)] font-semibold text-ink underline decoration-accent underline-offset-2 hover:text-accent"
 						target="_blank"
 						rel="noopener noreferrer"
 					>

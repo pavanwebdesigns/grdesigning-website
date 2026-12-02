@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 5b — Education industry page (2 Dec 2026)
+
+- `/industries/education/`: hero + demo CTA, What schools get, SchoolDesk apps visual, education case cards, schools row (draft badges), FAQs, Service JSON-LD + EducationalOrganization audience
+- Linked from Footer, Header/More/Mobile Industries, Apps service page, education case studies
+- Home a11y: only weighted miss was `color-contrast` (FeatureCard icon + SchoolDesk/LIVE chips) — solid accent + ink text
+
 ## Phase 5a — Performance + analytics (2 Dec 2026)
 
 - Lighthouse mobile (prod preview): `/` 100/96/100/100 · `/work/` 100/96/100/100 · `/services/apps-portals-crm/` 100/96/100/100 · `/start-a-project/` 100/100/100/100 (Perf/A11y/BP/SEO); LCP ≤1.2s, CLS 0, TBT ≤5ms
