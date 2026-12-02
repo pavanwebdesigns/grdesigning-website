@@ -8,6 +8,7 @@ import * as bgMorph from './bg-morph';
 import * as reveals from './reveals';
 import * as servicesStack from './services-stack';
 import * as process from './process';
+import * as processIcons from './process-icons';
 import * as counters from './counters';
 import * as cursor from './cursor';
 import * as magnetic from './magnetic';
@@ -30,6 +31,7 @@ const modules: Array<{ name: string; selector: string; init: ModuleInit }> = [
 	{ name: 'visuals', selector: '[data-service-visual]', init: visuals.init },
 	{ name: 'project-covers', selector: '[data-project-cover]', init: projectCovers.init },
 	{ name: 'process', selector: '[data-process]', init: process.init },
+	{ name: 'process-icons', selector: '[data-process-icon]', init: processIcons.init },
 	{ name: 'counters', selector: '[data-counter]', init: counters.init },
 	{ name: 'cursor', selector: '[data-project-card]', init: cursor.init },
 	{ name: 'magnetic', selector: '[data-magnetic="true"], .js-magnetic', init: magnetic.init },

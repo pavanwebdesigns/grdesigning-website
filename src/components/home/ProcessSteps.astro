@@ -2,9 +2,12 @@
 import Container from '../Container.astro';
 import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
+import ProcessIcon from '../visuals/ProcessIcon.astro';
 import { home } from '../../data/home';
 
 const steps = home.process;
+
+type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 ---
 
 <Section class="overflow-x-clip" aria-labelledby="process-heading" data-process>
@@ -25,12 +28,15 @@ const steps = home.process;
 				{
 					steps.map((step, i) => (
 						<article class="process-panel flex w-[min(40vw,520px)] shrink-0 flex-col justify-between border-t border-line pt-[var(--space-8)]">
-							<p
-								class="font-display text-[clamp(6rem,10vw,10rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)]"
-								aria-hidden="true"
-							>
-								{String(i + 1).padStart(2, '0')}
-							</p>
+							<div class="flex items-start justify-between gap-[var(--space-4)]">
+								<p
+									class="font-display text-[clamp(6rem,10vw,10rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)]"
+									aria-hidden="true"
+								>
+									{String(i + 1).padStart(2, '0')}
+								</p>
+								<ProcessIcon variant={step.key as IconVariant} class="mt-[var(--space-2)] shrink-0" />
+							</div>
 							<div class="mt-[var(--space-8)]">
 								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 									Step {String(i + 1).padStart(2, '0')}
@@ -66,12 +72,17 @@ const steps = home.process;
 							class="absolute -left-[calc(var(--space-6)+0.3rem)] top-[0.35rem] h-2 w-2 rounded-full bg-accent"
 							aria-hidden="true"
 						/>
-						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-							{String(i + 1).padStart(2, '0')}
-						</p>
-						<h3 class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
-							{step.title}
-						</h3>
+						<div class="flex items-start justify-between gap-[var(--space-4)]">
+							<div>
+								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									{String(i + 1).padStart(2, '0')}
+								</p>
+								<h3 class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+									{step.title}
+								</h3>
+							</div>
+							<ProcessIcon variant={step.key as IconVariant} class="h-8 w-8 shrink-0" />
+						</div>
 						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{step.body}</p>
 					</li>
 				))

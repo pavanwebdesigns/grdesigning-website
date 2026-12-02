@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 2.9c — Process icons (2 Dec 2026)
+
+- `ProcessIcon` (5): magnifier, target, pen-nib, brackets, launch arrow — DrawSVG on view
+- Wired into Process desktop panels and mobile list; reduced motion = full strokes
+
 ## Phase 2.9b — Generative project covers (2 Dec 2026)
 
 - `ProjectCover`: `coverColor` wash, client initials, 2–3 clay shapes seeded from slug
