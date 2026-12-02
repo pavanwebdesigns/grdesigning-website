@@ -1,10 +1,11 @@
 ---
 import { site } from '../data/site';
-import { getServices } from '../lib/content';
+import { getServices, hasBlog } from '../lib/content';
 import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
 import GrMonogram from './GrMonogram.astro';
 import MobileMenu from './MobileMenu.astro';
+import NavIcon from './NavIcon.astro';
 import ServiceVisual from './visuals/ServiceVisual.astro';
 
 interface Props {
@@ -14,10 +15,23 @@ interface Props {
 const { transparentOverHero = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const services = await getServices();
+const showBlog = await hasBlog();
 
+const homeActive = pathname === '/';
 const workActive = pathname === '/work/' || pathname.startsWith('/work/');
 const servicesActive = pathname === '/services/' || pathname.startsWith('/services/');
 const aboutActive = pathname === '/about/' || pathname.startsWith('/about/');
+const blogActive = pathname === '/blog/' || pathname.startsWith('/blog/');
+const contactActive = pathname === '/contact/' || pathname.startsWith('/contact/');
+const industriesActive = pathname.startsWith('/industries/');
+const moreActive = industriesActive || blogActive || contactActive;
+
+const serviceIcon = {
+	'ui-ux': 'palette',
+	web: 'world',
+	apps: 'apps',
+	branding: 'sparkles',
+} as const;
 
 function oneLine(intro: string) {
 	return intro.replace(/^PLACEHOLDER\s*[—–-]\s*/i, '').trim();
@@ -57,26 +71,35 @@ function oneLine(intro: string) {
 			</a>
 
 			<nav
-				class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-[var(--space-6)] lg:flex"
+				class="absolute left-1/2 top-1/2 hidden max-w-[min(52rem,calc(100%-18rem))] -translate-x-1/2 -translate-y-1/2 items-center gap-[var(--space-4)] xl:gap-[var(--space-5)] lg:flex"
 				aria-label="Primary"
 				data-header-nav
 			>
 				<a
+					href="/"
+					class:list={[
+						'link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline',
+						homeActive && 'text-ink',
+					]}
+					aria-current={homeActive ? 'page' : undefined}
+				>
+					Home
+					{homeActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
+				</a>
+
+				<a
 					href="/work/"
-					class:list={['link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline', workActive && 'text-ink']}
+					class:list={[
+						'link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline',
+						workActive && 'text-ink',
+					]}
 					aria-current={workActive ? 'page' : undefined}
 				>
 					Work
-					{
-						workActive && (
-							<span
-								class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent"
-								aria-hidden="true"
-							/>
-						)
-					}
+					{workActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
 				</a>
 
+				{/* Services */}
 				<div class="relative" data-nav-dropdown data-dropdown="services">
 					<button
 						type="button"
@@ -91,14 +114,7 @@ function oneLine(intro: string) {
 					>
 						Services
 						<span aria-hidden="true" class="font-mono text-[length:var(--text-label)] text-muted">▾</span>
-						{
-							servicesActive && (
-								<span
-									class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent"
-									aria-hidden="true"
-								/>
-							)
-						}
+						{servicesActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
 					</button>
 
 					<div
@@ -124,7 +140,8 @@ function oneLine(intro: string) {
 												class="max-w-none [&_.sv-stage]:aspect-[4/3]"
 											/>
 										</div>
-										<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										<p class="flex items-center gap-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+											<NavIcon name={serviceIcon[service.data.key]} class="text-accent" />
 											{serviceGroupLabel[service.data.key] ?? 'DESIGN'}
 										</p>
 										<p class="font-display text-[length:var(--text-small)] font-semibold tracking-[var(--tracking-display)]">
@@ -149,7 +166,8 @@ function oneLine(intro: string) {
 					</div>
 				</div>
 
-				<div class="relative" data-nav-dropdown data-dropdown="industries">
+				{/* Industries — full nav (xl+) */}
+				<div class="relative hidden xl:block" data-nav-dropdown data-dropdown="industries">
 					<button
 						type="button"
 						class="link-draw relative inline-flex items-center gap-[var(--space-1)] font-sans text-[length:var(--text-small)] font-medium text-ink"
@@ -170,30 +188,127 @@ function oneLine(intro: string) {
 						hidden
 						data-dropdown-panel
 					>
-						<p class="font-sans text-[length:var(--text-small)] font-semibold text-ink">
-							Education — websites + school ERP
-						</p>
-						<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-							Coming soon
-						</p>
+						<div class="flex items-start gap-[var(--space-3)]">
+							<span class="mt-[2px] text-accent">
+								<NavIcon name="school" />
+							</span>
+							<div>
+								<p class="font-sans text-[length:var(--text-small)] font-semibold text-ink">
+									Education — websites + school ERP
+								</p>
+								<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									Coming soon
+								</p>
+							</div>
+						</div>
 					</div>
 				</div>
 
 				<a
 					href="/about/"
-					class:list={['link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline', aboutActive && 'text-ink']}
+					class:list={[
+						'link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline',
+						aboutActive && 'text-ink',
+					]}
 					aria-current={aboutActive ? 'page' : undefined}
 				>
 					About
-					{
-						aboutActive && (
-							<span
-								class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent"
-								aria-hidden="true"
-							/>
-						)
-					}
+					{aboutActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
 				</a>
+
+				{
+					showBlog && (
+						<a
+							href="/blog/"
+							class:list={[
+								'link-draw relative hidden font-sans text-[length:var(--text-small)] font-medium no-underline xl:inline',
+								blogActive && 'text-ink',
+							]}
+							aria-current={blogActive ? 'page' : undefined}
+						>
+							Blog
+							{blogActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
+						</a>
+					)
+				}
+
+				<a
+					href="/contact/"
+					class:list={[
+						'link-draw relative hidden font-sans text-[length:var(--text-small)] font-medium no-underline xl:inline',
+						contactActive && 'text-ink',
+					]}
+					aria-current={contactActive ? 'page' : undefined}
+				>
+					Contact
+					{contactActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
+				</a>
+
+				{/* More — 1024–1279 only */}
+				<div class="relative xl:hidden" data-nav-dropdown data-dropdown="more">
+					<button
+						type="button"
+						class:list={[
+							'link-draw relative inline-flex items-center gap-[var(--space-1)] font-sans text-[length:var(--text-small)] font-medium text-ink',
+							moreActive && 'text-ink',
+						]}
+						aria-expanded="false"
+						aria-haspopup="true"
+						aria-controls="header-more-panel"
+						data-dropdown-trigger
+					>
+						More
+						<span aria-hidden="true" class="font-mono text-[length:var(--text-label)] text-muted">▾</span>
+						{moreActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
+					</button>
+
+					<div
+						id="header-more-panel"
+						class="invisible absolute left-1/2 top-[calc(100%+var(--space-4))] z-[70] w-[min(18rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+						role="region"
+						aria-label="More"
+						hidden
+						data-dropdown-panel
+					>
+						<ul class="flex list-none flex-col gap-[var(--space-1)] p-0">
+							<li>
+								<div class="rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)]">
+									<p class="flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink">
+										<NavIcon name="school" class="text-accent" />
+										Industries
+									</p>
+									<p class="mt-[var(--space-1)] pl-[calc(1.125rem+var(--space-2))] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Education — coming soon
+									</p>
+								</div>
+							</li>
+							{
+								showBlog && (
+									<li>
+										<a
+											href="/blog/"
+											class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
+											data-dropdown-link
+										>
+											<NavIcon name="notebook" class="text-accent" />
+											Blog
+										</a>
+									</li>
+								)
+							}
+							<li>
+								<a
+									href="/contact/"
+									class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
+									data-dropdown-link
+								>
+									<NavIcon name="mail" class="text-accent" />
+									Contact
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
 			</nav>
 
 			<div class="relative z-[1] ml-auto flex items-center gap-[var(--space-3)]">
@@ -215,7 +330,7 @@ function oneLine(intro: string) {
 						{site.cta.label}
 					</Button>
 				</div>
-				<MobileMenu services={services} />
+				<MobileMenu services={services} showBlog={showBlog} />
 			</div>
 		</div>
 	</div>

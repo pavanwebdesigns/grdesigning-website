@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 8a — Navigation (2 Dec 2026)
+
+- Primary nav: Home · Work · Services · Industries · About · Contact (+ Blog via `hasBlog` ≥ 4 non-draft)
+- 1024–1279: collapse Industries/Blog/Contact into More ▾; xl+ full links
+- Tabler-style icons on Services/Industries mega items + every mobile sheet link
+- Minimal `blog` collection + `hasBlog()`; contact stub page; footer Explore respects Blog gate
+
 ## Phase 6d — Build animation polish (2 Dec 2026)
 
 - Café Launch layout: real hero (sub + large cup ~45% left col, cards ~34% right)

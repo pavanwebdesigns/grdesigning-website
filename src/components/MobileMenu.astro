@@ -3,14 +3,23 @@ import type { CollectionEntry } from 'astro:content';
 import { site } from '../data/site';
 import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
+import NavIcon from './NavIcon.astro';
 
 interface Props {
 	id?: string;
 	services: CollectionEntry<'services'>[];
+	showBlog?: boolean;
 }
 
-const { id = 'mobile-menu', services } = Astro.props;
+const { id = 'mobile-menu', services, showBlog = false } = Astro.props;
 const panelId = `${id}-panel`;
+
+const serviceIcon = {
+	'ui-ux': 'palette',
+	web: 'world',
+	apps: 'apps',
+	branding: 'sparkles',
+} as const;
 ---
 
 <div class="lg:hidden" data-mobile-menu data-menu-id={id}>
@@ -38,11 +47,23 @@ const panelId = `${id}-panel`;
 			<ul class="flex list-none flex-col gap-[var(--space-5)] overflow-y-auto p-0">
 				<li>
 					<a
-						href="/work/"
-						class="font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+						href="/"
+						class="flex items-center gap-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
 						data-menu-link
 						data-menu-stagger
 					>
+						<NavIcon name="home" class="text-accent" />
+						Home
+					</a>
+				</li>
+				<li>
+					<a
+						href="/work/"
+						class="flex items-center gap-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+						data-menu-link
+						data-menu-stagger
+					>
+						<NavIcon name="briefcase" class="text-accent" />
 						Work
 					</a>
 				</li>
@@ -54,7 +75,10 @@ const panelId = `${id}-panel`;
 						aria-controls={`${id}-services`}
 						data-menu-accordion-trigger
 					>
-						Services
+						<span class="flex items-center gap-[var(--space-3)]">
+							<NavIcon name="layout-grid" class="text-accent" />
+							Services
+						</span>
 						<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">+</span>
 					</button>
 					<ul
@@ -68,13 +92,16 @@ const panelId = `${id}-panel`;
 								<li>
 									<a
 										href={`/services/${service.id}/`}
-										class="block font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline"
+										class="flex items-start gap-[var(--space-3)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline"
 										data-menu-link
 									>
-										<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-											{serviceGroupLabel[service.data.key] ?? 'DESIGN'}
+										<NavIcon name={serviceIcon[service.data.key]} class="mt-[2px] text-accent" />
+										<span>
+											<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												{serviceGroupLabel[service.data.key] ?? 'DESIGN'}
+											</span>
+											<span class="mt-[var(--space-1)] block">{service.data.title}</span>
 										</span>
-										<span class="mt-[var(--space-1)] block">{service.data.title}</span>
 									</a>
 								</li>
 							))
@@ -82,24 +109,55 @@ const panelId = `${id}-panel`;
 					</ul>
 				</li>
 				<li data-menu-stagger>
-					<span class="block font-display text-[length:var(--text-h2)] font-semibold text-ink">
+					<span class="flex items-center gap-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold text-ink">
+						<NavIcon name="building" class="text-accent" />
 						Industries
 					</span>
-					<p class="mt-[var(--space-2)] font-sans text-[length:var(--text-small)] text-muted">
-						Education — websites + school ERP
-					</p>
-					<p class="mt-[var(--space-1)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-						Coming soon
+					<p class="mt-[var(--space-2)] flex items-start gap-[var(--space-3)] pl-[calc(1.125rem+var(--space-3))] font-sans text-[length:var(--text-small)] text-muted">
+						<NavIcon name="school" class="mt-[2px] text-accent" />
+						<span>
+							Education — websites + school ERP
+							<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)]">
+								Coming soon
+							</span>
+						</span>
 					</p>
 				</li>
 				<li>
 					<a
 						href="/about/"
-						class="font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+						class="flex items-center gap-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
 						data-menu-link
 						data-menu-stagger
 					>
+						<NavIcon name="users" class="text-accent" />
 						About
+					</a>
+				</li>
+				{
+					showBlog && (
+						<li>
+							<a
+								href="/blog/"
+								class="flex items-center gap-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+								data-menu-link
+								data-menu-stagger
+							>
+								<NavIcon name="notebook" class="text-accent" />
+								Blog
+							</a>
+						</li>
+					)
+				}
+				<li>
+					<a
+						href="/contact/"
+						class="flex items-center gap-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+						data-menu-link
+						data-menu-stagger
+					>
+						<NavIcon name="mail" class="text-accent" />
+						Contact
 					</a>
 				</li>
 			</ul>

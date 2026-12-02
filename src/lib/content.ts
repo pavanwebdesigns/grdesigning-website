@@ -33,3 +33,17 @@ export function isDraftWork(entry: CollectionEntry<'work'>): boolean {
 export function isDraftTestimonial(entry: CollectionEntry<'testimonials'>): boolean {
 	return !entry.data.verified;
 }
+
+/** Nav/footer: show Blog only when ≥ 4 published (non-draft) posts exist. */
+export async function hasBlog(): Promise<boolean> {
+	const published = await getCollection('blog', ({ data }) => !data.draft);
+	return published.length >= 4;
+}
+
+export async function getPublishableBlog(): Promise<CollectionEntry<'blog'>[]> {
+	const entries = await getCollection('blog', ({ data }) => {
+		if (!data.draft) return true;
+		return includeDrafts;
+	});
+	return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}

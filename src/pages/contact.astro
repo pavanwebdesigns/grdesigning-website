@@ -1,0 +1,51 @@
+---
+/**
+ * Contact stub for Phase 8a nav links. Full page lands in Phase 8b.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Contact', path: '/contact/' },
+]);
+---
+
+<BaseLayout
+	title="Contact"
+	description="Get in touch with GR Designing — design & development studio in Hyderabad."
+>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+	<PageHero label="Contact" labelIndex="01" title="Let's talk">
+		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
+			Full contact page arrives next. Meanwhile, start a project or reach us directly.
+		</p>
+		<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-4)]">
+			<Button href={site.cta.href} variant="primary" magnetic>
+				{site.cta.label}
+			</Button>
+			<Button href={site.whatsappHref} variant="secondary">
+				WhatsApp
+			</Button>
+		</div>
+	</PageHero>
+
+	<Container class="pb-[var(--section-padding-y)]">
+		<ul class="flex list-none flex-col gap-[var(--space-3)] p-0 font-sans text-[length:var(--text-small)]">
+			<li>
+				<a href={site.phoneHref} class="link-draw no-underline">{site.phone}</a>
+			</li>
+			<li>
+				<a href={site.emailHref} class="link-draw no-underline">{site.email}</a>
+			</li>
+			<li class="text-muted">
+				{site.address.line1}, {site.address.line2}, {site.address.line3}
+			</li>
+		</ul>
+	</Container>
+</BaseLayout>

@@ -1,9 +1,22 @@
 ---
 import { site } from '../data/site';
+import { hasBlog } from '../lib/content';
 import Container from './Container.astro';
 
 const year = new Date().getFullYear();
 const activeSocials = site.socials.filter((s) => s.active && !String(s.href).includes('PLACEHOLDER'));
+const showBlog = await hasBlog();
+
+const explore = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Work', href: '/work/' },
+	{ label: 'Services', href: '/services/' },
+	{ label: 'About', href: '/about/' },
+	...(showBlog ? [{ label: 'Blog', href: '/blog/' }] : []),
+	{ label: 'Contact', href: '/contact/' },
+	site.cta,
+	{ label: 'Privacy', href: '/privacy/' },
+];
 ---
 
 <footer class="border-t border-line bg-paper text-ink" data-site-footer>
@@ -21,7 +34,7 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 			</p>
 			<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
 				{
-					[...site.nav, site.cta].map((item) => (
+					explore.map((item) => (
 						<li>
 							<a href={item.href} class="link-draw no-underline">
 								{item.label}
@@ -29,9 +42,6 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 						</li>
 					))
 				}
-				<li>
-					<a href="/privacy/" class="link-draw no-underline">Privacy</a>
-				</li>
 			</ul>
 		</div>
 

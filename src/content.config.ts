@@ -104,4 +104,20 @@ const testimonials = defineCollection({
 		}),
 });
 
-export const collections = { work, services, testimonials };
+/** Blog posts (seeded in Phase 8b). `hasBlog` requires ≥ 4 non-draft entries. */
+const blog = defineCollection({
+	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			date: z.coerce.date(),
+			updated: z.coerce.date().optional(),
+			tags: z.array(z.string()).default([]),
+			cover: image().optional(),
+			author: z.enum(['Kiran', 'Pavan']),
+			draft: z.boolean().default(true),
+		}),
+});
+
+export const collections = { work, services, testimonials, blog };
