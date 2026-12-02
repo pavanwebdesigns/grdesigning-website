@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 4e — Fix lockfile drift + CI fallback (2 Dec 2026)
+
+- Regenerate `package-lock.json` so top-level `@emnapi/core` + `@emnapi/runtime` are present again
+- Staging workflow Install: `npm ci` with fallback to `npm install` (warning on drift)
+- AGENTS.md: require local `npm ci` after any dependency change
+
 ## Phase 6a — Header v2 floating pill nav (2 Dec 2026)
 
 - Floating pill header: logo + GR monogram, centred nav (Work / Services mega-menu / Industries / About), WhatsApp + CTA
