@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlaceholderPage from '../../components/PlaceholderPage.astro';
+import { getPublishableWork } from '../../lib/content';
+
+const projects = await getPublishableWork();
+---
+
+<BaseLayout
+	title="Work"
+	description="PLACEHOLDER — Selected UI/UX, product and web design projects from GR Designing."
+>
+	<PlaceholderPage
+		heading="Work"
+		body="PLACEHOLDER — Project index. Filter and grid arrive in Phase 3."
+	>
+		{
+			projects.length > 0 && (
+				<ul class="mt-[var(--space-8)] list-none space-y-[var(--space-3)] p-0">
+					{projects.map((project) => (
+						<li>
+							<a class="text-accent no-underline hover:underline" href={`/work/${project.id}/`}>
+								{project.data.title}
+							</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</PlaceholderPage>
+</BaseLayout>

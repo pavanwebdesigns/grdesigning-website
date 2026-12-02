@@ -1,0 +1,19 @@
+---
+interface Props {
+	as?: keyof HTMLElementTagNameMap;
+	class?: string;
+	narrow?: boolean;
+}
+
+const { as: Tag = 'div', class: className = '', narrow = false } = Astro.props;
+---
+
+<Tag
+	class:list={[
+		'mx-auto w-full px-[var(--gutter)]',
+		narrow ? 'max-w-3xl' : 'max-w-[var(--container-max)]',
+		className,
+	]}
+>
+	<slot />
+</Tag>

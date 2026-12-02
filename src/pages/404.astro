@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+	title="Page not found"
+	description="The page you are looking for does not exist."
+	noindex
+>
+	<PlaceholderPage
+		heading="Page not found"
+		body="PLACEHOLDER — That URL is missing. Try the home page or work index."
+	>
+		<div class="mt-[var(--space-8)]">
+			<Button href="/" variant="primary">Back home</Button>
+		</div>
+	</PlaceholderPage>
+</BaseLayout>

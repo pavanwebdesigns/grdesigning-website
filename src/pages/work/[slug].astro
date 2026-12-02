@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlaceholderPage from '../../components/PlaceholderPage.astro';
+import { getPublishableWork } from '../../lib/content';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+	const projects = await getPublishableWork();
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+	title={project.data.title}
+	description={project.data.summary}
+	ogType="article"
+>
+	<PlaceholderPage heading={project.data.title} body={project.data.summary}>
+		<p class="mt-[var(--space-4)] text-[length:var(--text-small)] text-muted">
+			{project.data.client} · {project.data.year} · {project.data.industry}
+		</p>
+		<div class="prose mt-[var(--space-8)] max-w-none text-ink">
+			<Content />
+		</div>
+	</PlaceholderPage>
+</BaseLayout>

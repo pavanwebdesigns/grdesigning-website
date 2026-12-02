@@ -1,0 +1,142 @@
+---
+import { site } from '../data/site';
+import Button from './Button.astro';
+
+interface Props {
+	id?: string;
+}
+
+const { id = 'mobile-menu' } = Astro.props;
+const panelId = `${id}-panel`;
+---
+
+<div class="md:hidden" data-mobile-menu data-menu-id={id}>
+	<button
+		type="button"
+		class="inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-3)] font-sans text-[length:var(--text-small)] font-semibold text-ink"
+		aria-controls={panelId}
+		aria-expanded="false"
+		data-menu-toggle
+	>
+		<span data-menu-label-open>Menu</span>
+		<span class="hidden" data-menu-label-close>Close</span>
+	</button>
+
+	<div
+		id={panelId}
+		class="fixed inset-0 z-50 hidden flex-col bg-paper px-[var(--gutter)] pb-[var(--space-10)] pt-[calc(var(--header-height)+var(--space-6))]"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Site navigation"
+		hidden
+		data-menu-panel
+	>
+		<nav aria-label="Mobile">
+			<ul class="flex list-none flex-col gap-[var(--space-6)] p-0">
+				{
+					site.nav.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								class="font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+								data-menu-link
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+				<li>
+					<Button href={site.cta.href} variant="primary">{site.cta.label}</Button>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</div>
+
+<script>
+	function initMobileMenus() {
+		document.querySelectorAll<HTMLElement>('[data-mobile-menu]').forEach((root) => {
+			if (root.dataset.ready === 'true') return;
+			root.dataset.ready = 'true';
+
+			const toggle = root.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+			const panel = root.querySelector<HTMLElement>('[data-menu-panel]');
+			const openLabel = root.querySelector<HTMLElement>('[data-menu-label-open]');
+			const closeLabel = root.querySelector<HTMLElement>('[data-menu-label-close]');
+			if (!toggle || !panel) return;
+
+			let lastFocus: HTMLElement | null = null;
+			let previouslyFocused: Element | null = null;
+
+			const focusableSelector =
+				'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+			const getFocusable = () =>
+				Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+					(el) => !el.hasAttribute('disabled') && el.offsetParent !== null,
+				);
+
+			const setExpanded = (open: boolean) => {
+				toggle.setAttribute('aria-expanded', String(open));
+				panel.hidden = !open;
+				panel.classList.toggle('hidden', !open);
+				panel.classList.toggle('flex', open);
+				document.body.style.overflow = open ? 'hidden' : '';
+				openLabel?.classList.toggle('hidden', open);
+				closeLabel?.classList.toggle('hidden', !open);
+
+				if (open) {
+					previouslyFocused = document.activeElement;
+					lastFocus = toggle;
+					const focusables = getFocusable();
+					(focusables[0] ?? panel).focus();
+				} else if (previouslyFocused instanceof HTMLElement) {
+					previouslyFocused.focus();
+				}
+			};
+
+			const close = () => setExpanded(false);
+			const open = () => setExpanded(true);
+
+			toggle.addEventListener('click', () => {
+				const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+				isOpen ? close() : open();
+			});
+
+			panel.querySelectorAll('[data-menu-link]').forEach((link) => {
+				link.addEventListener('click', close);
+			});
+
+			document.addEventListener('keydown', (event) => {
+				if (toggle.getAttribute('aria-expanded') !== 'true') return;
+
+				if (event.key === 'Escape') {
+					event.preventDefault();
+					close();
+					toggle.focus();
+					return;
+				}
+
+				if (event.key !== 'Tab') return;
+				const focusables = getFocusable();
+				if (focusables.length === 0) return;
+
+				const first = focusables[0];
+				const last = focusables[focusables.length - 1];
+				const active = document.activeElement as HTMLElement | null;
+
+				if (event.shiftKey && active === first) {
+					event.preventDefault();
+					last.focus();
+				} else if (!event.shiftKey && active === last) {
+					event.preventDefault();
+					first.focus();
+				}
+			});
+		});
+	}
+
+	initMobileMenus();
+	document.addEventListener('astro:page-load', initMobileMenus);
+</script>

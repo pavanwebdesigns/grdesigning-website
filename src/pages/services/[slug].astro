@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlaceholderPage from '../../components/PlaceholderPage.astro';
+import { getServices } from '../../lib/content';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+	const services = await getServices();
+	return services.map((service) => ({
+		params: { slug: service.id },
+		props: { service },
+	}));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+---
+
+<BaseLayout title={service.data.title} description={service.data.intro}>
+	<PlaceholderPage heading={service.data.title} body={service.data.intro}>
+		<ul class="mt-[var(--space-8)] list-disc space-y-[var(--space-2)] pl-[var(--space-6)] text-muted">
+			{service.data.includes.map((item) => <li>{item}</li>)}
+		</ul>
+		<div class="prose mt-[var(--space-8)] max-w-none text-ink">
+			<Content />
+		</div>
+	</PlaceholderPage>
+</BaseLayout>

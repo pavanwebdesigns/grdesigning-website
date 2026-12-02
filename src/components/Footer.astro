@@ -1,0 +1,80 @@
+---
+import { site } from '../data/site';
+import Container from './Container.astro';
+
+const year = new Date().getFullYear();
+const activeSocials = site.socials.filter((s) => s.active && !String(s.href).includes('PLACEHOLDER'));
+---
+
+<footer class="border-t border-line bg-paper text-ink">
+	<Container class="grid gap-[var(--space-10)] py-[var(--section-padding-y)] md:grid-cols-12">
+		<div class="md:col-span-5">
+			<p class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+				{site.name}
+			</p>
+			<p class="mt-[var(--space-3)] max-w-sm text-muted">{site.tagline}</p>
+		</div>
+
+		<div class="md:col-span-3">
+			<p class="font-sans text-[length:var(--text-small)] font-semibold uppercase tracking-wider text-muted">
+				Explore
+			</p>
+			<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
+				{
+					[...site.nav, site.cta].map((item) => (
+						<li>
+							<a href={item.href} class="no-underline hover:text-accent">
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+				<li>
+					<a href="/privacy/" class="no-underline hover:text-accent">Privacy</a>
+				</li>
+			</ul>
+		</div>
+
+		<div class="md:col-span-4">
+			<p class="font-sans text-[length:var(--text-small)] font-semibold uppercase tracking-wider text-muted">
+				Contact
+			</p>
+			<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
+				<li>
+					<a href={site.address.mapsUrl} class="no-underline hover:text-accent" target="_blank" rel="noopener noreferrer">
+						{site.address.line1}<br />{site.address.line2}
+					</a>
+				</li>
+				<li>
+					<a href={site.phoneHref} class="no-underline hover:text-accent">{site.phone}</a>
+				</li>
+				<li>
+					<a href={site.emailHref} class="no-underline hover:text-accent">{site.email}</a>
+				</li>
+				<li>
+					<a href={site.whatsappHref} class="no-underline hover:text-accent" target="_blank" rel="noopener noreferrer">
+						WhatsApp
+					</a>
+				</li>
+			</ul>
+
+			{
+				activeSocials.length > 0 && (
+					<ul class="mt-[var(--space-6)] flex list-none flex-wrap gap-[var(--space-4)] p-0">
+						{activeSocials.map((social) => (
+							<li>
+								<a href={social.href} class="no-underline hover:text-accent" target="_blank" rel="noopener noreferrer">
+									{social.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
+
+		<div class="border-t border-line pt-[var(--space-6)] text-[length:var(--text-small)] text-muted md:col-span-12">
+			<p>&copy; {year} {site.legalName}. All rights reserved.</p>
+		</div>
+	</Container>
+</footer>

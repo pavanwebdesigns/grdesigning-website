@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+	title="About"
+	description="PLACEHOLDER — About GR Designing, a design studio in Hyderabad."
+>
+	<PlaceholderPage
+		heading="About"
+		body={`PLACEHOLDER — Studio story since ${site.foundingYear}. Team, principles and timeline land in Phase 3.`}
+	/>
+</BaseLayout>

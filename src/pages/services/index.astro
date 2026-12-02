@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlaceholderPage from '../../components/PlaceholderPage.astro';
+import { getServices } from '../../lib/content';
+
+const services = await getServices();
+---
+
+<BaseLayout
+	title="Services"
+	description="PLACEHOLDER — UI/UX & product design, websites & development, branding & identity."
+>
+	<PlaceholderPage
+		heading="Services"
+		body="PLACEHOLDER — Three pillars. Full service pages refine in Phase 3."
+	>
+		<ul class="mt-[var(--space-8)] list-none space-y-[var(--space-3)] p-0">
+			{
+				services.map((service) => (
+					<li>
+						<a class="text-accent no-underline hover:underline" href={`/services/${service.id}/`}>
+							{service.data.title}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</PlaceholderPage>
+</BaseLayout>

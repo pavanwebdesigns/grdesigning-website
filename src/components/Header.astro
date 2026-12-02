@@ -1,0 +1,96 @@
+---
+import { site } from '../data/site';
+import Button from './Button.astro';
+import Container from './Container.astro';
+import MobileMenu from './MobileMenu.astro';
+
+interface Props {
+	transparentOverHero?: boolean;
+}
+
+const { transparentOverHero = false } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<header
+	class:list={[
+		'sticky top-0 z-40 h-[var(--header-height)] transition-[background-color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+		transparentOverHero
+			? 'border-b border-transparent bg-transparent data-[solid=true]:border-line data-[solid=true]:bg-paper/95 data-[solid=true]:backdrop-blur'
+			: 'border-b border-line bg-paper/95 backdrop-blur',
+	]}
+	data-site-header
+	data-transparent={transparentOverHero || undefined}
+	data-solid={transparentOverHero ? 'false' : 'true'}
+>
+	<Container class="flex h-full items-center justify-between gap-[var(--space-4)]">
+		<a
+			href="/"
+			class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink no-underline"
+			aria-label={`${site.name} home`}
+		>
+			{site.name}
+		</a>
+
+		<nav class="hidden items-center gap-[var(--space-8)] md:flex" aria-label="Primary">
+			{
+				site.nav.map((item) => {
+					const active = pathname === item.href || pathname.startsWith(item.href);
+					return (
+						<a
+							href={item.href}
+							class:list={[
+								'font-sans text-[length:var(--text-small)] font-medium no-underline transition-opacity duration-[var(--duration-fast)] hover:opacity-70',
+								active && 'underline decoration-accent decoration-2 underline-offset-8',
+							]}
+							aria-current={active ? 'page' : undefined}
+						>
+							{item.label}
+						</a>
+					);
+				})
+			}
+			<Button href={site.cta.href} variant="primary">{site.cta.label}</Button>
+		</nav>
+
+		<MobileMenu />
+	</Container>
+</header>
+
+<script>
+	function initHeader() {
+		const header = document.querySelector<HTMLElement>('[data-site-header]');
+		if (!header || header.dataset.scrollReady === 'true') return;
+		header.dataset.scrollReady = 'true';
+
+		let lastY = window.scrollY;
+		let hidden = false;
+		const transparent = header.dataset.transparent === 'true';
+
+		const update = () => {
+			const y = window.scrollY;
+			const goingDown = y > lastY && y > 80;
+			const goingUp = y < lastY;
+
+			if (goingDown && !hidden) {
+				header.style.transform = 'translateY(-100%)';
+				hidden = true;
+			} else if ((goingUp || y <= 80) && hidden) {
+				header.style.transform = 'translateY(0)';
+				hidden = false;
+			}
+
+			if (transparent) {
+				header.dataset.solid = y > 24 ? 'true' : 'false';
+			}
+
+			lastY = y;
+		};
+
+		window.addEventListener('scroll', update, { passive: true });
+		update();
+	}
+
+	initHeader();
+	document.addEventListener('astro:page-load', initHeader);
+</script>

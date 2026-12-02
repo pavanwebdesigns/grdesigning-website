@@ -1,0 +1,19 @@
+---
+import Container from './Container.astro';
+import Section from './Section.astro';
+
+interface Props {
+	heading: string;
+	body: string;
+}
+
+const { heading, body } = Astro.props;
+---
+
+<Section>
+	<Container narrow>
+		<h1 data-reveal>{heading}</h1>
+		<p class="mt-[var(--space-6)] text-muted">{body}</p>
+		<slot />
+	</Container>
+</Section>

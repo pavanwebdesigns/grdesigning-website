@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import { site } from '../data/site';
+
+const description =
+	'PLACEHOLDER — GR Designing is a UI/UX, product and web design studio in Hyderabad.';
+---
+
+<BaseLayout title="Home" description={description} transparentHeader>
+	<PlaceholderPage
+		heading="We design digital products people actually enjoy using."
+		body={`${site.tagline}. PLACEHOLDER home — full sections land in Phase 2.`}
+	/>
+</BaseLayout>

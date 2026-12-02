@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SEO from '../components/SEO.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../data/site';
+import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+
+interface Props {
+	title: string;
+	description: string;
+	canonical?: string;
+	ogImage?: string;
+	ogType?: 'website' | 'article';
+	noindex?: boolean;
+	transparentHeader?: boolean;
+}
+
+const {
+	title,
+	description,
+	canonical,
+	ogImage,
+	ogType,
+	noindex,
+	transparentHeader = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
+		<SEO title={title} description={description} canonical={canonical} ogImage={ogImage} ogType={ogType} noindex={noindex}>
+			<slot name="head" slot="jsonld" />
+		</SEO>
+	</head>
+	<body class="flex min-h-dvh flex-col bg-paper text-ink antialiased">
+		<a class="skip-link" href="#main">Skip to content</a>
+		<Header transparentOverHero={transparentHeader} />
+		<main id="main" class="flex-1">
+			<slot />
+		</main>
+		<Footer />
+		<WhatsAppButton />
+		<script>
+			import { initMotion } from '../scripts/motion/index';
+			const run = () => initMotion();
+			run();
+			document.addEventListener('astro:page-load', run);
+		</script>
+		<!-- Organization JSON-LD baseline for all pages; page-specific schemas via slot -->
+		<script type="application/ld+json" set:html={JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'Organization',
+			name: site.name,
+			url: site.url,
+			email: site.email,
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Hyderabad',
+				addressRegion: 'Telangana',
+				addressCountry: 'IN',
+				streetAddress: site.address.line1,
+			},
+		})} />
+	</body>
+</html>

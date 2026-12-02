@@ -1,0 +1,161 @@
+@import './fonts.css';
+@import './tokens.css';
+@import 'tailwindcss';
+
+/* inline: map existing CSS vars into Tailwind without circular redefinition */
+@theme inline {
+	--color-ink: var(--color-ink);
+	--color-paper: var(--color-paper);
+	--color-surface: var(--color-surface);
+	--color-muted: var(--color-muted);
+	--color-line: var(--color-line);
+	--color-accent: var(--color-accent);
+	--color-accent-ink: var(--color-accent-ink);
+
+	--font-display: var(--font-display);
+	--font-sans: var(--font-body);
+
+	--text-display-xl: var(--text-display-xl);
+	--text-h1: var(--text-h1);
+	--text-h2: var(--text-h2);
+	--text-h3: var(--text-h3);
+	--text-body: var(--text-body);
+	--text-small: var(--text-small);
+
+	--leading-display: var(--leading-display);
+	--leading-heading: var(--leading-heading);
+	--leading-body: var(--leading-body);
+
+	--tracking-display: var(--tracking-display);
+
+	--spacing-section: var(--section-padding-y);
+	--spacing-gutter: var(--gutter);
+
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius-md);
+	--radius-lg: var(--radius-lg);
+	--radius-pill: var(--radius-pill);
+
+	--ease-out: var(--ease-out);
+	--ease-in-out: var(--ease-in-out);
+	--default-transition-timing-function: var(--ease-out);
+	--default-transition-duration: var(--duration-fast);
+}
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: auto;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		margin: 0;
+		min-height: 100dvh;
+		background-color: var(--color-paper);
+		color: var(--color-ink);
+		font-family: var(--font-body);
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+		line-height: var(--leading-heading);
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
+		text-wrap: balance;
+	}
+
+	h1 {
+		font-size: var(--text-h1);
+		line-height: var(--leading-display);
+	}
+
+	h2 {
+		font-size: var(--text-h2);
+	}
+
+	h3 {
+		font-size: var(--text-h3);
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	a {
+		color: inherit;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+
+	img,
+	picture,
+	svg,
+	video {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+
+	:focus {
+		outline: none;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+
+	::selection {
+		background-color: var(--color-accent);
+		color: var(--color-accent-ink);
+	}
+
+	.skip-link {
+		position: absolute;
+		top: var(--space-4);
+		left: var(--space-4);
+		z-index: 1000;
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--radius-sm);
+		background-color: var(--color-ink);
+		color: var(--color-paper);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: 600;
+		text-decoration: none;
+		transform: translateY(-200%);
+		transition: transform var(--duration-fast) var(--ease-out);
+	}
+
+	.skip-link:focus,
+	.skip-link:focus-visible {
+		transform: translateY(0);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}

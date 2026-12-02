@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+	title="Start a project"
+	description="PLACEHOLDER — Tell GR Designing about your project. Form UI lands in Phase 3."
+>
+	<PlaceholderPage
+		heading="Start a project"
+		body="PLACEHOLDER — Enquiry form, WhatsApp and contact details. Form validation arrives in Phase 3."
+	>
+		<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-4)]">
+			<Button href={site.whatsappHref} variant="primary">WhatsApp</Button>
+			<Button href={site.emailHref} variant="secondary">Email</Button>
+		</div>
+		<p class="mt-[var(--space-6)] text-[length:var(--text-small)] text-muted">
+			{site.phone} · {site.email}<br />
+			<a href={site.address.mapsUrl} class="text-accent" target="_blank" rel="noopener noreferrer">
+				{site.address.line1}, {site.address.line2}
+			</a>
+		</p>
+	</PlaceholderPage>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+interface Props {
+	as?: keyof HTMLElementTagNameMap;
+	class?: string;
+	id?: string;
+	ink?: boolean;
+	pad?: boolean;
+}
+
+const {
+	as: Tag = 'section',
+	class: className = '',
+	id,
+	ink = false,
+	pad = true,
+} = Astro.props;
+---
+
+<Tag
+	id={id}
+	class:list={[
+		pad && 'py-[var(--section-padding-y)]',
+		ink ? 'bg-ink text-paper' : 'bg-paper text-ink',
+		className,
+	]}
+>
+	<slot />
+</Tag>
