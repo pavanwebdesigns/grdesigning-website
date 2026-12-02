@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { isStaging } from '../lib/site-env';
 
 interface Props {
 	title: string;
@@ -24,12 +25,13 @@ const canonicalURL = canonical
 	? new URL(canonical, site.url)
 	: new URL(Astro.url.pathname, site.url);
 const ogImageURL = new URL(ogImage, site.url);
+const blockIndexing = noindex || isStaging;
 ---
 
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL.href} />
-{noindex && <meta name="robots" content="noindex,nofollow" />}
+{blockIndexing && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={site.name} />

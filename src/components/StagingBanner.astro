@@ -1,0 +1,14 @@
+---
+import { isStaging } from '../lib/site-env';
+---
+
+{
+	isStaging && (
+		<p
+			class="pointer-events-none fixed bottom-[var(--space-4)] left-[var(--space-4)] z-[70] rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-3)] py-[var(--space-2)] font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)] text-accent"
+			role="status"
+		>
+			STAGING — not the live site
+		</p>
+	)
+}

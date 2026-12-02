@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const isStaging = process.env.PUBLIC_SITE_ENV === 'staging';
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://grdesigning.com',
@@ -12,7 +14,8 @@ export default defineConfig({
 		prefetchAll: false,
 		defaultStrategy: 'hover',
 	},
-	integrations: [sitemap()],
+	// Staging: do not emit / link a sitemap (Phase 4).
+	integrations: isStaging ? [] : [sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
 	},

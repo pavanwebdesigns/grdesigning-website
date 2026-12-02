@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 4 — Staging guard (2 Dec 2026)
+
+- `PUBLIC_SITE_ENV=staging`: every page `noindex, nofollow`; `robots.txt` Disallow `/`; sitemap integration off; fixed “STAGING — not the live site” pill
+- Production default unchanged when env unset
+- README Deploy section (staging vs production env vars, Node 22, `dist`)
+
 ## Phase 3.7 — Add NeuralNext (2 Dec 2026)
 
 - New draft client entry `neuralnext` (order 8, `permissionConfirmed: false`, no `liveUrl`)

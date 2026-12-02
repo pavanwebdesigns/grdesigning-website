@@ -37,6 +37,23 @@ public/           # favicon, robots.txt, og-default.jpg
 docs/             # spec, prompts, changelog, open questions
 ```
 
+## Deploy
+
+Static output → `dist/`. Build: `npm run build`. Node **22** (see `.nvmrc` / `engines`).
+
+| Environment | Env vars | Notes |
+| --- | --- | --- |
+| **Staging** (Kiran review) | `PUBLIC_SITE_ENV=staging`, `PUBLIC_INCLUDE_DRAFTS=true` | `noindex`, `robots.txt` Disallow all, no sitemap, staging pill, draft work visible |
+| **Production** | neither set (or `PUBLIC_SITE_ENV=production`) | Indexed; drafts hidden unless `permissionConfirmed` / verified |
+
+Example staging build locally:
+
+```bash
+PUBLIC_SITE_ENV=staging PUBLIC_INCLUDE_DRAFTS=true npm run build
+```
+
+Vercel: Framework Astro → Output `dist` → set the staging env vars on the staging project only.
+
 ## Stack
 
 Astro (static) · Tailwind CSS v4 · TypeScript strict · GSAP + Lenis · self-hosted fonts (@fontsource-variable)
