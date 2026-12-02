@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 2.1 — Code review fixes (2 Dec 2026)
+
+- Hero SplitText: return tween from `onSplit`, underline draws once, `.hero-line-mask` padding for descenders
+- Magnetic buttons: remove `transform` from CSS transitions
+- Services: CSS sticky stack + GSAP scrub scale/dim only (no pin)
+- HeroVisual: always-visible poster LCP; video fades in on `playing`; no autoplay under reduced motion
+
 ## Phase 2 (partial) — Home §§3–5 (2 Dec 2026)
 
 - Clients marquee (M8): `LogoMarquee`, CSS infinite loop, drafts LOGO boxes, hide if < 6 verified

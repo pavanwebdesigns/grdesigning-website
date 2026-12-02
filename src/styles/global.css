@@ -198,6 +198,12 @@
 	}
 }
 
+/* SplitText line masks — room for descenders + hero underline (Phase 2.1) */
+.hero-line-mask {
+	padding-bottom: 0.25em;
+	margin-bottom: -0.25em;
+}
+
 @layer utilities {
 	.logo-marquee__track {
 		animation: logo-marquee 40s linear infinite;

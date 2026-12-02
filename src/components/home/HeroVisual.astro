@@ -17,49 +17,67 @@ const hasVideo = Boolean(webm || mp4);
 	class="hero-visual relative w-full overflow-hidden rounded-[var(--radius-lg)] bg-line/40 aspect-[16/10] lg:aspect-[4/5]"
 	data-hero-visual
 >
+	{/* Always the LCP base layer — never hidden */}
+	<Picture
+		src={heroPoster}
+		alt={alt}
+		widths={[480, 800, 1200]}
+		sizes="(min-width: 1024px) 40vw, 100vw"
+		width={1200}
+		height={1500}
+		formats={['avif', 'webp']}
+		quality={70}
+		loading="eager"
+		fetchpriority="high"
+		class="h-full w-full object-cover"
+	/>
+
 	{
-		hasVideo ? (
-			<>
-				<video
-					class="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-					autoplay
-					muted
-					loop
-					playsinline
-					preload="none"
-					poster={heroPoster.src}
-				>
-					{webm && <source src={webm} type="video/webm" />}
-					{mp4 && <source src={mp4} type="video/mp4" />}
-				</video>
-				<Picture
-					src={heroPoster}
-					alt={alt}
-					widths={[480, 800, 1200]}
-					sizes="(min-width: 1024px) 40vw, 100vw"
-					width={1200}
-					height={1500}
-					formats={['avif', 'webp']}
-					quality={70}
-					loading="eager"
-					fetchpriority="high"
-					class="h-full w-full object-cover hidden motion-reduce:block"
-				/>
-			</>
-		) : (
-			<Picture
-				src={heroPoster}
-				alt={alt}
-				widths={[480, 800, 1200]}
-				sizes="(min-width: 1024px) 40vw, 100vw"
-				width={1200}
-				height={1500}
-				formats={['avif', 'webp']}
-				quality={70}
-				loading="eager"
-				fetchpriority="high"
-				class="h-full w-full object-cover"
-			/>
+		hasVideo && (
+			<video
+				class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-[0.4s] ease-[var(--ease-out)]"
+				muted
+				loop
+				playsinline
+				preload="none"
+				data-hero-video
+			>
+				{webm && <source src={webm} type="video/webm" />}
+				{mp4 && <source src={mp4} type="video/mp4" />}
+			</video>
 		)
 	}
 </div>
+
+<script>
+	function initHeroVideo() {
+		const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+		if (!video) return;
+
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduce) {
+			video.pause();
+			video.classList.add('opacity-0');
+			video.setAttribute('aria-hidden', 'true');
+			return;
+		}
+
+		const reveal = () => {
+			video.style.opacity = '1';
+		};
+
+		video.addEventListener('playing', reveal, { once: true });
+
+		const play = () => {
+			void video.play().catch(() => {
+				/* autoplay blocked — poster stays visible */
+			});
+		};
+
+		if (video.readyState >= 2) play();
+		else video.addEventListener('loadeddata', play, { once: true });
+		video.load();
+	}
+
+	initHeroVideo();
+</script>
