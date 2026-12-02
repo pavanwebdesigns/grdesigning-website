@@ -1,0 +1,67 @@
+---
+import Container from '../Container.astro';
+import DraftBadge from '../DraftBadge.astro';
+import Section from '../Section.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { getClientLogos } from '../../data/home';
+
+const { items, draft } = getClientLogos();
+const show = items.length >= 6 || draft;
+---
+
+{
+	show && (
+		<Section class="overflow-x-clip !py-[var(--space-16)]" aria-labelledby="clients-heading">
+			<Container>
+				<div class="mb-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-3)]">
+					<SectionLabel index="02" label="Clients" />
+					{draft && <DraftBadge />}
+				</div>
+				<h2 id="clients-heading" class="sr-only">
+					Clients
+				</h2>
+			</Container>
+
+			<div class="logo-marquee" data-logo-marquee>
+				<ul
+					class="logo-marquee__track m-0 flex w-max list-none items-center gap-[var(--space-10)] px-[var(--gutter)] p-0"
+					aria-label="Client logos"
+				>
+					{items.map((logo) => (
+						<li class="flex h-16 w-36 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface grayscale transition-[filter] duration-[var(--duration-fast)] hover:grayscale-0">
+							{logo.src ? (
+								<img
+									src={logo.src}
+									alt={logo.name}
+									width="120"
+									height="40"
+									loading="lazy"
+									class="max-h-8 w-auto"
+								/>
+							) : (
+								<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									Logo
+								</span>
+							)}
+						</li>
+					))}
+					{/* Duplicate for seamless loop — hidden from AT */}
+					{items.map((logo) => (
+						<li
+							class="flex h-16 w-36 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface grayscale"
+							aria-hidden="true"
+						>
+							{logo.src ? (
+								<img src={logo.src} alt="" width="120" height="40" loading="lazy" class="max-h-8 w-auto" />
+							) : (
+								<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									Logo
+								</span>
+							)}
+						</li>
+					))}
+				</ul>
+			</div>
+		</Section>
+	)
+}

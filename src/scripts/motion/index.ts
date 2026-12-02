@@ -1,67 +1,59 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, type MotionConditions } from './gsap';
 import { destroyLenis, initLenis } from './lenis';
+import * as hero from './hero';
+import * as reveals from './reveals';
+import * as servicesStack from './services-stack';
+import * as process from './process';
+import * as counters from './counters';
+import * as cursor from './cursor';
+import * as magnetic from './magnetic';
+import * as marks from './marks';
 
-gsap.registerPlugin(ScrollTrigger);
+type ModuleInit = (conditions: MotionConditions) => (() => void) | void;
+
+/** Modules registered per Step 0; each runs only when its selector exists. */
+const modules: Array<{ name: string; selector: string; init: ModuleInit }> = [
+	{ name: 'hero', selector: '[data-hero-title]', init: hero.init },
+	{ name: 'reveals', selector: '[data-reveal]', init: reveals.init },
+	{ name: 'services-stack', selector: '[data-service-stack]', init: servicesStack.init },
+	{ name: 'process', selector: '[data-process]', init: process.init },
+	{ name: 'counters', selector: '[data-counter]', init: counters.init },
+	{ name: 'cursor', selector: '[data-project-card]', init: cursor.init },
+	{ name: 'magnetic', selector: '[data-magnetic="true"], .js-magnetic', init: magnetic.init },
+	{ name: 'marks', selector: '[data-mark]:not([data-hero-mark])', init: marks.init },
+];
 
 let mm: gsap.MatchMedia | null = null;
 
-/**
- * Motion bootstrap. Initial states are set from JS only —
- * content stays visible with JS disabled (no CSS opacity:0).
- */
 export function initMotion(): void {
-	destroyMotion();
-	initLenis();
+	mm?.revert();
+	mm = null;
+	destroyLenis();
 
 	mm = gsap.matchMedia();
 
 	mm.add(
 		{
+			isDesktop: '(min-width: 1024px)',
+			isFinePointer: '(pointer: fine)',
 			reduceMotion: '(prefers-reduced-motion: reduce)',
-			motionOk: '(prefers-reduced-motion: no-preference)',
 		},
 		(context) => {
-			const { reduceMotion } = context.conditions as {
-				reduceMotion: boolean;
-				motionOk: boolean;
-			};
+			const conditions = context.conditions as MotionConditions;
+			const cleanups: Array<() => void> = [];
 
-			const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]');
+			initLenis(conditions);
 
-			if (reduceMotion) {
-				gsap.set(reveals, { clearProps: 'all', opacity: 1, y: 0 });
-				return;
-			}
-
-			// Demo reveal: fade + rise 24px, once — applied to page H1s
-			reveals.forEach((el) => {
-				gsap.set(el, { opacity: 0, y: 24 });
-				gsap.to(el, {
-					opacity: 1,
-					y: 0,
-					duration: 0.6,
-					ease: 'power2.out',
-					scrollTrigger: {
-						trigger: el,
-						start: 'top 85%',
-						once: true,
-					},
-				});
+			modules.forEach((mod) => {
+				if (!document.querySelector(mod.selector)) return;
+				const cleanup = mod.init(conditions);
+				if (cleanup) cleanups.push(cleanup);
 			});
 
 			return () => {
-				ScrollTrigger.getAll().forEach((t) => t.kill());
+				cleanups.forEach((fn) => fn());
+				destroyLenis();
 			};
 		},
 	);
-
-	ScrollTrigger.refresh();
-}
-
-export function destroyMotion(): void {
-	mm?.revert();
-	mm = null;
-	ScrollTrigger.getAll().forEach((t) => t.kill());
-	destroyLenis();
 }

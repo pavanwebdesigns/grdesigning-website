@@ -17,7 +17,7 @@ results:
     value: '—'
 featured: true
 order: 1
-permissionConfirmed: true
+permissionConfirmed: false
 ---
 
 PLACEHOLDER body. Case study narrative will replace this.

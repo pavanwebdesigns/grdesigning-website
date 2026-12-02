@@ -14,7 +14,7 @@ challenge: 'PLACEHOLDER challenge description.'
 approach: 'PLACEHOLDER approach description.'
 featured: true
 order: 2
-permissionConfirmed: true
+permissionConfirmed: false
 ---
 
 PLACEHOLDER body. Case study narrative will replace this.

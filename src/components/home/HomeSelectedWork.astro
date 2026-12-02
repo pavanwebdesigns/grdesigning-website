@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from '../Button.astro';
+import Container from '../Container.astro';
+import ProjectCard from '../ProjectCard.astro';
+import Section from '../Section.astro';
+import SectionLabel from '../SectionLabel.astro';
+
+interface Props {
+	projects: CollectionEntry<'work'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+{
+	projects.length > 0 && (
+		<Section aria-labelledby="selected-work-heading">
+			<Container>
+				<SectionLabel index="01" label="Selected work" />
+				<div class="mt-[var(--space-4)] flex flex-wrap items-end justify-between gap-[var(--space-4)]">
+					<h2 id="selected-work-heading" class="max-w-xl" data-reveal>
+						Work we’re proud to put our name on
+					</h2>
+					<Button href="/work/" variant="ghost">
+						View all work
+					</Button>
+				</div>
+
+				<div class="mt-[var(--space-12)] flex flex-col gap-[var(--space-16)]">
+					{projects.map((project, i) => (
+						<ProjectCard project={project} alternate={i % 2 === 1} />
+					))}
+				</div>
+			</Container>
+		</Section>
+	)
+}

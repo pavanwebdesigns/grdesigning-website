@@ -1,0 +1,54 @@
+---
+interface Props {
+	name: string;
+	class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+---
+
+<svg
+	class:list={['h-10 w-10', className]}
+	viewBox="0 0 40 40"
+	fill="none"
+	xmlns="http://www.w3.org/2000/svg"
+	aria-hidden="true"
+>
+	{
+		name === 'ui-ux' && (
+			<>
+				<rect x="4" y="8" width="32" height="24" rx="4" stroke="currentColor" stroke-width="1.5" />
+				<circle cx="14" cy="20" r="3" stroke="currentColor" stroke-width="1.5" />
+				<path d="M20 17h10M20 23h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+			</>
+		)
+	}
+	{
+		name === 'web' && (
+			<>
+				<rect x="5" y="7" width="30" height="26" rx="3" stroke="currentColor" stroke-width="1.5" />
+				<path d="M5 14h30" stroke="currentColor" stroke-width="1.5" />
+				<circle cx="10" cy="10.5" r="1" fill="currentColor" />
+				<circle cx="14" cy="10.5" r="1" fill="currentColor" />
+				<circle cx="18" cy="10.5" r="1" fill="currentColor" />
+			</>
+		)
+	}
+	{
+		name === 'branding' && (
+			<>
+				<path
+					d="M20 6l3.5 8.5H33l-7 5.5 2.7 9L20 24.5 11.3 29l2.7-9-7-5.5h9.5L20 6z"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linejoin="round"
+				/>
+			</>
+		)
+	}
+	{
+		!['ui-ux', 'web', 'branding'].includes(name) && (
+			<circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.5" />
+		)
+	}
+</svg>

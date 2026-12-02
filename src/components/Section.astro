@@ -5,6 +5,7 @@ interface Props {
 	id?: string;
 	ink?: boolean;
 	pad?: boolean;
+	'aria-labelledby'?: string;
 }
 
 const {
@@ -13,11 +14,13 @@ const {
 	id,
 	ink = false,
 	pad = true,
+	'aria-labelledby': ariaLabelledby,
 } = Astro.props;
 ---
 
 <Tag
 	id={id}
+	aria-labelledby={ariaLabelledby}
 	class:list={[
 		pad && 'py-[var(--section-padding-y)]',
 		ink ? 'bg-ink text-paper' : 'bg-paper text-ink',

@@ -6,8 +6,9 @@ includes:
   - 'PLACEHOLDER — Wireframes & UI design'
   - 'PLACEHOLDER — Design systems'
   - 'PLACEHOLDER — Interactive prototypes'
-  - 'PLACEHOLDER — Mobile app design'
 order: 1
+key: ui-ux
+icon: ui-ux
 faqs:
   - question: 'PLACEHOLDER FAQ question?'
     answer: 'PLACEHOLDER FAQ answer.'

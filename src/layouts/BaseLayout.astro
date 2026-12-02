@@ -36,11 +36,21 @@ const {
 		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
-		<SEO title={title} description={description} canonical={canonical} ogImage={ogImage} ogType={ogType} noindex={noindex}>
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
+		<SEO
+			title={title}
+			description={description}
+			canonical={canonical}
+			ogImage={ogImage}
+			ogType={ogType}
+			noindex={noindex}
+		>
 			<slot name="head" slot="jsonld" />
 		</SEO>
 	</head>
-	<body class="flex min-h-dvh flex-col bg-paper text-ink antialiased">
+	<body class="flex min-h-dvh flex-col overflow-x-clip bg-paper text-ink antialiased">
 		<a class="skip-link" href="#main">Skip to content</a>
 		<Header transparentOverHero={transparentHeader} />
 		<main id="main" class="flex-1">
@@ -50,24 +60,26 @@ const {
 		<WhatsAppButton />
 		<script>
 			import { initMotion } from '../scripts/motion/index';
-			const run = () => initMotion();
-			run();
-			document.addEventListener('astro:page-load', run);
+			initMotion();
 		</script>
-		<!-- Organization JSON-LD baseline for all pages; page-specific schemas via slot -->
-		<script type="application/ld+json" set:html={JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'Organization',
-			name: site.name,
-			url: site.url,
-			email: site.email,
-			address: {
-				'@type': 'PostalAddress',
-				addressLocality: 'Hyderabad',
-				addressRegion: 'Telangana',
-				addressCountry: 'IN',
-				streetAddress: site.address.line1,
-			},
-		})} />
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'Organization',
+				name: site.name,
+				url: site.url,
+				email: site.email,
+				telephone: site.phone,
+				address: {
+					'@type': 'PostalAddress',
+					streetAddress: `${site.address.line1}, ${site.address.line2}`,
+					addressLocality: 'Hyderabad',
+					addressRegion: 'Telangana',
+					postalCode: '500016',
+					addressCountry: 'IN',
+				},
+			})}
+		/>
 	</body>
 </html>

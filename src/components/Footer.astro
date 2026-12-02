@@ -16,7 +16,7 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 		</div>
 
 		<div class="md:col-span-3">
-			<p class="font-sans text-[length:var(--text-small)] font-semibold uppercase tracking-wider text-muted">
+			<p class="font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)] text-muted">
 				Explore
 			</p>
 			<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
@@ -36,13 +36,20 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 		</div>
 
 		<div class="md:col-span-4">
-			<p class="font-sans text-[length:var(--text-small)] font-semibold uppercase tracking-wider text-muted">
+			<p class="font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)] text-muted">
 				Contact
 			</p>
 			<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
 				<li>
-					<a href={site.address.mapsUrl} class="no-underline hover:text-accent" target="_blank" rel="noopener noreferrer">
-						{site.address.line1}<br />{site.address.line2}
+					<a
+						href={site.address.mapsUrl}
+						class="no-underline hover:text-accent"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{site.address.line1}<br />
+						{site.address.line2}<br />
+						{site.address.line3}
 					</a>
 				</li>
 				<li>
@@ -52,7 +59,12 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 					<a href={site.emailHref} class="no-underline hover:text-accent">{site.email}</a>
 				</li>
 				<li>
-					<a href={site.whatsappHref} class="no-underline hover:text-accent" target="_blank" rel="noopener noreferrer">
+					<a
+						href={site.whatsappHref}
+						class="no-underline hover:text-accent"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						WhatsApp
 					</a>
 				</li>
@@ -63,7 +75,12 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 					<ul class="mt-[var(--space-6)] flex list-none flex-wrap gap-[var(--space-4)] p-0">
 						{activeSocials.map((social) => (
 							<li>
-								<a href={social.href} class="no-underline hover:text-accent" target="_blank" rel="noopener noreferrer">
+								<a
+									href={social.href}
+									class="no-underline hover:text-accent"
+									target="_blank"
+									rel="noopener noreferrer"
+								>
 									{social.label}
 								</a>
 							</li>

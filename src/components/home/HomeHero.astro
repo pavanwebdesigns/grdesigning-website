@@ -1,0 +1,103 @@
+---
+import Button from '../Button.astro';
+import Container from '../Container.astro';
+import DraftBadge from '../DraftBadge.astro';
+import { getHeroMeta, home } from '../../data/home';
+import { includeDrafts } from '../../lib/drafts';
+import HeroVisual from './HeroVisual.astro';
+
+const meta = getHeroMeta();
+const { headline, markWord, subline, primaryCta, secondaryCta } = home.hero;
+const parts = headline.split(markWord);
+
+function formatMeta(item: { label: string; value: string }) {
+	if (item.label === 'Since') return `Since ${item.value}`;
+	if (item.label === 'Projects') return `${item.value} projects`;
+	return item.value;
+}
+---
+
+<section
+	class="relative overflow-x-clip pt-[calc(var(--header-height)+var(--space-8))] pb-[var(--section-padding-y)] lg:pt-[calc(var(--header-height)+var(--space-12))]"
+	data-home-hero
+	aria-labelledby="home-hero-title"
+>
+	<Container>
+		<div class="grid items-center gap-[var(--space-10)] lg:grid-cols-12 lg:gap-[var(--space-12)]">
+			<div class="lg:col-span-7">
+				{
+					includeDrafts && (
+						<p class="mb-[var(--space-4)]">
+							<DraftBadge />
+						</p>
+					)
+				}
+				<h1
+					id="home-hero-title"
+					class="max-w-[14ch] font-display text-[length:var(--text-h1)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
+					data-hero-title
+				>
+					{
+						parts.length === 2 ? (
+							<>
+								{parts[0]}
+								<span class="relative inline-block whitespace-nowrap">
+									{markWord}
+									<svg
+										class="pointer-events-none absolute left-0 top-[90%] h-[0.35em] w-full overflow-visible"
+										viewBox="0 0 120 12"
+										fill="none"
+										aria-hidden="true"
+										data-mark
+										data-hero-mark
+										preserveAspectRatio="none"
+									>
+										<path
+											data-mark-path
+											d="M2 8 C30 2, 50 11, 70 6 S105 3, 118 7"
+											stroke="var(--color-accent)"
+											stroke-width="2.5"
+											stroke-linecap="round"
+											fill="none"
+										/>
+									</svg>
+								</span>
+								{parts[1]}
+							</>
+						) : (
+							headline
+						)
+					}
+				</h1>
+
+				<p class="mt-[var(--space-6)] max-w-xl text-muted">{subline}</p>
+
+				<div class="mt-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-4)]">
+					<Button href={primaryCta.href} variant="primary" magnetic>
+						{primaryCta.label}
+					</Button>
+					<Button href={secondaryCta.href} variant="secondary">
+						{secondaryCta.label}
+					</Button>
+				</div>
+
+				{
+					meta.length > 0 && (
+						<p class="mt-[var(--space-10)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							{meta.map((item, i) => (
+								<>
+									{i > 0 && <span aria-hidden="true"> · </span>}
+									<span>{formatMeta(item)}</span>
+								</>
+							))}
+						</p>
+					)
+				}
+			</div>
+
+			<div class="lg:col-span-5">
+				<HeroVisual />
+			</div>
+		</div>
+	</Container>
+</section>

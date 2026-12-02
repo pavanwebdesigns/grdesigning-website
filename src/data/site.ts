@@ -1,6 +1,7 @@
 /**
  * Single source of truth for studio contact + meta.
- * foundingYear / project counts remain PLACEHOLDER until Kiran confirms (D5, D9).
+ * Contact details from current live site (OPEN_QUESTIONS answers) — re-confirm with Kiran.
+ * foundingYear remains PLACEHOLDER until D5 is unblocked.
  */
 export const site = {
 	name: 'GR Designing',
@@ -9,18 +10,20 @@ export const site = {
 	url: 'https://grdesigning.com',
 	locale: 'en_IN',
 	foundingYear: 'PLACEHOLDER',
-	phone: '+91 PLACEHOLDER',
-	phoneHref: 'tel:+91PLACEHOLDER',
-	whatsapp: '+91 PLACEHOLDER',
+	phone: '+91 98859 98556',
+	phoneHref: 'tel:+919885998556',
+	whatsapp: '+91 98859 98556',
 	whatsappHref:
-		'https://wa.me/91PLACEHOLDER?text=' +
+		'https://wa.me/919885998556?text=' +
 		encodeURIComponent("Hi GR Designing, I'd like to discuss a project."),
-	email: 'hello@grdesigning.com',
-	emailHref: 'mailto:hello@grdesigning.com',
+	email: 'info@grdesigning.com',
+	emailHref: 'mailto:info@grdesigning.com',
 	address: {
-		line1: 'Begumpet',
-		line2: 'Hyderabad, Telangana, India',
-		mapsUrl: 'https://maps.google.com/?q=Begumpet+Hyderabad',
+		line1: '4th Floor, Gumidelli Commercial Complex',
+		line2: '1-10-39 to 44, Old Airport Road, Begumpet',
+		line3: 'Hyderabad, Telangana 500016',
+		mapsUrl:
+			'https://maps.google.com/?q=Gumidelli+Commercial+Complex+Old+Airport+Road+Begumpet+Hyderabad',
 	},
 	hours: 'PLACEHOLDER — confirm with Kiran',
 	socials: [

@@ -6,8 +6,9 @@ includes:
   - 'PLACEHOLDER — Web apps & CMS'
   - 'PLACEHOLDER — E-commerce'
   - 'PLACEHOLDER — Performance & SEO'
-  - 'PLACEHOLDER — Maintenance'
 order: 2
+key: web
+icon: web
 faqs:
   - question: 'PLACEHOLDER FAQ question?'
     answer: 'PLACEHOLDER FAQ answer.'

@@ -1,9 +1,6 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap, ScrollTrigger, type MotionConditions } from './gsap';
 
 export type LenisInstance = Lenis;
 
@@ -14,24 +11,23 @@ function isTouchDevice(): boolean {
 	return window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 }
 
-function isDesktop(): boolean {
-	return window.matchMedia('(min-width: 1024px)').matches;
-}
-
 /**
  * Lenis smooth scroll — desktop + non-touch + no reduced-motion only.
  * Synced with GSAP ticker and ScrollTrigger; lagSmoothing disabled.
  */
-export function initLenis(): Lenis | null {
+export function initLenis(conditions?: MotionConditions): Lenis | null {
 	destroyLenis();
 
-	const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	if (prefersReduced || isTouchDevice() || !isDesktop()) {
+	const reduce =
+		conditions?.reduceMotion ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const desktop =
+		conditions?.isDesktop ?? window.matchMedia('(min-width: 1024px)').matches;
+
+	if (reduce || isTouchDevice() || !desktop) {
 		return null;
 	}
 
 	lenis = new Lenis({ lerp: 0.1 });
-
 	lenis.on('scroll', ScrollTrigger.update);
 
 	tickerFn = (time: number) => {

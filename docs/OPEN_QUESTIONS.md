@@ -16,3 +16,12 @@
 3. Contact — use the details from the current live site (still to be re-confirmed by Kiran): email `info@grdesigning.com`, phone + WhatsApp `+91 98859 98556`, address "4th Floor, Gumidelli Commercial Complex, 1-10-39 to 44, Old Airport Road, Begumpet, Hyderabad, Telangana 500016". Never invent contact data.
 4. Home H1 — keep option A for now.
 5. Node — local 24 is fine; deploy/CI pins Node 22 LTS. Change `engines` to `">=22.12.0"`.
+
+## From Phase 2 (Step 0 + sections 1–2)
+
+1. **Hero Stage A video** — no `hero.webm` / `hero.mp4` yet; `HeroVisual` is poster-only until assets arrive.
+2. **Hours** — still PLACEHOLDER in `site.ts`. Confirm office hours before Start-a-project Phase 3.
+3. **Social links** — still inactive PLACEHOLDER; confirm which networks to show.
+4. **Selected work heading copy** — used “Work we’re proud to put our name on” as interim; confirm with Kiran.
+5. **Home sections 6–9** — not built yet (Numbers, Testimonials, About teaser, Final CTA).
+6. **Services / Process interim headings** — “Three ways we help” / “How we work”; confirm with Kiran.

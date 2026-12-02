@@ -7,6 +7,8 @@ includes:
   - 'PLACEHOLDER — Packaging'
   - 'PLACEHOLDER — Print & social creatives'
 order: 3
+key: branding
+icon: branding
 faqs:
   - question: 'PLACEHOLDER FAQ question?'
     answer: 'PLACEHOLDER FAQ answer.'

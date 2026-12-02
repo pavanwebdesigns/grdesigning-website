@@ -14,6 +14,7 @@
 
 	--font-display: var(--font-display);
 	--font-sans: var(--font-body);
+	--font-mono: var(--font-mono);
 
 	--text-display-xl: var(--text-display-xl);
 	--text-h1: var(--text-h1);
@@ -148,6 +149,32 @@
 		outline-offset: 2px;
 	}
 
+	/* No-flash: hide animating elements only when JS is present */
+	.js [data-reveal],
+	.js [data-hero-title],
+	.js [data-mark-path] {
+		visibility: hidden;
+	}
+
+	@keyframes js-reveal-fallback {
+		to {
+			visibility: visible;
+		}
+	}
+
+	.js [data-reveal],
+	.js [data-hero-title],
+	.js [data-mark-path] {
+		animation: js-reveal-fallback 0s linear 1.5s forwards;
+	}
+
+	.js [data-reveal].is-visible,
+	.js [data-hero-title].is-visible,
+	.js [data-mark-path].is-visible {
+		visibility: visible;
+		animation: none;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		*,
 		*::before,
@@ -156,6 +183,36 @@
 			animation-iteration-count: 1 !important;
 			transition-duration: 0.01ms !important;
 			scroll-behavior: auto !important;
+		}
+
+		.js [data-reveal],
+		.js [data-hero-title],
+		.js [data-mark-path] {
+			visibility: visible;
+			animation: none;
+		}
+
+		.js .logo-marquee__track {
+			animation: none !important;
+		}
+	}
+}
+
+@layer utilities {
+	.logo-marquee__track {
+		animation: logo-marquee 40s linear infinite;
+	}
+
+	.logo-marquee:hover .logo-marquee__track {
+		animation-play-state: paused;
+	}
+
+	@keyframes logo-marquee {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
 		}
 	}
 }

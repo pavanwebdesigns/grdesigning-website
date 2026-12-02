@@ -1,0 +1,70 @@
+---
+import Container from '../Container.astro';
+import Section from '../Section.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { home } from '../../data/home';
+
+const steps = home.process;
+---
+
+<Section aria-labelledby="process-heading" data-process>
+	<Container>
+		<SectionLabel index="04" label="Process" />
+		<h2 id="process-heading" class="mt-[var(--space-4)] max-w-xl" data-reveal>
+			How we work
+		</h2>
+
+		{/* Desktop horizontal + scrubbed progress line (M6) */}
+		<div class="relative mt-[var(--space-12)] hidden lg:block">
+			<svg
+				class="pointer-events-none absolute left-0 top-8 h-4 w-full overflow-visible"
+				viewBox="0 0 1000 16"
+				fill="none"
+				preserveAspectRatio="none"
+				aria-hidden="true"
+				data-process-line
+			>
+				<path
+					data-mark-path
+					d="M20 8 H980"
+					stroke="var(--color-accent)"
+					stroke-width="2"
+					stroke-linecap="round"
+				/>
+			</svg>
+
+			<ol class="relative grid list-none grid-cols-5 gap-[var(--space-6)] p-0">
+				{
+					steps.map((step, i) => (
+						<li>
+							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+								{String(i + 1).padStart(2, '0')}
+							</p>
+							<h3 class="mt-[var(--space-8)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+								{step.title}
+							</h3>
+							<p class="mt-[var(--space-3)] text-[length:var(--text-small)] text-muted">{step.body}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+
+		{/* Mobile vertical — static line */}
+		<ol class="relative mt-[var(--space-10)] flex list-none flex-col gap-[var(--space-8)] border-l border-line pl-[var(--space-6)] p-0 lg:hidden">
+			{
+				steps.map((step, i) => (
+					<li>
+						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+							{String(i + 1).padStart(2, '0')}
+						</p>
+						<h3 class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+							{step.title}
+						</h3>
+						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{step.body}</p>
+					</li>
+				))
+			}
+		</ol>
+	</Container>
+</Section>

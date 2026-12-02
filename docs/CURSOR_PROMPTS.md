@@ -71,5 +71,31 @@ When finished, reply with: files created/changed, JS gz sizes, any deviation fro
 
 ---
 
+## PHASE 2.1 — Fixes from code review (Claude, 2 Dec 2026)
+
+Read `AGENTS.md`. Fix ONLY the items below. Do not change anything else.
+
+1. **Hero SplitText (`src/scripts/motion/hero.ts`)**
+   - In `onSplit`, RETURN the `gsap.from(...)` tween (so SplitText's `autoSplit` reverts/syncs it on re-split instead of replaying or stacking animations on resize/font load). Remove the outer `run()` wrapper; create the split once.
+   - The underline mark must draw only ONCE (guard with a flag), not on every re-split.
+   - Line masks currently clip descenders (g, y, p) and the hand-drawn underline, because `line-height` is 0.95 and the underline sits at `top: 90%`. Give the split lines a class (e.g. `linesClass: 'hero-line'`), check in the GSAP SplitText docs what class the mask wrapper gets, and give the mask wrappers `padding-bottom: 0.25em; margin-bottom: -0.25em;` so nothing is clipped and layout does not shift.
+2. **Magnetic buttons (`Button.astro`)** — remove `transform` from the CSS `transition` list (keep background/colour/border). GSAP owns `transform` on magnetic buttons; a CSS transition on transform makes the pull laggy/jittery.
+3. **Services stack** — replace the container pin with per-card sticky stacking:
+   - ≥ 1024px and no reduced motion: each `[data-service-card]` is `position: sticky; top: calc(var(--header-height) + var(--space-6) + index * 1.5rem)` (set index via a CSS custom property `--i` from the template). Add enough bottom margin between cards so stacking is visible.
+   - GSAP only scrubs the *previous* card: `scale: 0.95` and a slight dim (`filter: brightness(0.85)` or an overlay opacity) while the next card scrolls over it. No `pin` anywhere in this section.
+   - < 1024px or reduced motion: normal stacked list, no sticky, no transforms.
+4. **HeroVisual (`src/components/home/HeroVisual.astro`)** — prepare for the Stage A video correctly:
+   - Always render the poster `<Picture>` as the visible base layer (it is the LCP element; keep `loading="eager"` + `fetchpriority="high"`). Never render a hidden eager image.
+   - When `webm`/`mp4` exist: video sits absolutely on top with `opacity: 0`, fades in (0.4s) on the `playing` event. With reduced motion: do not play the video (no `autoplay` attribute; JS starts playback only if motion is OK) and keep it hidden.
+5. Commit message suggestion: `Phase 2.1: hero split, magnetic, services sticky stack, hero visual`.
+
+### Acceptance
+- `npm run build` clean (with and without `PUBLIC_INCLUDE_DRAFTS=true`).
+- Resize the browser across 1024px several times: hero text does not re-animate or duplicate; underline draws once.
+- Descenders in the hero H1 are not cut off during or after the animation.
+- Report files changed and JS gz size.
+
+---
+
 ## PHASE 3 — Inner pages
 (Claude will write this after reviewing Phase 2 output.)

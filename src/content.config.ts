@@ -33,10 +33,6 @@ const work = defineCollection({
 		}),
 });
 
-/**
- * Services schema — fields inferred from page template (spec §4.4).
- * Full schema not listed in §8; see docs/OPEN_QUESTIONS.md.
- */
 const services = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/services' }),
 	schema: z.object({
@@ -44,6 +40,10 @@ const services = defineCollection({
 		intro: z.string(),
 		includes: z.array(z.string()).min(1),
 		order: z.number(),
+		key: serviceEnum,
+		seoTitle: z.string().optional(),
+		seoDescription: z.string().optional(),
+		icon: z.string(),
 		faqs: z
 			.array(
 				z.object({

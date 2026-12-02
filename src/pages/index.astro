@@ -1,15 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PlaceholderPage from '../components/PlaceholderPage.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeSelectedWork from '../components/home/HomeSelectedWork.astro';
+import LogoMarquee from '../components/home/LogoMarquee.astro';
+import ServiceStack from '../components/home/ServiceStack.astro';
+import ProcessSteps from '../components/home/ProcessSteps.astro';
+import { getFeaturedWork, getServices } from '../lib/content';
 import { site } from '../data/site';
 
-const description =
-	'PLACEHOLDER — GR Designing is a UI/UX, product and web design studio in Hyderabad.';
+const projects = await getFeaturedWork();
+const services = await getServices();
+const description = `${site.tagline}. UX research, interface design, websites and brand identity.`;
 ---
 
 <BaseLayout title="Home" description={description} transparentHeader>
-	<PlaceholderPage
-		heading="We design digital products people actually enjoy using."
-		body={`${site.tagline}. PLACEHOLDER home — full sections land in Phase 2.`}
-	/>
+	<HomeHero />
+	<HomeSelectedWork projects={projects} />
+	<LogoMarquee />
+	<ServiceStack services={services} />
+	<ProcessSteps />
 </BaseLayout>

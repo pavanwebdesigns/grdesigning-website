@@ -1,5 +1,28 @@
 # Changelog
 
+## Phase 2 (partial) — Home §§3–5 (2 Dec 2026)
+
+- Clients marquee (M8): `LogoMarquee`, CSS infinite loop, drafts LOGO boxes, hide if < 6 verified
+- Services stack (M5): `ServiceStack` dark section, ScrollTrigger pin + scale 0.95 ≥1024px; plain list below
+- Process (M6): `ProcessSteps` 5 steps; desktop DrawSVG scrub line; mobile vertical static line
+- Builds clean with/without `PUBLIC_INCLUDE_DRAFTS=true`
+
+## Phase 2 (partial) — Step 0 + Home Hero + Selected work (2 Dec 2026)
+
+Scoped delivery per Cursor: Step 0 fixes, then Home sections 1–2 only.
+
+### Step 0
+- Applied OPEN_QUESTIONS answers: services `key` / `seoTitle?` / `seoDescription?` / `icon`; drafts flag + DRAFT badge; contact details from live site; `engines: ">=22.12.0"`
+- JetBrains Mono → `--font-mono` + `SectionLabel.astro`
+- Motion architecture: `gsap.ts` (ScrollTrigger, SplitText, DrawSVG once); feature modules; single `matchMedia`; no `astro:page-load` / no global ScrollTrigger kills
+- No-flash `.js` class + 1.5s visibility safety net
+- Home header `fixed` when `transparentOverHero`; hero padded by header height
+
+### Home §1–2
+- Hero: option A H1, M13 underline on “enjoy”, CTAs (magnetic primary), meta row, `HeroVisual` poster (AVIF/WebP via `astro:assets`)
+- Selected work: SectionLabel, alternating `ProjectCard`, M4 cursor pill, M2 heading reveal; hidden when no publishable featured work
+- Motions active: M1, M2, M4, M9, M11, M13 (+ Lenis bootstrap)
+
 ## Phase 1 — Foundation (2 Dec 2026)
 
 Scaffolded the Astro static site in the repo root and wired the design-system / layout foundation.
@@ -8,10 +31,6 @@ Scaffolded the Astro static site in the repo root and wired the design-system / 
 - Tailwind CSS v4 via `@tailwindcss/vite`; tokens in `src/styles/tokens.css` mapped with `@theme inline` in `global.css`
 - Self-hosted Latin fonts: Bricolage Grotesque + Manrope (`font-display: swap`), display font preloaded
 - Components: `SEO`, `Header`, `MobileMenu`, `Footer`, `Container`, `Section`, `Button`, `WhatsAppButton`; layout: `BaseLayout`
-- Site config: `src/data/site.ts` (contact + nav; PLACEHOLDER values where blocked)
-- Content collections (`work`, `services`, `testimonials`) + publish helpers in `src/lib/content.ts`
-- 2 PLACEHOLDER work entries, 3 services, 1 unverified testimonial (excluded from render)
-- Routes for every URL in the sitemap, plus `@astrojs/sitemap` (`site: https://grdesigning.com`)
-- Motion bootstrap: Lenis (desktop / non-touch / no reduced-motion) + GSAP `matchMedia` demo `[data-reveal]` on H1s
-- Skip link, `:focus-visible` styles, global `prefers-reduced-motion` CSS
-- `npm run build` — zero errors, zero warnings
+- Site config: `src/data/site.ts`; content collections + publish helpers
+- All sitemap routes + `@astrojs/sitemap`
+- Motion bootstrap + skip link / focus / reduced-motion CSS

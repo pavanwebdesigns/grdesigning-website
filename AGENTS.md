@@ -15,6 +15,10 @@ Project: GR Designing studio website (grdesigning.com). Full spec: `docs/PROJECT
 - Fonts: self-hosted via @fontsource packages. No Google Fonts CDN link.
 - Images: `astro:assets` (`<Image>` / `<Picture>`), AVIF + WebP, explicit width/height.
 
+## Safety rules
+- NEVER delete or empty existing files/components unless the prompt explicitly says "delete". If a prompt limits scope ("do ONLY X"), leave everything else untouched.
+- Before starting any phase, check `git status`. If there are uncommitted changes, STOP and ask Pavan to commit first.
+
 ## Code rules
 - Components in `src/components/` (PascalCase `.astro`). One component = one job.
 - No hardcoded colours, font sizes or spacing in components — only tokens / Tailwind theme values.
