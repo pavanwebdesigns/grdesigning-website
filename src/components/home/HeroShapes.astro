@@ -2,6 +2,7 @@
 /**
  * Interim 2D "clay" shapes for the hero (Stage A video later).
  * Design = rounded square, Code = circle, Brand = pill/arch.
+ * Crisp edges; softness only via shadow + inner highlight gradient.
  */
 ---
 
@@ -10,9 +11,9 @@
 	data-hero-shapes
 	aria-hidden="true"
 >
-	<svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden="true">
+	<svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.04]" aria-hidden="true">
 		<filter id="hero-grain">
-			<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+			<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
 		</filter>
 		<rect width="100%" height="100%" filter="url(#hero-grain)" />
 	</svg>
@@ -20,7 +21,7 @@
 	<div class="absolute left-[8%] top-[18%] h-[42%] w-[38%]" data-hero-drift>
 		<div class="h-full w-full" data-hero-parallax data-parallax="14">
 			<div
-				class="hero-shape h-full w-full rounded-[28%] bg-paper shadow-[inset_0_8px_24px_rgba(14,14,16,0.08)]"
+				class="hero-shape hero-shape--design h-full w-full rounded-[28%]"
 				data-hero-shape
 				style="transform-origin: center"
 			>
@@ -31,7 +32,7 @@
 	<div class="absolute right-[10%] top-[12%] h-[36%] w-[36%]" data-hero-drift>
 		<div class="h-full w-full" data-hero-parallax data-parallax="20">
 			<div
-				class="hero-shape h-full w-full rounded-full bg-ink/90 shadow-[inset_0_-10px_28px_rgba(245,243,238,0.12)]"
+				class="hero-shape hero-shape--code h-full w-full rounded-full"
 				data-hero-shape
 				style="transform-origin: center"
 			>
@@ -42,7 +43,7 @@
 	<div class="absolute bottom-[12%] left-[28%] h-[28%] w-[48%]" data-hero-drift>
 		<div class="h-full w-full" data-hero-parallax data-parallax="8">
 			<div
-				class="hero-shape h-full w-full rounded-[999px] bg-accent shadow-[inset_0_6px_20px_rgba(14,14,16,0.12)]"
+				class="hero-shape hero-shape--brand h-full w-full rounded-[999px]"
 				data-hero-shape
 				style="transform-origin: center"
 			>
@@ -51,3 +52,49 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	.hero-shape {
+		filter: none;
+		isolation: isolate;
+	}
+
+	.hero-shape--design {
+		background: linear-gradient(
+			145deg,
+			color-mix(in srgb, var(--color-surface) 92%, var(--color-paper)) 0%,
+			var(--color-paper) 48%,
+			color-mix(in srgb, var(--color-paper) 82%, var(--color-ink)) 100%
+		);
+		box-shadow:
+			0 14px 32px color-mix(in srgb, var(--color-ink) 14%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent),
+			inset 0 -10px 22px color-mix(in srgb, var(--color-ink) 6%, transparent);
+	}
+
+	.hero-shape--code {
+		background: linear-gradient(
+			160deg,
+			color-mix(in srgb, var(--color-ink) 78%, var(--color-paper)) 0%,
+			var(--color-ink) 55%,
+			color-mix(in srgb, var(--color-ink) 92%, black) 100%
+		);
+		box-shadow:
+			0 16px 34px color-mix(in srgb, var(--color-ink) 22%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-paper) 18%, transparent),
+			inset 0 -12px 24px color-mix(in srgb, var(--color-paper) 8%, transparent);
+	}
+
+	.hero-shape--brand {
+		background: linear-gradient(
+			150deg,
+			color-mix(in srgb, var(--color-accent) 88%, white) 0%,
+			var(--color-accent) 50%,
+			color-mix(in srgb, var(--color-accent) 85%, var(--color-ink)) 100%
+		);
+		box-shadow:
+			0 12px 28px color-mix(in srgb, var(--color-ink) 16%, transparent),
+			inset 0 1px 0 color-mix(in srgb, white 35%, transparent),
+			inset 0 -8px 18px color-mix(in srgb, var(--color-ink) 12%, transparent);
+	}
+</style>

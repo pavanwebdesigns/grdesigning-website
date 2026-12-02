@@ -27,7 +27,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			ease: 'none',
 			scrollTrigger: {
 				trigger: cards[index + 1],
-				start: 'top bottom',
+				start: 'top 55%',
 				end: 'top top+=96',
 				scrub: true,
 			},

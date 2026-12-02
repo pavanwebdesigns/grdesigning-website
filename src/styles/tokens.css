@@ -11,6 +11,8 @@
 	--color-line: #e2dfd8;
 	--color-accent: #ff5a1f;
 	--color-accent-ink: #0e0e10;
+	/* Body text on ink sections — ≥ 4.5:1 on --color-ink */
+	--color-on-ink: #b8b5ae;
 
 	/* Typography — fluid type scale */
 	--font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;

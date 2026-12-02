@@ -17,18 +17,21 @@ const steps = home.process;
 
 	{/* Desktop — pinned horizontal scroll (M18) */}
 	<div class="mt-[var(--space-12)] hidden lg:block" data-process-desktop>
-		<div class="relative" data-process-pin>
-			<div class="flex w-max gap-[var(--space-8)] px-[var(--gutter)] will-change-transform" data-process-track>
+		<div class="process-pin relative flex min-h-[min(70vh,44rem)] flex-col justify-center" data-process-pin>
+			<div
+				class="flex w-max items-stretch gap-[var(--space-8)] pl-[var(--gutter)] pr-[var(--gutter)] will-change-transform"
+				data-process-track
+			>
 				{
 					steps.map((step, i) => (
-						<article class="flex w-[40vw] max-w-[28rem] shrink-0 flex-col justify-between border-t border-line pt-[var(--space-8)]">
+						<article class="process-panel flex w-[min(40vw,520px)] shrink-0 flex-col justify-between border-t border-line pt-[var(--space-8)]">
 							<p
-								class="font-display text-[clamp(4rem,8vw,7rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)]"
+								class="font-display text-[clamp(6rem,10vw,10rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)]"
 								aria-hidden="true"
 							>
 								{String(i + 1).padStart(2, '0')}
 							</p>
-							<div class="mt-[var(--space-10)]">
+							<div class="mt-[var(--space-8)]">
 								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 									Step {String(i + 1).padStart(2, '0')}
 								</p>
@@ -42,7 +45,7 @@ const steps = home.process;
 				}
 			</div>
 
-			<div class="mt-[var(--space-12)] px-[var(--gutter)]" aria-hidden="true">
+			<div class="mt-[var(--space-8)] px-[var(--gutter)]" aria-hidden="true">
 				<div class="h-px w-full overflow-hidden bg-line">
 					<div class="h-full w-full origin-left scale-x-0 bg-accent" data-process-progress></div>
 				</div>
@@ -78,6 +81,11 @@ const steps = home.process;
 </Section>
 
 <style>
+	/* Extra gutter after the last panel so Launch & Grow never kisses the edge */
+	[data-process-track] {
+		padding-right: calc(var(--gutter) * 2);
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		[data-process-desktop] {
 			display: none !important;

@@ -57,12 +57,12 @@ const { services } = Astro.props;
 								<h3 class="relative mt-[var(--space-6)] max-w-[18ch] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-paper">
 									{service.data.title}
 								</h3>
-								<p class="relative mt-[var(--space-3)] max-w-2xl text-[length:var(--text-body)] text-paper/85">
+								<p class="relative mt-[var(--space-3)] max-w-2xl text-[length:var(--text-body)] text-on-ink">
 									{service.data.intro}
 								</p>
 								<ul class="relative mt-[var(--space-6)] grid list-none gap-x-[var(--space-6)] gap-y-[var(--space-3)] p-0 sm:grid-cols-2">
 									{service.data.includes.slice(0, 4).map((item) => (
-										<li class="font-mono text-[length:var(--text-small)] text-paper/80 before:mr-[var(--space-2)] before:text-accent before:content-['•']">
+										<li class="font-mono text-[length:var(--text-small)] text-on-ink before:mr-[var(--space-2)] before:text-accent before:content-['•']">
 											{item}
 										</li>
 									))}

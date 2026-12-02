@@ -11,6 +11,7 @@
 	--color-line: var(--color-line);
 	--color-accent: var(--color-accent);
 	--color-accent-ink: var(--color-accent-ink);
+	--color-on-ink: var(--color-on-ink);
 
 	--font-display: var(--font-display);
 	--font-sans: var(--font-body);
@@ -217,27 +218,29 @@
 	margin-bottom: -0.08em;
 }
 
-/* M19 — button text roll */
+/* M19 — button text roll (one-line clip so duplicate label never shows) */
 .btn-roll {
-	display: inline-grid;
+	display: inline-block;
+	height: 1.2em;
+	line-height: 1.2;
 	overflow: hidden;
 	vertical-align: top;
 }
 
 .btn-roll__track {
-	display: inline-flex;
-	flex-direction: column;
+	display: block;
 	transition: transform 0.35s var(--ease-out);
 }
 
 .btn-roll__text {
 	display: block;
+	height: 1.2em;
 	line-height: 1.2;
 }
 
 @media (hover: hover) and (pointer: fine) {
 	.btn-roll-host:hover .btn-roll__track {
-		transform: translateY(-50%);
+		transform: translateY(-1.2em);
 	}
 }
 

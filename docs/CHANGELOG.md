@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 2.6 — UI polish from 2.5 browser review (2 Dec 2026)
+
+- Hero: grid cols so H1+CTAs stay above the fold; desktop H1 `clamp(3rem, 7vw, 7.5rem)`
+- Button roll: fixed one-line height so duplicate labels no longer show
+- Services: dim starts at `top 55%`; body/includes use `--color-on-ink` (≥4.5:1)
+- Process: vertically centred pin, larger numbers, `min(40vw, 520px)` panels, trailing gutter, progress under panels
+- Final CTA: centred ellipse path around “project”
+- Hero shapes: crisp edges; soft only via shadow + inner gradient (no blur)
+
 ## Phase 2.5b — Signature UI & motion (finish) (2 Dec 2026)
 
 Items 5–9 + acceptance.
