@@ -51,7 +51,7 @@ const codeLines = [
 		</div>
 	</div>
 
-	<div class="relative aspect-[4/5] overflow-hidden bg-surface md:aspect-[16/10]" data-hb-canvas>
+	<div class="hero-build__canvas relative overflow-hidden bg-surface" data-hb-canvas>
 		{/* Dashed guides (wireframe) */}
 		<svg class="pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-0" data-hb-guides aria-hidden="true">
 			<rect
@@ -109,49 +109,54 @@ const codeLines = [
 				</div>
 			</div>
 
-			<div class="grid h-[calc(100%-2.75rem)] grid-cols-1 md:grid-cols-12 md:gap-[var(--space-4)] md:p-[var(--space-6)]">
-				<div class="flex flex-col justify-between p-[var(--space-4)] md:col-span-7 md:p-0" data-hb-block="hero">
-					<div>
+			<div
+				class="grid h-[calc(100%-2.75rem)] grid-cols-1 md:grid-cols-12 md:gap-[var(--space-5)] md:p-[var(--space-5)] lg:p-[var(--space-6)]"
+			>
+				<div
+					class="flex min-h-0 flex-col p-[var(--space-4)] md:col-span-8 md:p-0"
+					data-hb-block="hero"
+				>
+					<div class="shrink-0">
 						<p
-							class="font-display text-[clamp(1.35rem,3.2vw,2.35rem)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
+							class="font-display text-[clamp(1.35rem,2.8vw,2.15rem)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
 							data-hb-headline
 						>
 							Slow coffee, fast mornings.
 						</p>
 						<p
-							class="mt-[var(--space-3)] hidden max-w-[32ch] text-[length:var(--text-small)] text-muted md:block"
+							class="mt-[var(--space-2)] hidden max-w-[36ch] text-[length:var(--text-small)] text-muted md:block"
 							data-hb-sub
 						>
-							Neighbourhood roastery — pour-overs, pastry, and a quiet corner for the first hour of the day.
+							Neighbourhood roastery — pour-overs, pastry, a quiet corner.
 						</p>
 						<span
-							class="mt-[var(--space-4)] inline-flex rounded-[var(--radius-pill)] bg-accent px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-label)] font-semibold text-paper"
+							class="mt-[var(--space-3)] inline-flex rounded-[var(--radius-pill)] bg-accent px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-label)] font-semibold text-paper"
 							data-hb-cta
 						>
 							Order ahead
 						</span>
 					</div>
 
-					{/* Image placeholder (wire) / cup (design+) */}
+					{/* Large cup ≈ 45% of left column (desktop) */}
 					<div
-						class="relative mx-auto mt-[var(--space-6)] hidden h-28 w-28 md:mx-0 md:mt-[var(--space-8)] md:block md:h-36 md:w-36"
+						class="relative mt-auto hidden h-[45%] min-h-[8rem] w-full md:block"
 						data-hb-block="image"
 					>
 						<div
 							class="absolute inset-0 hidden items-center justify-center rounded-[var(--radius-md)] border border-dashed border-ink/30 bg-ink/5"
 							data-hb-placeholder
 						>
-							<svg class="size-8 text-ink/30" viewBox="0 0 32 32" fill="none">
+							<svg class="size-10 text-ink/30" viewBox="0 0 32 32" fill="none">
 								<path d="M4 4l24 24M28 4L4 28" stroke="currentColor" stroke-width="1.5" />
 							</svg>
 						</div>
-						<div class="relative h-full w-full" data-hb-cup>
+						<div class="absolute bottom-0 left-0 h-full max-w-full aspect-square" data-hb-cup>
 							<div
-								class="absolute inset-x-[18%] top-[8%] h-[12%] rounded-[999px] bg-accent/25"
-								style="box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 10%, transparent)"
+								class="absolute inset-x-[20%] top-[4%] h-[10%] rounded-[999px] bg-accent/25"
+								style="box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 10%, transparent)"
 							/>
 							<svg
-								class="absolute left-1/2 top-0 h-10 w-8 -translate-x-1/2 text-accent/50"
+								class="absolute left-1/2 top-[-2%] h-[28%] w-[22%] -translate-x-1/2 text-accent/55"
 								viewBox="0 0 24 40"
 								fill="none"
 								data-hb-steam
@@ -165,16 +170,19 @@ const codeLines = [
 								/>
 							</svg>
 							<div
-								class="absolute inset-x-[12%] bottom-[8%] top-[28%] rounded-[28%] bg-paper"
-								style="box-shadow: 0 12px 28px color-mix(in srgb, var(--color-ink) 12%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent)"
+								class="absolute inset-x-[10%] bottom-[6%] top-[26%] rounded-[28%] bg-paper"
+								style="box-shadow: 0 16px 36px color-mix(in srgb, var(--color-ink) 14%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent)"
 							/>
-							<div class="absolute inset-x-[22%] bottom-[4%] h-[10%] rounded-[999px] bg-ink/10" />
+							<div
+								class="absolute right-[-6%] top-[38%] h-[28%] w-[18%] rounded-r-[999px] border border-line bg-paper/80"
+							/>
+							<div class="absolute inset-x-[18%] bottom-[2%] h-[8%] rounded-[999px] bg-ink/10" />
 						</div>
 					</div>
 				</div>
 
 				<div
-					class="grid grid-cols-2 gap-[var(--space-2)] border-t border-line p-[var(--space-4)] md:col-span-5 md:grid-cols-1 md:border-t-0 md:p-0"
+					class="grid grid-cols-2 gap-[var(--space-2)] border-t border-line p-[var(--space-4)] md:col-span-4 md:grid-cols-1 md:gap-[var(--space-3)] md:border-t-0 md:p-0"
 					data-hb-block="cards"
 				>
 					{
@@ -311,3 +319,18 @@ const codeLines = [
 		</div>
 	</div>
 </figure>
+
+<style>
+	.hero-build__canvas {
+		aspect-ratio: 4 / 5;
+	}
+
+	@media (min-width: 768px) {
+		.hero-build__canvas {
+			aspect-ratio: 16 / 9;
+			max-height: calc(100vh - 220px);
+			width: min(100%, calc((100vh - 220px) * 16 / 9));
+			margin-inline: auto;
+		}
+	}
+</style>

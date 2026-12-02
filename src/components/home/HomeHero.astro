@@ -111,8 +111,8 @@ const markParts = headline.split(markWord);
 		</div>
 
 		{/* The Build frame + clay shapes */}
-		<div class="relative mx-auto mt-[var(--space-12)] w-[min(72.5rem,94vw)] lg:mt-[var(--space-16)]">
-			<div class="hero-build-stage relative" data-hero-build-stage>
+		<div class="relative mx-auto mt-[var(--space-12)] w-[min(72.5rem,94vw)] overflow-visible lg:mt-[var(--space-16)]">
+			<div class="hero-build-stage relative overflow-visible" data-hero-build-stage>
 				<div class="hero-build-tilt will-change-transform" data-hero-build-tilt>
 					<HeroBuildFrame />
 				</div>
@@ -199,6 +199,7 @@ const markParts = headline.split(markWord);
 
 	.hero-build-stage {
 		perspective: 1200px;
+		overflow: visible;
 	}
 
 	.hero-badge__shine {

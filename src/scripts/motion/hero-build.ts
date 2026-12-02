@@ -76,7 +76,9 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	const showLaunchStatic = () => {
 		gsap.set(
-			[lock, live, toast, perf, cup, headline, cta, brand, navLinks, cardsBlock, nav, heroBlock].filter(Boolean),
+			[lock, live, toast, perf, cup, headline, sub, cta, brand, navLinks, cardsBlock, nav, heroBlock, imageBlock].filter(
+				Boolean,
+			),
 			{ clearProps: 'all' },
 		);
 		if (url) url.textContent = URL;
@@ -86,6 +88,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		gsap.set([guides, placeholder, swatch, cursorK, cursorP, codeDesk, codeMob].filter(Boolean), {
 			autoAlpha: 0,
 		});
+		if (sub) gsap.set(sub, { autoAlpha: 1 });
 		setChip(3);
 		if (progress) gsap.set(progress, { scaleX: 1, transformOrigin: 'left center' });
 		if (replay) replay.classList.add('hidden');
@@ -113,7 +116,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			scale: 0.96,
 		});
 		gsap.set(cards, { autoAlpha: 0, y: 16 });
-		gsap.set([cta, brand, navLinks].filter(Boolean), { autoAlpha: 0 });
+		gsap.set([cta, brand, navLinks, sub].filter(Boolean), { autoAlpha: 0 });
 		gsap.set(codeDesk, { xPercent: 100, autoAlpha: 0 });
 		gsap.set(codeMob, { yPercent: 100, autoAlpha: 0 });
 		gsap.set([...codeLines, ...codeLinesM], { autoAlpha: 0, y: 6 });
@@ -151,58 +154,68 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		const headProxy = { t: 0 };
 		const perfProxy = { n: 0 };
 
-		// —— 01 Wireframe ——
+		// —— 01 Wireframe —— (mobile ≤ 1.5s)
 		t.set({}, {}, 0);
 		t.call(() => setChip(0), [], 0);
-		t.to(cursorK, { autoAlpha: 1, duration: 0.25 }, 0.05);
-		t.to(guides, { autoAlpha: 1, duration: 0.3 }, 0.1);
+		t.to(cursorK, { autoAlpha: 1, duration: mobile ? 0.15 : 0.25 }, 0.05);
+		t.to(guides, { autoAlpha: 1, duration: mobile ? 0.2 : 0.3 }, 0.08);
 
 		const wireBlocks = mobile
 			? [nav, heroBlock, cardsBlock].filter(Boolean)
 			: [nav, heroBlock, imageBlock, cardsBlock, footer].filter(Boolean);
 
 		wireBlocks.forEach((block, i) => {
-			const at = 0.25 + i * (mobile ? 0.35 : 0.4);
+			const step = mobile ? 0.35 : 0.4;
+			const at = (mobile ? 0.15 : 0.25) + i * step;
 			t.to(
 				cursorK,
 				{
 					x: (i % 2) * 80 - 20,
 					y: 40 + i * 28,
-					duration: 0.35,
+					duration: mobile ? 0.22 : 0.35,
 					ease: 'power3.out',
 				},
 				at,
 			);
-			t.to(block!, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: 'back.out(1.4)' }, at + 0.15);
+			t.to(
+				block!,
+				{ autoAlpha: 1, y: 0, scale: 1, duration: mobile ? 0.28 : 0.4, ease: 'back.out(1.4)' },
+				at + (mobile ? 0.08 : 0.15),
+			);
 			if (block === cardsBlock) {
 				t.to(mobile ? cards.slice(0, 2) : cards, {
 					autoAlpha: 1,
 					y: 0,
-					stagger: 0.06,
-					duration: 0.3,
-				}, at + 0.2);
+					stagger: mobile ? 0.04 : 0.06,
+					duration: mobile ? 0.2 : 0.3,
+				}, at + (mobile ? 0.1 : 0.2));
 			}
-			t.fromTo(guides, { autoAlpha: 0.35 }, { autoAlpha: 1, duration: 0.15, yoyo: true, repeat: 1 }, at + 0.15);
+			t.fromTo(
+				guides,
+				{ autoAlpha: 0.35 },
+				{ autoAlpha: 1, duration: 0.12, yoyo: true, repeat: 1 },
+				at + (mobile ? 0.08 : 0.15),
+			);
 		});
 
 		// —— 02 Design ——
-		const d0 = mobile ? 2.2 : 2.5;
+		const d0 = mobile ? 1.5 : 2.5;
 		t.call(() => setChip(1), [], d0);
-		t.to(guides, { autoAlpha: 0, duration: 0.3 }, d0);
-		t.to(page, { backgroundColor: 'var(--color-surface)', duration: 0.4 }, d0);
+		t.to(guides, { autoAlpha: 0, duration: 0.25 }, d0);
+		t.to(page, { backgroundColor: 'var(--color-surface)', duration: 0.35 }, d0);
 		t.to([nav, ...cards].filter(Boolean), {
 			backgroundColor: 'var(--color-paper)',
-			duration: 0.4,
-			stagger: 0.05,
+			duration: 0.35,
+			stagger: 0.04,
 		}, d0);
-		t.to([brand, navLinks, cta].filter(Boolean), { autoAlpha: 1, duration: 0.35, stagger: 0.05 }, d0 + 0.2);
+		t.to([brand, navLinks, cta, sub].filter(Boolean), { autoAlpha: 1, duration: 0.3, stagger: 0.04 }, d0 + 0.15);
 
 		t.to(headProxy, {
 			t: HEADLINE.length,
-			duration: mobile ? 0.9 : 1.1,
+			duration: mobile ? 0.7 : 1.1,
 			ease: 'none',
 			onUpdate: () => typeText(headline, HEADLINE, headProxy),
-		}, d0 + 0.35);
+		}, d0 + 0.25);
 
 		if (!mobile) {
 			t.to(placeholder, { autoAlpha: 0, duration: 0.25 }, d0 + 1.2);
@@ -220,24 +233,24 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			t.to(swatch, { autoAlpha: 0, duration: 0.3 }, d0 + 2.7);
 			t.to(cta, { backgroundColor: 'var(--color-accent)', duration: 0.25 }, d0 + 2.5);
 		} else {
-			t.to(cursorK, { autoAlpha: 0, duration: 0.25 }, d0 + 1.5);
+			t.to(cursorK, { autoAlpha: 0, duration: 0.2 }, d0 + 1.4);
 		}
 
 		// —— 03 Build ——
-		const b0 = mobile ? 4.2 : 5.5;
+		const b0 = mobile ? 3.4 : 5.5;
 		t.call(() => setChip(2), [], b0);
-		t.to(cursorK, { autoAlpha: 0, duration: 0.2 }, b0);
+		t.to(cursorK, { autoAlpha: 0, duration: 0.15 }, b0);
 
 		if (mobile) {
-			t.to(codeMob, { yPercent: 0, autoAlpha: 1, duration: 0.45 }, b0);
+			t.to(codeMob, { yPercent: 0, autoAlpha: 1, duration: 0.35 }, b0);
 			codeLinesM.forEach((line, i) => {
-				t.to(line, { autoAlpha: 1, y: 0, duration: 0.25 }, b0 + 0.35 + i * 0.35);
+				t.to(line, { autoAlpha: 1, y: 0, duration: 0.2 }, b0 + 0.25 + i * 0.28);
 				const pulseTarget = i === 0 ? heroBlock : cards[Math.min(i - 1, cards.length - 1)];
 				if (pulseTarget) {
-					t.to(pulseTarget, { scale: 1.03, duration: 0.12, yoyo: true, repeat: 1 }, b0 + 0.45 + i * 0.35);
+					t.to(pulseTarget, { scale: 1.03, duration: 0.1, yoyo: true, repeat: 1 }, b0 + 0.3 + i * 0.28);
 				}
 			});
-			t.to(codeMob, { yPercent: 100, autoAlpha: 0, duration: 0.4 }, b0 + 2.2);
+			t.to(codeMob, { yPercent: 100, autoAlpha: 0, duration: 0.3 }, b0 + 1.5);
 		} else {
 			t.to(codeDesk, { xPercent: 0, autoAlpha: 1, duration: 0.5 }, b0);
 			t.to(cursorP, { autoAlpha: 1, duration: 0.3 }, b0 + 0.2);
@@ -253,7 +266,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		}
 
 		// —— 04 Launch ——
-		const l0 = mobile ? 6.6 : 9;
+		const l0 = mobile ? 5.2 : 9;
 		t.call(() => setChip(3), [], l0);
 		t.to(urlProxy, {
 			t: URL.length,

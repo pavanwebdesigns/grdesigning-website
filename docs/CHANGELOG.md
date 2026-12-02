@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 6d — Build animation polish (2 Dec 2026)
+
+- Café Launch layout: real hero (sub + large cup ~45% left col, cards ~34% right)
+- Clay shapes mostly outside frame (≤20% edge); mobile one 56px bottom-right
+- Desktop frame `16/9` + `max-height: calc(100vh - 220px)` so chips stay on-screen
+- Mobile timeline: Wireframe ends by 1.5s within 8s total
+
 ## Phase 6c — The Build animation (2 Dec 2026)
 
 - `hero-build.ts` (lazy, ~2.4 KB gz): Wireframe → Design → Build → Launch (~12s desktop / ~8s mobile)
