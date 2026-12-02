@@ -66,6 +66,11 @@ const lazyModules: LazyModule[] = [
 		load: () => import('./footer-wordmark'),
 	},
 	{ name: 'faqs', selector: '[data-faq-accordion]', load: () => import('./faqs') },
+	{
+		name: 'tipped-shapes',
+		selector: '[data-tipped-shapes]',
+		load: () => import('./tipped-shapes'),
+	},
 ];
 
 let mm: gsap.MatchMedia | null = null;

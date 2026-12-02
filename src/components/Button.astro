@@ -6,6 +6,8 @@ interface Props {
 	type?: 'button' | 'submit' | 'reset';
 	class?: string;
 	ariaLabel?: string;
+	disabled?: boolean;
+	[key: `data-${string}`]: string | undefined;
 }
 
 const {
@@ -15,7 +17,13 @@ const {
 	type = 'button',
 	class: className = '',
 	ariaLabel,
+	disabled,
+	...rest
 } = Astro.props;
+
+const dataAttrs = Object.fromEntries(
+	Object.entries(rest).filter(([key]) => key.startsWith('data-')),
+);
 
 const labelHtml = await Astro.slots.render('default');
 
@@ -35,7 +43,13 @@ const classes = [base, variants[variant], magnetic && 'js-magnetic', 'btn-roll-h
 
 {
 	href ? (
-		<a href={href} class:list={classes} aria-label={ariaLabel} data-magnetic={magnetic || undefined}>
+		<a
+			href={href}
+			class:list={classes}
+			aria-label={ariaLabel}
+			data-magnetic={magnetic || undefined}
+			{...dataAttrs}
+		>
 			<span class="btn-roll">
 				<span class="btn-roll__track">
 					<span class="btn-roll__text" set:html={labelHtml} />
@@ -44,7 +58,14 @@ const classes = [base, variants[variant], magnetic && 'js-magnetic', 'btn-roll-h
 			</span>
 		</a>
 	) : (
-		<button type={type} class:list={classes} aria-label={ariaLabel} data-magnetic={magnetic || undefined}>
+		<button
+			type={type}
+			class:list={classes}
+			aria-label={ariaLabel}
+			disabled={disabled}
+			data-magnetic={magnetic || undefined}
+			{...dataAttrs}
+		>
 			<span class="btn-roll">
 				<span class="btn-roll__track">
 					<span class="btn-roll__text" set:html={labelHtml} />

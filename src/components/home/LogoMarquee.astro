@@ -5,20 +5,27 @@ import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
 import { getClientLogos } from '../../data/home';
 
+interface Props {
+	labelIndex?: string;
+	label?: string;
+}
+
+const { labelIndex = '02', label = 'Clients' } = Astro.props;
 const { items, draft } = getClientLogos();
 const show = items.length >= 6 || draft;
+const headingId = 'clients-heading';
 ---
 
 {
 	show && (
-		<Section class="overflow-x-clip !py-[var(--space-16)]" aria-labelledby="clients-heading">
+		<Section class="overflow-x-clip !py-[var(--space-16)]" aria-labelledby={headingId}>
 			<Container>
 				<div class="mb-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-3)]">
-					<SectionLabel index="02" label="Clients" />
+					<SectionLabel index={labelIndex} label={label} />
 					{draft && <DraftBadge />}
 				</div>
-				<h2 id="clients-heading" class="sr-only">
-					Clients
+				<h2 id={headingId} class="sr-only">
+					{label}
 				</h2>
 			</Container>
 
@@ -45,7 +52,6 @@ const show = items.length >= 6 || draft;
 							)}
 						</li>
 					))}
-					{/* Duplicate for seamless loop — hidden from AT */}
 					{items.map((logo) => (
 						<li
 							class="flex h-16 w-36 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface grayscale"

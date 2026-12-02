@@ -1,14 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PlaceholderPage from '../components/PlaceholderPage.astro';
+import Container from '../components/Container.astro';
+import DraftBadge from '../components/DraftBadge.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { site } from '../data/site';
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Privacy', path: '/privacy/' },
+]);
 ---
 
 <BaseLayout
 	title="Privacy"
-	description="PLACEHOLDER — Privacy policy for grdesigning.com."
+	description="PLACEHOLDER — How GR Designing handles enquiry form data on grdesigning.com."
 >
-	<PlaceholderPage
-		heading="Privacy"
-		body="PLACEHOLDER — Privacy policy copy to be supplied before launch."
-	/>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+	<PageHero label="Legal" labelIndex="01" title="Privacy">
+		<div class="mt-[var(--space-3)] flex flex-wrap items-center gap-[var(--space-3)]">
+			<p class="text-[length:var(--text-small)] text-muted">
+				PLACEHOLDER — to be reviewed
+			</p>
+			<DraftBadge />
+		</div>
+	</PageHero>
+
+	<Section aria-labelledby="privacy-body-heading">
+		<Container>
+			<h2 id="privacy-body-heading" class="sr-only">Privacy policy</h2>
+
+			<article class="privacy-prose max-w-[68ch] space-y-[var(--space-10)] text-muted">
+				<section aria-labelledby="collect-heading">
+					<h3
+						id="collect-heading"
+						class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink"
+					>
+						What we collect
+					</h3>
+					<p class="mt-[var(--space-3)]">
+						PLACEHOLDER — When you use the Start a project form, we collect the details you submit:
+						name, email, phone or WhatsApp number, company (optional), service interest, budget range,
+						timeline (optional), and your message. We do not intentionally collect other personal data
+						through this website.
+					</p>
+				</section>
+
+				<section aria-labelledby="why-heading">
+					<h3
+						id="why-heading"
+						class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink"
+					>
+						Why
+					</h3>
+					<p class="mt-[var(--space-3)]">
+						PLACEHOLDER — We use enquiry details only to respond to your project request, prepare a
+						quote or next steps, and follow up about that conversation. We do not sell this information.
+					</p>
+				</section>
+
+				<section aria-labelledby="keep-heading">
+					<h3
+						id="keep-heading"
+						class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink"
+					>
+						How long we keep it
+					</h3>
+					<p class="mt-[var(--space-3)]">
+						PLACEHOLDER — We keep enquiry records only as long as needed to handle the conversation and
+						any related project work, then remove or archive them according to our internal process
+						(exact retention period to be confirmed before launch).
+					</p>
+				</section>
+
+				<section aria-labelledby="rights-heading">
+					<h3
+						id="rights-heading"
+						class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink"
+					>
+						Your rights
+					</h3>
+					<p class="mt-[var(--space-3)]">
+						PLACEHOLDER — You can ask us what enquiry data we hold about you, request a correction, or
+						ask us to delete it where we are not required to keep it. Contact us using the details below
+						and we will respond.
+					</p>
+				</section>
+
+				<section aria-labelledby="contact-heading">
+					<h3
+						id="contact-heading"
+						class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink"
+					>
+						Contact
+					</h3>
+					<p class="mt-[var(--space-3)]">
+						PLACEHOLDER — Privacy questions: {' '}
+						<a class="text-accent no-underline hover:underline" href={site.emailHref}>{site.email}</a>
+						{' '}·{' '}
+						<a class="text-accent no-underline hover:underline" href={site.phoneHref}>{site.phone}</a>
+						<br />
+						{site.address.line1}, {site.address.line2}, {site.address.line3}
+					</p>
+				</section>
+			</article>
+		</Container>
+	</Section>
 </BaseLayout>

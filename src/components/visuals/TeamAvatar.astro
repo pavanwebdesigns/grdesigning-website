@@ -1,0 +1,68 @@
+---
+interface Props {
+	initials: string;
+	clay?: 'design' | 'code' | 'brand';
+	class?: string;
+}
+
+const { initials, clay = 'design', class: className = '' } = Astro.props;
+---
+
+<div
+	class:list={[
+		'team-avatar relative flex aspect-square w-full items-center justify-center overflow-hidden',
+		clay === 'design' && 'rounded-[28%]',
+		clay === 'code' && 'rounded-full',
+		clay === 'brand' && 'rounded-[999px]',
+		`team-avatar--${clay}`,
+		className,
+	]}
+	aria-hidden="true"
+>
+	<span class="relative z-[1] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-ink/80">
+		{initials}
+	</span>
+</div>
+
+<style>
+	.team-avatar--design {
+		background: linear-gradient(
+			145deg,
+			color-mix(in srgb, var(--color-surface) 92%, var(--color-paper)) 0%,
+			var(--color-paper) 48%,
+			color-mix(in srgb, var(--color-paper) 82%, var(--color-ink)) 100%
+		);
+		box-shadow:
+			0 14px 32px color-mix(in srgb, var(--color-ink) 14%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent);
+	}
+
+	.team-avatar--code {
+		background: linear-gradient(
+			160deg,
+			color-mix(in srgb, var(--color-ink) 78%, var(--color-paper)) 0%,
+			var(--color-ink) 55%,
+			color-mix(in srgb, var(--color-ink) 92%, black) 100%
+		);
+		box-shadow: 0 16px 34px color-mix(in srgb, var(--color-ink) 22%, transparent);
+		color: var(--color-paper);
+	}
+
+	.team-avatar--code span {
+		color: color-mix(in srgb, var(--color-paper) 88%, transparent);
+	}
+
+	.team-avatar--brand {
+		background: linear-gradient(
+			150deg,
+			color-mix(in srgb, var(--color-accent) 88%, white) 0%,
+			var(--color-accent) 50%,
+			color-mix(in srgb, var(--color-accent) 85%, var(--color-ink)) 100%
+		);
+		box-shadow: 0 12px 28px color-mix(in srgb, var(--color-ink) 16%, transparent);
+	}
+
+	.team-avatar--brand span {
+		color: var(--color-accent-ink);
+	}
+</style>

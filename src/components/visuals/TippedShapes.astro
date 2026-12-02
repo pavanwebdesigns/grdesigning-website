@@ -1,0 +1,106 @@
+---
+/**
+ * 404 clay shapes — same family as hero, tipped over.
+ * Motion: gentle wobble (see tipped-shapes.ts); static when reduced motion.
+ */
+const shapes = [
+	{
+		kind: 'design',
+		wrap: 'left-[6%] top-[28%] h-[40%] w-[36%]',
+		face: 'rounded-[28%]',
+		tip: -28,
+	},
+	{
+		kind: 'code',
+		wrap: 'right-[8%] top-[8%] h-[34%] w-[34%]',
+		face: 'rounded-full',
+		tip: 22,
+	},
+	{
+		kind: 'brand',
+		wrap: 'bottom-[6%] left-[22%] h-[26%] w-[52%]',
+		face: 'rounded-[999px]',
+		tip: -12,
+	},
+] as const;
+---
+
+<div
+	class="tipped-shapes relative mx-auto aspect-[16/10] w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] bg-line/30"
+	data-tipped-shapes
+	aria-hidden="true"
+>
+	<svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.04]" aria-hidden="true">
+		<filter id="tipped-grain">
+			<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+		</filter>
+		<rect width="100%" height="100%" filter="url(#tipped-grain)" />
+	</svg>
+
+	{
+		shapes.map((shape) => (
+			<div
+				class:list={['absolute', shape.wrap]}
+				data-tipped-shape
+				data-tip={shape.tip}
+				style={`transform: rotate(${shape.tip}deg); transform-origin: 50% 100%;`}
+			>
+				<div
+					class:list={[
+						'hero-shape',
+						'h-full',
+						'w-full',
+						shape.face,
+						`hero-shape--${shape.kind}`,
+					]}
+				/>
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.hero-shape {
+		filter: none;
+		isolation: isolate;
+	}
+
+	.hero-shape--design {
+		background: linear-gradient(
+			145deg,
+			color-mix(in srgb, var(--color-surface) 92%, var(--color-paper)) 0%,
+			var(--color-paper) 48%,
+			color-mix(in srgb, var(--color-paper) 82%, var(--color-ink)) 100%
+		);
+		box-shadow:
+			0 14px 32px color-mix(in srgb, var(--color-ink) 14%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent),
+			inset 0 -10px 22px color-mix(in srgb, var(--color-ink) 6%, transparent);
+	}
+
+	.hero-shape--code {
+		background: linear-gradient(
+			160deg,
+			color-mix(in srgb, var(--color-ink) 78%, var(--color-paper)) 0%,
+			var(--color-ink) 55%,
+			color-mix(in srgb, var(--color-ink) 92%, black) 100%
+		);
+		box-shadow:
+			0 16px 34px color-mix(in srgb, var(--color-ink) 22%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-paper) 18%, transparent),
+			inset 0 -12px 24px color-mix(in srgb, var(--color-paper) 8%, transparent);
+	}
+
+	.hero-shape--brand {
+		background: linear-gradient(
+			150deg,
+			color-mix(in srgb, var(--color-accent) 88%, white) 0%,
+			var(--color-accent) 50%,
+			color-mix(in srgb, var(--color-accent) 85%, var(--color-ink)) 100%
+		);
+		box-shadow:
+			0 12px 28px color-mix(in srgb, var(--color-ink) 16%, transparent),
+			inset 0 1px 0 color-mix(in srgb, white 35%, transparent),
+			inset 0 -8px 18px color-mix(in srgb, var(--color-ink) 12%, transparent);
+	}
+</style>

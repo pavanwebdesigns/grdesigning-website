@@ -1,0 +1,283 @@
+---
+import Button from './Button.astro';
+import { site } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const hasEndpoint = Boolean(endpoint);
+
+const services = [
+	{ value: 'ui-ux', label: 'UI/UX' },
+	{ value: 'web', label: 'Website' },
+	{ value: 'apps', label: 'Apps & Portals' },
+	{ value: 'branding', label: 'Branding' },
+	{ value: 'not-sure', label: 'Not sure' },
+];
+
+const budgets = [
+	{ value: 'under-50k', label: '< ₹50k' },
+	{ value: '50k-1.5l', label: '₹50k–1.5L' },
+	{ value: '1.5l-5l', label: '₹1.5L–5L' },
+	{ value: '5l-plus', label: '₹5L+' },
+];
+
+const timelines = [
+	{ value: 'asap', label: 'ASAP' },
+	{ value: '1-3-months', label: '1–3 months' },
+	{ value: 'flexible', label: 'Flexible' },
+];
+---
+
+<form
+	class="contact-form relative flex flex-col gap-[var(--space-6)]"
+	data-contact-form
+	data-endpoint={endpoint}
+	data-whatsapp={site.whatsappHref}
+	novalidate
+>
+	<div class="grid gap-[var(--space-6)] md:grid-cols-2">
+		<div>
+			<label class="field-label" for="name">
+				Name <span class="text-accent" aria-hidden="true">*</span>
+			</label>
+			<input
+				class="field-input"
+				id="name"
+				name="name"
+				type="text"
+				autocomplete="name"
+				required
+				aria-describedby="error-name"
+			/>
+			<p class="field-error" id="error-name" data-error-for="name" hidden></p>
+		</div>
+		<div>
+			<label class="field-label" for="email">
+				Email <span class="text-accent" aria-hidden="true">*</span>
+			</label>
+			<input
+				class="field-input"
+				id="email"
+				name="email"
+				type="email"
+				autocomplete="email"
+				required
+				aria-describedby="error-email"
+			/>
+			<p class="field-error" id="error-email" data-error-for="email" hidden></p>
+		</div>
+	</div>
+
+	<div class="grid gap-[var(--space-6)] md:grid-cols-2">
+		<div>
+			<label class="field-label" for="phone">
+				Phone / WhatsApp <span class="text-accent" aria-hidden="true">*</span>
+			</label>
+			<input
+				class="field-input"
+				id="phone"
+				name="phone"
+				type="tel"
+				autocomplete="tel"
+				required
+				aria-describedby="error-phone"
+			/>
+			<p class="field-error" id="error-phone" data-error-for="phone" hidden></p>
+		</div>
+		<div>
+			<label class="field-label" for="company">Company</label>
+			<input
+				class="field-input"
+				id="company"
+				name="company"
+				type="text"
+				autocomplete="organization"
+			/>
+		</div>
+	</div>
+
+	<fieldset>
+		<legend class="field-label">
+			Service <span class="text-accent" aria-hidden="true">*</span>
+		</legend>
+		<div
+			class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]"
+			role="radiogroup"
+			aria-describedby="error-service"
+		>
+			{
+				services.map((opt) => (
+					<label class="pill-option">
+						<input class="sr-only" type="radio" name="service" value={opt.value} required />
+						<span class="pill-option__face">{opt.label}</span>
+					</label>
+				))
+			}
+		</div>
+		<p class="field-error" id="error-service" data-error-for="service" hidden></p>
+	</fieldset>
+
+	<fieldset>
+		<legend class="field-label">
+			Budget <span class="text-accent" aria-hidden="true">*</span>
+		</legend>
+		<div
+			class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]"
+			role="radiogroup"
+			aria-describedby="error-budget"
+		>
+			{
+				budgets.map((opt) => (
+					<label class="pill-option">
+						<input class="sr-only" type="radio" name="budget" value={opt.value} required />
+						<span class="pill-option__face">{opt.label}</span>
+					</label>
+				))
+			}
+		</div>
+		<p class="field-error" id="error-budget" data-error-for="budget" hidden></p>
+	</fieldset>
+
+	<fieldset>
+		<legend class="field-label">Timeline</legend>
+		<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]" role="radiogroup">
+			{
+				timelines.map((opt) => (
+					<label class="pill-option">
+						<input class="sr-only" type="radio" name="timeline" value={opt.value} />
+						<span class="pill-option__face">{opt.label}</span>
+					</label>
+				))
+			}
+		</div>
+	</fieldset>
+
+	<div>
+		<label class="field-label" for="message">
+			Message <span class="text-accent" aria-hidden="true">*</span>
+		</label>
+		<textarea
+			class="field-input min-h-[8rem] resize-y"
+			id="message"
+			name="message"
+			rows="5"
+			required
+			aria-describedby="error-message"
+		></textarea>
+		<p class="field-error" id="error-message" data-error-for="message" hidden></p>
+	</div>
+
+	{/* Honeypot */}
+	<div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+		<label for="website">Website</label>
+		<input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+	</div>
+
+	<div class="flex flex-wrap items-center gap-[var(--space-4)]">
+		<Button
+			type="submit"
+			variant="primary"
+			class="min-w-[12rem]"
+			data-label-default="Send message"
+			data-label-whatsapp="Send via WhatsApp"
+		>
+			{hasEndpoint ? 'Send message' : 'Send via WhatsApp'}
+		</Button>
+		<p
+			class="text-[length:var(--text-small)] text-muted"
+			data-form-email-alt
+			hidden={hasEndpoint}
+		>
+			Or email us at{' '}
+			<a class="text-accent no-underline hover:underline" href={site.emailHref}>{site.email}</a>
+		</p>
+	</div>
+
+	<p
+		class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-4)] py-[var(--space-3)] text-[length:var(--text-small)] text-ink"
+		data-form-status
+		role="status"
+		hidden
+	></p>
+</form>
+
+<div
+	class="rounded-[var(--radius-md)] border border-line bg-surface p-[var(--space-8)]"
+	data-form-success
+	hidden
+>
+	<p class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+		Thanks, <span data-success-name></span>.
+	</p>
+	<p class="mt-[var(--space-3)] text-muted">
+		We’ve received your message and will get back to you soon.
+	</p>
+</div>
+
+<style>
+	.field-label {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.field-input {
+		margin-top: var(--space-2);
+		width: 100%;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
+		padding: var(--space-3) var(--space-4);
+		font: inherit;
+		color: var(--color-ink);
+	}
+
+	.field-input:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	.field-input[aria-invalid='true'] {
+		border-color: var(--color-accent);
+	}
+
+	.field-error {
+		margin-top: var(--space-2);
+		font-size: var(--text-small);
+		color: var(--color-accent);
+	}
+
+	.pill-option__face {
+		display: inline-flex;
+		align-items: center;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-pill);
+		padding: var(--space-2) var(--space-4);
+		font-size: var(--text-small);
+		font-weight: 600;
+		cursor: pointer;
+		transition:
+			background-color var(--duration-fast) var(--ease-out),
+			color var(--duration-fast) var(--ease-out),
+			border-color var(--duration-fast) var(--ease-out);
+	}
+
+	.pill-option input:checked + .pill-option__face {
+		background: var(--color-ink);
+		border-color: var(--color-ink);
+		color: var(--color-paper);
+	}
+
+	.pill-option input:focus-visible + .pill-option__face {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pill-option__face {
+			transition: none;
+		}
+	}
+</style>

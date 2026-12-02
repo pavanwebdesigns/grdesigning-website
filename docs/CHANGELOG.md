@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 3c — About, contact, 404, privacy (2 Dec 2026)
+
+- `/about/`: story timeline (story size + milestones), principles, team monogram avatars + photo slot, clients marquee, CTA
+- `/start-a-project/`: two-column layout; pill radios; blur/submit validation; `?service=` preselect; WhatsApp fallback when `PUBLIC_FORM_ENDPOINT` unset; honeypot + success/error states
+- `/404`: tipped clay shapes with gentle wobble (static on reduced motion); links Home / Work / Start a project
+- `/privacy/`: long-form PLACEHOLDER policy (max 68ch) + Draft badge
+- JS gz (drafts build): base entry ~51 KB; largest page still under 90 KB budget
+
 ## Phase 3b — Services (2 Dec 2026)
 
 - Step 0b: work filter Flip only on card wrappers (`scale: false`, `nested: false`); clear Flip styles + `ScrollTrigger.refresh()`; first visible card gets `is-span-full`

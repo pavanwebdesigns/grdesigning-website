@@ -1,20 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PlaceholderPage from '../components/PlaceholderPage.astro';
 import Button from '../components/Button.astro';
+import Container from '../components/Container.astro';
+import TippedShapes from '../components/visuals/TippedShapes.astro';
 ---
 
 <BaseLayout
 	title="Page not found"
-	description="The page you are looking for does not exist."
+	description="That page doesn’t exist. Head home, browse work, or start a project with GR Designing."
 	noindex
 >
-	<PlaceholderPage
-		heading="Page not found"
-		body="PLACEHOLDER — That URL is missing. Try the home page or work index."
-	>
-		<div class="mt-[var(--space-8)]">
-			<Button href="/" variant="primary">Back home</Button>
-		</div>
-	</PlaceholderPage>
+	<section class="pt-[calc(var(--header-height)+var(--space-10))] pb-[var(--section-padding-y)]">
+		<Container>
+			<div class="grid items-center gap-[var(--space-10)] lg:grid-cols-12 lg:gap-[var(--space-12)]">
+				<div class="lg:col-span-6">
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						404
+					</p>
+					<h1
+						class="mt-[var(--space-4)] max-w-[12ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						Page not found
+					</h1>
+					<p class="mt-[var(--space-4)] max-w-md text-muted">
+						That URL is missing or moved. Try one of these instead.
+					</p>
+					<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-3)]">
+						<Button href="/" variant="primary">Home</Button>
+						<Button href="/work/" variant="secondary">Work</Button>
+						<Button href="/start-a-project/" variant="ghost">Start a project</Button>
+					</div>
+				</div>
+				<div class="lg:col-span-6">
+					<TippedShapes />
+				</div>
+			</div>
+		</Container>
+	</section>
 </BaseLayout>

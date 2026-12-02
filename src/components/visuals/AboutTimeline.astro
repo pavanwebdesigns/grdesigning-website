@@ -5,11 +5,20 @@
  */
 import { site } from '../../data/site';
 
-interface Props {
-	class?: string;
+interface Milestone {
+	label: string;
+	detail?: string;
 }
 
-const { class: className = '' } = Astro.props;
+interface Props {
+	class?: string;
+	/** Larger strip for the About page story section */
+	size?: 'teaser' | 'story';
+	milestones?: Milestone[];
+}
+
+const { class: className = '', size = 'teaser', milestones = [] } = Astro.props;
+const isStory = size === 'story';
 
 const now = new Date().getFullYear();
 const foundingRaw = site.foundingYear;
@@ -27,16 +36,25 @@ const years = Array.from({ length: tickCount }, (_, i) =>
 const startLabel = hasFounding ? String(startYear) : 'Founded';
 const endLabel = String(endYear);
 
-const vbW = 400;
-const vbH = 160;
-const padX = 28;
-const lineY = 72;
+const vbW = isStory ? 720 : 400;
+const vbH = isStory ? 220 : 160;
+const padX = isStory ? 40 : 28;
+const lineY = isStory ? 88 : 72;
 const usable = vbW - padX * 2;
+
+const milestoneSlots =
+	milestones.length > 0
+		? milestones.map((m, i) => {
+				const t = milestones.length === 1 ? 0.5 : i / (milestones.length - 1);
+				return { ...m, x: padX + usable * t };
+			})
+		: [];
 ---
 
 <div
 	class:list={[
-		'about-timeline relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-lg)] bg-surface',
+		'about-timeline relative w-full overflow-hidden rounded-[var(--radius-lg)] bg-surface',
+		isStory ? 'aspect-[21/9] min-h-[14rem]' : 'aspect-[4/3]',
 		className,
 	]}
 	data-about-timeline
@@ -128,18 +146,48 @@ const usable = vbW - padX * 2;
 			{endLabel}
 		</text>
 
-		<text
-			x={vbW / 2}
-			y={lineY + 52}
-			text-anchor="middle"
-			fill="var(--color-muted)"
-			font-size="10"
-			font-family="var(--font-mono)"
-			letter-spacing="0.1em"
-			data-at-place
-		>
-			HYDERABAD
-		</text>
+		{
+			milestoneSlots.map((m) => (
+				<g data-at-milestone>
+					<circle
+						cx={m.x}
+						cy={lineY}
+						r="4"
+						fill="var(--color-accent)"
+						data-at-milestone-dot
+					/>
+					<text
+						x={m.x}
+						y={lineY + 36}
+						text-anchor="middle"
+						fill="var(--color-ink)"
+						font-size={isStory ? '10' : '8'}
+						font-family="var(--font-mono)"
+						letter-spacing="0.04em"
+						data-at-milestone-label
+					>
+						{m.label.replace(/^PLACEHOLDER\s*[—–-]?\s*/i, '').slice(0, 28)}
+					</text>
+				</g>
+			))
+		}
+
+		{
+			milestoneSlots.length === 0 && (
+				<text
+					x={vbW / 2}
+					y={lineY + 52}
+					text-anchor="middle"
+					fill="var(--color-muted)"
+					font-size="10"
+					font-family="var(--font-mono)"
+					letter-spacing="0.1em"
+					data-at-place
+				>
+					HYDERABAD
+				</text>
+			)
+		}
 	</svg>
 </div>
 
