@@ -32,6 +32,40 @@ stack:
   - HTML5 theme
   - GitHub → Hostinger auto-deploy
 status: live
+showcase:
+  frame: browser
+  screenshot: ../../assets/work/little-intellects/desktop-1440-fold.webp
+  url: https://littleintellects.in
+  cards:
+    - title: Two branches, one site
+      body: Alkapur Township and Narsingi.
+      icon: map-pin
+      visual: chips
+      items:
+        - Alkapur Township
+        - Narsingi
+      position: tl
+    - title: Admission enquiry
+      body: One tap from every page.
+      icon: form
+      visual: toast
+      value: New admission enquiry
+      position: r
+      hotspot: { x: 87, y: 11 }
+    - title: Call, WhatsApp, enquire
+      body: Quick actions always on screen.
+      icon: phone
+      position: bl
+      hotspot: { x: 97, y: 50 }
+    - title: Blog for search
+      body: Fresh content through monthly maintenance.
+      icon: pen
+      visual: bars
+      position: br
+    - title: Franchise enquiries
+      body: A dedicated page captures new partners.
+      icon: handshake
+      position: tr
 ---
 
 Needs Naveen’s OK before `permissionConfirmed: true`. Ask Naveen for a 1–2 line testimonial when ready ([CONFIRM] in outcome).

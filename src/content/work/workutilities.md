@@ -44,6 +44,47 @@ stack:
   - PWA
   - Jest
 status: live
+showcase:
+  frame: browser
+  screenshot: ../../assets/work/workutilities/desktop-1440-fold.webp
+  url: https://workutilities.com
+  cards:
+    - title: Runs in your browser
+      body: Most files never leave your device.
+      icon: lock
+      visual: toggle
+      value: Private ✓
+      position: tl
+      hotspot: { x: 48, y: 37 }
+    - title: 131 free tools
+      body: PDF, image, finance and developer tools.
+      icon: grid
+      visual: stat
+      value: '131'
+      position: tr
+    - title: AI background removal
+      body: Runs on-device, no upload.
+      icon: sparkle
+      visual: toggle
+      value: Before/After
+      position: l
+    - title: India + US ready
+      body: ₹ and $ calculators side by side.
+      icon: globe
+      visual: chips
+      items:
+        - ₹ CTC
+        - ₹ EMI
+        - $ Paycheck
+        - $ Mortgage
+      position: br
+      hotspot: { x: 66, y: 50 }
+    - title: Works offline
+      body: Installable PWA with a service worker.
+      icon: wifi-off
+      visual: progress
+      value: Cached ✓
+      position: bl
 ---
 
 Do not add a live link until the privacy-label fix is confirmed live ([CONFIRM] in outcome).

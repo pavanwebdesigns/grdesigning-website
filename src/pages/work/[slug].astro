@@ -9,6 +9,7 @@ import DraftBadge from '../../components/DraftBadge.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import Tag from '../../components/Tag.astro';
+import ProjectShowcase from '../../components/showcase/ProjectShowcase.astro';
 import DeviceFrame from '../../components/visuals/DeviceFrame.astro';
 import ProjectCover from '../../components/visuals/ProjectCover.astro';
 import { getPublishableWork, isDraftWork } from '../../lib/content';
@@ -121,7 +122,18 @@ if (gallery.length > 0) {
 
 	<Container>
 		{
-			shots.desktopFold ? (
+			data.showcase ? (
+				<div style={`view-transition-name: ${vtName}`}>
+					<ProjectShowcase
+						title={data.title}
+						frame={data.showcase.frame}
+						screenshot={data.showcase.screenshot}
+						url={data.showcase.url}
+						cards={data.showcase.cards}
+						eager
+					/>
+				</div>
+			) : shots.desktopFold ? (
 				<div style={`view-transition-name: ${vtName}`}>
 					<DeviceFrame
 						src={shots.desktopFold}

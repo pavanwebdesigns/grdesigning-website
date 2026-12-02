@@ -17,6 +17,11 @@ type LazyModule = {
 const lazyModules: LazyModule[] = [
 	{ name: 'header', selector: '[data-site-header]', load: () => import('./header') },
 	{ name: 'hero', selector: '[data-hero-title]', load: () => import('./hero') },
+	{
+		name: 'showcase',
+		selector: '[data-project-showcase]',
+		load: () => import('./showcase'),
+	},
 	{ name: 'hero-shapes', selector: '[data-hero-shapes]', load: () => import('./hero-shapes') },
 	{
 		name: 'velocity-marquee',

@@ -1,0 +1,29 @@
+---
+interface Props {
+	x: number;
+	y: number;
+	index: number;
+	class?: string;
+}
+
+const { x, y, index, class: className = '' } = Astro.props;
+---
+
+<span
+	class:list={[
+		'pointer-events-auto absolute z-[3] -translate-x-1/2 -translate-y-1/2',
+		className,
+	]}
+	style={`left:${x}%;top:${y}%`}
+	data-showcase-hotspot
+	data-showcase-index={String(index)}
+	aria-hidden="true"
+>
+	<span class="relative flex h-3 w-3 items-center justify-center">
+		<span
+			class="absolute inset-0 rounded-full bg-accent/35 motion-safe:animate-pulse"
+			data-showcase-hotspot-pulse
+		/>
+		<span class="relative h-2 w-2 rounded-full bg-accent ring-2 ring-paper" data-showcase-hotspot-dot />
+	</span>
+</span>

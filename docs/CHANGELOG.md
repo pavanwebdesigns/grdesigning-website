@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 7a — Project showcase component (2 Dec 2026)
+
+- `ProjectShowcase` + DeviceFrame / FeatureCard / Hotspot; lazy `showcase.ts` motion (§7.3)
+- `showcase` schema on work; filled for workutilities + little-intellects
+- Case study hero uses showcase when present (ProjectCover / shot frame remain fallback)
+
 ## Phase 4e — Fix lockfile drift + CI fallback (2 Dec 2026)
 
 - Regenerate `package-lock.json` so top-level `@emnapi/core` + `@emnapi/runtime` are present again

@@ -3,6 +3,22 @@ import { glob } from 'astro/loaders';
 
 const serviceEnum = z.enum(['ui-ux', 'web', 'apps', 'branding']);
 
+const showcaseCard = z.object({
+	title: z.string(),
+	body: z.string(),
+	icon: z.string(),
+	visual: z.enum(['stat', 'bars', 'toggle', 'chips', 'progress', 'code', 'toast']).optional(),
+	value: z.string().optional(),
+	items: z.array(z.string()).optional(),
+	position: z.enum(['tl', 'tr', 'l', 'r', 'bl', 'br']),
+	hotspot: z
+		.object({
+			x: z.number(),
+			y: z.number(),
+		})
+		.optional(),
+});
+
 const work = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
 	schema: ({ image }) =>
@@ -39,6 +55,15 @@ const work = defineCollection({
 			role: z.string(),
 			stack: z.array(z.string()).default([]),
 			status: z.enum(['live', 'pilot', 'in-development']),
+			/** Exploded UI showcase (§7.3 / D15). */
+			showcase: z
+				.object({
+					frame: z.enum(['browser', 'laptop', 'phone']),
+					screenshot: image().optional(),
+					url: z.string().optional(),
+					cards: z.array(showcaseCard).min(1),
+				})
+				.optional(),
 		}),
 });
 

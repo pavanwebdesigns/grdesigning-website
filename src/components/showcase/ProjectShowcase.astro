@@ -1,0 +1,147 @@
+---
+import type { ImageMetadata } from 'astro';
+import DeviceFrame from './DeviceFrame.astro';
+import FeatureCard from './FeatureCard.astro';
+import Hotspot from './Hotspot.astro';
+
+type Card = {
+	title: string;
+	body: string;
+	icon: string;
+	visual?: 'stat' | 'bars' | 'toggle' | 'chips' | 'progress' | 'code' | 'toast';
+	value?: string;
+	items?: string[];
+	position: 'tl' | 'tr' | 'l' | 'r' | 'bl' | 'br';
+	hotspot?: { x: number; y: number };
+};
+
+interface Props {
+	title: string;
+	frame: 'browser' | 'laptop' | 'phone';
+	screenshot?: ImageMetadata;
+	url?: string;
+	cards: Card[];
+	class?: string;
+	/** Hero placement can load the fold screenshot eagerly for LCP-adjacent layouts. */
+	eager?: boolean;
+}
+
+const {
+	title,
+	frame,
+	screenshot,
+	url,
+	cards,
+	class: className = '',
+	eager = false,
+} = Astro.props;
+---
+
+<section
+	class:list={['project-showcase relative w-full', className]}
+	data-project-showcase
+	aria-label={`${title} feature showcase`}
+>
+	{/* Desktop / tablet exploded layout */}
+	<div
+		class="relative mx-auto hidden min-h-[28rem] w-full max-w-[72rem] md:block"
+		data-showcase-desktop
+	>
+		<div
+			class="pointer-events-none absolute inset-0 z-[2]"
+			aria-hidden="true"
+			data-showcase-connectors
+		>
+			<svg class="h-full w-full overflow-visible" data-showcase-svg>
+				{
+					cards.map((card, index) =>
+						card.hotspot ? (
+							<path
+								fill="none"
+								stroke="var(--color-accent)"
+								stroke-width="1.25"
+								stroke-linecap="round"
+								opacity="0.55"
+								data-showcase-connector
+								data-showcase-index={String(index)}
+							/>
+						) : null,
+					)
+				}
+			</svg>
+		</div>
+
+		<div class="relative mx-auto w-[min(100%,42rem)] px-[var(--space-4)] py-[var(--space-16)]">
+			<div class="relative" data-showcase-frame-wrap>
+				<DeviceFrame
+					variant={frame}
+					src={screenshot}
+					alt={`${title} — product preview`}
+					url={url}
+					loading={eager ? 'eager' : 'lazy'}
+				>
+					<slot name="frame" />
+				</DeviceFrame>
+				{
+					cards.map((card, index) =>
+						card.hotspot ? (
+							<Hotspot x={card.hotspot.x} y={card.hotspot.y} index={index} />
+						) : null,
+					)
+				}
+			</div>
+		</div>
+
+		{
+			cards.map((card, index) => (
+				<FeatureCard
+					title={card.title}
+					body={card.body}
+					icon={card.icon}
+					index={index}
+					visual={card.visual}
+					value={card.value}
+					items={card.items}
+					position={card.position}
+				/>
+			))
+		}
+	</div>
+
+	{/* Mobile: frame + scroll-snap cards, no connectors */}
+	<div class="md:hidden" data-showcase-mobile>
+		<div class="px-[var(--space-1)]">
+			<DeviceFrame
+				variant={frame}
+				src={screenshot}
+				alt={`${title} — product preview`}
+				url={url}
+				loading={eager ? 'eager' : 'lazy'}
+			>
+				<slot name="frame" />
+			</DeviceFrame>
+		</div>
+		<div
+			class="mt-[var(--space-6)] flex snap-x snap-mandatory gap-[var(--space-4)] overflow-x-auto pb-[var(--space-4)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+			data-showcase-mobile-track
+		>
+			{
+				cards.map((card, index) => (
+					<div class="snap-start pl-[var(--space-1)] first:pl-[var(--gutter)] last:pr-[var(--gutter)]">
+						<FeatureCard
+							title={card.title}
+							body={card.body}
+							icon={card.icon}
+							index={index}
+							visual={card.visual}
+							value={card.value}
+							items={card.items}
+							position={card.position}
+							class="!static"
+						/>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

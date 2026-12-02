@@ -1,0 +1,134 @@
+---
+import ShowcaseIcon from './ShowcaseIcon.astro';
+
+interface Props {
+	title: string;
+	body: string;
+	icon: string;
+	index: number;
+	visual?: 'stat' | 'bars' | 'toggle' | 'chips' | 'progress' | 'code' | 'toast';
+	value?: string;
+	items?: string[];
+	position: 'tl' | 'tr' | 'l' | 'r' | 'bl' | 'br';
+	class?: string;
+}
+
+const {
+	title,
+	body,
+	icon,
+	index,
+	visual,
+	value,
+	items = [],
+	position,
+	class: className = '',
+} = Astro.props;
+
+const positionClass: Record<Props['position'], string> = {
+	tl: 'md:left-0 md:top-0',
+	tr: 'md:right-0 md:top-0',
+	l: 'md:left-0 md:top-1/2 md:-translate-y-1/2',
+	r: 'md:right-0 md:top-1/2 md:-translate-y-1/2',
+	bl: 'md:bottom-0 md:left-0',
+	br: 'md:bottom-0 md:right-0',
+};
+---
+
+<article
+	class:list={[
+		'showcase-card relative w-[min(15.5rem,85vw)] shrink-0 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-4)] shadow-[0_12px_28px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]',
+		'md:absolute md:z-[4]',
+		positionClass[position],
+		className,
+	]}
+	data-showcase-card
+	data-showcase-index={String(index)}
+	data-showcase-side={position.includes('l') && !position.includes('r') ? 'left' : position.includes('r') ? 'right' : position.startsWith('t') ? 'top' : 'bottom'}
+>
+	<div class="flex items-start gap-[var(--space-3)]">
+		<span
+			class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-accent/10 text-accent"
+			aria-hidden="true"
+		>
+			<ShowcaseIcon name={icon} />
+		</span>
+		<div class="min-w-0">
+			<h3 class="font-display text-[length:var(--text-small)] font-semibold tracking-[var(--tracking-display)] text-ink">
+				{title}
+			</h3>
+			<p class="mt-[var(--space-1)] text-[length:var(--text-label)] leading-snug text-muted">{body}</p>
+		</div>
+	</div>
+
+	{
+		visual === 'stat' && value && (
+			<p class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold leading-none tracking-[var(--tracking-display)] text-ink">
+				{value}
+			</p>
+		)
+	}
+
+	{
+		visual === 'bars' && (
+			<div class="mt-[var(--space-3)] flex h-10 items-end gap-1" aria-hidden="true">
+				{[40, 65, 48, 80, 55, 72].map((h) => (
+					<span class="w-2 rounded-sm bg-accent/70" style={`height:${h}%`} />
+				))}
+			</div>
+		)
+	}
+
+	{
+		visual === 'toggle' && (
+			<div class="mt-[var(--space-3)] inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border border-line bg-surface px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-ink">
+				<span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+				{value ?? 'On'}
+			</div>
+		)
+	}
+
+	{
+		visual === 'chips' && items.length > 0 && (
+			<ul class="mt-[var(--space-3)] flex list-none flex-wrap gap-[var(--space-2)] p-0">
+				{items.map((item) => (
+					<li class="rounded-[var(--radius-pill)] border border-line bg-surface px-[var(--space-2)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] text-ink">
+						{item}
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	{
+		visual === 'progress' && (
+			<div class="mt-[var(--space-3)]">
+				<div class="h-1.5 overflow-hidden rounded-[var(--radius-pill)] bg-line">
+					<span class="block h-full w-[78%] rounded-[var(--radius-pill)] bg-accent" />
+				</div>
+				{value && (
+					<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						{value}
+					</p>
+				)}
+			</div>
+		)
+	}
+
+	{
+		visual === 'code' && value && (
+			<pre class="mt-[var(--space-3)] overflow-x-auto rounded-[var(--radius-sm)] bg-ink px-[var(--space-3)] py-[var(--space-2)] font-mono text-[length:var(--text-label)] leading-relaxed text-paper">
+				{value}
+			</pre>
+		)
+	}
+
+	{
+		visual === 'toast' && (
+			<div class="mt-[var(--space-3)] flex items-start gap-[var(--space-2)] rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-3)] py-[var(--space-2)]">
+				<span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+				<p class="font-sans text-[length:var(--text-label)] text-ink">{value ?? 'Update'}</p>
+			</div>
+		)
+	}
+</article>
