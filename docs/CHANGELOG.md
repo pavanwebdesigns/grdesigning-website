@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 8c.1 — Footer polish (2 Dec 2026)
+
+- Outlined “Designing”: ink fill (`-webkit-text-fill-color`) + paper stroke + `paint-order` (no internal contour lines)
+- Staging pill: when footer is in view, dock bottom-right (desktop) / top-right (mobile) — clears legal row
+
 ## Phase 8c — Footer redesign (2 Dec 2026)
 
 - Ink footer: CTA (“Have a project in mind?”) + Start a project + WhatsApp

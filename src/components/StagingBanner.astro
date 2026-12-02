@@ -4,11 +4,27 @@ import { isStaging } from '../lib/site-env';
 
 {
 	isStaging && (
-		<p
-			class="pointer-events-none fixed z-[55] rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-mono text-[0.625rem] font-normal uppercase tracking-[var(--tracking-label)] text-accent max-lg:bottom-[calc(var(--space-4)+env(safe-area-inset-bottom,0px))] max-lg:left-[var(--space-2)] lg:bottom-[var(--space-4)] lg:left-[var(--space-4)] lg:px-[var(--space-3)] lg:py-[var(--space-2)] lg:text-[length:var(--text-label)]"
-			role="status"
-		>
-			STAGING — not the live site
-		</p>
+		<>
+			<p
+				class="pointer-events-none fixed z-[55] rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-mono text-[0.625rem] font-normal uppercase tracking-[var(--tracking-label)] text-accent transition-[inset] duration-[var(--duration-base)] ease-[var(--ease-out)] max-lg:bottom-[calc(var(--space-4)+env(safe-area-inset-bottom,0px))] max-lg:left-[var(--space-2)] lg:bottom-[var(--space-4)] lg:left-[var(--space-4)] lg:px-[var(--space-3)] lg:py-[var(--space-2)] lg:text-[length:var(--text-label)] data-[dock=right]:max-lg:bottom-auto data-[dock=right]:max-lg:left-auto data-[dock=right]:max-lg:right-[var(--space-2)] data-[dock=right]:max-lg:top-[calc(var(--header-height)+var(--space-2))] data-[dock=right]:lg:bottom-[var(--space-4)] data-[dock=right]:lg:left-auto data-[dock=right]:lg:right-[var(--space-4)]"
+				role="status"
+				data-staging-pill
+			>
+				STAGING — not the live site
+			</p>
+			<script>
+				const pill = document.querySelector<HTMLElement>('[data-staging-pill]');
+				const footer = document.querySelector('[data-site-footer]');
+				if (pill && footer && 'IntersectionObserver' in window) {
+					const io = new IntersectionObserver(
+						([entry]) => {
+							pill.dataset.dock = entry?.isIntersecting ? 'right' : 'left';
+						},
+						{ root: null, threshold: 0, rootMargin: '0px' },
+					);
+					io.observe(footer);
+				}
+			</script>
+		</>
 	)
 }

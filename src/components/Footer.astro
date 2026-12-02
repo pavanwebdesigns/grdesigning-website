@@ -179,9 +179,11 @@ const serviceIcon = {
 		width: 100%;
 	}
 
+	/* Ink fill covers variable-font contour overlaps; paper stroke = outline */
 	.footer-wordmark__designing,
 	.footer-wordmark__designing :global(.footer-char) {
-		color: transparent;
+		color: var(--color-ink);
+		-webkit-text-fill-color: var(--color-ink);
 		-webkit-text-stroke: 1px var(--color-paper);
 		paint-order: stroke fill;
 	}
