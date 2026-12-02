@@ -12,6 +12,7 @@ import * as counters from './counters';
 import * as cursor from './cursor';
 import * as magnetic from './magnetic';
 import * as marks from './marks';
+import * as footerWordmark from './footer-wordmark';
 
 type ModuleInit = (conditions: MotionConditions) => (() => void) | void;
 
@@ -29,6 +30,7 @@ const modules: Array<{ name: string; selector: string; init: ModuleInit }> = [
 	{ name: 'cursor', selector: '[data-project-card]', init: cursor.init },
 	{ name: 'magnetic', selector: '[data-magnetic="true"], .js-magnetic', init: magnetic.init },
 	{ name: 'marks', selector: '[data-mark]:not([data-hero-mark])', init: marks.init },
+	{ name: 'footer-wordmark', selector: '[data-footer-wordmark]', init: footerWordmark.init },
 ];
 
 let mm: gsap.MatchMedia | null = null;

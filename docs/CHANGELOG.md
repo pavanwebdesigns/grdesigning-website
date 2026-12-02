@@ -1,5 +1,16 @@
 # Changelog
 
+## Phase 2.5b — Signature UI & motion (finish) (2 Dec 2026)
+
+Items 5–9 + acceptance.
+
+- Services (item 5): outlined giant numbers, h2 titles, mono bullets, stronger contrast, desktop hover lift / icon rotate / Explore arrow
+- Process (M18): desktop pinned horizontal scroll + progress bar; mobile vertical list with accent dots
+- Micro-interactions (M19): button text roll, link underline draw, nav accent dot
+- Footer (M20): giant wordmark char rise + year / Since line
+- Texture (item 9): fixed film-grain on paper; hidden during ink bg-morph
+- Spec §7 already lists M14–M20 (from 2.5a)
+
 ## Phase 2.5a — Signature UI & motion (partial) (2 Dec 2026)
 
 Step 0 blockers + items 1–4 only (items 5–9 deferred).

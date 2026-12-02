@@ -184,9 +184,9 @@ Global: Lenis smooth scroll (desktop only, `lerp: 0.1`; disabled on touch device
 | M15 | Velocity marquee | Continuous translate; timeScale + skew from scroll velocity (max 6°) | always + scroll | static row |
 | M16 | Work image reveal | clip-path inset + scale 1.25→1; inner yPercent parallax scrub | enters viewport / scrub | static image |
 | M17 | Background morph | Body `backgroundColor` paper↔ink via ScrollTrigger onToggle (≤0.6s) at Services + Final CTA | section enter/leave | instant switch |
-| M18 | Horizontal process | Pinned horizontal scroll of steps (desktop) | scroll | vertical list |
-| M19 | Button / link micro | Button text roll + link underline draw (CSS) | hover | none |
-| M20 | Footer wordmark | Giant wordmark char rise (SplitText) | footer enters | static |
+| M18 | Horizontal process | Pinned horizontal track (`scrub: 1`, `invalidateOnRefresh`); progress bar scaleX; 40vw step panels | scroll | vertical list + accent dots |
+| M19 | Button / link micro | Button label roll (CSS); link underline draw L→R / retract R; nav current = accent dot | hover | none |
+| M20 | Footer wordmark | Giant wordmark char rise (SplitText mask) + “Since {year}” mono | footer enters | static |
 
 Rules: animate only `transform` and `opacity` (and clip-path for M3/M16). No scroll-jacking. No animation on content above the fold that delays LCP beyond 1s.
 

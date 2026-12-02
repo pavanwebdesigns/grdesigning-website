@@ -40,12 +40,18 @@ const pathname = Astro.url.pathname;
 						<a
 							href={item.href}
 							class:list={[
-								'font-sans text-[length:var(--text-small)] font-medium no-underline transition-opacity duration-[var(--duration-fast)] hover:opacity-70',
-								active && 'underline decoration-accent decoration-2 underline-offset-8',
+								'link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline',
+								active && 'text-ink',
 							]}
 							aria-current={active ? 'page' : undefined}
 						>
 							{item.label}
+							{active && (
+								<span
+									class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent"
+									aria-hidden="true"
+								/>
+							)}
 						</a>
 					);
 				})

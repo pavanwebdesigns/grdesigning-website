@@ -17,6 +17,8 @@ const {
 	ariaLabel,
 } = Astro.props;
 
+const labelHtml = await Astro.slots.render('default');
+
 const base =
 	'inline-flex items-center justify-center gap-[var(--space-2)] rounded-[var(--radius-pill)] px-[var(--space-6)] py-[var(--space-3)] font-sans text-[length:var(--text-small)] font-semibold tracking-wide no-underline transition-[background-color,color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
@@ -24,20 +26,30 @@ const variants: Record<NonNullable<Props['variant']>, string> = {
 	primary: 'bg-accent text-accent-ink hover:brightness-95',
 	secondary:
 		'border border-current bg-transparent text-ink hover:bg-ink hover:text-paper',
-	ghost: 'bg-transparent text-ink underline-offset-4 hover:underline',
+	ghost: 'bg-transparent text-ink',
 };
 
-const classes = [base, variants[variant], magnetic && 'js-magnetic', className];
+const classes = [base, variants[variant], magnetic && 'js-magnetic', 'btn-roll-host', className];
 ---
 
 {
 	href ? (
 		<a href={href} class:list={classes} aria-label={ariaLabel} data-magnetic={magnetic || undefined}>
-			<slot />
+			<span class="btn-roll">
+				<span class="btn-roll__track">
+					<span class="btn-roll__text" set:html={labelHtml} />
+					<span class="btn-roll__text" aria-hidden="true" set:html={labelHtml} />
+				</span>
+			</span>
 		</a>
 	) : (
 		<button type={type} class:list={classes} aria-label={ariaLabel} data-magnetic={magnetic || undefined}>
-			<slot />
+			<span class="btn-roll">
+				<span class="btn-roll__track">
+					<span class="btn-roll__text" set:html={labelHtml} />
+					<span class="btn-roll__text" aria-hidden="true" set:html={labelHtml} />
+				</span>
+			</span>
 		</button>
 	)
 }

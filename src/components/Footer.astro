@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
 const activeSocials = site.socials.filter((s) => s.active && !String(s.href).includes('PLACEHOLDER'));
 ---
 
-<footer class="border-t border-line bg-paper text-ink">
+<footer class="border-t border-line bg-paper text-ink" data-site-footer>
 	<Container class="grid gap-[var(--space-10)] py-[var(--section-padding-y)] md:grid-cols-12">
 		<div class="md:col-span-5">
 			<p class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
@@ -23,14 +23,14 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 				{
 					[...site.nav, site.cta].map((item) => (
 						<li>
-							<a href={item.href} class="no-underline hover:text-accent">
+							<a href={item.href} class="link-draw no-underline">
 								{item.label}
 							</a>
 						</li>
 					))
 				}
 				<li>
-					<a href="/privacy/" class="no-underline hover:text-accent">Privacy</a>
+					<a href="/privacy/" class="link-draw no-underline">Privacy</a>
 				</li>
 			</ul>
 		</div>
@@ -43,7 +43,7 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 				<li>
 					<a
 						href={site.address.mapsUrl}
-						class="no-underline hover:text-accent"
+						class="link-draw no-underline"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -53,15 +53,15 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 					</a>
 				</li>
 				<li>
-					<a href={site.phoneHref} class="no-underline hover:text-accent">{site.phone}</a>
+					<a href={site.phoneHref} class="link-draw no-underline">{site.phone}</a>
 				</li>
 				<li>
-					<a href={site.emailHref} class="no-underline hover:text-accent">{site.email}</a>
+					<a href={site.emailHref} class="link-draw no-underline">{site.email}</a>
 				</li>
 				<li>
 					<a
 						href={site.whatsappHref}
-						class="no-underline hover:text-accent"
+						class="link-draw no-underline"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -77,7 +77,7 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 							<li>
 								<a
 									href={social.href}
-									class="no-underline hover:text-accent"
+									class="link-draw no-underline"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
@@ -90,8 +90,18 @@ const activeSocials = site.socials.filter((s) => s.active && !String(s.href).inc
 			}
 		</div>
 
-		<div class="border-t border-line pt-[var(--space-6)] text-[length:var(--text-small)] text-muted md:col-span-12">
-			<p>&copy; {year} {site.legalName}. All rights reserved.</p>
+		<div class="overflow-x-clip border-t border-line pt-[var(--space-10)] md:col-span-12">
+			<p
+				class="max-w-full font-display text-[clamp(4rem,15vw,16rem)] font-semibold leading-[0.85] tracking-[var(--tracking-display)] text-ink"
+				data-footer-wordmark
+			>
+				{site.name}
+			</p>
+			<p class="mt-[var(--space-4)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+				© {year}
+				<span aria-hidden="true"> · </span>
+				Since {site.foundingYear}
+			</p>
 		</div>
 	</Container>
 </footer>

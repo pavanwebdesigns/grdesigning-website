@@ -7,54 +7,62 @@ import { home } from '../../data/home';
 const steps = home.process;
 ---
 
-<Section aria-labelledby="process-heading" data-process>
+<Section class="overflow-x-clip" aria-labelledby="process-heading" data-process>
 	<Container>
 		<SectionLabel index="04" label="Process" />
 		<h2 id="process-heading" class="mt-[var(--space-4)] max-w-xl" data-reveal>
 			How we work
 		</h2>
+	</Container>
 
-		{/* Desktop horizontal + scrubbed progress line (M6) */}
-		<div class="relative mt-[var(--space-12)] hidden lg:block">
-			<svg
-				class="pointer-events-none absolute left-0 top-8 h-4 w-full overflow-visible"
-				viewBox="0 0 1000 16"
-				fill="none"
-				preserveAspectRatio="none"
-				aria-hidden="true"
-				data-process-line
-			>
-				<path
-					data-mark-path
-					d="M20 8 H980"
-					stroke="var(--color-accent)"
-					stroke-width="2"
-					stroke-linecap="round"
-				/>
-			</svg>
-
-			<ol class="relative grid list-none grid-cols-5 gap-[var(--space-6)] p-0">
+	{/* Desktop — pinned horizontal scroll (M18) */}
+	<div class="mt-[var(--space-12)] hidden lg:block" data-process-desktop>
+		<div class="relative" data-process-pin>
+			<div class="flex w-max gap-[var(--space-8)] px-[var(--gutter)] will-change-transform" data-process-track>
 				{
 					steps.map((step, i) => (
-						<li>
-							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						<article class="flex w-[40vw] max-w-[28rem] shrink-0 flex-col justify-between border-t border-line pt-[var(--space-8)]">
+							<p
+								class="font-display text-[clamp(4rem,8vw,7rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)]"
+								aria-hidden="true"
+							>
 								{String(i + 1).padStart(2, '0')}
 							</p>
-							<h3 class="mt-[var(--space-8)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
-								{step.title}
-							</h3>
-							<p class="mt-[var(--space-3)] text-[length:var(--text-small)] text-muted">{step.body}</p>
-						</li>
+							<div class="mt-[var(--space-10)]">
+								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									Step {String(i + 1).padStart(2, '0')}
+								</p>
+								<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
+									{step.title}
+								</h3>
+								<p class="mt-[var(--space-3)] max-w-sm text-[length:var(--text-body)] text-muted">{step.body}</p>
+							</div>
+						</article>
 					))
 				}
-			</ol>
-		</div>
+			</div>
 
-		{/* Mobile vertical — static line */}
-		<ol class="relative mt-[var(--space-10)] flex list-none flex-col gap-[var(--space-8)] border-l border-line pl-[var(--space-6)] p-0 lg:hidden">
+			<div class="mt-[var(--space-12)] px-[var(--gutter)]" aria-hidden="true">
+				<div class="h-px w-full overflow-hidden bg-line">
+					<div class="h-full w-full origin-left scale-x-0 bg-accent" data-process-progress></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{/* Mobile / reduced-motion — vertical list with static line + accent dots */}
+	<Container class="process-mobile lg:hidden">
+		<ol
+			class="relative mt-[var(--space-10)] flex list-none flex-col gap-[var(--space-8)] border-l border-line p-0 pl-[var(--space-6)]"
+			data-process-mobile
+		>
 			{
 				steps.map((step, i) => (
-					<li>
+					<li class="relative">
+						<span
+							class="absolute -left-[calc(var(--space-6)+0.3rem)] top-[0.35rem] h-2 w-2 rounded-full bg-accent"
+							aria-hidden="true"
+						/>
 						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 							{String(i + 1).padStart(2, '0')}
 						</p>
@@ -68,3 +76,15 @@ const steps = home.process;
 		</ol>
 	</Container>
 </Section>
+
+<style>
+	@media (prefers-reduced-motion: reduce) {
+		[data-process-desktop] {
+			display: none !important;
+		}
+
+		.process-mobile {
+			display: block !important;
+		}
+	}
+</style>
