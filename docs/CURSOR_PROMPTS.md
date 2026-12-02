@@ -374,3 +374,16 @@ Read `AGENTS.md` and row #8 in `docs/CASE_STUDIES.md`. Create `src/content/work/
 - summary: "Marketing website for an enterprise AI-solutions company: home, seven solution pages (Document, Customer Service, Healthcare, Fintech, Legal, Compliance & Risk, Intelligent Operations), blog, team and a contact form." Challenge/approach text: PLACEHOLDER.
 - Add `neuralnext` to `scripts/screenshots.config.json` with `url: ""` and note "use screenshots of the delivered build, not the current live site".
 Commit as `Phase 3.7: add NeuralNext`.
+
+---
+
+## PHASE 4 — Staging deploy for Kiran's review (Claude, 2 Dec 2026)
+
+Goal: a private-ish staging link (Vercel, free) that shows drafts, is never indexed by Google, and auto-deploys on every push. Read `AGENTS.md`. Cursor does steps 1–3; Pavan does 4–6 in the browser.
+
+1. **Staging guard:** add env `PUBLIC_SITE_ENV` (`production` | `staging`, default `production`). When `staging`: every page gets `<meta name="robots" content="noindex, nofollow">`, `robots.txt` is generated as `Disallow: /`, sitemap is not linked, and a small fixed "STAGING — not the live site" pill shows bottom-left. Production output must be byte-for-byte unaffected (except nothing).
+2. **README → "Deploy" section:** staging env vars = `PUBLIC_SITE_ENV=staging`, `PUBLIC_INCLUDE_DRAFTS=true`; production = neither set (or `production`). Build command `npm run build`, output `dist`, Node 22.
+3. `npm run build` both ways (staging env and production env) — confirm robots/noindex differ as expected. Commit as `Phase 4: staging guard`.
+4. (Pavan) Create a PRIVATE GitHub repo `pavanwebdesigns/grdesigning-website` and push: `git remote add origin https://github.com/pavanwebdesigns/grdesigning-website.git && git push -u origin main`.
+5. (Pavan) vercel.com → Add New Project → import that repo → Framework: Astro (auto) → Environment Variables: `PUBLIC_SITE_ENV=staging`, `PUBLIC_INCLUDE_DRAFTS=true` → Deploy. Project name e.g. `grdesigning-staging`.
+6. (Pavan) Share the `*.vercel.app` link with Kiran + the questions in `docs/CONTENT_FROM_KIRAN.md`.
