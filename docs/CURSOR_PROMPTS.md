@@ -572,3 +572,16 @@ Read `AGENTS.md`. Only these; commit + push + confirm Actions green + STOP.
 2. **SchoolDesk "Today" panel** is empty except weekday labels. Fill it with a 5-bar attendance chart (Mon–Fri, demo values, accent on today) and a one-line caption "Attendance this week (demo)".
 3. **Little Daffodils frame URL** shows `school.iampavan.com` (our staging domain) — looks unprofessional in a portfolio. For projects with `status: in-development`, the browser bar shows `Preview` (mono, muted) instead of a URL. Live projects keep their real domain.
 4. **Little Daffodils "One template, five sites" code card** cuts its text off. Wrap/shorten so the full line `branches/moosapet.json → /moosapet/` is visible at 1440 and on the mobile swipe card.
+
+---
+
+## PHASE 4f — Make Hostinger auto-deploy reliable (Claude, 2 Dec 2026)
+
+Problem: Actions publishes to `deploy-staging` correctly, but Hostinger often does not pull it (7c and 7d both stayed on the old build until a manual Deploy). Fix both possible causes. Read `AGENTS.md`.
+1. In `.github/workflows/deploy-staging.yml` set `force_orphan: false` (normal commits on `deploy-staging`, so Hostinger's pull is always a fast-forward).
+2. Add a final step that calls Hostinger's deploy webhook directly, only if the secret exists:
+   `if: ${{ secrets.HOSTINGER_WEBHOOK_URL != '' }}` is not allowed for secrets — instead pass it via `env: HOOK: ${{ secrets.HOSTINGER_WEBHOOK_URL }}` and run: `if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" && echo "Hostinger deploy triggered"; else echo "::warning::HOSTINGER_WEBHOOK_URL secret not set"; fi`. Add a 10s `sleep` before the curl so GitHub has the new branch tip.
+3. README: document the secret.
+4. Commit `Phase 4f: reliable Hostinger deploy`, push.
+
+Pavan (1 min): GitHub repo → Settings → Secrets and variables → Actions → New repository secret → Name `HOSTINGER_WEBHOOK_URL`, value = the webhook URL from hPanel → Git → Auto Deployment. Then re-run the latest Actions job and check the site updates without a manual Deploy.
