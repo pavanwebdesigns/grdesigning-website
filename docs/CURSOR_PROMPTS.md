@@ -416,3 +416,17 @@ Fix (do all):
 2. Update actions to Node-24-native majors to remove the deprecation warning: `actions/checkout@v5`, `actions/setup-node@v5` (keep `peaceiris/actions-gh-pages@v4`).
 3. Regenerate the lockfile cleanly with npm 11: `rm -rf node_modules package-lock.json && npm install`, then `npm ci` must pass locally, then `npm run build` both ways.
 4. Commit as `Phase 4c: fix staging CI (Node 24)` and push. Report the Actions result.
+
+---
+
+## PHASE 4d — URGENT: no motion at all on phones (Claude, 2 Dec 2026)
+
+Found on staging (gr.iampavan.com) at 375×812 mobile emulation: on phones NOTHING in `initMotion()` runs — no hero split, no reveals, no lazy chunks are even requested (only the base chunk loads). Every `[data-reveal]` element and the hero H1 stay invisible until the 1.5s CSS fallback, so the hero headline is blank for 1.5s on mobile (bad LCP + first impression). Desktop works.
+
+Root cause: `gsap.matchMedia().add({ isDesktop, isFinePointer, reduceMotion }, cb)` only calls `cb` when AT LEAST ONE condition matches. On a phone (width < 1024, coarse pointer, no reduced motion) all three are false, so the callback never runs.
+
+Fix:
+1. Add an always-matching condition to the conditions object, e.g. `isMobile: '(max-width: 1023px)'` (keep `isDesktop`), and add `isMobile` to `MotionConditions`. Do not change any module logic that already branches on `isDesktop` / `reduceMotion` / `isFinePointer`.
+2. Verify in a 375px viewport with touch emulation (Chrome DevTools device mode): hero lines animate within ~100ms of load, reveals run, lazy chunks (`hero`, `hero-shapes`, `visuals`, …) are requested, `.is-visible` is set on the hero H1.
+3. Also on `/work/`: the two chip rows both start with "All" — merge into ONE row: `All · Client work · Our products | UI/UX · Websites · Apps & Portals · Branding` with a thin divider, single "All".
+4. Commit as `Phase 4d: fix mobile motion init` and push (staging redeploys automatically).
