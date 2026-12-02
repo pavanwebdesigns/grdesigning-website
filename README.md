@@ -33,13 +33,13 @@ src/
   scripts/motion/ # GSAP + Lenis
   styles/         # tokens.css, fonts.css, global.css
   assets/         # images, logos
-public/           # favicon, robots.txt, og-default.jpg
+public/           # favicon, .htaccess, og-default.jpg (robots.txt is generated)
 docs/             # spec, prompts, changelog, open questions
 ```
 
 ## Deploy
 
-Static output → `dist/`. Build: `npm run build`. Node **22** (see `.nvmrc` / `engines`).
+Static output → `dist/`. Build: `npm run build`. Node **22** (see `.nvmrc` / `engines`). Hostinger Git deploy only copies files — it does **not** run `npm run build` — so CI builds and publishes `dist/` to a separate branch.
 
 | Environment | Env vars | Notes |
 | --- | --- | --- |
@@ -52,7 +52,14 @@ Example staging build locally:
 PUBLIC_SITE_ENV=staging PUBLIC_INCLUDE_DRAFTS=true npm run build
 ```
 
-Vercel: Framework Astro → Output `dist` → set the staging env vars on the staging project only.
+### Staging on Hostinger
+
+1. Push to `main` → GitHub Actions workflow **Deploy staging** (`.github/workflows/deploy-staging.yml`) runs `npm ci` + staging build and force-publishes `dist/` to branch **`deploy-staging`** (orphan history, `GITHUB_TOKEN` only — no FTP secrets).
+2. In hPanel: create a staging subdomain (e.g. `gr.iampavan.com`).
+3. hPanel → Advanced → Git: repo `git@github.com:pavanwebdesigns/grdesigning-website.git`, branch **`deploy-staging`**, directory = the subdomain folder. Add Hostinger’s SSH key as a read-only GitHub Deploy key. Enable Auto Deployment (webhook → GitHub → Settings → Webhooks).
+4. After the first green Actions run, Deploy once in Hostinger. Open the subdomain — the **STAGING — not the live site** pill must show.
+
+Production (`grdesigning.com`) stays with Kiran until decided (see spec D7). Keep existing MX/email DNS.
 
 ## Stack
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 4b — Hostinger staging deploy (2 Dec 2026)
+
+- GitHub Actions: build staging on `main` push → orphan publish to `deploy-staging`
+- `public/.htaccess`: HTTPS, trailing slash, 404 → `/404.html`, cache for `/_astro/*` + HTML
+- README Deploy: Hostinger Git steps (replaces Vercel)
+
 ## Phase 4 — Staging guard (2 Dec 2026)
 
 - `PUBLIC_SITE_ENV=staging`: every page `noindex, nofollow`; `robots.txt` Disallow `/`; sitemap integration off; fixed “STAGING — not the live site” pill
