@@ -10,7 +10,7 @@ Status legend: ✅ decided · 🟡 provisional (build with it, may change) · �
 |---|---|---|
 | D1 | Custom build, no purchased template | ✅ |
 | D2 | Astro static + Tailwind v4 + GSAP + Lenis | ✅ |
-| D3 | Positioning: "UI/UX, Product & Web Design Studio — Hyderabad" | 🟡 confirm with Kiran |
+| D3 | Positioning (updated 2 Dec 2026): "Design & development studio — we design AND build websites, apps, portals and CRMs" (design-led development, not a generic IT shop) | 🟡 confirm with Kiran |
 | D4 | Drop non-design services (firm/ISO/TM registration, bulk SMS, domain/hosting as a headline service) | 🟡 confirm with Kiran |
 | D5 | Founding year shown on site | ⛔ (old site says 2010–11; we say "12 years") |
 | D6 | Visual identity (logo, colours, fonts) | 🟡 provisional tokens below; Kiran's Figma replaces them |
@@ -18,6 +18,7 @@ Status legend: ✅ decided · 🟡 provisional (build with it, may change) · �
 | D8 | Enquiry form backend (PHP mailer on Hostinger vs Web3Forms) | follows D7 |
 | D9 | Real projects, logos, testimonials, numbers | ⛔ see `docs/CONTENT_FROM_KIRAN.md` |
 | D10 | Design concept "Calm canvas, bold voice" (§0.1) | ✅ |
+| D12 | No stock/AI images; all decorative visuals are code-built animations (§7.2). Real work screenshots + one team photo later | ✅ |
 | D11 | 2D everywhere (SVG+GSAP, few Lottie); 3D hero Stage A video at launch, Stage B Three.js after launch (§7.1) | ✅ (3D look needs Kiran approval) |
 
 ---
@@ -51,18 +52,21 @@ Success metrics (first 90 days after launch): ≥ 8 qualified enquiries/month vi
 
 ## 2. Positioning & messaging (🟡 draft copy — Kiran approves)
 
-- One-liner: **GR Designing is a UI/UX, product and web design studio in Hyderabad, helping businesses since {FOUNDING_YEAR}.**
+- One-liner: **GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since {FOUNDING_YEAR}.**
+- Differentiator: one team does both design and code, so products are easy to use AND work. Never position as "cheap IT company".
 - Hero headline options (pick one):
-  - A: "We design digital products people actually enjoy using."
+  - A (chosen): "We design and build digital products people actually enjoy using."
   - B: "Design that makes your business easy to choose."
   - C: "Thoughtful design. Clean code. Since {FOUNDING_YEAR}."
-- Sub-line: "UX research, interface design, websites and brand identity — designed and built by one team in Hyderabad."
+- Sub-line: "UI/UX, websites, apps, portals, CRMs and brand identity — designed and built by one team in Hyderabad."
 - Tone: confident, plain English, short sentences. No "110%", no "best in the world", no unverifiable claims.
 
-Services (3 pillars):
-1. **UI/UX & Product Design** — UX audits, user research, wireframes, UI design, design systems, interactive prototypes, mobile app design.
-2. **Websites & Development** — marketing websites, web apps, CMS sites, e-commerce, performance & SEO, maintenance.
-3. **Branding & Identity** — logo & identity systems, brand guidelines, packaging, print & social creatives.
+Services (4 pillars, grouped as DESIGN and BUILD):
+1. **UI/UX & Product Design** (`ui-ux`, Design) — UX audits, user research, wireframes, UI design, design systems, interactive prototypes, mobile app design.
+2. **Websites** (`web`, Build) — business & marketing websites, CMS sites, e-commerce, landing pages, performance & SEO, maintenance.
+3. **Apps, Portals & CRM** (`apps`, Build) — custom web applications, customer/vendor/student portals, CRM & lead management, ERP-style admin panels & dashboards, mobile apps (cross-platform), API & payment integrations, hosting & ongoing support.
+4. **Branding & Identity** (`branding`, Design) — logo & identity systems, brand guidelines, packaging, print & social creatives.
+Rule: only list a capability once the team can deliver it to a paying client; mobile apps listed as cross-platform only.
 
 Process (5 steps): Discover → Define → Design → Build → Launch & Grow.
 
@@ -76,7 +80,8 @@ Process (5 steps): Discover → Define → Design → Build → Launch & Grow.
 | Work (index) | `/work/` | filter by service |
 | Case study | `/work/{slug}/` | from content collection `work` |
 | Services (index) | `/services/` | |
-| Service page | `/services/ui-ux-design/`, `/services/web-development/`, `/services/branding/` | from collection `services` |
+| Service page | `/services/ui-ux-design/`, `/services/web-development/`, `/services/apps-portals-crm/`, `/services/branding/` | from collection `services` |
+| (later, SEO) | `/services/crm-development-hyderabad/`, `/services/portal-development/` | dedicated landing pages once 1–2 case studies exist |
 | About | `/about/` | |
 | Start a project | `/start-a-project/` | form + WhatsApp + contact info |
 | Privacy | `/privacy/` | |
@@ -104,7 +109,7 @@ Old URL redirects (301, via `.htaccess` if Hostinger, `_redirects` if Cloudflare
 11. **Footer** — address (Begumpet), phone, email, WhatsApp, active social links only (Behance/Dribbble/LinkedIn/Instagram — confirm which), © {current year}. Map = link to Google Maps (no iframe embed, for performance).
 
 ### 4.2 Work index
-H1 + short intro; filter chips (All / UI-UX / Web / Branding) using Flip-style animated filtering; grid of project cards (2 cols desktop, 1 mobile).
+H1 + short intro; filter chips (All / UI-UX / Websites / Apps & Portals / Branding) using Flip-style animated filtering; grid of project cards (2 cols desktop, 1 mobile).
 
 ### 4.3 Case study template
 Hero (title, client, year, industry, services, cover image) → Overview (summary) → Challenge → Approach (process images) → Solution (gallery, full-bleed and 2-col image rows) → Results (metrics if any) → Testimonial (if any) → Next project link (large, image hover).
@@ -204,6 +209,29 @@ Rules: animate only `transform` and `opacity` (and clip-path for M3/M16). No scr
 - Asset pipeline: model in Spline/Blender (or Magnific 3D generation as a starting point) → clean & optimise with `gltf-transform` → render loop video for Stage A from the same scene.
 - Acceptance: Lighthouse mobile Performance stays ≥ 90 with 3D enabled; no CLS from canvas (reserved aspect-ratio box).
 
+### 7.2 Code-built animated visuals — no stock / AI images ✅ (2 Dec 2026)
+
+Decision (Pavan): the site does not use stock photos or AI-generated images. Every decorative visual is built in code (HTML/CSS/SVG) and animated. This is also proof of skill: the visuals themselves show that we design AND build.
+
+Exceptions (must stay real images, added later): screenshots of real client work inside case studies, and one real team/founder photo on About (trust). Until real work arrives, project covers are generative (see below).
+
+Components:
+- `ServiceVisual` (one variant per service, shown in each service card and at the top of each service page):
+  - `ui-ux`: a wireframe (grey boxes) that morphs into a finished UI card — boxes gain colour, text lines become words, a button appears; a cursor dot clicks it.
+  - `web`: a browser window that assembles itself — nav bar slides in, hero block, three cards drop into a grid, scroll bar moves.
+  - `apps`: a CRM/portal dashboard — sidebar, KPI tiles counting up, bar chart growing, a kanban card moving from "New lead" to "Won", a notification toast.
+  - `branding`: a logo construction grid (circles/lines drawing), then the mark fills with colour, then 4 colour swatches and a type specimen "Aa" appear.
+- `ProjectCover` (generative, per project until real screens exist): project colour from front-matter (`coverColor`), client initials in giant display type, 2–3 clay shapes from the hero family arranged by a seed from the slug; subtle hover motion. Never fake a client's UI.
+- `ProcessIcon` (5): small line icons that draw on view (DrawSVG) — magnifier (Discover), target (Define), pen-nib (Design), brackets `</>` (Build), rocket/arrow (Launch).
+- About teaser: animated studio "timeline" strip (years since founding as ticks drawing in) until the real photo exists.
+
+Rules:
+- Built with semantic-free decorative markup: wrapper `aria-hidden="true"`, real meaning stays in the text next to it.
+- Animations start only when in view (ScrollTrigger / IntersectionObserver) and PAUSE when out of view; loops ≤ 1 per visual, period ≥ 6s, calm easing.
+- Reduced motion: show the final finished frame, no loop.
+- Mostly CSS keyframes + one GSAP timeline per visual; all visuals together add ≤ 15 KB gz JS. Only transform/opacity/stroke animations. No canvas/WebGL here.
+- Colours only from tokens; must look good on both paper and ink backgrounds.
+
 ---
 
 ## 8. Technical
@@ -219,7 +247,7 @@ src/
 public/ favicon, robots.txt, og-default.jpg
 docs/
 ```
-- `work` schema: `title, client, year, industry, services[] (enum ui-ux|web|branding), summary, cover (image), gallery (image[]), challenge, approach, results? ({label,value}[]), testimonialRef?, liveUrl?, featured (bool), order (number), permissionConfirmed (bool)`. **Projects with `permissionConfirmed: false` must not be rendered in production builds.**
+- `work` schema: `title, client, year, industry, services[] (enum ui-ux|web|apps|branding), summary, cover (image), gallery (image[]), challenge, approach, results? ({label,value}[]), testimonialRef?, liveUrl?, featured (bool), order (number), permissionConfirmed (bool)`. **Projects with `permissionConfirmed: false` must not be rendered in production builds.**
 - `testimonials` schema: `quote, name, role, company, photo?, verified (bool)` — only `verified: true` render.
 - SEO: `@astrojs/sitemap`, canonical URLs, unique title/description per page, OG image per case study, JSON-LD: `Organization` + `LocalBusiness` (home), `Service` (service pages), `CreativeWork` (case studies), `FAQPage`, `BreadcrumbList`.
 - Performance budget: JS ≤ 90 KB gz/page; hero LCP image preloaded with `fetchpriority="high"`; all other images lazy; fonts subset to Latin.

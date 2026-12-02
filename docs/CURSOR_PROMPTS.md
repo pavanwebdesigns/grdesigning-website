@@ -210,5 +210,43 @@ Read `AGENTS.md`. Fix ONLY these items.
 
 ---
 
+## PHASE 2.8 — Add "Apps, Portals & CRM" (development) to the offer (Claude, 2 Dec 2026)
+
+Run AFTER 2.7 is committed. Read `AGENTS.md` and the updated spec §0 (D3) and §2 (Positioning & services). Content/data changes only — no new animations.
+
+1. **Service enum**: add `apps` to the shared service enum (work + services collections, filters, tags). Tag label: "Apps & Portals".
+2. **New service entry** `src/content/services/apps-portals-crm.md` (key `apps`, order 3): title "Apps, Portals & CRM", intro "Custom web apps, portals and CRMs that your team and customers actually like using." (PLACEHOLDER-marked where needed), includes = the list in spec §2 item 3, 4 FAQs (PLACEHOLDER answers): "How long does a CRM or portal take?", "Do you build mobile apps?", "Who owns the code?", "Do you provide support after launch?". Re-order: UI/UX 1, Websites 2, Apps/Portals/CRM 3, Branding 4. Rename "Websites & Development" → "Websites" with the spec §2 item 2 list.
+3. **Home**:
+   - Hero H1 → "We design and build digital products people actually enjoy using." (keep the underline on "enjoy"; check H1 + CTAs still fit above the fold at 1440×900 and 1024×768 — if not, reduce the desktop clamp max slightly).
+   - Hero sub-line → spec §2 sub-line.
+   - Services section: 4 cards; heading "Design + Build" with a mono label on each card: `DESIGN` or `BUILD`. Sticky stack still works with 4 cards.
+   - Velocity marquee text → `UI/UX ✦ WEBSITES ✦ APPS ✦ PORTALS ✦ CRM ✦ BRANDING ✦`.
+4. **Site meta**: `site.tagline` → "Design & development studio — Hyderabad"; default meta description and Organization JSON-LD `description` updated to the new one-liner.
+5. Footer "Explore" list: add Services sub-links are NOT needed; keep as is.
+
+### Acceptance
+- `npm run build` clean both ways; `/services/apps-portals-crm/` renders.
+- Visual check: hero above the fold at 1440×900 and 1024×768; 4 service cards stack correctly at ≥1024px.
+- Commit as `Phase 2.8: apps, portals & CRM offer`.
+
+---
+
+## PHASE 2.9 — Code-built animated visuals (Claude, 2 Dec 2026)
+
+Run AFTER 2.8 is committed. Read `AGENTS.md` and spec §7.2 carefully (decision D12: no stock/AI images). Build in this order, commit after each numbered item so nothing is lost:
+
+1. `src/components/visuals/ServiceVisual.astro` with 4 variants (`ui-ux`, `web`, `apps`, `branding`) exactly as described in §7.2, plus `src/scripts/motion/visuals.ts` (one GSAP timeline per visual, created when it enters the viewport, paused when it leaves, `repeat: -1` with `repeatDelay ≥ 2`, total loop ≥ 6s). Show each variant inside its Home service card (right side on desktop, top on mobile, aspect 4:3, max 420px wide). Commit: `Phase 2.9a: service visuals`.
+2. `src/components/visuals/ProjectCover.astro` (generative cover per spec §7.2; add optional `coverColor` to the work schema) — replace the solid colour boxes in Selected work and ProjectCard. Keep the clip-reveal + parallax from M16. Commit: `Phase 2.9b: generative project covers`.
+3. `src/components/visuals/ProcessIcon.astro` (5 icons, draw on view) in the Process section panels. Commit: `Phase 2.9c: process icons`.
+4. About teaser: replace the grey placeholder image with the animated timeline strip from §7.2. Commit: `Phase 2.9d: about timeline`.
+
+### Rules / acceptance (check after every item)
+- All visuals `aria-hidden="true"`; reduced motion shows the final frame without looping.
+- Pause when off-screen (verify: only visuals in the viewport have running timelines).
+- Visuals look correct on ink (Services) and paper backgrounds, at 375 / 1024 / 1440. No horizontal overflow.
+- JS ≤ 90 KB gz total (report sizes after each item). `npm run build` clean both ways.
+
+---
+
 ## PHASE 3 — Inner pages
 (Claude will write this after reviewing Phase 2 output.)
