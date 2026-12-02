@@ -404,3 +404,15 @@ Pavan (Hostinger, ~15 min):
 5. hPanel → Domains → create subdomain e.g. `gr.iampavan.com` (any staging name).
 6. hPanel → Advanced → Git → repository `git@github.com:pavanwebdesigns/grdesigning-website.git`, **branch `deploy-staging`**, directory = the subdomain's folder. Copy Hostinger's SSH key → GitHub repo → Settings → Deploy keys → add (read-only). Enable Auto Deployment (copy the webhook URL → GitHub repo → Settings → Webhooks → add).
 7. Wait for the first Actions run (GitHub → Actions tab, green tick), then Deploy in Hostinger once. Open the subdomain → STAGING pill must be visible.
+
+---
+
+## PHASE 4c — Fix staging CI (npm ci fails on Node 22) (Claude, 2 Dec 2026)
+
+Diagnosis: the Actions run fails at the **Install** step (`npm ci`) after ~11s. `package-lock.json` was generated locally with Node 24 / npm 11; CI uses Node 22 / npm 10, which does not accept this lockfile — it lacks entries for the optional peer deps `@emnapi/core` and `@emnapi/runtime` (needed by `@napi-rs/wasm-runtime`, via `@astrojs/compiler-binding-wasm32-wasi` and `@bruits/satteri-wasm32-wasi`). Reproduced with npm 10.9.
+
+Fix (do all):
+1. Align versions on Node 24 LTS everywhere: `.nvmrc` → `24`; workflow `node-version: '24'`; README updated. Keep `engines.node` as `>=22.12.0`.
+2. Update actions to Node-24-native majors to remove the deprecation warning: `actions/checkout@v5`, `actions/setup-node@v5` (keep `peaceiris/actions-gh-pages@v4`).
+3. Regenerate the lockfile cleanly with npm 11: `rm -rf node_modules package-lock.json && npm install`, then `npm ci` must pass locally, then `npm run build` both ways.
+4. Commit as `Phase 4c: fix staging CI (Node 24)` and push. Report the Actions result.
