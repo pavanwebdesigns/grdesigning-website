@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 2.7 — Home leftovers (2 Dec 2026)
+
+- Final CTA: `data-reveal="fade"` (rise+fade, no line-mask) so the ellipse isn’t clipped; mask padding kept as belt-and-braces
+- Draft stats: value `0` renders as “—” (never “0+”); real values still count up
+- Primary buttons: ink focus ring on paper, paper ring on dark sections
+- WhatsApp FAB: 52×52 icon-only circle (SVG), safe-area, hidden while menu open; hero CTAs clear it on mobile
+- Testimonials: `behavior: 'auto'` under reduced motion; counters reset to final on cleanup
+
 ## Phase 2.6 — UI polish from 2.5 browser review (2 Dec 2026)
 
 - Hero: grid cols so H1+CTAs stay above the fold; desktop H1 `clamp(3rem, 7vw, 7.5rem)`

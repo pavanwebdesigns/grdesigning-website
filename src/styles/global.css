@@ -213,9 +213,21 @@
 	margin-bottom: -0.25em;
 }
 
+/* Final CTA ellipse sits taller than the line — give masks vertical room (Phase 2.7) */
+#final-cta-heading .reveal-line-mask {
+	padding-block: 0.65em;
+	margin-block: -0.65em;
+}
+
 .footer-char-mask {
 	padding-bottom: 0.08em;
 	margin-bottom: -0.08em;
+}
+
+/* Primary focus ring: ink on paper; paper on dark sections (Phase 2.7 / 2.2) */
+.bg-ink .btn-primary:focus-visible,
+[data-bg-morph='ink'] .btn-primary:focus-visible {
+	outline-color: var(--color-paper);
 }
 
 /* M19 — button text roll (one-line clip so duplicate label never shows) */

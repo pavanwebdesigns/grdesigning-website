@@ -12,9 +12,29 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const tweens: gsap.core.Tween[] = [];
 
 	headings.forEach((el) => {
+		const mode = el.getAttribute('data-reveal');
+
+		/* Final CTA ellipse must not sit inside overflow:clip line masks */
+		if (mode === 'fade') {
+			const tween = gsap.from(el, {
+				y: 24,
+				autoAlpha: 0,
+				duration: 0.7,
+				ease: 'power3.out',
+				scrollTrigger: {
+					trigger: el,
+					start: 'top 85%',
+					once: true,
+				},
+			});
+			tweens.push(tween);
+			return;
+		}
+
 		const split = SplitText.create(el, {
 			type: 'lines',
 			mask: 'lines',
+			linesClass: 'reveal-line',
 			autoSplit: true,
 			onSplit(self) {
 				const tween = gsap.from(self.lines, {

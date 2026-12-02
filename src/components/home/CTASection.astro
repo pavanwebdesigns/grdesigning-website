@@ -14,7 +14,7 @@ const parts = headline.split(markWord);
 		<h2
 			id="final-cta-heading"
 			class="mx-auto max-w-[16ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-paper"
-			data-reveal
+			data-reveal="fade"
 		>
 			{
 				parts.length === 2 ? (
@@ -68,10 +68,10 @@ const parts = headline.split(markWord);
 <style>
 	/* Override global `svg { max-width:100%; height:auto }` so the ellipse can overhang the word */
 	.cta-mark-svg {
-		top: -0.25em;
-		left: -0.4em;
-		width: calc(100% + 0.8em);
+		top: -0.4em;
+		left: -0.45em;
+		width: calc(100% + 0.9em);
 		max-width: none;
-		height: calc(100% + 0.5em);
+		height: calc(100% + 0.8em);
 	}
 </style>
