@@ -21,6 +21,7 @@ Status legend: ✅ decided · 🟡 provisional (build with it, may change) · �
 | D12 | No stock/AI images; all decorative visuals are code-built animations (§7.2). Real work screenshots + one team photo later | ✅ |
 | D13 | Portfolio = team's own real projects (client + own products), honest labels, permission + quality gate; plan in `docs/CASE_STUDIES.md` | ✅ |
 | D14 | Hero v2 (2 Dec 2026): centred hero + "The Build" animation — a large browser frame under the headline that builds a website live (Wireframe → Design → Build → Launch). Replaces the 3D video plan (D11 Stage A/B on hold). Header v2: floating pill nav with Services mega-menu. Reference structure only (centred hero, badge pill, product frame) — NOT its purple SaaS styling; our tokens stay | ✅ |
+| D15 | Project presentation = "Project Showcase": device frame (real screenshot or code-built UI) + floating code-built feature cards that EXPLAIN real features, with hotspot lines into the screenshot; animated. Replaces plain screenshots/covers on Home, Work and case study heroes (§7.3) | ✅ |
 | D11 | 2D everywhere (SVG+GSAP, few Lottie); 3D hero Stage A video at launch, Stage B Three.js after launch (§7.1) | ✅ (3D look needs Kiran approval) |
 
 ---
@@ -233,6 +234,26 @@ Rules:
 - Reduced motion: show the final finished frame, no loop.
 - Mostly CSS keyframes + one GSAP timeline per visual; all visuals together add ≤ 15 KB gz JS. Only transform/opacity/stroke animations. No canvas/WebGL here.
 - Colours only from tokens; must look good on both paper and ink backgrounds.
+
+### 7.3 Project Showcase ✅ (2 Dec 2026)
+
+Inspiration (Pavan): "exploded UI" presentations — a device in the middle, floating UI cards around it that explain the product. We build ours in code, from REAL features only.
+
+Anatomy:
+- **Frame** (`browser` | `laptop` | `phone`): code-built device chrome with the project's real screenshot inside (WebP from `src/assets/work/{slug}/`). Projects without screenshots (SchoolDesk) render a code-built UI inside the frame, labelled "Demo data".
+- **Feature cards** (3–5): small paper cards (radius md, soft shadow, 1px line) floating around/overlapping the frame edges. Each: icon, title (≤ 4 words), one line (≤ 9 words), optional mini-visual: `stat` (big number), `bars`, `toggle`, `chips`, `progress`, `code` (2–3 mono lines), `toast`. Text and numbers must be true for that project.
+- **Hotspots**: each card can point at a spot on the screenshot (`x%`,`y%`): an accent dot with a soft pulse + a thin curved connector line from the card to the dot (SVG, drawn on reveal).
+
+Motion:
+- On enter (once): frame rises 40px + clip-path reveal (0.9s) → connector lines draw → cards pop in staggered 0.12s from their side (scale 0.9 → 1, rotate ±4° → ±1.5°, `back.out(1.6)`), then idle float (y ±6px, 5–7s, each card different).
+- Desktop + fine pointer: mouse parallax (frame 6px, cards 12–20px); hovering a card brightens it, scales 1.04 and pulses its hotspot; hovering a hotspot highlights its card.
+- Mobile (< 768px): frame on top, cards become a horizontal swipe row underneath (scroll-snap), no connectors.
+- Reduced motion: final layout, no float/parallax.
+
+Data: `showcase` front-matter on each `work` entry:
+`{ frame: 'browser'|'laptop'|'phone', screenshot?: image, url?: string, cards: [{ title, body, icon, visual?, value?, items?, position: 'tl'|'tr'|'l'|'r'|'bl'|'br', hotspot?: { x, y } }] }`
+
+Used in: Home Selected work (full showcase per featured project), Work index cards (frame + max 2 cards, no connectors), case study hero (full + hotspots).
 
 ---
 

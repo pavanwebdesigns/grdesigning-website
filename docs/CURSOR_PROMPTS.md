@@ -523,3 +523,23 @@ Fix (do all, then commit + push):
 2. Workflow safety net: change the Install step to `npm ci || (echo "::warning::npm ci failed (lockfile drift) — falling back to npm install" && npm install --no-audit --no-fund)` so staging never silently stops updating; the warning shows in the Actions summary.
 3. Add to `AGENTS.md` → Safety rules: "After ANY dependency change: `rm -rf node_modules && npm ci` must pass locally before committing. If it fails, regenerate the lockfile (`rm -rf node_modules package-lock.json && npm install`)."
 4. Commit as `Phase 4e: fix lockfile drift + CI fallback`, push, and report the Actions result (must be green; `deploy-staging` must show the new build).
+
+---
+
+## PHASE 7 — Project Showcase (Claude, 2 Dec 2026)
+
+Spec D15 + §7.3. Card content: `docs/SHOWCASE_CARDS.md` (use it word for word; every card must stay true). Read `AGENTS.md` first. Run 4e BEFORE this if not done. Two runs; commit + push + check Actions green + STOP after each.
+
+### 7a — Component + 2 projects
+1. `src/components/showcase/ProjectShowcase.astro` with sub-parts `DeviceFrame` (browser | laptop | phone, code-built chrome; browser shows the project URL in mono), `FeatureCard` (icon + title + body + optional mini-visual: stat | bars | toggle | chips | progress | code | toast), `Hotspot` (accent dot + pulse) and an SVG connector layer (curved path from card edge to hotspot).
+2. `showcase` schema on `work` (spec §7.3). Fill it for **workutilities** and **little-intellects** from `docs/SHOWCASE_CARDS.md`, using their `desktop-1440-fold.webp`.
+3. Motion module `src/scripts/motion/showcase.ts` (lazy): exactly the sequence in §7.3 (frame rise + clip → connectors draw → cards pop staggered → idle float; desktop parallax + hover-highlight card↔hotspot; pause off-screen). Mobile < 768px: cards become a scroll-snap row under the frame, no connectors. Reduced motion: static.
+4. Use it in the case study hero for those 2 projects (replacing the big ProjectCover). Keep ProjectCover as the fallback when `showcase` is missing.
+5. Performance: screenshot via `<Picture>` (avif/webp, `sizes`), lazy below the fold; showcase chunk ≤ 8 KB gz; no CLS (frame aspect reserved).
+Commit `Phase 7a: project showcase component`, push, STOP.
+
+### 7b — Rest + placements
+1. Fill `showcase` for playhubplace, little-daffodils (only if its screenshot exists; else skip) and schooldesk-erp (laptop frame with a code-built dashboard inside, "Demo data" label, no screenshot).
+2. Home Selected work: each featured project renders the full showcase (alternating left/right text on desktop).
+3. Work index cards: frame + max 2 cards (no connectors, no hotspots), hover lifts the cards.
+Commit `Phase 7b: showcase everywhere`, push, STOP.
