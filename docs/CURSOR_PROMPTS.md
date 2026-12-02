@@ -353,3 +353,14 @@ Run after 3c. Read `AGENTS.md`, spec D12 + D13, and `docs/CASE_STUDIES.md` (rule
 5. Case study page: when a project has real screenshots, show them in a browser/phone frame (code-built frame, screenshot inside) with the M16 reveal; ProjectCover stays as fallback.
 
 Acceptance: build clean both ways; in production only products (and clients with `permissionConfirmed: true`) appear; commit as `Phase 3.5: real portfolio entries`.
+
+---
+
+## PHASE 3.6 — Portfolio entry corrections (Claude, 2 Dec 2026)
+
+Read `AGENTS.md` and `docs/CASE_STUDIES.md` rules. Content-only fixes, then commit as `Phase 3.6: portfolio entry corrections`.
+
+1. **SchoolDesk ERP leaks the pilot school in production.** It is `permissionConfirmed: true` (product), but `summary` and `results` name "Little Intellects" and "~200 students" — Naveen has not approved being named, and the usage number is not confirmed. Remove the school name and the `results` entry; summary becomes generic ("…piloted with a Hyderabad preschool"). Add a front-matter comment `# TODO: add pilot school name + real numbers after Naveen's OK`.
+2. **Honest roles for theme-based sites.** `little-intellects.md`: role → `Theme customisation & development`; `little-daffodils.md`: role → `Theme customisation, build system & development`. Stack fields: Little Daffodils `["HTML5 theme (Kidsa)", "Static build script", "GitHub → Hostinger auto-deploy"]`; Little Intellects `["HTML5 theme (Kiddino)", "GitHub → Hostinger auto-deploy"]`.
+3. **WorkUtilities stack** (from its repo): `["Next.js", "In-browser AI background removal (onnxruntime-web)", "In-browser PDF processing (pdf-lib, pdf.js, Ghostscript WASM)", "PDF service on Railway", "PWA", "Jest"]`; add result `{ label: "Free tools", value: "131" }`. No traffic numbers.
+4. **Screenshot URLs** in `scripts/screenshots.config.json`: `little-intellects` → `https://littleintellects.in`; `little-daffodils` → `https://www.littledaffodilspreschool.com` (leave a note "confirm live"). Leave `schooldesk-erp` and `returnsready` empty until a demo URL with demo data exists.
