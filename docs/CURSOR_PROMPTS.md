@@ -437,6 +437,10 @@ Fix:
 
 Goal: a visitor understands what we do, trusts us, and contacts us within one visit. Read `AGENTS.md`. Do 5a, commit, stop; then 5b, commit, stop.
 
+### 8c.1 — footer polish (do FIRST in the 5a run, commit `Phase 8c.1: footer polish`)
+1. **Outlined "Designing" shows internal contour lines** (e.g. the "e" crossbar and "g" overlaps draw extra strokes inside the letters) — variable-font overlapping contours + transparent fill. Fill the outlined word with the footer background colour (`-webkit-text-fill-color: var(--color-ink)`) and add `paint-order: stroke fill` so overlaps are covered; check Chrome + Safari.
+2. **STAGING pill collides with the footer legal row** at the bottom-left on desktop. Staging only: when the footer is in view, move the pill to bottom-right above the WhatsApp button (or top-right of the viewport). Production unaffected.
+
 ### 5a — Measure + speed (no visual change)
 1. **Lighthouse audit** (mobile, simulated throttling) of `/`, `/work/`, `/services/apps-portals-crm/`, `/start-a-project/` on the production build (`npm run build && npm run preview`). Report Performance / Accessibility / Best Practices / SEO + LCP, CLS, TBT. Fix anything below: Perf 90, A11y 95, BP 95, SEO 95 (SEO is expected lower on staging due to noindex — test production build). Likely items: preload hero font weight only, `fetchpriority` on LCP, defer non-critical motion chunks until `requestIdleCallback`, don't load `cursor`/`magnetic` chunks on touch devices.
 2. **Analytics (GA4)**: env `PUBLIC_GA4_ID` (empty = no script). Load with `@next`-free plain gtag, after `load`/idle. Events: `generate_lead` (form submit → WhatsApp or endpoint), `click_whatsapp`, `click_phone`, `click_email`, `view_case_study` (slug), `select_service` (on form). Disabled entirely when `PUBLIC_SITE_ENV=staging`.
