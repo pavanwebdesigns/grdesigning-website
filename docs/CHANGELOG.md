@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 4f — Reliable Hostinger deploy (2 Dec 2026)
+
+- `deploy-staging` publish: `force_orphan: false` (fast-forward pulls)
+- Post-publish step: `POST` `HOSTINGER_WEBHOOK_URL` (optional secret) after 10s sleep
+- README: document the Actions secret + hPanel webhook
+
 ## Phase 7d — Small showcase polish (2 Dec 2026)
 
 - SchoolDesk demo: compact 4-row Recent enquiries + “View all →”; Today 5-bar chart with accent on Friday + caption

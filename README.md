@@ -54,10 +54,11 @@ PUBLIC_SITE_ENV=staging PUBLIC_INCLUDE_DRAFTS=true npm run build
 
 ### Staging on Hostinger
 
-1. Push to `main` → GitHub Actions workflow **Deploy staging** (`.github/workflows/deploy-staging.yml`) runs `npm ci` + staging build and force-publishes `dist/` to branch **`deploy-staging`** (orphan history, `GITHUB_TOKEN` only — no FTP secrets).
+1. Push to `main` → GitHub Actions workflow **Deploy staging** (`.github/workflows/deploy-staging.yml`) runs `npm ci` + staging build and publishes `dist/` to branch **`deploy-staging`** as normal (fast-forward) commits (`GITHUB_TOKEN` only — no FTP secrets).
 2. In hPanel: create a staging subdomain (e.g. `gr.iampavan.com`).
-3. hPanel → Advanced → Git: repo `git@github.com:pavanwebdesigns/grdesigning-website.git`, branch **`deploy-staging`**, directory = the subdomain folder. Add Hostinger’s SSH key as a read-only GitHub Deploy key. Enable Auto Deployment (webhook → GitHub → Settings → Webhooks).
-4. After the first green Actions run, Deploy once in Hostinger. Open the subdomain — the **STAGING — not the live site** pill must show.
+3. hPanel → Advanced → Git: repo `git@github.com:pavanwebdesigns/grdesigning-website.git`, branch **`deploy-staging`**, directory = the subdomain folder. Add Hostinger’s SSH key as a read-only GitHub Deploy key. Enable Auto Deployment and copy the webhook URL from hPanel → Git → Auto Deployment.
+4. GitHub repo → Settings → Secrets and variables → Actions → New repository secret: name **`HOSTINGER_WEBHOOK_URL`**, value = that webhook URL. The workflow waits ~10s after publishing, then `POST`s the hook so Hostinger pulls without a manual Deploy. If the secret is missing, Actions logs a warning and Hostinger may need a manual Deploy.
+5. After the first green Actions run (or one manual Deploy), open the subdomain — the **STAGING — not the live site** pill must show.
 
 Production (`grdesigning.com`) stays with Kiran until decided (see spec D7). Keep existing MX/email DNS.
 

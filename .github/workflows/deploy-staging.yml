@@ -40,5 +40,18 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: deploy-staging
           publish_dir: ./dist
-          force_orphan: true
+          # Normal commits (fast-forward) so Hostinger Git pull succeeds reliably.
+          force_orphan: false
           commit_message: 'staging build ${{ github.sha }}'
+
+      - name: Trigger Hostinger deploy webhook
+        env:
+          HOOK: ${{ secrets.HOSTINGER_WEBHOOK_URL }}
+        run: |
+          sleep 10
+          if [ -n "$HOOK" ]; then
+            curl -fsS -X POST "$HOOK"
+            echo "Hostinger deploy triggered"
+          else
+            echo "::warning::HOSTINGER_WEBHOOK_URL secret not set"
+          fi
