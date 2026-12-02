@@ -280,6 +280,10 @@ Shared for every inner page:
 Commit: `Phase 3a: work index + case study`. STOP.
 
 ### 3b — Services index + Service page template
+**Step 0b — 3a bug from browser review (do with Step 0).** On `/work/`, after choosing a filter (e.g. Branding), the remaining card's `ProjectCover` breaks: the cover becomes a flat beige box with one black quarter-circle in the top-left corner (the shapes are mis-positioned/scaled). In the "All" view the same cover renders correctly. Cause is the Flip transition affecting the cover's inner absolutely-positioned shapes. Fix: Flip only the card wrappers (`Flip.getState(cards)` + `Flip.from(state, { absolute: true, scale: false, nested: false, ... })`), never the cover internals; clear Flip inline styles on complete and call `ScrollTrigger.refresh()` (the M16 reveal/parallax triggers must recalc). Also: the first VISIBLE card after filtering must span both columns (toggle a class instead of relying on `:first-child`). Verify by switching between all chips several times at 1440 and 375.
+
+**Step 0 — JS code-splitting (before building 3b).** Right now every page loads ONE bundle with every motion module (69 KB gz after 3a, growing ~10 KB per phase). Change `src/scripts/motion/index.ts` so each module is loaded with a dynamic `import()` ONLY when its selector exists on the page (keep `gsap.ts` + `lenis.ts` + `reveals.ts` in the base chunk; Flip, SplitText, DrawSVG imported inside the modules that need them). Report the base chunk and per-page JS (gz) for `/`, `/work/`, `/services/` after the change. Target: base ≤ 45 KB gz, any page ≤ 75 KB gz.
+
 **/services/**
 - Hero: H1 "Design + Build", intro = spec §2 one-liner.
 - 4 large rows (alternating text left/right ≥ 1024px): mono label DESIGN/BUILD + index, H2 title, intro, 4 includes, "Explore →", and the matching `ServiceVisual` (large, 4:3). Rows reveal with M2 headings; visuals pause off-screen as on Home.
