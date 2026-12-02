@@ -17,7 +17,7 @@ const half = Array.from({ length: 4 }, (_, i) => ({
 								'whitespace-nowrap px-[var(--space-4)] font-display font-semibold leading-none tracking-[var(--tracking-display)]',
 								'text-[clamp(4rem,12vw,11rem)]',
 								item.outline
-									? 'text-transparent [-webkit-text-stroke:1px_var(--color-ink)]'
+									? 'text-paper [-webkit-text-fill-color:var(--color-paper)] [-webkit-text-stroke:1px_var(--color-ink)] [paint-order:stroke_fill]'
 									: 'text-ink',
 							]}
 						>

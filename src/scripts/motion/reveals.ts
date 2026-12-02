@@ -35,8 +35,11 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	headings.forEach((el) => {
 		const mode = el.getAttribute('data-reveal');
 
-		/* Final CTA ellipse must not sit inside overflow:clip line masks */
-		if (mode === 'fade') {
+		/* Fade when requested, or when focusable children would land inside SplitText aria-hidden masks */
+		const hasFocusable = Boolean(
+			el.querySelector('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+		);
+		if (mode === 'fade' || hasFocusable) {
 			runFade(el);
 			return;
 		}

@@ -43,8 +43,8 @@ Static output → `dist/`. Build: `npm run build`. Node **24** for local/CI (see
 
 | Environment | Env vars | Notes |
 | --- | --- | --- |
-| **Staging** (Kiran review) | `PUBLIC_SITE_ENV=staging`, `PUBLIC_INCLUDE_DRAFTS=true` | `noindex`, `robots.txt` Disallow all, no sitemap, staging pill, draft work visible |
-| **Production** | neither set (or `PUBLIC_SITE_ENV=production`) | Indexed; drafts hidden unless `permissionConfirmed` / verified |
+| **Staging** (Kiran review) | `PUBLIC_SITE_ENV=staging`, `PUBLIC_INCLUDE_DRAFTS=true` | `noindex`, `robots.txt` Disallow all, no sitemap, staging pill, draft work visible; GA disabled |
+| **Production** | neither set (or `PUBLIC_SITE_ENV=production`); optional `PUBLIC_GA4_ID` | Indexed; drafts hidden unless `permissionConfirmed` / verified; GA4 loads after `load`/idle when ID set |
 
 Example staging build locally:
 

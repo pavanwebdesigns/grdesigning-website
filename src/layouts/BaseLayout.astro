@@ -16,6 +16,8 @@ interface Props {
 	ogType?: 'website' | 'article';
 	noindex?: boolean;
 	transparentHeader?: boolean;
+	/** GA4 view_case_study slug (Phase 5a). */
+	caseStudySlug?: string;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
 	ogType,
 	noindex,
 	transparentHeader = false,
+	caseStudySlug,
 } = Astro.props;
 ---
 
@@ -52,7 +55,10 @@ const {
 			<slot name="head" slot="jsonld" />
 		</SEO>
 	</head>
-	<body class="flex min-h-dvh flex-col overflow-x-clip bg-paper text-ink antialiased">
+	<body
+		class="flex min-h-dvh flex-col overflow-x-clip bg-paper text-ink antialiased"
+		data-case-study={caseStudySlug}
+	>
 		<a class="skip-link" href="#main">Skip to content</a>
 		<div class="film-grain" aria-hidden="true"></div>
 		<Header transparentOverHero={transparentHeader} />
@@ -64,6 +70,7 @@ const {
 		<StagingBanner />
 		<script>
 			import { initMotion } from '../scripts/motion/index';
+			import '../scripts/analytics';
 			initMotion();
 		</script>
 		<script

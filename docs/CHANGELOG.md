@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 5a — Performance + analytics (2 Dec 2026)
+
+- Lighthouse mobile (prod preview): `/` 100/96/100/100 · `/work/` 100/96/100/100 · `/services/apps-portals-crm/` 100/96/100/100 · `/start-a-project/` 100/100/100/100 (Perf/A11y/BP/SEO); LCP ≤1.2s, CLS 0, TBT ≤5ms
+- Motion: high-priority chunks after hero; idle for the rest; skip `cursor`/`magnetic` on coarse pointers; eager showcase `fetchpriority=high`
+- A11y polish: SplitText skips focusable parents; DraftBadge/Tag/hero chip contrast; muted token; marquee outline fill
+- GA4 via `PUBLIC_GA4_ID` (off on staging / empty): load after `load`+idle; events `generate_lead`, `click_whatsapp|phone|email`, `view_case_study`, `select_service`
+
 ## Phase 8c.1 — Footer polish (2 Dec 2026)
 
 - Outlined “Designing”: ink fill (`-webkit-text-fill-color`) + paper stroke + `paint-order` (no internal contour lines)

@@ -16,6 +16,7 @@ interface Props {
 	status?: 'live' | 'pilot' | 'in-development';
 	class?: string;
 	loading?: 'lazy' | 'eager';
+	fetchpriority?: 'high' | 'low' | 'auto';
 }
 
 const {
@@ -26,7 +27,10 @@ const {
 	status,
 	class: className = '',
 	loading = 'lazy',
+	fetchpriority,
 } = Astro.props;
+
+const priority = fetchpriority ?? (loading === 'eager' ? 'high' : undefined);
 
 const isPreview = status === 'in-development';
 const host = !isPreview && url
@@ -70,6 +74,7 @@ const barLabel = isPreview ? 'Preview' : (host ?? 'preview');
 							sizes="(min-width: 1024px) 60vw, 94vw"
 							formats={['avif', 'webp']}
 							loading={loading}
+							fetchpriority={priority}
 							class="h-full w-full object-cover object-top"
 						/>
 					) : (
@@ -101,6 +106,7 @@ const barLabel = isPreview ? 'Preview' : (host ?? 'preview');
 								sizes="(min-width: 1024px) 50vw, 94vw"
 								formats={['avif', 'webp']}
 								loading={loading}
+								fetchpriority={priority}
 								class="h-full w-full object-cover object-top"
 							/>
 						) : (
@@ -141,6 +147,7 @@ const barLabel = isPreview ? 'Preview' : (host ?? 'preview');
 								sizes="(min-width: 768px) 18rem, 70vw"
 								formats={['avif', 'webp']}
 								loading={loading}
+								fetchpriority={priority}
 								class="h-full w-full object-cover object-top"
 							/>
 						) : (

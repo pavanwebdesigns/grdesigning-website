@@ -1,4 +1,5 @@
 import { site } from '../data/site';
+import { track } from './analytics';
 
 type FieldName = 'name' | 'contact' | 'message' | 'website';
 
@@ -152,6 +153,7 @@ export function initEnquiryForm(): void {
 		const message = enquiryMessage(data);
 
 		if (!endpoint) {
+			track('generate_lead', { method: 'whatsapp', form: 'general' });
 			window.open(whatsappUrl(message, whatsappBase), '_blank', 'noopener,noreferrer');
 			if (status) showWhatsAppStatus(status, email, message);
 			return;
@@ -169,6 +171,7 @@ export function initEnquiryForm(): void {
 				body: JSON.stringify({ ...data, type: 'general-enquiry' }),
 			});
 			if (!res.ok) throw new Error('Request failed');
+			track('generate_lead', { method: 'endpoint', form: 'general' });
 			form.hidden = true;
 			const success = document.querySelector<HTMLElement>('[data-enquiry-success]');
 			if (success) {
@@ -177,6 +180,7 @@ export function initEnquiryForm(): void {
 				if (nameEl) nameEl.textContent = data.name;
 			}
 		} catch {
+			track('generate_lead', { method: 'whatsapp', form: 'general' });
 			window.open(whatsappUrl(message, whatsappBase), '_blank', 'noopener,noreferrer');
 			if (status) showWhatsAppStatus(status, email, message);
 			if (submitBtn) {

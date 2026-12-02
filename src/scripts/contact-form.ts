@@ -1,3 +1,5 @@
+import { track } from './analytics';
+
 type FieldName =
 	| 'name'
 	| 'email'
@@ -287,6 +289,7 @@ export function initContactForm(): void {
 		const message = enquiryMessage(form, data);
 
 		if (!endpoint) {
+			track('generate_lead', { method: 'whatsapp', service: data.service });
 			window.open(whatsappUrl(message, whatsappBase), '_blank', 'noopener,noreferrer');
 			if (status) showWhatsAppStatus(status, email, message);
 			return;
@@ -312,6 +315,7 @@ export function initContactForm(): void {
 
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
+			track('generate_lead', { method: 'endpoint', service: data.service });
 			form.hidden = true;
 			const success = document.querySelector<HTMLElement>('[data-form-success]');
 			if (success) {

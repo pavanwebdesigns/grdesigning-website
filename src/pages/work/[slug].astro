@@ -86,7 +86,12 @@ if (gallery.length > 0) {
 }
 ---
 
-<BaseLayout title={data.title} description={data.summary} ogType="article">
+<BaseLayout
+	title={data.title}
+	description={data.summary}
+	ogType="article"
+	caseStudySlug={project.id}
+>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(creativeWork)} />
 
