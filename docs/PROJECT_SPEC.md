@@ -19,6 +19,7 @@ Status legend: ✅ decided · 🟡 provisional (build with it, may change) · �
 | D9 | Real projects, logos, testimonials, numbers | ⛔ see `docs/CONTENT_FROM_KIRAN.md` |
 | D10 | Design concept "Calm canvas, bold voice" (§0.1) | ✅ |
 | D12 | No stock/AI images; all decorative visuals are code-built animations (§7.2). Real work screenshots + one team photo later | ✅ |
+| D13 | Portfolio = team's own real projects (client + own products), honest labels, permission + quality gate; plan in `docs/CASE_STUDIES.md` | ✅ |
 | D11 | 2D everywhere (SVG+GSAP, few Lottie); 3D hero Stage A video at launch, Stage B Three.js after launch (§7.1) | ✅ (3D look needs Kiran approval) |
 
 ---
@@ -247,7 +248,7 @@ src/
 public/ favicon, robots.txt, og-default.jpg
 docs/
 ```
-- `work` schema: `title, client, year, industry, services[] (enum ui-ux|web|apps|branding), summary, cover (image), gallery (image[]), challenge, approach, results? ({label,value}[]), testimonialRef?, liveUrl?, featured (bool), order (number), permissionConfirmed (bool)`. **Projects with `permissionConfirmed: false` must not be rendered in production builds.**
+- `work` schema: `title, client, year, industry, services[] (enum ui-ux|web|apps|branding), summary, cover (image), gallery (image[]), challenge, approach, results? ({label,value}[]), testimonialRef?, liveUrl?, featured (bool), order (number), permissionConfirmed (bool), type (enum client|product), role (string, e.g. "Design & development"), stack (string[]), status (enum live|pilot|in-development), coverColor?`. **Projects with `permissionConfirmed: false` must not be rendered in production builds.**
 - `testimonials` schema: `quote, name, role, company, photo?, verified (bool)` — only `verified: true` render.
 - SEO: `@astrojs/sitemap`, canonical URLs, unique title/description per page, OG image per case study, JSON-LD: `Organization` + `LocalBusiness` (home), `Service` (service pages), `CreativeWork` (case studies), `FAQPage`, `BreadcrumbList`.
 - Performance budget: JS ≤ 90 KB gz/page; hero LCP image preloaded with `fetchpriority="high"`; all other images lazy; fonts subset to Latin.

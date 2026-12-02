@@ -323,3 +323,17 @@ Commit: `Phase 3c: about, contact, 404, privacy`. STOP.
 - No PLACEHOLDER text missing a drafts badge on the page where it appears.
 - Update `docs/CHANGELOG.md`.
 
+
+---
+
+## PHASE 3.5 — Real portfolio entries (Claude, 2 Dec 2026)
+
+Run after 3c. Read `AGENTS.md`, spec D12 + D13, and `docs/CASE_STUDIES.md` (rules are strict: honest labels, permission flag, demo data only, quality gate for live links).
+
+1. **Schema:** add to `work`: `type` (`client | product`), `role`, `stack[]`, `status` (`live | pilot | in-development`). Show `type` + `status` as small mono tags on cards and in the case study meta row. Work index gets a second chip group: All · Client work · Our products.
+2. **Screenshot script:** `scripts/screenshots.mjs` using Playwright (dev dependency): for a list of URLs in `scripts/screenshots.config.json` capture desktop 1440×900 and mobile 390×844 at 2× DPR, full-page and above-the-fold, save to `src/assets/work/{slug}/`. Waits for network idle + 1s, hides cookie banners if present. Pavan runs it locally: `node scripts/screenshots.mjs`.
+3. **Entries:** create `src/content/work/` markdown for projects 1–6 in `docs/CASE_STUDIES.md` (slugs: `schooldesk-erp`, `little-daffodils`, `workutilities`, `little-intellects`, `returnsready`, `playhubplace`) with the facts from that file, text marked PLACEHOLDER where Pavan must write, `permissionConfirmed: false` for all client projects, `true` for products, `featured` + `order` as in the table. `liveUrl` only for projects whose blockers column is empty.
+4. Remove the two `placeholder-project-*` entries once at least 3 real entries render.
+5. Case study page: when a project has real screenshots, show them in a browser/phone frame (code-built frame, screenshot inside) with the M16 reveal; ProjectCover stays as fallback.
+
+Acceptance: build clean both ways; in production only products (and clients with `permissionConfirmed: true`) appear; commit as `Phase 3.5: real portfolio entries`.
