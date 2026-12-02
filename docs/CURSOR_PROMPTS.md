@@ -179,5 +179,24 @@ Append these to the motion table in `docs/PROJECT_SPEC.md` §7 as M14 (hero shap
 
 ---
 
+## PHASE 2.6 — UI polish from browser review of 2.5 (Claude, 2 Dec 2026)
+
+Reviewed in a real browser at 1440×900 and 1024×768. Read `AGENTS.md`. Fix ONLY these items.
+
+1. **Hero layout (blocker — first impression).** At 1024, 1280 and 1440 the H1 is pushed BELOW the fold: the shapes box sits alone in row 1 and the headline starts at ~900px. Cause: H1 wrapper is `lg:col-span-10` (cols 1–10) while `HeroShapes` is forced to `lg:col-start-8 lg:row-start-1` — they collide in columns 8–10, so the grid auto-places the H1 into a new row after the shapes' `row-span-3`.
+   Fix: H1 wrapper `lg:col-start-1 lg:col-span-8 lg:row-start-1` with `position: relative; z-index: 1` (it may overlap the shapes edge slightly — intentional editorial overlap). Shapes `lg:col-start-9 lg:col-span-4 lg:row-start-1 lg:row-span-3`, vertically centred. Sub-line/CTAs row and meta: `lg:col-span-8`. H1 size on desktop: `clamp(3rem, 7vw, 7.5rem)`.
+   Acceptance: at 1440×900, 1280×720 and 1024×768 the full H1 AND both CTAs are visible without scrolling.
+2. **Button text roll shows both labels on every button** ("Start a project / Start a project", "See our work / See our work", "View all work / View all work"). `.btn-roll` has `overflow: hidden` but no height, so it grows to fit both lines. Fix: give `.btn-roll` an explicit one-line height equal to the label line-height (e.g. `height: 1.2em; line-height: 1.2`), track/text use the same line-height, and the hover moves the track by exactly one line (`translateY(-1.2em)` or `-50%` of a track that is exactly 2 lines). Verify in header, hero, work section and final CTA.
+3. **Services: the top card dims too early.** Card 1 becomes dark/dim while it is still the card being read, because the scale/dim tween starts when the next card's top hits the viewport bottom. Start it when the next card's top reaches ~55% of the viewport (`start: 'top 55%'`, `end: 'top top+=96'`). Also raise body/includes text on dark cards to a light grey with ≥ 4.5:1 contrast on ink (e.g. `#B8B5AE`), and the "Explore →" link to accent with ≥ 4.5:1.
+4. **Process horizontal scroll: empty lower half + last panel flush to the edge.** Vertically centre the track inside the pinned viewport, make step numbers bigger (`clamp(6rem, 10vw, 10rem)` outlined), panels `min(40vw, 520px)` wide, add right padding equal to one gutter after the last panel so "Launch & Grow" never touches the viewport edge, and put the progress line directly under the panels.
+5. **Final CTA ellipse is off-centre** — it is shifted right and still cuts through the "c" and "t" of "project". Centre the SVG on the word box (equal negative inset left/right, e.g. `inset: -0.25em -0.4em`), `preserveAspectRatio="none"`, and draw the path so the widest point is at 50% of the viewBox. Check at 375, 1024 and 1440.
+6. **Hero shapes: the light "Design" shape looks blurred / out of focus.** Make all three shapes crisp (sharp edge) — keep softness only in the shadow (`box-shadow`/`filter: drop-shadow`) and an inner highlight gradient. No `filter: blur()` on the shape itself.
+
+### Acceptance
+- Items 1–6 verified visually at 1440×900 and 1024×768 (and 375 for item 5).
+- `npm run build` clean both ways; JS gz size reported. Commit as `Phase 2.6: UI polish`.
+
+---
+
 ## PHASE 3 — Inner pages
 (Claude will write this after reviewing Phase 2 output.)
