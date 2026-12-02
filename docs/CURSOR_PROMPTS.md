@@ -610,6 +610,10 @@ Change ONLY the `--font-display` token + `fonts.css` (Latin subset, preload the 
 - Icons: NOT on desktop top-level links (keeps it clean). DO add Tabler-style line icons (inline SVG, 18px, `aria-hidden`) to: every item in the Services/Industries mega-menu, and every link in the mobile menu sheet (home, briefcase, layout-grid, building, users, notebook, mail).
 - Active state stays the accent dot.
 
+### 8a.1 — fixes from browser review of `79cdf2f` (do FIRST in the 8b run, commit `Phase 8a.1: hero priority + mega thumbs`)
+1. **Mobile hero headline starts ~2s late (LCP regression).** At 375×812 the H1 lines were still mid-reveal 2s after load and only settled at ~4s; the headline is invisible until then. Cause: the hero module + SplitText are lazy chunks that load in parallel with ~18 other motion chunks (and the Build animation). Fix: import `hero.ts` + SplitText statically in the base motion entry and run it immediately on DOMContentLoaded; start ALL other lazy modules only after the hero reveal has started (or on `requestIdleCallback`, whichever first). Target: on mobile, hero lines start moving ≤ 300ms after DOMContentLoaded. Report base chunk gz size after the change.
+2. **Mega-menu "Apps, Portals & CRM" thumbnail shows "0 0 0".** The static thumbnail renders the KPI counters at their start value. Static thumbnails must render the FINAL state (128 · 24 · 9), never animate.
+
 ### 8b — Contact page + Blog
 **/contact/** (general contact, different from the project brief):
 - H1 "Let's talk", two big cards side by side: "Start a project →" (to `/start-a-project/`) and "General enquiry" (short form: name, email/phone, message → same WhatsApp/endpoint logic as the project form).
