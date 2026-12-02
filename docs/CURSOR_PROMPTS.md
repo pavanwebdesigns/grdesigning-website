@@ -550,3 +550,15 @@ Commit `Phase 7a: project showcase component`, push, STOP.
 2. Home Selected work: each featured project renders the full showcase (alternating left/right text on desktop).
 3. Work index cards: frame + max 2 cards (no connectors, no hotspots), hover lifts the cards.
 Commit `Phase 7b: showcase everywhere`, push, STOP.
+
+---
+
+## PHASE 7c — Showcase fixes from browser review of `8d14671` (Claude, 2 Dec 2026)
+
+Read `AGENTS.md`. Fix only these, then commit + push + confirm Actions green + STOP.
+
+1. **Little Daffodils shows a wrong "LIVE" tag on Home.** The redesign is NOT live (the real domain still shows the old site; the redesign is only on school.iampavan.com). Do the pending step now: run `node scripts/screenshots.mjs --only little-daffodils` (hide any "PREVIEW" badge before capture), set `status: in-development`, outcome "Redesign complete; launch on littledaffodilspreschool.com pending the school's go-ahead.", and fill its `showcase` from `docs/SHOWCASE_CARDS.md`. If the screenshot fails, set `featured: false` instead.
+2. **Wrong initials on generative covers.** Little Daffodils Preschool shows "LP". Add optional front-matter `initials`; default = first letters of the first two words of the title ("LD").
+3. **SchoolDesk dashboard looks empty.** The laptop frame shows mostly blank white tiles. Make the demo dashboard feel real (still code-built, all labelled demo): each KPI tile gets a mini visual (enquiries → sparkline, fees due → small bar, attendance → ring 94%, notices → dots); add a "Recent enquiries" list (3 rows: child first name + class + status chip, e.g. "Aarav · Nursery · Call back") and a "Today" attendance strip. Show a clear "Demo data" mono label in the frame's top-right. Keep it calm: one accent, ink/grey.
+4. **Home is getting long.** Show a full showcase for at most **3** featured projects on Home (SchoolDesk ERP, WorkUtilities, Little Intellects, in that order); everything else lives on /work/. Keep the "View all work" link prominent after them.
+5. Verify at 1440×900 and 375×812; report the Home page total height in px before and after.
