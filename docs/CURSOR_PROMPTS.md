@@ -198,5 +198,17 @@ Reviewed in a real browser at 1440×900 and 1024×768. Read `AGENTS.md`. Fix ONL
 
 ---
 
+## PHASE 2.7 — Home leftovers (Claude, 2 Dec 2026)
+
+Read `AGENTS.md`. Fix ONLY these items.
+
+1. **Final CTA ellipse is clipped top and bottom — it now looks like "(project)".** The heading's line-mask reveal wrapper (`overflow: clip`) cuts off the SVG ellipse, which is taller than the line. Fix: give the CTA heading's line-mask wrappers vertical room the same way as the hero (`padding-block: 0.45em; margin-block: -0.45em`), OR exclude this heading from the line-mask reveal and use a simple rise+fade. The full ellipse must be visible at 375 / 1024 / 1440.
+2. From Phase 2.2, still open: item 3 (draft stats show "—", never "0+"), item 4 (ink/paper focus ring on primary buttons), item 6 (icon-only 52px WhatsApp button — it currently covers the hero "See our work" button on mobile), item 7 (testimonial reduced-motion scroll + counter cleanup).
+
+### Acceptance
+- Verify visually; `npm run build` clean both ways; commit as `Phase 2.7: home leftovers`.
+
+---
+
 ## PHASE 3 — Inner pages
 (Claude will write this after reviewing Phase 2 output.)
