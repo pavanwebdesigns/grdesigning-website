@@ -13,6 +13,7 @@ import * as cursor from './cursor';
 import * as magnetic from './magnetic';
 import * as marks from './marks';
 import * as footerWordmark from './footer-wordmark';
+import * as visuals from './visuals';
 
 type ModuleInit = (conditions: MotionConditions) => (() => void) | void;
 
@@ -25,6 +26,7 @@ const modules: Array<{ name: string; selector: string; init: ModuleInit }> = [
 	{ name: 'bg-morph', selector: '[data-bg-morph]', init: bgMorph.init },
 	{ name: 'reveals', selector: '[data-reveal]', init: reveals.init },
 	{ name: 'services-stack', selector: '[data-service-stack]', init: servicesStack.init },
+	{ name: 'visuals', selector: '[data-service-visual]', init: visuals.init },
 	{ name: 'process', selector: '[data-process]', init: process.init },
 	{ name: 'counters', selector: '[data-counter]', init: counters.init },
 	{ name: 'cursor', selector: '[data-project-card]', init: cursor.init },

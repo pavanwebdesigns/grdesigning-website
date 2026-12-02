@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 2.9a — Service visuals (2 Dec 2026)
+
+- `ServiceVisual` with 4 variants (`ui-ux`, `web`, `apps`, `branding`) per spec §7.2
+- `visuals.ts`: one GSAP timeline per visual; play in view / pause off-screen; loop ≥ 6s; reduced-motion = final frame
+- Home service cards: visual top on mobile, right on desktop (aspect 4:3, max 420px); also on service pages
+
 ## Phase 2.8 — Apps, Portals & CRM offer (2 Dec 2026)
 
 - Service enum: added `apps` (tag label “Apps & Portals”)

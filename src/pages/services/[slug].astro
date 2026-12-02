@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlaceholderPage from '../../components/PlaceholderPage.astro';
+import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
 import { getServices } from '../../lib/content';
 import { render } from 'astro:content';
 
@@ -14,10 +15,15 @@ export async function getStaticPaths() {
 
 const { service } = Astro.props;
 const { Content } = await render(service);
+
+type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 ---
 
 <BaseLayout title={service.data.title} description={service.data.intro}>
 	<PlaceholderPage heading={service.data.title} body={service.data.intro}>
+		<div class="mt-[var(--space-8)] max-w-[420px]">
+			<ServiceVisual variant={service.data.key as VisualVariant} />
+		</div>
 		<ul class="mt-[var(--space-8)] list-disc space-y-[var(--space-2)] pl-[var(--space-6)] text-muted">
 			{service.data.includes.map((item) => <li>{item}</li>)}
 		</ul>
