@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 3.6 — Portfolio entry corrections (2 Dec 2026)
+
+- SchoolDesk: remove pilot school name + `~200` results from production copy; generic Hyderabad preschool summary; TODO for Naveen’s OK
+- Little Intellects / Little Daffodils: honest theme roles + real stack lists
+- WorkUtilities: repo stack + `{ Free tools: 131 }` (no traffic numbers)
+- Screenshot config URLs for little-intellects + little-daffodils; SchoolDesk / ReturnsReady stay empty
+
 ## Phase 3.5 — Real portfolio entries (2 Dec 2026)
 
 - Work schema: `type`, `role`, `stack[]`, `status`; mono tags on cards + case study meta

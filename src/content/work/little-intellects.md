@@ -21,9 +21,10 @@ featured: true
 order: 4
 permissionConfirmed: false
 type: client
-role: Design & development
+role: Theme customisation & development
 stack:
-  - PLACEHOLDER — confirm stack
+  - HTML5 theme (Kiddino)
+  - GitHub → Hostinger auto-deploy
 status: live
 ---
 

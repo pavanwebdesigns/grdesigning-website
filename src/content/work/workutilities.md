@@ -18,13 +18,21 @@ challenge: >-
 approach: >-
   PLACEHOLDER — Build and ship a tools platform covering PDF, image, finance and
   developer utilities, with currency-aware experiences for ₹ and $.
+results:
+  - label: Free tools
+    value: '131'
 featured: true
 order: 3
 permissionConfirmed: true
 type: product
 role: Design & development
 stack:
-  - PLACEHOLDER — confirm stack
+  - Next.js
+  - In-browser AI background removal (onnxruntime-web)
+  - In-browser PDF processing (pdf-lib, pdf.js, Ghostscript WASM)
+  - PDF service on Railway
+  - PWA
+  - Jest
 status: live
 ---
 

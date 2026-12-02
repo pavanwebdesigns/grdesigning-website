@@ -20,12 +20,12 @@
 		{
 			"slug": "schooldesk-erp",
 			"url": "",
-			"note": "Add demo/staging URL with demo data only (no real student PII)."
+			"note": "Leave empty until a demo URL with demo data exists (no real student PII)."
 		},
 		{
 			"slug": "little-daffodils",
-			"url": "",
-			"note": "Add live branch site URL once confirmed live + permission."
+			"url": "https://www.littledaffodilspreschool.com",
+			"note": "confirm live"
 		},
 		{
 			"slug": "workutilities",
@@ -34,13 +34,13 @@
 		},
 		{
 			"slug": "little-intellects",
-			"url": "",
-			"note": "Add live URL once Naveen OK is on file."
+			"url": "https://littleintellects.in",
+			"note": "Needs Naveen OK before permissionConfirmed / featuring with client name emphasis."
 		},
 		{
 			"slug": "returnsready",
 			"url": "",
-			"note": "Add demo or live URL only if demo-ready; no real taxpayer data."
+			"note": "Leave empty until a demo URL with demo data exists (no real taxpayer data)."
 		},
 		{
 			"slug": "playhubplace",

@@ -23,9 +23,11 @@ featured: true
 order: 2
 permissionConfirmed: false
 type: client
-role: Development
+role: Theme customisation, build system & development
 stack:
-  - PLACEHOLDER — confirm stack (static template + build script)
+  - HTML5 theme (Kidsa)
+  - Static build script
+  - GitHub → Hostinger auto-deploy
 status: live
 ---
 
