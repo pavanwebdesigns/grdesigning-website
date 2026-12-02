@@ -240,6 +240,13 @@ Run AFTER 2.8 is committed. Read `AGENTS.md` and spec §7.2 carefully (decision 
 3. `src/components/visuals/ProcessIcon.astro` (5 icons, draw on view) in the Process section panels. Commit: `Phase 2.9c: process icons`.
 4. About teaser: replace the grey placeholder image with the animated timeline strip from §7.2. Commit: `Phase 2.9d: about timeline`.
 
+### 2.9a polish (from browser review, do before item 2)
+- **No empty frames between loops.** The Branding visual shows a completely blank white box for ~1–2s when it restarts. Every visual must loop from a meaningful base state (UI/UX: grey wireframe visible; Web: empty browser chrome visible; Apps: dashboard skeleton visible; Branding: construction grid visible) and return to it with a 0.4s crossfade, never a hard reset to empty.
+- **UI/UX cursor must actually click.** The cursor dot currently stops mid-card away from the button. Animate it travelling to the "Continue" button, press (button scale 0.94 + small ripple), then the button turns into a done state (✓ "Saved"), hold 1.5s, loop.
+- **Apps/CRM:** good — keep. Add: KPI numbers count up from 0 at the start of each loop, and the bars grow from 0 height (`scaleY` from bottom).
+- **Branding:** the mark is a plain triangle in a circle — make it a simple monogram built from the construction grid (e.g. a "G" from a circle + a bar), then fill, then swatches + "Aa" specimen. Make sure swatches sit fully inside the frame.
+- Commit: `Phase 2.9a polish: visual loops`.
+
 ### Rules / acceptance (check after every item)
 - All visuals `aria-hidden="true"`; reduced motion shows the final frame without looping.
 - Pause when off-screen (verify: only visuals in the viewport have running timelines).
