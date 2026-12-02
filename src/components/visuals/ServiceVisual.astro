@@ -118,7 +118,7 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 									data-sv-kpi-val
 									data-sv-kpi-target="128"
 								>
-									0
+									{isStatic ? '128' : '0'}
 								</p>
 							</div>
 							<div class="rounded-[var(--radius-sm)] border border-line bg-surface p-[var(--space-2)]" data-sv-kpi>
@@ -128,7 +128,7 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 									data-sv-kpi-val
 									data-sv-kpi-target="24"
 								>
-									0
+									{isStatic ? '24' : '0'}
 								</p>
 							</div>
 							<div class="rounded-[var(--radius-sm)] border border-line bg-surface p-[var(--space-2)]" data-sv-kpi>
@@ -138,7 +138,7 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 									data-sv-kpi-val
 									data-sv-kpi-target="9"
 								>
-									0
+									{isStatic ? '9' : '0'}
 								</p>
 							</div>
 						</div>
@@ -152,20 +152,34 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 						<div class="mt-auto grid grid-cols-2 gap-[var(--space-2)]" data-sv-kanban>
 							<div class="rounded-[var(--radius-sm)] border border-line bg-surface p-[var(--space-2)]" data-sv-col-new>
 								<p class="mb-[var(--space-1)] font-mono text-[0.55rem] uppercase text-muted">New lead</p>
-								<div
-									class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-sans text-[length:var(--text-label)] font-medium"
-									data-sv-kanban-card
-								>
-									Acme Co
-								</div>
+								{!isStatic && (
+									<div
+										class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-sans text-[length:var(--text-label)] font-medium"
+										data-sv-kanban-card
+									>
+										Acme Co
+									</div>
+								)}
 							</div>
 							<div class="rounded-[var(--radius-sm)] border border-line bg-surface p-[var(--space-2)]" data-sv-col-won>
 								<p class="mb-[var(--space-1)] font-mono text-[0.55rem] uppercase text-muted">Won</p>
-								<div class="h-6" data-sv-won-slot />
+								{isStatic ? (
+									<div
+										class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-sans text-[length:var(--text-label)] font-medium"
+										data-sv-kanban-card
+									>
+										Acme Co
+									</div>
+								) : (
+									<div class="h-6" data-sv-won-slot />
+								)}
 							</div>
 						</div>
 						<div
-							class="sv-toast absolute bottom-[var(--space-2)] right-[var(--space-2)] rounded-[var(--radius-sm)] bg-ink px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-label)] text-paper shadow-lg"
+							class:list={[
+								'sv-toast absolute bottom-[var(--space-2)] right-[var(--space-2)] rounded-[var(--radius-sm)] bg-ink px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-label)] text-paper shadow-lg',
+								!isStatic && 'opacity-0',
+							]}
 							data-sv-toast
 						>
 							Deal closed

@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 8a.1 — Hero priority + mega thumbs (2 Dec 2026)
+
+- Hero + SplitText static in base motion chunk; other lazy modules after hero start / `requestIdleCallback` (base ~55.7 KB gz)
+- Mega-menu Apps thumbnail: final KPIs 128 · 24 · 9 (won card + toast), not animated zeros
+
 ## Phase 8a — Navigation (2 Dec 2026)
 
 - Primary nav: Home · Work · Services · Industries · About · Contact (+ Blog via `hasBlog` ≥ 4 non-draft)
