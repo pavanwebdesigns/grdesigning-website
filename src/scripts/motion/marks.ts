@@ -1,4 +1,7 @@
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { gsap, type MotionConditions } from './gsap';
+
+gsap.registerPlugin(DrawSVGPlugin);
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const marks = gsap.utils.toArray<HTMLElement>('[data-mark]:not([data-hero-mark]):not([data-process-line])');

@@ -25,18 +25,12 @@ const {
 const { data } = project;
 const draft = isDraftWork(project);
 const displayIndex = String(index + 1).padStart(2, '0');
-const servicesAttr = data.services.join(',');
 const vtName = `project-${project.id}`;
 ---
 
 {
 	grid ? (
-		<article
-			class="group relative flex flex-col gap-[var(--space-4)]"
-			data-project-card
-			data-work-item
-			data-work-services={servicesAttr}
-		>
+		<article class="group relative flex flex-col gap-[var(--space-4)]" data-project-card>
 			<a
 				href={`/work/${project.id}/`}
 				class="relative block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline"

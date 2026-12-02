@@ -47,3 +47,48 @@ export const serviceLabels: Record<string, string> = {
 	apps: 'Apps & Portals',
 	branding: 'Branding',
 };
+
+export const serviceGroupLabel: Record<string, 'DESIGN' | 'BUILD'> = {
+	'ui-ux': 'DESIGN',
+	web: 'BUILD',
+	apps: 'BUILD',
+	branding: 'DESIGN',
+};
+
+export function serviceJsonLd(input: { name: string; description: string; path: string }) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: input.name,
+		description: input.description,
+		provider: {
+			'@type': 'Organization',
+			name: site.name,
+			url: site.url,
+		},
+		areaServed: {
+			'@type': 'City',
+			name: 'Hyderabad',
+			containedInPlace: {
+				'@type': 'Country',
+				name: 'India',
+			},
+		},
+		url: new URL(input.path, site.url).href,
+	};
+}
+
+export function faqPageJsonLd(faqs: Array<{ question: string; answer: string }>) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map((faq) => ({
+			'@type': 'Question',
+			name: faq.question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: faq.answer,
+			},
+		})),
+	};
+}

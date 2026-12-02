@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 3b — Services (2 Dec 2026)
+
+- Step 0b: work filter Flip only on card wrappers (`scale: false`, `nested: false`); clear Flip styles + `ScrollTrigger.refresh()`; first visible card gets `is-span-full`
+- Step 0: motion modules lazy-loaded via dynamic `import()`; Flip / DrawSVG / SplitText only in modules that need them
+- `/services/`: Design + Build index with alternating rows + ServiceVisual
+- `/services/[slug]/`: hero + visual, includes grid, related work, compact process + ProcessIcons, FAQ accordion, Service + FAQPage + BreadcrumbList JSON-LD
+- JS gz (drafts build): base entry ~51 KB; `/` ~67 KB; `/work/` ~70 KB; `/services/` ~61 KB (page target ≤ 75 KB)
+
 ## Phase 3a — Work index + case study (2 Dec 2026)
 
 - `/work/`: PageHero, filter chips (Flip M12 + `?filter=`), 2-col grid with ProjectCover; empty state when no publishable work

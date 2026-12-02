@@ -1,4 +1,6 @@
-import { gsap, SplitText, type MotionConditions } from './gsap';
+import { gsap, type MotionConditions } from './gsap';
+
+/** Line-mask / fade reveals. SplitText loads async so it stays out of the base chunk. */
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const headings = gsap.utils.toArray<HTMLElement>('[data-reveal]');
@@ -8,15 +10,13 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	if (conditions.reduceMotion) return;
 
-	const splits: SplitText[] = [];
+	let cancelled = false;
 	const tweens: gsap.core.Tween[] = [];
+	const splits: Array<{ revert: () => void }> = [];
 
-	headings.forEach((el) => {
-		const mode = el.getAttribute('data-reveal');
-
-		/* Final CTA ellipse must not sit inside overflow:clip line masks */
-		if (mode === 'fade') {
-			const tween = gsap.from(el, {
+	const runFade = (el: HTMLElement) => {
+		tweens.push(
+			gsap.from(el, {
 				y: 24,
 				autoAlpha: 0,
 				duration: 0.7,
@@ -26,35 +26,49 @@ export function init(conditions: MotionConditions): (() => void) | void {
 					start: 'top 85%',
 					once: true,
 				},
-			});
-			tweens.push(tween);
-			return;
-		}
+			}),
+		);
+	};
 
-		const split = SplitText.create(el, {
-			type: 'lines',
-			mask: 'lines',
-			linesClass: 'reveal-line',
-			autoSplit: true,
-			onSplit(self) {
-				const tween = gsap.from(self.lines, {
-					yPercent: 100,
-					duration: 0.6,
-					stagger: 0.08,
-					ease: 'power4.out',
-					scrollTrigger: {
-						trigger: el,
-						start: 'top 85%',
-						once: true,
-					},
-				});
-				tweens.push(tween);
-			},
+	void import('gsap/SplitText').then(({ SplitText }) => {
+		if (cancelled) return;
+		gsap.registerPlugin(SplitText);
+
+		headings.forEach((el) => {
+			const mode = el.getAttribute('data-reveal');
+
+			/* Final CTA ellipse must not sit inside overflow:clip line masks */
+			if (mode === 'fade') {
+				runFade(el);
+				return;
+			}
+
+			const split = SplitText.create(el, {
+				type: 'lines',
+				mask: 'lines',
+				linesClass: 'reveal-line',
+				autoSplit: true,
+				onSplit(self: { lines: HTMLElement[] }) {
+					const tween = gsap.from(self.lines, {
+						yPercent: 100,
+						duration: 0.6,
+						stagger: 0.08,
+						ease: 'power4.out',
+						scrollTrigger: {
+							trigger: el,
+							start: 'top 85%',
+							once: true,
+						},
+					});
+					tweens.push(tween);
+				},
+			});
+			splits.push(split);
 		});
-		splits.push(split);
 	});
 
 	return () => {
+		cancelled = true;
 		tweens.forEach((t) => t.kill());
 		splits.forEach((s) => s.revert());
 	};

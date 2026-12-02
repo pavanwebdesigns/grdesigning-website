@@ -103,8 +103,12 @@ const description =
 							data-work-grid
 						>
 							{projects.map((project, i) => (
-								<div class:list={[i === 0 && 'md:col-span-2']}>
-									<ProjectCard project={project} index={i} grid featuredLayout={i === 0} />
+								<div
+									class:list={['min-w-0', i === 0 && 'is-span-full']}
+									data-work-item
+									data-work-services={project.data.services.join(',')}
+								>
+									<ProjectCard project={project} index={i} grid />
 								</div>
 							))}
 						</div>
@@ -116,3 +120,11 @@ const description =
 
 	<CTASection />
 </BaseLayout>
+
+<style>
+	@media (min-width: 768px) {
+		[data-work-item].is-span-full {
+			grid-column: span 2;
+		}
+	}
+</style>

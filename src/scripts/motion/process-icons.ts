@@ -1,4 +1,7 @@
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { gsap, type MotionConditions } from './gsap';
+
+gsap.registerPlugin(DrawSVGPlugin);
 
 /** DrawSVG ProcessIcon strokes once when each icon enters view. */
 

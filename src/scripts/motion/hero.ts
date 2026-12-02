@@ -1,4 +1,8 @@
-import { gsap, SplitText, type MotionConditions } from './gsap';
+import { SplitText } from 'gsap/SplitText';
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { gsap, type MotionConditions } from './gsap';
+
+gsap.registerPlugin(SplitText, DrawSVGPlugin);
 
 export const HERO_COMPLETE = 'gr:hero-complete';
 

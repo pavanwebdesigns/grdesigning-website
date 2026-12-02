@@ -1,4 +1,7 @@
-import { gsap, SplitText, type MotionConditions } from './gsap';
+import { SplitText } from 'gsap/SplitText';
+import { gsap, type MotionConditions } from './gsap';
+
+gsap.registerPlugin(SplitText);
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const wordmark = document.querySelector<HTMLElement>('[data-footer-wordmark]');

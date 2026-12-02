@@ -1,4 +1,7 @@
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { gsap, ScrollTrigger, type MotionConditions } from './gsap';
+
+gsap.registerPlugin(DrawSVGPlugin);
 
 /** One GSAP timeline per ServiceVisual; pause off-screen; loop ≥ 6s.
  *  Loops return to a meaningful base state via 0.4s crossfade — never empty. */

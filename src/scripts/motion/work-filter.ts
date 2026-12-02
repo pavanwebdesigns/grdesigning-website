@@ -1,15 +1,19 @@
-import { gsap, Flip, type MotionConditions } from './gsap';
+import { gsap, ScrollTrigger, type MotionConditions } from './gsap';
+import { Flip } from 'gsap/Flip';
 
-/** M12 — Work index filter chips with GSAP Flip (0.6s) + ?filter= URL sync. */
+gsap.registerPlugin(Flip);
+
+/** M12 — Work index filter chips with GSAP Flip (0.6s) + ?filter= URL sync.
+ *  Flip only card wrappers — never cover internals (scale: false, nested: false). */
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const root = document.querySelector<HTMLElement>('[data-work-filter]');
 	if (!root) return;
 
 	const chips = gsap.utils.toArray<HTMLButtonElement>(root.querySelectorAll('[data-filter-chip]'));
-	const items = gsap.utils.toArray<HTMLElement>(document.querySelectorAll('[data-work-item]'));
+	const cards = gsap.utils.toArray<HTMLElement>(document.querySelectorAll('[data-work-item]'));
 	const empty = document.querySelector<HTMLElement>('[data-work-empty-filter]');
-	if (chips.length === 0 || items.length === 0) return;
+	if (chips.length === 0 || cards.length === 0) return;
 
 	const setChipState = (value: string) => {
 		chips.forEach((chip) => {
@@ -19,28 +23,45 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		});
 	};
 
+	const updateSpan = () => {
+		const visible = cards.filter((card) => !card.hasAttribute('hidden'));
+		cards.forEach((card) => card.classList.remove('is-span-full'));
+		visible[0]?.classList.add('is-span-full');
+	};
+
+	const clearFlipStyles = () => {
+		cards.forEach((card) => {
+			gsap.set(card, {
+				clearProps:
+					'transform,width,height,maxWidth,position,top,left,right,bottom,margin,padding,boxSizing,gridArea,zIndex',
+			});
+		});
+		ScrollTrigger.refresh();
+	};
+
 	const applyFilter = (value: string, animate: boolean) => {
 		setChipState(value);
 
-		const matches = items.filter((item) => {
+		const matches = cards.filter((card) => {
 			if (value === 'all') return true;
-			const services = (item.dataset.workServices ?? '').split(',').filter(Boolean);
+			const services = (card.dataset.workServices ?? '').split(',').filter(Boolean);
 			return services.includes(value);
 		});
 
 		const run = () => {
-			items.forEach((item) => {
-				const show = matches.includes(item);
-				item.classList.toggle('is-filtered-out', !show);
-				item.setAttribute('aria-hidden', show ? 'false' : 'true');
+			cards.forEach((card) => {
+				const show = matches.includes(card);
+				card.classList.toggle('is-filtered-out', !show);
+				card.setAttribute('aria-hidden', show ? 'false' : 'true');
 				if (show) {
-					item.removeAttribute('hidden');
-					item.style.display = '';
+					card.removeAttribute('hidden');
+					card.style.display = '';
 				} else {
-					item.style.display = 'none';
-					item.setAttribute('hidden', '');
+					card.style.display = 'none';
+					card.setAttribute('hidden', '');
 				}
 			});
+			updateSpan();
 			if (empty) {
 				const none = matches.length === 0;
 				empty.hidden = !none;
@@ -50,19 +71,22 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 		if (!animate || conditions.reduceMotion) {
 			run();
+			clearFlipStyles();
 			return;
 		}
 
-		const state = Flip.getState(items);
+		const state = Flip.getState(cards);
 		run();
 		Flip.from(state, {
 			duration: 0.6,
 			ease: 'power2.inOut',
 			absolute: true,
-			nested: true,
+			scale: false,
+			nested: false,
 			onEnter: (elements) =>
 				gsap.fromTo(elements, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.45 }),
 			onLeave: (elements) => gsap.to(elements, { autoAlpha: 0, duration: 0.25 }),
+			onComplete: clearFlipStyles,
 		});
 	};
 
@@ -72,7 +96,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	applyFilter(valid, false);
 
 	const onClick = (event: Event) => {
-		const chip = (event.currentTarget as HTMLButtonElement);
+		const chip = event.currentTarget as HTMLButtonElement;
 		const value = chip.dataset.filterChip ?? 'all';
 		applyFilter(value, true);
 		const url = new URL(window.location.href);

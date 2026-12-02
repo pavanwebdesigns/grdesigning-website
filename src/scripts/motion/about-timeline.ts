@@ -1,4 +1,7 @@
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { gsap, type MotionConditions } from './gsap';
+
+gsap.registerPlugin(DrawSVGPlugin);
 
 /** About teaser timeline: base + ticks draw in once on view. */
 
