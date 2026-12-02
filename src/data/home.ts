@@ -54,7 +54,25 @@ export const home = {
 			body: 'PLACEHOLDER — Measure, learn, and keep improving.',
 		},
 	],
+	aboutTeaser: {
+		story:
+			'PLACEHOLDER — We are a small Hyderabad studio that designs products people enjoy using. Real team story arrives with Kiran.',
+		cta: { label: 'About the studio', href: '/about/' },
+	},
+	finalCta: {
+		headline: 'Have a project in mind?',
+		markWord: 'project',
+		button: { label: 'Start a project', href: '/start-a-project/' },
+		whatsappLabel: 'Or chat on WhatsApp',
+	},
 } as const;
+
+export function getVerifiedStats() {
+	const verified = home.stats.filter((s) => s.verified).slice(0, 4);
+	if (verified.length > 0) return { items: verified, draft: false as const };
+	if (includeDrafts) return { items: home.stats.slice(0, 4), draft: true as const };
+	return { items: [] as typeof home.stats, draft: false as const };
+}
 
 export function getClientLogos() {
 	const verified = home.clientLogos.filter((l) => l.verified);

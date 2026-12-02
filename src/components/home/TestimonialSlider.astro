@@ -1,0 +1,119 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Container from '../Container.astro';
+import DraftBadge from '../DraftBadge.astro';
+import Section from '../Section.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { isDraftTestimonial } from '../../lib/content';
+import { includeDrafts } from '../../lib/drafts';
+
+interface Props {
+	testimonials: CollectionEntry<'testimonials'>[];
+}
+
+const { testimonials } = Astro.props;
+const show = testimonials.length >= 3 || (includeDrafts && testimonials.length > 0);
+const draftMode = testimonials.some(isDraftTestimonial);
+---
+
+{
+	show && (
+		<Section aria-labelledby="testimonials-heading">
+			<Container>
+				<div class="mb-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
+					<SectionLabel index="06" label="Testimonials" />
+					{draftMode && <DraftBadge />}
+				</div>
+				<div class="flex flex-wrap items-end justify-between gap-[var(--space-4)]">
+					<h2 id="testimonials-heading" class="max-w-xl" data-reveal>
+						What partners say
+					</h2>
+					<div class="flex gap-[var(--space-2)]">
+						<button
+							type="button"
+							class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface font-sans text-ink"
+							data-testimonial-prev
+							aria-controls="testimonial-track"
+							aria-label="Previous testimonial"
+						>
+							←
+						</button>
+						<button
+							type="button"
+							class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface font-sans text-ink"
+							data-testimonial-next
+							aria-controls="testimonial-track"
+							aria-label="Next testimonial"
+						>
+							→
+						</button>
+					</div>
+				</div>
+
+				<div
+					id="testimonial-track"
+					class="mt-[var(--space-10)] flex snap-x snap-mandatory gap-[var(--space-6)] overflow-x-auto pb-[var(--space-4)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+					role="region"
+					aria-roledescription="carousel"
+					aria-label="Client testimonials"
+					tabindex="0"
+					data-testimonial-track
+				>
+					{testimonials.map((t, i) => (
+						<figure
+							class="w-[min(100%,36rem)] shrink-0 snap-center rounded-[var(--radius-lg)] border border-line bg-surface p-[var(--space-8)]"
+							role="group"
+							aria-roledescription="slide"
+							aria-label={`${i + 1} of ${testimonials.length}`}
+						>
+							{isDraftTestimonial(t) && (
+								<div class="mb-[var(--space-4)]">
+									<DraftBadge />
+								</div>
+							)}
+							<blockquote class="font-display text-[length:var(--text-h3)] font-semibold leading-[var(--leading-heading)] tracking-[var(--tracking-display)] text-ink">
+								“{t.data.quote}”
+							</blockquote>
+							<figcaption class="mt-[var(--space-6)] text-[length:var(--text-small)] text-muted">
+								<span class="font-semibold text-ink">{t.data.name}</span>
+								<span aria-hidden="true"> · </span>
+								{t.data.role}, {t.data.company}
+							</figcaption>
+						</figure>
+					))}
+				</div>
+			</Container>
+		</Section>
+	)
+}
+
+<script>
+	function initTestimonials() {
+		const track = document.querySelector<HTMLElement>('[data-testimonial-track]');
+		const prev = document.querySelector<HTMLButtonElement>('[data-testimonial-prev]');
+		const next = document.querySelector<HTMLButtonElement>('[data-testimonial-next]');
+		if (!track || !prev || !next) return;
+
+		const scrollByCard = (dir: number) => {
+			const card = track.querySelector('figure');
+			const amount = card ? card.getBoundingClientRect().width + 24 : track.clientWidth * 0.8;
+			track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+		};
+
+		prev.onclick = () => scrollByCard(-1);
+		next.onclick = () => scrollByCard(1);
+
+		track.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowLeft') {
+				event.preventDefault();
+				scrollByCard(-1);
+			}
+			if (event.key === 'ArrowRight') {
+				event.preventDefault();
+				scrollByCard(1);
+			}
+		});
+	}
+
+	initTestimonials();
+</script>

@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 2 — Home sections 6–10 (2 Dec 2026)
+
+- Numbers (M7): `StatCounter` with count-up; drafts show unverified stats + DRAFT badge; hidden in prod if none verified
+- Testimonials: CSS scroll-snap carousel + prev/next, keyboard; drafts with DRAFT badge; hide if &lt; 3 verified
+- About teaser: placeholder image + story + link to `/about/`
+- Final CTA: display headline with M13 circle around “project”, magnetic button, WhatsApp link
+- Footer contact: verified already matches live-site answers (no change)
+- Full Phase 2 home section list complete; builds clean both draft modes
+
 ## Phase 2.1 — Code review fixes (2 Dec 2026)
 
 - Hero SplitText: return tween from `onSplit`, underline draws once, `.hero-line-mask` padding for descenders

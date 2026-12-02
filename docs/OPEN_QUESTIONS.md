@@ -23,5 +23,5 @@
 2. **Hours** — still PLACEHOLDER in `site.ts`. Confirm office hours before Start-a-project Phase 3.
 3. **Social links** — still inactive PLACEHOLDER; confirm which networks to show.
 4. **Selected work heading copy** — used “Work we’re proud to put our name on” as interim; confirm with Kiran.
-5. **Home sections 6–9** — not built yet (Numbers, Testimonials, About teaser, Final CTA).
-6. **Services / Process interim headings** — “Three ways we help” / “How we work”; confirm with Kiran.
+5. **Services / Process / Numbers / Testimonials / About interim headings** — confirm copy with Kiran.
+6. **About teaser photo** — placeholder until real studio/team image from Kiran.

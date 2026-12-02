@@ -1,0 +1,65 @@
+---
+import Button from '../Button.astro';
+import Container from '../Container.astro';
+import Section from '../Section.astro';
+import { home } from '../../data/home';
+import { site } from '../../data/site';
+
+const { headline, markWord, button, whatsappLabel } = home.finalCta;
+const parts = headline.split(markWord);
+---
+
+<Section ink class="overflow-x-clip" aria-labelledby="final-cta-heading">
+	<Container class="text-center">
+		<h2
+			id="final-cta-heading"
+			class="mx-auto max-w-[16ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-paper"
+			data-reveal
+		>
+			{
+				parts.length === 2 ? (
+					<>
+						{parts[0]}
+						<span class="relative inline-block whitespace-nowrap">
+							{markWord}
+							<svg
+								class="pointer-events-none absolute left-1/2 top-1/2 h-[140%] w-[120%] -translate-x-1/2 -translate-y-1/2 overflow-visible"
+								viewBox="0 0 160 80"
+								fill="none"
+								aria-hidden="true"
+								data-mark
+								preserveAspectRatio="none"
+							>
+								<path
+									data-mark-path
+									d="M20 40 C30 12, 130 8, 140 38 S40 72, 22 42"
+									stroke="var(--color-accent)"
+									stroke-width="3"
+									stroke-linecap="round"
+									fill="none"
+								/>
+							</svg>
+						</span>
+						{parts[1]}
+					</>
+				) : (
+					headline
+				)
+			}
+		</h2>
+
+		<div class="mt-[var(--space-10)] flex flex-wrap items-center justify-center gap-[var(--space-4)]">
+			<Button href={button.href} variant="primary" magnetic>
+				{button.label}
+			</Button>
+			<a
+				href={site.whatsappHref}
+				class="font-sans text-[length:var(--text-small)] font-semibold text-paper/80 no-underline hover:text-accent"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				{whatsappLabel}
+			</a>
+		</div>
+	</Container>
+</Section>

@@ -5,11 +5,16 @@ import HomeSelectedWork from '../components/home/HomeSelectedWork.astro';
 import LogoMarquee from '../components/home/LogoMarquee.astro';
 import ServiceStack from '../components/home/ServiceStack.astro';
 import ProcessSteps from '../components/home/ProcessSteps.astro';
-import { getFeaturedWork, getServices } from '../lib/content';
+import StatCounter from '../components/home/StatCounter.astro';
+import TestimonialSlider from '../components/home/TestimonialSlider.astro';
+import HomeAboutTeaser from '../components/home/HomeAboutTeaser.astro';
+import CTASection from '../components/home/CTASection.astro';
+import { getFeaturedWork, getPublishableTestimonials, getServices } from '../lib/content';
 import { site } from '../data/site';
 
 const projects = await getFeaturedWork();
 const services = await getServices();
+const testimonials = await getPublishableTestimonials();
 const description = `${site.tagline}. UX research, interface design, websites and brand identity.`;
 ---
 
@@ -19,4 +24,8 @@ const description = `${site.tagline}. UX research, interface design, websites an
 	<LogoMarquee />
 	<ServiceStack services={services} />
 	<ProcessSteps />
+	<StatCounter />
+	<TestimonialSlider testimonials={testimonials} />
+	<HomeAboutTeaser />
+	<CTASection />
 </BaseLayout>

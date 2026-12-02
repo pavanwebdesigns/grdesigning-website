@@ -1,0 +1,44 @@
+---
+import Container from '../Container.astro';
+import DraftBadge from '../DraftBadge.astro';
+import Section from '../Section.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { getVerifiedStats } from '../../data/home';
+
+const { items, draft } = getVerifiedStats();
+---
+
+{
+	items.length > 0 && (
+		<Section aria-labelledby="numbers-heading">
+			<Container>
+				<div class="mb-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
+					<SectionLabel index="05" label="Numbers" />
+					{draft && <DraftBadge />}
+				</div>
+				<h2 id="numbers-heading" class="max-w-xl" data-reveal>
+					Proof, not fluff
+				</h2>
+
+				<ul class="mt-[var(--space-12)] grid list-none grid-cols-2 gap-[var(--space-8)] p-0 lg:grid-cols-4">
+					{items.map((stat) => (
+						<li>
+							<p
+								class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-ink"
+								data-counter
+								data-value={stat.value}
+								data-suffix={stat.suffix}
+							>
+								{stat.value}
+								{stat.suffix}
+							</p>
+							<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+								{stat.label}
+							</p>
+						</li>
+					))}
+				</ul>
+			</Container>
+		</Section>
+	)
+}

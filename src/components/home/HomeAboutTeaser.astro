@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import aboutImage from '../../assets/images/about-teaser.png';
+import Button from '../Button.astro';
+import Container from '../Container.astro';
+import Section from '../Section.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { home } from '../../data/home';
+---
+
+<Section aria-labelledby="about-teaser-heading">
+	<Container>
+		<div class="grid items-center gap-[var(--space-10)] lg:grid-cols-12">
+			<div class="overflow-hidden rounded-[var(--radius-lg)] bg-line lg:col-span-5">
+				<Picture
+					src={aboutImage}
+					alt="PLACEHOLDER — studio / team photo to come from Kiran"
+					width={1200}
+					height={800}
+					widths={[480, 800]}
+					sizes="(min-width: 1024px) 40vw, 100vw"
+					formats={['avif', 'webp']}
+					loading="lazy"
+					class="aspect-[4/3] h-full w-full object-cover"
+				/>
+			</div>
+			<div class="lg:col-span-7">
+				<SectionLabel index="07" label="About" />
+				<h2 id="about-teaser-heading" class="mt-[var(--space-4)] max-w-xl" data-reveal>
+					A studio in Hyderabad
+				</h2>
+				<p class="mt-[var(--space-4)] max-w-xl text-muted">{home.aboutTeaser.story}</p>
+				<div class="mt-[var(--space-8)]">
+					<Button href={home.aboutTeaser.cta.href} variant="secondary">
+						{home.aboutTeaser.cta.label}
+					</Button>
+				</div>
+			</div>
+		</div>
+	</Container>
+</Section>
