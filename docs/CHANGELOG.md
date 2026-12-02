@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 2.9a polish — Visual loops (2 Dec 2026)
+
+- Loops return to a meaningful base via 0.4s crossfade (no empty white frames)
+- UI/UX: cursor travels to Continue, press + ripple, ✓ Saved, hold 1.5s
+- Apps: KPI count-up from 0; bars `scaleY` from bottom each loop
+- Branding: construction grid base; G monogram (arc + bar) then fill, swatches + Aa inside frame
+
 ## Phase 2.9a — Service visuals (2 Dec 2026)
 
 - `ServiceVisual` with 4 variants (`ui-ux`, `web`, `apps`, `branding`) per spec §7.2
