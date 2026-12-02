@@ -15,6 +15,7 @@ type LazyModule = {
  * Base chunk keeps gsap + ScrollTrigger + lenis + reveals (SplitText).
  */
 const lazyModules: LazyModule[] = [
+	{ name: 'header', selector: '[data-site-header]', load: () => import('./header') },
 	{ name: 'hero', selector: '[data-hero-title]', load: () => import('./hero') },
 	{ name: 'hero-shapes', selector: '[data-hero-shapes]', load: () => import('./hero-shapes') },
 	{

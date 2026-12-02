@@ -68,4 +68,7 @@
 
 	/* Header */
 	--header-height: 4.5rem;
+	--header-pill-max: 68.75rem; /* 1100px */
+	--header-pill-inset: 0.75rem; /* 12px */
+	--header-glass-blur: 14px;
 }

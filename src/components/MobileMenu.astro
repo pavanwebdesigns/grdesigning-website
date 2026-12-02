@@ -1,16 +1,19 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { site } from '../data/site';
+import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
 
 interface Props {
 	id?: string;
+	services: CollectionEntry<'services'>[];
 }
 
-const { id = 'mobile-menu' } = Astro.props;
+const { id = 'mobile-menu', services } = Astro.props;
 const panelId = `${id}-panel`;
 ---
 
-<div class="md:hidden" data-mobile-menu data-menu-id={id}>
+<div class="lg:hidden" data-mobile-menu data-menu-id={id}>
 	<button
 		type="button"
 		class="relative z-[62] inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-3)] font-sans text-[length:var(--text-small)] font-semibold text-ink"
@@ -24,32 +27,105 @@ const panelId = `${id}-panel`;
 
 	<div
 		id={panelId}
-		class="fixed inset-x-0 bottom-0 top-[var(--header-height)] z-50 hidden flex-col bg-paper px-[var(--gutter)] pb-[var(--space-10)] pt-[var(--space-6)]"
+		class="fixed inset-0 z-50 hidden flex-col bg-paper px-[var(--gutter)] pb-[var(--space-10)] pt-[calc(var(--header-height)+var(--space-6))]"
 		role="dialog"
 		aria-modal="true"
 		aria-label="Site navigation"
 		hidden
 		data-menu-panel
 	>
-		<nav aria-label="Mobile">
-			<ul class="flex list-none flex-col gap-[var(--space-6)] p-0">
-				{
-					site.nav.map((item) => (
-						<li>
-							<a
-								href={item.href}
-								class="font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
-								data-menu-link
-							>
-								{item.label}
-							</a>
-						</li>
-					))
-				}
+		<nav aria-label="Mobile" class="flex min-h-0 flex-1 flex-col">
+			<ul class="flex list-none flex-col gap-[var(--space-5)] overflow-y-auto p-0">
 				<li>
-					<Button href={site.cta.href} variant="primary">{site.cta.label}</Button>
+					<a
+						href="/work/"
+						class="font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+						data-menu-link
+						data-menu-stagger
+					>
+						Work
+					</a>
+				</li>
+				<li data-menu-stagger>
+					<button
+						type="button"
+						class="flex w-full items-center justify-between gap-[var(--space-4)] border-0 bg-transparent p-0 text-left font-display text-[length:var(--text-h2)] font-semibold text-ink"
+						aria-expanded="false"
+						aria-controls={`${id}-services`}
+						data-menu-accordion-trigger
+					>
+						Services
+						<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">+</span>
+					</button>
+					<ul
+						id={`${id}-services`}
+						class="mt-[var(--space-4)] hidden list-none space-y-[var(--space-3)] border-l border-line pl-[var(--space-4)] p-0"
+						hidden
+						data-menu-accordion-panel
+					>
+						{
+							services.map((service) => (
+								<li>
+									<a
+										href={`/services/${service.id}/`}
+										class="block font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline"
+										data-menu-link
+									>
+										<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+											{serviceGroupLabel[service.data.key] ?? 'DESIGN'}
+										</span>
+										<span class="mt-[var(--space-1)] block">{service.data.title}</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</li>
+				<li data-menu-stagger>
+					<span class="block font-display text-[length:var(--text-h2)] font-semibold text-ink">
+						Industries
+					</span>
+					<p class="mt-[var(--space-2)] font-sans text-[length:var(--text-small)] text-muted">
+						Education — websites + school ERP
+					</p>
+					<p class="mt-[var(--space-1)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						Coming soon
+					</p>
+				</li>
+				<li>
+					<a
+						href="/about/"
+						class="font-display text-[length:var(--text-h2)] font-semibold text-ink no-underline"
+						data-menu-link
+						data-menu-stagger
+					>
+						About
+					</a>
 				</li>
 			</ul>
+
+			<div
+				class="mt-auto flex flex-col gap-[var(--space-4)] border-t border-line pt-[var(--space-6)]"
+				data-menu-stagger
+			>
+				<Button href={site.cta.href} variant="primary" class="w-full" data-menu-link="">
+					{site.cta.label}
+				</Button>
+				<a
+					href={site.whatsappHref}
+					class="inline-flex items-center justify-center gap-[var(--space-3)] rounded-[var(--radius-pill)] border border-line px-[var(--space-6)] py-[var(--space-3)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline"
+					target="_blank"
+					rel="noopener noreferrer"
+					data-menu-link
+				>
+					<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<path
+							d="M12.04 2C6.58 2 2.15 6.4 2.15 11.82c0 1.96.52 3.8 1.44 5.4L2 22l4.96-1.55a10.1 10.1 0 0 0 5.08 1.37h.01c5.46 0 9.89-4.4 9.89-9.82C21.94 6.4 17.5 2 12.04 2Zm5.5 14.1c-.23.64-1.33 1.18-1.86 1.25-.47.07-1.07.1-1.73-.11-.4-.12-.91-.28-1.57-.55-2.76-1.19-4.55-3.97-4.69-4.15-.14-.18-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.23.58.79 2 .86 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.21 1.36.28.14.44.12.6-.07.17-.19.7-.81.89-1.09.19-.28.38-.23.64-.14.26.09 1.67.79 1.95.93.28.14.47.21.54.33.07.12.07.69-.16 1.33Z"
+						/>
+					</svg>
+					WhatsApp
+				</a>
+			</div>
 		</nav>
 	</div>
 </div>
@@ -64,6 +140,8 @@ const panelId = `${id}-panel`;
 			const panel = root.querySelector<HTMLElement>('[data-menu-panel]');
 			const openLabel = root.querySelector<HTMLElement>('[data-menu-label-open]');
 			const closeLabel = root.querySelector<HTMLElement>('[data-menu-label-close]');
+			const accordionTrigger = root.querySelector<HTMLButtonElement>('[data-menu-accordion-trigger]');
+			const accordionPanel = root.querySelector<HTMLElement>('[data-menu-accordion-panel]');
 			if (!toggle || !panel) return;
 
 			let previouslyFocused: Element | null = null;
@@ -78,6 +156,15 @@ const panelId = `${id}-panel`;
 				return [toggle, ...inPanel];
 			};
 
+			const setAccordion = (open: boolean) => {
+				if (!accordionTrigger || !accordionPanel) return;
+				accordionTrigger.setAttribute('aria-expanded', String(open));
+				accordionPanel.hidden = !open;
+				accordionPanel.classList.toggle('hidden', !open);
+				const mark = accordionTrigger.querySelector('[aria-hidden="true"]');
+				if (mark) mark.textContent = open ? '−' : '+';
+			};
+
 			const setExpanded = (open: boolean) => {
 				toggle.setAttribute('aria-expanded', String(open));
 				panel.hidden = !open;
@@ -90,9 +177,12 @@ const panelId = `${id}-panel`;
 
 				if (open) {
 					previouslyFocused = document.activeElement;
+					document.dispatchEvent(new CustomEvent('gr:mobile-menu', { detail: { open: true } }));
 					toggle.focus();
-				} else if (previouslyFocused instanceof HTMLElement) {
-					previouslyFocused.focus();
+				} else {
+					setAccordion(false);
+					document.dispatchEvent(new CustomEvent('gr:mobile-menu', { detail: { open: false } }));
+					if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
 				}
 			};
 
@@ -102,6 +192,11 @@ const panelId = `${id}-panel`;
 			toggle.addEventListener('click', () => {
 				const isOpen = toggle.getAttribute('aria-expanded') === 'true';
 				isOpen ? close() : open();
+			});
+
+			accordionTrigger?.addEventListener('click', () => {
+				const isOpen = accordionTrigger.getAttribute('aria-expanded') === 'true';
+				setAccordion(!isOpen);
 			});
 
 			panel.querySelectorAll('[data-menu-link]').forEach((link) => {

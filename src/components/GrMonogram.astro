@@ -1,0 +1,31 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+	class:list={['overflow-visible', className]}
+	viewBox="0 0 80 80"
+	fill="none"
+	aria-hidden="true"
+	data-gr-monogram
+>
+	<circle cx="40" cy="40" r="22" fill="var(--color-accent)" stroke="none" />
+	<path
+		d="M58 28 A 22 22 0 1 0 58 52"
+		stroke="var(--color-ink)"
+		stroke-width="2.25"
+		stroke-linecap="round"
+		fill="none"
+	/>
+	<path
+		d="M40 40 H60"
+		stroke="var(--color-ink)"
+		stroke-width="2.25"
+		stroke-linecap="round"
+		fill="none"
+	/>
+</svg>

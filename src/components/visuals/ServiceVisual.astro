@@ -2,14 +2,16 @@
 interface Props {
 	variant: 'ui-ux' | 'web' | 'apps' | 'branding';
 	class?: string;
+	/** Static final frame — skips motion hook (mega-menu thumbnails). */
+	static?: boolean;
 }
 
-const { variant, class: className = '' } = Astro.props;
+const { variant, class: className = '', static: isStatic = false } = Astro.props;
 ---
 
 <div
 	class:list={['service-visual relative w-full max-w-[420px] overflow-hidden rounded-[var(--radius-md)]', className]}
-	data-service-visual
+	data-service-visual={isStatic ? undefined : true}
 	data-sv-variant={variant}
 	aria-hidden="true"
 >

@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 6a — Header v2 floating pill nav (2 Dec 2026)
+
+- Floating pill header: logo + GR monogram, centred nav (Work / Services mega-menu / Industries / About), WhatsApp + CTA
+- GSAP morph after 80px scroll (glass blur only here); hide on scroll down / show on up
+- Services mega-menu with static ServiceVisual thumbs; Industries “Coming soon”
+- Mobile full-screen sheet with services accordion + staggered reveals
+- Staging pill: top-left on mobile, bottom-left on desktop
+
 ## Phase 3.9 — Screenshot assets WebP (2 Dec 2026)
 
 - `scripts/screenshots.mjs`: WebP (sharp q82 effort 5); full-page height capped at 6000px
