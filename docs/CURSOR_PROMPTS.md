@@ -498,6 +498,13 @@ Order (centred, `max-width: 980px` text column):
 - The H1 stays the LCP element (frame must not be LCP). No CLS: reserve the frame's aspect-ratio box.
 - Delete the old HeroShapes box (shapes now live around the frame).
 
+### 6b polish (from browser review of `d529fdd`) — do FIRST in the 6c run, separate commit `Phase 6b polish`
+1. **Outlined "design" looks struck through.** The outline word has a transparent fill, so the blueprint grid line shows through the letters and reads like a strikethrough. Fill the outlined word with the page colour (`-webkit-text-fill-color: var(--color-paper)`), keep the ink stroke.
+2. **Clay shapes cover the frame content.** Desktop: the top-left shape hides the URL bar (`lumencafe.in`), the black shape covers the right column. Shapes may overlap the frame EDGE by at most ~25% of their own size and must never cover the URL bar, headline or toast. Mobile (< 768px): show only ONE small shape (bottom-left, 64px), hide the others.
+3. **Mobile frame is cluttered.** At 375px the "New order enquiry" toast sits on top of the café headline. On mobile, toast goes to the bottom of the frame, and the frame content is simplified (headline + button + 2 cards).
+4. **Mobile hero top gap.** ~150px of empty space above the badge at 375px. Reduce the hero top padding on mobile to header height + 24px.
+5. **STAGING pill overlaps the logo on mobile** (top-left). Move it to bottom-left, 10px mono, above the safe area, not overlapping the WhatsApp button (which is bottom-right).
+
 ### 6c — "The Build" animation (inside the frame)
 A GSAP timeline (`src/scripts/motion/hero-build.ts`, lazy-loaded, starts 300ms after the H1 reveal finishes, pauses off-screen). All content is code-built, fictional brand "Lumen Café" (NOT a real client), demo copy only. A stage indicator sits under the frame: 4 mono chips `01 Wireframe · 02 Design · 03 Build · 04 Launch` with a progress bar that fills per stage; the active chip turns ink. Total ~12s, then hold 3s, crossfade (0.6s) back to stage 1 and loop (max 3 loops, then stay on Launch with a small "↻ Replay" button).
 
