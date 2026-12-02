@@ -511,3 +511,15 @@ A GSAP timeline (`src/scripts/motion/hero-build.ts`, lazy-loaded, starts 300ms a
 - Accessibility: the frame is `aria-hidden="true"`; a visually-hidden sentence describes it ("Animation showing a website being designed, built and launched").
 
 Acceptance (each run): build clean both ways; H1 + CTAs above the fold at 1440×900 and 1024×768 (frame may start below); no overflow at 375; Lighthouse mobile Perf ≥ 90 on `/`; commit + push.
+
+---
+
+## PHASE 4e — Staging CI broke again (lockfile drift) (Claude, 2 Dec 2026)
+
+Found: the last two Actions runs (Phase 3.9 `07ff614`, Phase 6a `9c347b6`) FAILED at **Install** (`npm ci`), so gr.iampavan.com is still serving the Phase 3.8 build — 3.9 and 6a are NOT live on staging. Cause: adding `sharp` in 3.9 rewrote `package-lock.json` and dropped the `node_modules/@emnapi/core` and `node_modules/@emnapi/runtime` entries again (same problem as Phase 4c).
+
+Fix (do all, then commit + push):
+1. Regenerate the lockfile cleanly: `rm -rf node_modules package-lock.json && npm install`. Confirm `package-lock.json` contains `"node_modules/@emnapi/core"` and `"node_modules/@emnapi/runtime"`. Then `rm -rf node_modules && npm ci` must pass, then `npm run build` both ways.
+2. Workflow safety net: change the Install step to `npm ci || (echo "::warning::npm ci failed (lockfile drift) — falling back to npm install" && npm install --no-audit --no-fund)` so staging never silently stops updating; the warning shows in the Actions summary.
+3. Add to `AGENTS.md` → Safety rules: "After ANY dependency change: `rm -rf node_modules && npm ci` must pass locally before committing. If it fails, regenerate the lockfile (`rm -rf node_modules package-lock.json && npm install`)."
+4. Commit as `Phase 4e: fix lockfile drift + CI fallback`, push, and report the Actions result (must be green; `deploy-staging` must show the new build).
