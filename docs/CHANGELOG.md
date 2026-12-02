@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 6c — The Build animation (2 Dec 2026)
+
+- `hero-build.ts` (lazy, ~2.4 KB gz): Wireframe → Design → Build → Launch (~12s desktop / ~8s mobile)
+- Stage chips + progress under frame; loop ×3 then Replay; pause off-screen; reduced motion = static Launch
+- Kiran/Pavan cursors, swatch, code panel (desktop) / bottom sheet (mobile), URL type-in, Live + perf + toast
+
 ## Phase 6b polish (2 Dec 2026)
 
 - Outline “design”: paper fill + ink stroke (no grid strikethrough)

@@ -24,6 +24,11 @@ const lazyModules: LazyModule[] = [
 	},
 	{ name: 'hero-shapes', selector: '[data-hero-shapes]', load: () => import('./hero-shapes') },
 	{
+		name: 'hero-build',
+		selector: '[data-hero-build-frame]',
+		load: () => import('./hero-build'),
+	},
+	{
 		name: 'velocity-marquee',
 		selector: '[data-velocity-marquee]',
 		load: () => import('./velocity-marquee'),
