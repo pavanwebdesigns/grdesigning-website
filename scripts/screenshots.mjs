@@ -5,8 +5,10 @@
  * Usage (from repo root, after `npx playwright install chromium`):
  *   node scripts/screenshots.mjs
  *   node scripts/screenshots.mjs --only workutilities,playhubplace
+ *   node scripts/screenshots.mjs --local "/Volumes/Work/Satish/Website_HTML" index.html --slug peerlearnz
+ *   node scripts/screenshots.mjs --local "/Volumes/Work/Osole/osole restaurant" --oluna
  *
- * Reads scripts/screenshots.config.json. Skips projects with an empty `url`.
+ * Reads scripts/screenshots.config.json for remote URLs.
  * Writes WebP into src/assets/work/{slug}/:
  *   desktop-1440-fold.webp, desktop-1440-full.webp,
  *   mobile-390-fold.webp,   mobile-390-full.webp
@@ -15,16 +17,22 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const configPath = path.join(__dirname, 'screenshots.config.json');
+const outRoot = path.join(root, 'src/assets/work');
 
 /** Full-page image height cap (CSS px × DPR can exceed this). */
 const FULL_PAGE_MAX_HEIGHT = 6000;
+
+const DEFAULT_VIEWPORTS = {
+	desktop: { width: 1440, height: 900 },
+	mobile: { width: 390, height: 844 },
+};
 
 function parseOnly(argv) {
 	const flag = argv.find((a) => a.startsWith('--only='));
@@ -34,6 +42,27 @@ function parseOnly(argv) {
 		return argv[idx + 1].split(',').map((s) => s.trim()).filter(Boolean);
 	}
 	return null;
+}
+
+function parseLocal(argv) {
+	const idx = argv.indexOf('--local');
+	if (idx < 0) return null;
+	const folder = argv[idx + 1];
+	if (!folder) {
+		throw new Error('--local requires a folder path under /Volumes/Work/…');
+	}
+	let file = 'index.html';
+	let slug = null;
+	let i = idx + 2;
+	if (argv[i] && !argv[i].startsWith('--')) {
+		file = argv[i];
+		i += 1;
+	}
+	const slugIdx = argv.indexOf('--slug');
+	if (slugIdx >= 0 && argv[slugIdx + 1]) slug = argv[slugIdx + 1];
+	const oluna = argv.includes('--oluna');
+	const skipHero = argv.includes('--skip-hero');
+	return { folder, file, slug, oluna, skipHero };
 }
 
 /**
@@ -58,7 +87,7 @@ async function saveWebp(buffer, outPath, opts = {}) {
 	await pipeline.webp({ quality: 82, effort: 5 }).toFile(outPath);
 }
 
-async function hideCookieBanners(page, selectors) {
+async function hideCookieBanners(page, selectors = []) {
 	for (const selector of selectors) {
 		try {
 			const el = page.locator(selector).first();
@@ -87,9 +116,7 @@ async function hideCookieBanners(page, selectors) {
 /** Hide staging/preview badges so portfolio shots look clean. */
 async function hidePreviewBadges(page) {
 	await page.evaluate(() => {
-		const candidates = Array.from(
-			document.querySelectorAll('body *'),
-		).filter((el) => {
+		const candidates = Array.from(document.querySelectorAll('body *')).filter((el) => {
 			if (!(el instanceof HTMLElement)) return false;
 			const text = (el.textContent || '').trim();
 			if (!/^(PREVIEW|STAGING|DEMO)$/i.test(text)) return false;
@@ -103,21 +130,61 @@ async function hidePreviewBadges(page) {
 	});
 }
 
+/** Hide common preloaders / loaders on local theme sites. */
+async function hidePreloaders(page) {
+	await page.evaluate(() => {
+		const selectors = [
+			'#preloader',
+			'.preloader',
+			'.loader',
+			'.loading',
+			'#loading',
+			'.page-loader',
+			'[class*="preloader" i]',
+			'[id*="preloader" i]',
+		];
+		for (const sel of selectors) {
+			document.querySelectorAll(sel).forEach((el) => {
+				if (el instanceof HTMLElement) {
+					el.style.setProperty('display', 'none', 'important');
+					el.style.setProperty('opacity', '0', 'important');
+					el.style.setProperty('visibility', 'hidden', 'important');
+				}
+			});
+		}
+		document.body?.classList.remove('loading', 'is-loading', 'preloader-active');
+	});
+}
+
+async function settleLocal(page) {
+	await hidePreloaders(page);
+	await hideCookieBanners(page);
+	await hidePreviewBadges(page);
+	await page.waitForTimeout(2500);
+	await hidePreloaders(page);
+}
+
+/**
+ * @param {import('playwright').Browser} browser
+ * @param {{ slug: string, url: string, skipHero?: boolean }} project
+ * @param {{ viewports?: typeof DEFAULT_VIEWPORTS, deviceScaleFactor?: number, cookieBannerSelectors?: string[], settleMs?: number, outDir?: string }} config
+ */
 async function captureProject(browser, project, config) {
-	const outDir = path.join(root, config.outDir, project.slug);
+	const viewports = config.viewports ?? DEFAULT_VIEWPORTS;
+	const outDir = path.join(root, config.outDir ?? 'src/assets/work', project.slug);
 	await mkdir(outDir, { recursive: true });
 
 	const jobs = [
 		{
 			name: 'desktop',
-			viewport: config.viewports.desktop,
+			viewport: viewports.desktop,
 			fold: 'desktop-1440-fold.webp',
 			full: 'desktop-1440-full.webp',
 			isMobile: false,
 		},
 		{
 			name: 'mobile',
-			viewport: config.viewports.mobile,
+			viewport: viewports.mobile,
 			fold: 'mobile-390-fold.webp',
 			full: 'mobile-390-full.webp',
 			isMobile: true,
@@ -127,7 +194,7 @@ async function captureProject(browser, project, config) {
 	for (const job of jobs) {
 		const context = await browser.newContext({
 			viewport: job.viewport,
-			deviceScaleFactor: config.deviceScaleFactor,
+			deviceScaleFactor: config.deviceScaleFactor ?? 1,
 			isMobile: job.isMobile,
 			hasTouch: job.isMobile,
 			userAgent: job.isMobile
@@ -138,10 +205,28 @@ async function captureProject(browser, project, config) {
 		console.log(`  → ${project.slug} ${job.name} ${job.viewport.width}×${job.viewport.height}`);
 
 		await page.goto(project.url, { waitUntil: 'networkidle', timeout: 90_000 });
-		await page.waitForTimeout(config.settleMs ?? 1000);
-		await hideCookieBanners(page, config.cookieBannerSelectors ?? []);
-		await hidePreviewBadges(page);
-		await page.waitForTimeout(200);
+		if (project.url.startsWith('file:')) {
+			await settleLocal(page);
+		} else {
+			await page.waitForTimeout(config.settleMs ?? 1000);
+			await hideCookieBanners(page, config.cookieBannerSelectors ?? []);
+			await hidePreviewBadges(page);
+			await page.waitForTimeout(200);
+		}
+
+		if (project.skipHero) {
+			await page.evaluate(() => {
+				const hero =
+					document.querySelector('header') ||
+					document.querySelector('.hero') ||
+					document.querySelector('#hero') ||
+					document.querySelector('section');
+				const next = hero?.nextElementSibling;
+				if (next) next.scrollIntoView({ block: 'start' });
+				else window.scrollBy(0, Math.min(window.innerHeight * 0.85, 700));
+			});
+			await page.waitForTimeout(400);
+		}
 
 		const foldPath = path.join(outDir, job.fold);
 		const fullPath = path.join(outDir, job.full);
@@ -169,36 +254,216 @@ async function captureProject(browser, project, config) {
 	await writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, '\t') + '\n');
 }
 
-async function main() {
-	const config = JSON.parse(await readFile(configPath, 'utf8'));
-	const only = parseOnly(process.argv.slice(2));
+/**
+ * Log into O'Luna Waiter (first staff, PIN 0000, Start Shift), then capture key screens.
+ * @param {import('playwright').Browser} browser
+ * @param {string} baseDir Absolute path to `osole restaurant`
+ */
+async function captureOluna(browser, baseDir) {
+	const slug = 'oluna-restaurant-pos';
+	const outDir = path.join(outRoot, slug);
+	await mkdir(outDir, { recursive: true });
 
-	const projects = (config.projects ?? []).filter((p) => {
-		if (only && !only.includes(p.slug)) return false;
-		if (!p.url || !String(p.url).trim()) {
-			console.log(`skip ${p.slug} — no url${p.note ? ` (${p.note})` : ''}`);
-			return false;
-		}
-		return true;
-	});
+	const rootLogin = pathToFileURL(path.join(baseDir, 'Login.html')).href;
+	const shots = [
+		{
+			key: 'waiter-floor',
+			file: path.join(baseDir, 'Waiter', '1-Vetro - Floor View.html'),
+			next: 'waiter',
+		},
+		{
+			key: 'waiter-menu',
+			file: path.join(baseDir, 'Waiter', '2-Vetro - Menu & Order Screen.html'),
+			next: 'waiter',
+		},
+		{
+			key: 'kds-queue',
+			file: path.join(baseDir, 'KDS (Kitchen)', '1-Vetro - KDS Queue.html'),
+			next: 'kds',
+		},
+		{
+			key: 'admin-financial',
+			file: path.join(baseDir, 'Admin', '4-Vetro Admin - Financial Report.html'),
+			next: 'admin',
+		},
+	];
 
-	if (projects.length === 0) {
-		console.log('No projects to capture. Fill urls in scripts/screenshots.config.json');
-		process.exit(0);
+	/**
+	 * @param {import('playwright').Page} page
+	 * @param {'waiter' | 'kds' | 'admin'} next
+	 */
+	async function clearOlunaSession(page) {
+		await page.goto(rootLogin, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+		await page.evaluate(() => {
+			try {
+				localStorage.removeItem('oluna_active_staff');
+				sessionStorage.clear();
+			} catch {
+				/* ignore */
+			}
+			if (globalThis.OlunaStore?.clearActiveStaff) {
+				globalThis.OlunaStore.clearActiveStaff();
+			}
+		});
 	}
 
-	console.log(`Capturing ${projects.length} project(s)…`);
+	async function loginThroughUi(page, next) {
+		await clearOlunaSession(page);
+		const loginUrl = `${rootLogin}?next=${next}`;
+		await page.goto(loginUrl, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+		await settleLocal(page);
+		await page.waitForSelector('#staffGrid > *', { timeout: 15_000 });
+
+		const staff = page.locator('#staffGrid > *').first();
+		await staff.click({ timeout: 10_000 });
+		await page.waitForTimeout(200);
+
+		for (const digit of ['0', '0', '0', '0']) {
+			const key = page
+				.locator('#keypad button, #keypad [data-digit], #keypad > *')
+				.filter({ hasText: new RegExp(`^${digit}$`) })
+				.first();
+			if (await key.count()) {
+				await key.click();
+			} else {
+				await page.keyboard.type(digit);
+			}
+			await page.waitForTimeout(80);
+		}
+		await page.waitForTimeout(400);
+
+		const start = page.locator('#startShiftBtn').first();
+		if (await start.isVisible({ timeout: 3000 }).catch(() => false)) {
+			await start.click();
+			await page.waitForTimeout(800);
+		}
+	}
+
+	const context = await browser.newContext({
+		viewport: DEFAULT_VIEWPORTS.desktop,
+		deviceScaleFactor: 1,
+	});
+	const page = await context.newPage();
+
+	console.log(`  → ${slug} O'Luna multi-screen capture`);
+
+	const captured = [];
+	for (const shot of shots) {
+		await loginThroughUi(page, shot.next);
+		const target = pathToFileURL(shot.file).href;
+		await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+		await settleLocal(page);
+
+		const foldName = `${shot.key}-desktop-1440-fold.webp`;
+		const foldPath = path.join(outDir, foldName);
+		const buf = await page.screenshot({ fullPage: false, type: 'png' });
+		await saveWebp(buf, foldPath);
+		captured.push(foldName);
+		console.log(`    saved ${foldName}`);
+	}
+
+	// Canonical portfolio fold/full from Waiter Floor View (post-login)
+	await loginThroughUi(page, 'waiter');
+	await page.goto(pathToFileURL(shots[0].file).href, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+	await settleLocal(page);
+
+	const foldBuf = await page.screenshot({ fullPage: false, type: 'png' });
+	const fullBuf = await page.screenshot({ fullPage: true, type: 'png' });
+	await saveWebp(foldBuf, path.join(outDir, 'desktop-1440-fold.webp'));
+	await saveWebp(fullBuf, path.join(outDir, 'desktop-1440-full.webp'), {
+		maxHeight: FULL_PAGE_MAX_HEIGHT,
+	});
+
+	const mobileCtx = await browser.newContext({
+		viewport: DEFAULT_VIEWPORTS.mobile,
+		deviceScaleFactor: 1,
+		isMobile: true,
+		hasTouch: true,
+	});
+	const mobile = await mobileCtx.newPage();
+	await loginThroughUi(mobile, 'waiter');
+	await mobile.goto(pathToFileURL(shots[0].file).href, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+	await settleLocal(mobile);
+	const mFold = await mobile.screenshot({ fullPage: false, type: 'png' });
+	const mFull = await mobile.screenshot({ fullPage: true, type: 'png' });
+	await saveWebp(mFold, path.join(outDir, 'mobile-390-fold.webp'));
+	await saveWebp(mFull, path.join(outDir, 'mobile-390-full.webp'), {
+		maxHeight: FULL_PAGE_MAX_HEIGHT,
+	});
+	await mobileCtx.close();
+	await context.close();
+
+	const manifest = {
+		slug,
+		url: rootLogin,
+		capturedAt: new Date().toISOString(),
+		files: [
+			'desktop-1440-fold.webp',
+			'desktop-1440-full.webp',
+			'mobile-390-fold.webp',
+			'mobile-390-full.webp',
+			...captured,
+		],
+	};
+	await writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, '\t') + '\n');
+}
+
+function slugFromFolder(folder) {
+	const base = path.basename(folder).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+	return base || 'local-site';
+}
+
+async function main() {
+	const argv = process.argv.slice(2);
+	const local = parseLocal(argv);
+
 	const browser = await chromium.launch({ headless: true });
 
 	try {
+		if (local) {
+			const absFolder = path.resolve(local.folder);
+			if (local.oluna || /osole|o.?luna/i.test(absFolder)) {
+				await captureOluna(browser, absFolder);
+			} else {
+				const entry = path.join(absFolder, local.file);
+				const url = pathToFileURL(entry).href;
+				const slug = local.slug || slugFromFolder(absFolder);
+				console.log(`Capturing local ${slug} from ${url}`);
+				await captureProject(
+					browser,
+					{ slug, url, skipHero: local.skipHero },
+					{ viewports: DEFAULT_VIEWPORTS, deviceScaleFactor: 1, outDir: 'src/assets/work' },
+				);
+			}
+			console.log('Done. Screenshots are in src/assets/work/{slug}/');
+			return;
+		}
+
+		const config = JSON.parse(await readFile(configPath, 'utf8'));
+		const only = parseOnly(argv);
+
+		const projects = (config.projects ?? []).filter((p) => {
+			if (only && !only.includes(p.slug)) return false;
+			if (!p.url || !String(p.url).trim()) {
+				console.log(`skip ${p.slug} — no url${p.note ? ` (${p.note})` : ''}`);
+				return false;
+			}
+			return true;
+		});
+
+		if (projects.length === 0) {
+			console.log('No projects to capture. Fill urls in scripts/screenshots.config.json');
+			process.exit(0);
+		}
+
+		console.log(`Capturing ${projects.length} project(s)…`);
 		for (const project of projects) {
 			await captureProject(browser, project, config);
 		}
+		console.log('Done. Screenshots are in src/assets/work/{slug}/');
 	} finally {
 		await browser.close();
 	}
-
-	console.log('Done. Screenshots are in src/assets/work/{slug}/');
 }
 
 main().catch((err) => {

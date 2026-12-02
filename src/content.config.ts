@@ -35,8 +35,9 @@ const work = defineCollection({
 			/** Override generative cover initials; default = first letters of the first two title words. */
 			initials: z.string().min(1).max(3).optional(),
 			gallery: z.array(image()).default([]),
-			challenge: z.string(),
-			approach: z.string(),
+			/** Required for featured tier; optional for archive (no case-study page). */
+			challenge: z.string().optional(),
+			approach: z.string().optional(),
 			/** Prose outcome; keep any `[CONFIRM …]` notes intact for staging. */
 			outcome: z.string().optional(),
 			results: z
@@ -56,7 +57,11 @@ const work = defineCollection({
 			type: z.enum(['client', 'product']),
 			role: z.string(),
 			stack: z.array(z.string()).default([]),
-			status: z.enum(['live', 'pilot', 'in-development']),
+			status: z.enum(['live', 'pilot', 'in-development', 'concept']),
+			/** featured = case study; archive = /work/ "More client work" only. */
+			tier: z.enum(['featured', 'archive']).default('featured'),
+			/** theme → label as "Theme customisation + development", never "custom design". */
+			build: z.enum(['custom', 'theme']).default('custom'),
 			/** Exploded UI showcase (§7.3 / D15). */
 			showcase: z
 				.object({
@@ -66,7 +71,24 @@ const work = defineCollection({
 					cards: z.array(showcaseCard).min(1),
 				})
 				.optional(),
-		}),
+		})
+			.superRefine((data, ctx) => {
+				if (data.tier !== 'featured') return;
+				if (!data.challenge?.trim()) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						message: 'challenge is required when tier is featured',
+						path: ['challenge'],
+					});
+				}
+				if (!data.approach?.trim()) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						message: 'approach is required when tier is featured',
+						path: ['approach'],
+					});
+				}
+			}),
 });
 
 const services = defineCollection({

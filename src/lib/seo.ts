@@ -53,10 +53,14 @@ export const workTypeLabels: Record<'client' | 'product', string> = {
 	product: 'Product',
 };
 
-export const workStatusLabels: Record<'live' | 'pilot' | 'in-development', string> = {
+export const workStatusLabels: Record<
+	'live' | 'pilot' | 'in-development' | 'concept',
+	string
+> = {
 	live: 'Live',
 	pilot: 'Pilot',
 	'in-development': 'In development',
+	concept: 'Client demo',
 };
 
 export const serviceGroupLabel: Record<string, 'DESIGN' | 'BUILD'> = {

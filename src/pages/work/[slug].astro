@@ -25,17 +25,19 @@ import { getWorkScreenshots } from '../../lib/work-screenshots';
 
 export async function getStaticPaths() {
 	const projects = await getPublishableWork();
-	return projects.map((project) => ({
-		params: { slug: project.id },
-		props: { project },
-	}));
+	return projects
+		.filter((project) => project.data.tier !== 'archive')
+		.map((project) => ({
+			params: { slug: project.id },
+			props: { project },
+		}));
 }
 
 const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const draft = isDraftWork(project);
-const all = await getPublishableWork();
+const all = (await getPublishableWork()).filter((p) => p.data.tier !== 'archive');
 const idx = all.findIndex((p) => p.id === project.id);
 const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
 
@@ -53,8 +55,8 @@ const hasSolution = hasShots || gallery.length > 0;
 
 const toc = [
 	{ id: 'overview', label: 'Overview' },
-	{ id: 'challenge', label: 'Challenge' },
-	{ id: 'approach', label: 'Approach' },
+	...(data.challenge?.trim() ? [{ id: 'challenge', label: 'Challenge' }] : []),
+	...(data.approach?.trim() ? [{ id: 'approach', label: 'Approach' }] : []),
 	...(hasSolution ? [{ id: 'solution', label: 'Solution' }] : []),
 	...(hasOutcome ? [{ id: 'outcome', label: 'Outcome' }] : []),
 	...(hasResults ? [{ id: 'results', label: 'Results' }] : []),
@@ -109,6 +111,7 @@ if (gallery.length > 0) {
 		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
 			<Tag>{workTypeLabels[data.type]}</Tag>
 			<Tag>{workStatusLabels[data.status]}</Tag>
+			{data.build === 'theme' && <Tag>Theme customisation + development</Tag>}
 			{data.services.map((s) => <Tag>{serviceLabels[s] ?? s}</Tag>)}
 			{
 				/education/i.test(data.industry) && (
@@ -251,6 +254,18 @@ if (gallery.length > 0) {
 									</dt>
 									<dd class="mt-[var(--space-1)] font-semibold">{workStatusLabels[data.status]}</dd>
 								</div>
+								{
+									data.build === 'theme' && (
+										<div>
+											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												Build
+											</dt>
+											<dd class="mt-[var(--space-1)] font-semibold">
+												Theme customisation + development
+											</dd>
+										</div>
+									)
+								}
 								<div>
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										Role
@@ -297,22 +312,30 @@ if (gallery.length > 0) {
 						</div>
 					</section>
 
-					<section id="challenge" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
-						<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
-							Challenge
-						</h2>
-						<ConfirmCopy text={data.challenge} class="mt-[var(--space-4)] max-w-2xl text-muted" />
-					</section>
+					{
+						data.challenge?.trim() && (
+							<section id="challenge" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+								<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
+									Challenge
+								</h2>
+								<ConfirmCopy text={data.challenge} class="mt-[var(--space-4)] max-w-2xl text-muted" />
+							</section>
+						)
+					}
 
-					<section id="approach" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
-						<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
-							Approach
-						</h2>
-						<ConfirmCopy text={data.approach} class="mt-[var(--space-4)] max-w-2xl text-muted" />
-						<div class="prose mt-[var(--space-6)] max-w-2xl text-ink">
-							<Content />
-						</div>
-					</section>
+					{
+						data.approach?.trim() && (
+							<section id="approach" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+								<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
+									Approach
+								</h2>
+								<ConfirmCopy text={data.approach} class="mt-[var(--space-4)] max-w-2xl text-muted" />
+								<div class="prose mt-[var(--space-6)] max-w-2xl text-ink">
+									<Content />
+								</div>
+							</section>
+						)
+					}
 
 					{
 						hasSolution && (

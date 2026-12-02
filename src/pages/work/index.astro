@@ -1,4 +1,5 @@
 ---
+import ArchiveProjectCard from '../../components/ArchiveProjectCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import Container from '../../components/Container.astro';
@@ -9,7 +10,9 @@ import Section from '../../components/Section.astro';
 import { getPublishableWork } from '../../lib/content';
 import { breadcrumbJsonLd, serviceLabels } from '../../lib/seo';
 
-const projects = await getPublishableWork();
+const all = await getPublishableWork();
+const projects = all.filter((p) => p.data.tier !== 'archive');
+const archive = all.filter((p) => p.data.tier === 'archive');
 
 const serviceFilterDefs = [
 	{ key: 'ui-ux', label: serviceLabels['ui-ux'] },
@@ -178,6 +181,30 @@ const description =
 			}
 		</Container>
 	</Section>
+
+	{
+		archive.length > 0 && (
+			<Section aria-labelledby="work-archive-heading">
+				<Container>
+					<h2
+						id="work-archive-heading"
+						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						More client work
+					</h2>
+					<p class="mt-[var(--space-3)] max-w-2xl text-muted">
+						Compact archive of past client sites — screenshots and live links where available.
+					</p>
+					<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-10)] md:grid-cols-3 md:gap-[var(--space-8)]">
+						{archive.map((project, i) => (
+							<ArchiveProjectCard project={project} index={i} />
+						))}
+					</div>
+				</Container>
+			</Section>
+		)
+	}
 
 	<CTASection />
 </BaseLayout>

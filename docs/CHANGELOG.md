@@ -1,5 +1,20 @@
 # Changelog
 
+## Phase 8d — Work archive + batch 2 (2 Dec 2026)
+
+- Schema: `tier` (featured|archive), `status: concept` (“Client demo” / browser “Demo”), `build` (custom|theme); archive skips `[slug]` pages
+- Batch 2 entries #9–#17 (`permissionConfirmed: false`); O'Luna featured + laptop showcase; theme builds labelled “Theme customisation + development”
+- `scripts/screenshots.mjs --local` (+ `--oluna` PIN login flow; `--skip-hero` for Atla)
+- `/work/` “More client work” archive grid; PEERLEARNZ on education; WebArrow line on About; Home “Industries we've built for” strip from visible entries
+
+## Phase 5b.1 — Education page fixes (2 Dec 2026)
+
+- SchoolDesk glance uses dashboard demo (fees / attendance / enquiry toast) — not CRM pipeline
+- Schools row = schools only; PEERLEARNZ under “Ed-tech we’ve worked with”
+- Privacy FAQ: drop unconfirmed “audit logs”; confirm note points to Pavan / SchoolDesk
+- Showcase: `overflow-x-clip` + hide L/R floating cards at 1024–1279
+- Hero: phone branch picker + SchoolDesk enquiry toast (CSS motion, reduced-motion static)
+
 ## Phase 5b — Education industry page (2 Dec 2026)
 
 - `/industries/education/`: hero + demo CTA, What schools get, SchoolDesk apps visual, education case cards, schools row (draft badges), FAQs, Service JSON-LD + EducationalOrganization audience

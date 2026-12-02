@@ -170,6 +170,12 @@ const description =
 								{member.name}
 							</h3>
 							<p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">{member.role}</p>
+							{'note' in member && member.note ? (
+								<ConfirmCopy
+									text={member.note}
+									class="mt-[var(--space-3)] max-w-sm text-[length:var(--text-small)] text-muted"
+								/>
+							) : null}
 						</article>
 					))
 				}

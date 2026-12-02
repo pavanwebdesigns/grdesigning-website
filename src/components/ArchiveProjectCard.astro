@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import DraftBadge from './DraftBadge.astro';
+import Tag from './Tag.astro';
+import ProjectCover from './visuals/ProjectCover.astro';
+import { isDraftWork } from '../lib/content';
+import { workStatusLabels, workTypeLabels } from '../lib/seo';
+import { getWorkScreenshots } from '../lib/work-screenshots';
+
+interface Props {
+	project: CollectionEntry<'work'>;
+	index?: number;
+}
+
+const { project, index = 0 } = Astro.props;
+const { data } = project;
+const draft = isDraftWork(project);
+const shots = getWorkScreenshots(project.id);
+const thumb = shots.desktopFold ?? shots.desktopFull;
+const oneLine = data.summary.split('[CONFIRM')[0].trim().replace(/\s+/g, ' ');
+const shortLine = oneLine.length > 140 ? `${oneLine.slice(0, 137)}…` : oneLine;
+---
+
+<article
+	class="group relative flex flex-col gap-[var(--space-3)]"
+	data-project-card
+	data-archive-card
+>
+	<div
+		class="overflow-hidden rounded-[var(--radius-md)] bg-line"
+		data-project-clip
+	>
+		<div class="aspect-[16/10] overflow-hidden">
+			<div class="h-[110%] w-full will-change-transform" data-project-image-wrap>
+				<div class="h-full w-full scale-[1.12] will-change-transform" data-project-media>
+					{
+						thumb ? (
+							<Picture
+								src={thumb}
+								alt={`${data.title} preview`}
+								widths={[400, 640, 800]}
+								sizes="(min-width: 1024px) 30vw, 100vw"
+								formats={['avif', 'webp']}
+								loading="lazy"
+								class="h-full w-full object-cover object-top"
+							/>
+						) : (
+							<ProjectCover
+								title={data.title}
+								slug={project.id}
+								coverColor={data.coverColor}
+								initials={data.initials}
+								class="h-full w-full"
+							/>
+						)
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div>
+		<div class="flex flex-wrap items-center gap-[var(--space-2)]">
+			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+				{data.industry}
+			</p>
+			{draft && <DraftBadge />}
+		</div>
+		<h3
+			class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink"
+			data-reveal
+		>
+			{data.title}
+		</h3>
+		<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{shortLine}</p>
+		<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
+			<Tag>{workTypeLabels[data.type]}</Tag>
+			<Tag>{workStatusLabels[data.status]}</Tag>
+			{data.build === 'theme' && <Tag>Theme</Tag>}
+		</div>
+		{
+			data.liveUrl && (
+				<p class="mt-[var(--space-3)]">
+					<a
+						href={data.liveUrl}
+						class="font-sans text-[length:var(--text-small)] font-semibold text-ink underline decoration-accent underline-offset-2 hover:text-accent"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Visit site ↗
+					</a>
+				</p>
+			)
+		}
+	</div>
+</article>

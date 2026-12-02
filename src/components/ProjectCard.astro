@@ -115,6 +115,7 @@ const showcaseDemo =
 				<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
 					<Tag>{workTypeLabels[data.type]}</Tag>
 					<Tag>{workStatusLabels[data.status]}</Tag>
+					{data.build === 'theme' && <Tag>Theme</Tag>}
 					{data.services.map((s) => (
 						<Tag>{serviceLabels[s] ?? s}</Tag>
 					))}
@@ -194,6 +195,7 @@ const showcaseDemo =
 				<div class="mt-[var(--space-4)] flex flex-wrap gap-[var(--space-2)]">
 					<Tag>{workTypeLabels[data.type]}</Tag>
 					<Tag>{workStatusLabels[data.status]}</Tag>
+					{data.build === 'theme' && <Tag>Theme</Tag>}
 					{data.services.map((s) => (
 						<Tag>{serviceLabels[s] ?? s}</Tag>
 					))}

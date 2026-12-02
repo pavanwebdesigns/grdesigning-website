@@ -54,6 +54,7 @@ export const aboutPage = {
 			role: 'PLACEHOLDER — Design & engineering',
 			initials: 'P',
 			clay: 'code' as const,
+			note: 'Pavan has run his own web studio, WebArrow Design Solutions, since 2022. [CONFIRM start year with Pavan — Gmail shows the profile existed by Dec 2022; it may be older]',
 		},
 	],
 	photoSlot: {
