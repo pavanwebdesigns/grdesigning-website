@@ -48,6 +48,17 @@ export const serviceLabels: Record<string, string> = {
 	branding: 'Branding',
 };
 
+export const workTypeLabels: Record<'client' | 'product', string> = {
+	client: 'Client',
+	product: 'Product',
+};
+
+export const workStatusLabels: Record<'live' | 'pilot' | 'in-development', string> = {
+	live: 'Live',
+	pilot: 'Pilot',
+	'in-development': 'In development',
+};
+
 export const serviceGroupLabel: Record<string, 'DESIGN' | 'BUILD'> = {
 	'ui-ux': 'DESIGN',
 	web: 'BUILD',

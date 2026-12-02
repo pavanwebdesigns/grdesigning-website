@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 3.5 — Real portfolio entries (2 Dec 2026)
+
+- Work schema: `type`, `role`, `stack[]`, `status`; mono tags on cards + case study meta
+- Work index: second chip group All · Client work · Our products (AND with service filter; `?type=` + `?filter=`)
+- Six real entries from CASE_STUDIES (products `permissionConfirmed: true`; clients false); placeholders removed
+- Screenshot script: `scripts/screenshots.mjs` + `screenshots.config.json` → `src/assets/work/{slug}/`
+- Case study: DeviceFrame (browser/phone) when screenshots exist; ProjectCover remains fallback
+- No `liveUrl` until blockers clear (quality gate)
+
 ## Phase 3.1 — Inner pages polish (2 Dec 2026)
 
 - Contact WhatsApp fallback: `encodeURIComponent` (`%20` / `%0A`), human-readable service/budget/timeline labels, field order Name→Company→Email→Phone→Service→Budget→Timeline→Message

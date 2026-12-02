@@ -8,9 +8,17 @@ import DraftBadge from '../../components/DraftBadge.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import Tag from '../../components/Tag.astro';
+import DeviceFrame from '../../components/visuals/DeviceFrame.astro';
 import ProjectCover from '../../components/visuals/ProjectCover.astro';
 import { getPublishableWork, isDraftWork } from '../../lib/content';
-import { breadcrumbJsonLd, creativeWorkJsonLd, serviceLabels } from '../../lib/seo';
+import {
+	breadcrumbJsonLd,
+	creativeWorkJsonLd,
+	serviceLabels,
+	workStatusLabels,
+	workTypeLabels,
+} from '../../lib/seo';
+import { getWorkScreenshots } from '../../lib/work-screenshots';
 
 export async function getStaticPaths() {
 	const projects = await getPublishableWork();
@@ -34,13 +42,16 @@ const testimonial =
 	testimonialEntry && testimonialEntry.data.verified ? testimonialEntry : null;
 
 const gallery = data.gallery ?? [];
+const shots = getWorkScreenshots(project.id);
+const hasShots = shots.hasAny;
 const hasResults = Boolean(data.results && data.results.length > 0);
+const hasSolution = hasShots || gallery.length > 0;
 
 const toc = [
 	{ id: 'overview', label: 'Overview' },
 	{ id: 'challenge', label: 'Challenge' },
 	{ id: 'approach', label: 'Approach' },
-	...(gallery.length > 0 ? [{ id: 'solution', label: 'Solution' }] : []),
+	...(hasSolution ? [{ id: 'solution', label: 'Solution' }] : []),
 	...(hasResults ? [{ id: 'results', label: 'Results' }] : []),
 ];
 
@@ -86,6 +97,8 @@ if (gallery.length > 0) {
 			{draft && <DraftBadge />}
 		</div>
 		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
+			<Tag>{workTypeLabels[data.type]}</Tag>
+			<Tag>{workStatusLabels[data.status]}</Tag>
 			{data.services.map((s) => <Tag>{serviceLabels[s] ?? s}</Tag>)}
 			{
 				data.liveUrl && (
@@ -103,27 +116,36 @@ if (gallery.length > 0) {
 	</PageHero>
 
 	<Container>
-		<div
-			class="overflow-hidden rounded-[var(--radius-lg)] bg-line"
-			data-gallery-reveal
-		>
-			<div class="aspect-video overflow-hidden" data-project-clip>
-				<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
-					<div
-						class="h-full w-full scale-[1.25] will-change-transform"
-						data-project-media
-						style={`view-transition-name: ${vtName}`}
-					>
-						<ProjectCover
-							client={data.client}
-							slug={project.id}
-							coverColor={data.coverColor}
-							class="h-full w-full"
-						/>
+		{
+			shots.desktopFold ? (
+				<div style={`view-transition-name: ${vtName}`}>
+					<DeviceFrame
+						src={shots.desktopFold}
+						alt={`${data.title} — desktop screenshot`}
+						variant="browser"
+					/>
+				</div>
+			) : (
+				<div class="overflow-hidden rounded-[var(--radius-lg)] bg-line" data-gallery-reveal>
+					<div class="aspect-video overflow-hidden" data-project-clip>
+						<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+							<div
+								class="h-full w-full scale-[1.25] will-change-transform"
+								data-project-media
+								style={`view-transition-name: ${vtName}`}
+							>
+								<ProjectCover
+									client={data.client}
+									slug={project.id}
+									coverColor={data.coverColor}
+									class="h-full w-full"
+								/>
+							</div>
+						</div>
 					</div>
 				</div>
-			</div>
-		</div>
+			)
+		}
 	</Container>
 
 	<Section aria-labelledby="case-body-heading">
@@ -181,12 +203,40 @@ if (gallery.length > 0) {
 								</div>
 								<div>
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Type
+									</dt>
+									<dd class="mt-[var(--space-1)] font-semibold">{workTypeLabels[data.type]}</dd>
+								</div>
+								<div>
+									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Status
+									</dt>
+									<dd class="mt-[var(--space-1)] font-semibold">{workStatusLabels[data.status]}</dd>
+								</div>
+								<div>
+									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Role
+									</dt>
+									<dd class="mt-[var(--space-1)] font-semibold">{data.role}</dd>
+								</div>
+								<div>
+									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										Services
 									</dt>
 									<dd class="mt-[var(--space-1)] font-semibold">
 										{data.services.map((s) => serviceLabels[s] ?? s).join(', ')}
 									</dd>
 								</div>
+								{
+									data.stack.length > 0 && (
+										<div>
+											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												Stack
+											</dt>
+											<dd class="mt-[var(--space-1)] font-semibold">{data.stack.join(', ')}</dd>
+										</div>
+									)
+								}
 							</dl>
 						</div>
 					</section>
@@ -209,7 +259,7 @@ if (gallery.length > 0) {
 					</section>
 
 					{
-						gallery.length > 0 && (
+						hasSolution && (
 							<section id="solution" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
 								<h2
 									class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
@@ -217,7 +267,30 @@ if (gallery.length > 0) {
 								>
 									Solution
 								</h2>
-								<div class="mt-[var(--space-8)] flex flex-col gap-[var(--space-6)]">
+								<div class="mt-[var(--space-8)] flex flex-col gap-[var(--space-10)]">
+									{hasShots && (
+										<div class="grid items-start gap-[var(--space-8)] lg:grid-cols-12">
+											{(shots.desktopFull || shots.desktopFold) && (
+												<div class="lg:col-span-8">
+													<DeviceFrame
+														src={(shots.desktopFull || shots.desktopFold)!}
+														alt={`${data.title} — desktop`}
+														variant="browser"
+													/>
+												</div>
+											)}
+											{(shots.mobileFold || shots.mobileFull) && (
+												<div class="lg:col-span-4">
+													<DeviceFrame
+														src={(shots.mobileFold || shots.mobileFull)!}
+														alt={`${data.title} — mobile`}
+														variant="phone"
+													/>
+												</div>
+											)}
+										</div>
+									)}
+
 									{galleryBlocks.map((block) =>
 										block.type === 'full' ? (
 											<div
@@ -229,7 +302,7 @@ if (gallery.length > 0) {
 														<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
 															<Picture
 																src={block.images[0]}
-																alt={`PLACEHOLDER gallery image for ${data.title}`}
+																alt={`Gallery image for ${data.title}`}
 																widths={[640, 960, 1280, 1600]}
 																sizes="(min-width: 1024px) 70vw, 100vw"
 																formats={['avif', 'webp']}
@@ -257,7 +330,7 @@ if (gallery.length > 0) {
 																<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
 																	<Picture
 																		src={img}
-																		alt={`PLACEHOLDER gallery image for ${data.title}`}
+																		alt={`Gallery image for ${data.title}`}
 																		widths={[480, 800, 1200]}
 																		sizes="(min-width: 768px) 35vw, 100vw"
 																		formats={['avif', 'webp']}

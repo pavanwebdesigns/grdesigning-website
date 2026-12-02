@@ -4,7 +4,7 @@ import DraftBadge from './DraftBadge.astro';
 import Tag from './Tag.astro';
 import ProjectCover from './visuals/ProjectCover.astro';
 import { isDraftWork } from '../lib/content';
-import { serviceLabels } from '../lib/seo';
+import { serviceLabels, workStatusLabels, workTypeLabels } from '../lib/seo';
 
 interface Props {
 	project: CollectionEntry<'work'>;
@@ -87,6 +87,8 @@ const vtName = `project-${project.id}`;
 					</a>
 				</h2>
 				<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
+					<Tag>{workTypeLabels[data.type]}</Tag>
+					<Tag>{workStatusLabels[data.status]}</Tag>
 					{data.services.map((s) => (
 						<Tag>{serviceLabels[s] ?? s}</Tag>
 					))}
@@ -164,6 +166,8 @@ const vtName = `project-${project.id}`;
 					</a>
 				</h3>
 				<div class="mt-[var(--space-4)] flex flex-wrap gap-[var(--space-2)]">
+					<Tag>{workTypeLabels[data.type]}</Tag>
+					<Tag>{workStatusLabels[data.status]}</Tag>
 					{data.services.map((s) => (
 						<Tag>{serviceLabels[s] ?? s}</Tag>
 					))}

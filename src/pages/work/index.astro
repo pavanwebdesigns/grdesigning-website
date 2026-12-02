@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, serviceLabels } from '../../lib/seo';
 
 const projects = await getPublishableWork();
 
-const filterDefs = [
+const serviceFilterDefs = [
 	{ key: 'all', label: 'All' },
 	{ key: 'ui-ux', label: serviceLabels['ui-ux'] },
 	{ key: 'web', label: serviceLabels.web },
@@ -19,12 +19,25 @@ const filterDefs = [
 	{ key: 'branding', label: serviceLabels.branding },
 ] as const;
 
-const counts: Record<string, number> = { all: projects.length };
+const typeFilterDefs = [
+	{ key: 'all', label: 'All' },
+	{ key: 'client', label: 'Client work' },
+	{ key: 'product', label: 'Our products' },
+] as const;
+
+const serviceCounts: Record<string, number> = { all: projects.length };
 for (const key of ['ui-ux', 'web', 'apps', 'branding'] as const) {
-	counts[key] = projects.filter((p) => p.data.services.includes(key)).length;
+	serviceCounts[key] = projects.filter((p) => p.data.services.includes(key)).length;
 }
 
-const chips = filterDefs.filter((f) => f.key === 'all' || counts[f.key] > 0);
+const typeCounts: Record<string, number> = {
+	all: projects.length,
+	client: projects.filter((p) => p.data.type === 'client').length,
+	product: projects.filter((p) => p.data.type === 'product').length,
+};
+
+const serviceChips = serviceFilterDefs.filter((f) => f.key === 'all' || serviceCounts[f.key] > 0);
+const typeChips = typeFilterDefs.filter((f) => f.key === 'all' || typeCounts[f.key] > 0);
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
@@ -61,33 +74,66 @@ const description =
 					</div>
 				) : (
 					<>
-						<div
-							class="flex flex-wrap gap-[var(--space-2)]"
-							role="radiogroup"
-							aria-label="Filter projects by service"
-							data-work-filter
-						>
-							{chips.map((chip, i) => (
-								<button
-									type="button"
-									role="radio"
-									aria-checked={chip.key === 'all' ? 'true' : 'false'}
-									data-filter-chip={chip.key}
-									data-active={chip.key === 'all' ? 'true' : 'false'}
-									class:list={[
-										'work-filter-chip inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-										'border-line bg-transparent text-ink',
-										'data-[active=true]:border-ink data-[active=true]:bg-ink data-[active=true]:text-paper',
-										'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-									]}
-									tabindex={i === 0 ? 0 : -1}
-								>
-									{chip.label}
-									<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
-										({counts[chip.key]})
-									</span>
-								</button>
-							))}
+						<div class="flex flex-col gap-[var(--space-6)]" data-work-filter>
+							<div
+								class="flex flex-wrap gap-[var(--space-2)]"
+								role="radiogroup"
+								aria-label="Filter projects by type"
+								data-work-filter-group="type"
+							>
+								{typeChips.map((chip, i) => (
+									<button
+										type="button"
+										role="radio"
+										aria-checked={chip.key === 'all' ? 'true' : 'false'}
+										data-filter-chip={chip.key}
+										data-filter-kind="type"
+										data-active={chip.key === 'all' ? 'true' : 'false'}
+										class:list={[
+											'work-filter-chip inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+											'border-line bg-transparent text-ink',
+											'data-[active=true]:border-ink data-[active=true]:bg-ink data-[active=true]:text-paper',
+											'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+										]}
+										tabindex={i === 0 ? 0 : -1}
+									>
+										{chip.label}
+										<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
+											({typeCounts[chip.key]})
+										</span>
+									</button>
+								))}
+							</div>
+
+							<div
+								class="flex flex-wrap gap-[var(--space-2)]"
+								role="radiogroup"
+								aria-label="Filter projects by service"
+								data-work-filter-group="service"
+							>
+								{serviceChips.map((chip, i) => (
+									<button
+										type="button"
+										role="radio"
+										aria-checked={chip.key === 'all' ? 'true' : 'false'}
+										data-filter-chip={chip.key}
+										data-filter-kind="service"
+										data-active={chip.key === 'all' ? 'true' : 'false'}
+										class:list={[
+											'work-filter-chip inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+											'border-line bg-transparent text-ink',
+											'data-[active=true]:border-ink data-[active=true]:bg-ink data-[active=true]:text-paper',
+											'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+										]}
+										tabindex={i === 0 ? 0 : -1}
+									>
+										{chip.label}
+										<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
+											({serviceCounts[chip.key]})
+										</span>
+									</button>
+								))}
+							</div>
 						</div>
 
 						<p
@@ -107,6 +153,7 @@ const description =
 									class:list={['min-w-0', i === 0 && 'is-span-full']}
 									data-work-item
 									data-work-services={project.data.services.join(',')}
+									data-work-type={project.data.type}
 								>
 									<ProjectCard project={project} index={i} grid />
 								</div>

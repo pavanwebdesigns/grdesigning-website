@@ -1,0 +1,51 @@
+{
+	"outDir": "src/assets/work",
+	"viewports": {
+		"desktop": { "width": 1440, "height": 900 },
+		"mobile": { "width": 390, "height": 844 }
+	},
+	"deviceScaleFactor": 2,
+	"settleMs": 1000,
+	"cookieBannerSelectors": [
+		"#onetrust-accept-btn-handler",
+		"button#accept-cookies",
+		"button[aria-label='Accept cookies']",
+		"button[aria-label='Accept all']",
+		"[data-cookie-accept]",
+		".cc-btn.cc-dismiss",
+		"#cookie-accept",
+		"button.cookie-accept"
+	],
+	"projects": [
+		{
+			"slug": "schooldesk-erp",
+			"url": "",
+			"note": "Add demo/staging URL with demo data only (no real student PII)."
+		},
+		{
+			"slug": "little-daffodils",
+			"url": "",
+			"note": "Add live branch site URL once confirmed live + permission."
+		},
+		{
+			"slug": "workutilities",
+			"url": "https://workutilities.com",
+			"note": "Fix privacy/tools/meta issues before using shots on the case study live link."
+		},
+		{
+			"slug": "little-intellects",
+			"url": "",
+			"note": "Add live URL once Naveen OK is on file."
+		},
+		{
+			"slug": "returnsready",
+			"url": "",
+			"note": "Add demo or live URL only if demo-ready; no real taxpayer data."
+		},
+		{
+			"slug": "playhubplace",
+			"url": "https://playhubplace.com",
+			"note": "Clean duplicates/label mismatches before featuring shots."
+		}
+	]
+}

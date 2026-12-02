@@ -32,6 +32,11 @@ const work = defineCollection({
 			featured: z.boolean().default(false),
 			order: z.number(),
 			permissionConfirmed: z.boolean(),
+			/** client = built for a client; product = our own product (CASE_STUDIES / D13). */
+			type: z.enum(['client', 'product']),
+			role: z.string(),
+			stack: z.array(z.string()).default([]),
+			status: z.enum(['live', 'pilot', 'in-development']),
 		}),
 });
 
