@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 7a polish — Showcase layout (2 Dec 2026)
+
+- Larger centred frame (`min(820px, 62%)`); cards ~280px overlapping frame edges (max 2/side)
+- Short cubic connectors after entrance (ResizeObserver); fix stray long-line bug
+- WorkUtilities hotspot tweaks; mobile swipe counter `n/total`
+
 ## Phase 7a — Project showcase component (2 Dec 2026)
 
 - `ProjectShowcase` + DeviceFrame / FeatureCard / Hotspot; lazy `showcase.ts` motion (§7.3)

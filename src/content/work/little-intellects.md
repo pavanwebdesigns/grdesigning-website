@@ -50,7 +50,7 @@ showcase:
       icon: form
       visual: toast
       value: New admission enquiry
-      position: r
+      position: tr
       hotspot: { x: 87, y: 11 }
     - title: Call, WhatsApp, enquire
       body: Quick actions always on screen.
@@ -65,7 +65,7 @@ showcase:
     - title: Franchise enquiries
       body: A dedicated page captures new partners.
       icon: handshake
-      position: tr
+      position: r
 ---
 
 Needs Naveen’s OK before `permissionConfirmed: true`. Ask Naveen for a 1–2 line testimonial when ready ([CONFIRM] in outcome).

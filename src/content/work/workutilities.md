@@ -55,7 +55,7 @@ showcase:
       visual: toggle
       value: Private ✓
       position: tl
-      hotspot: { x: 48, y: 37 }
+      hotspot: { x: 45, y: 37 }
     - title: 131 free tools
       body: PDF, image, finance and developer tools.
       icon: grid
@@ -67,7 +67,7 @@ showcase:
       icon: sparkle
       visual: toggle
       value: Before/After
-      position: l
+      position: bl
     - title: India + US ready
       body: ₹ and $ calculators side by side.
       icon: globe
@@ -78,13 +78,13 @@ showcase:
         - $ Paycheck
         - $ Mortgage
       position: br
-      hotspot: { x: 66, y: 50 }
+      hotspot: { x: 55, y: 50 }
     - title: Works offline
       body: Installable PWA with a service worker.
       icon: wifi-off
       visual: progress
       value: Cached ✓
-      position: bl
+      position: r
 ---
 
 Do not add a live link until the privacy-label fix is confirmed live ([CONFIRM] in outcome).

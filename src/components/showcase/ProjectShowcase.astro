@@ -22,7 +22,6 @@ interface Props {
 	url?: string;
 	cards: Card[];
 	class?: string;
-	/** Hero placement can load the fold screenshot eagerly for LCP-adjacent layouts. */
 	eager?: boolean;
 }
 
@@ -35,6 +34,8 @@ const {
 	class: className = '',
 	eager = false,
 } = Astro.props;
+
+const total = cards.length;
 ---
 
 <section
@@ -44,52 +45,57 @@ const {
 >
 	{/* Desktop / tablet exploded layout */}
 	<div
-		class="relative mx-auto hidden min-h-[28rem] w-full max-w-[72rem] md:block"
+		class="showcase-desktop relative mx-auto hidden w-full max-w-[72rem] md:block"
 		data-showcase-desktop
 	>
 		<div
-			class="pointer-events-none absolute inset-0 z-[2]"
+			class="pointer-events-none absolute inset-0 z-[2] opacity-0"
 			aria-hidden="true"
 			data-showcase-connectors
+			data-connectors-ready="false"
 		>
 			<svg class="h-full w-full overflow-visible" data-showcase-svg>
 				{
 					cards.map((card, index) =>
 						card.hotspot ? (
-							<path
-								fill="none"
-								stroke="var(--color-accent)"
-								stroke-width="1.25"
-								stroke-linecap="round"
-								opacity="0.55"
-								data-showcase-connector
-								data-showcase-index={String(index)}
-							/>
+							<g data-showcase-connector-group data-showcase-index={String(index)}>
+								<path
+									fill="none"
+									stroke="color-mix(in srgb, var(--color-accent) 70%, transparent)"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									data-showcase-connector
+									data-showcase-index={String(index)}
+								/>
+								<circle
+									r="2.5"
+									fill="var(--color-accent)"
+									opacity="0.7"
+									data-showcase-connector-dot
+									data-showcase-index={String(index)}
+								/>
+							</g>
 						) : null,
 					)
 				}
 			</svg>
 		</div>
 
-		<div class="relative mx-auto w-[min(100%,42rem)] px-[var(--space-4)] py-[var(--space-16)]">
-			<div class="relative" data-showcase-frame-wrap>
-				<DeviceFrame
-					variant={frame}
-					src={screenshot}
-					alt={`${title} — product preview`}
-					url={url}
-					loading={eager ? 'eager' : 'lazy'}
-				>
-					<slot name="frame" />
-				</DeviceFrame>
-				{
-					cards.map((card, index) =>
-						card.hotspot ? (
-							<Hotspot x={card.hotspot.x} y={card.hotspot.y} index={index} />
-						) : null,
-					)
-				}
-			</div>
+		<div class="showcase-frame-slot relative z-[1] mx-auto" data-showcase-frame-wrap>
+			<DeviceFrame
+				variant={frame}
+				src={screenshot}
+				alt={`${title} — product preview`}
+				url={url}
+				loading={eager ? 'eager' : 'lazy'}
+			>
+				<slot name="frame" />
+			</DeviceFrame>
+			{
+				cards.map((card, index) =>
+					card.hotspot ? <Hotspot x={card.hotspot.x} y={card.hotspot.y} index={index} /> : null,
+				)
+			}
 		</div>
 
 		{
@@ -122,12 +128,12 @@ const {
 			</DeviceFrame>
 		</div>
 		<div
-			class="mt-[var(--space-6)] flex snap-x snap-mandatory gap-[var(--space-4)] overflow-x-auto pb-[var(--space-4)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+			class="mt-[var(--space-6)] flex snap-x snap-mandatory gap-[var(--space-4)] overflow-x-auto pb-[var(--space-3)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 			data-showcase-mobile-track
 		>
 			{
 				cards.map((card, index) => (
-					<div class="snap-start pl-[var(--space-1)] first:pl-[var(--gutter)] last:pr-[var(--gutter)]">
+					<div class="snap-center pl-[var(--space-1)] first:pl-[var(--gutter)] last:pr-[var(--gutter)]">
 						<FeatureCard
 							title={card.title}
 							body={card.body}
@@ -143,5 +149,104 @@ const {
 				))
 			}
 		</div>
+		<p
+			class="mt-[var(--space-2)] text-center font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
+			data-showcase-mobile-count
+			aria-live="polite"
+		>
+			1/{total}
+		</p>
 	</div>
 </section>
+
+<style>
+	.showcase-desktop {
+		/* Room for overlapping cards around a 62% frame */
+		min-height: 34rem;
+		padding-block: var(--space-10);
+	}
+
+	.showcase-frame-slot {
+		width: min(51.25rem, 62%); /* 820px */
+	}
+
+	:global(.showcase-card[data-showcase-position='tl']) {
+		top: 4%;
+		left: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
+	}
+
+	:global(.showcase-card[data-showcase-position='tr']) {
+		top: 4%;
+		right: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
+	}
+
+	:global(.showcase-card[data-showcase-position='l']) {
+		/* Avoid CSS transform so GSAP float/parallax can own it */
+		top: calc(50% - 5.5rem);
+		left: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
+	}
+
+	:global(.showcase-card[data-showcase-position='r']) {
+		top: calc(50% - 5.5rem);
+		right: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
+	}
+
+	:global(.showcase-card[data-showcase-position='bl']) {
+		bottom: 6%;
+		left: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
+	}
+
+	:global(.showcase-card[data-showcase-position='br']) {
+		bottom: 6%;
+		right: calc((100% - min(51.25rem, 62%)) / 2 - 14rem);
+	}
+
+	/* Stat cards slightly narrower */
+	:global(.showcase-card[data-showcase-visual='stat']) {
+		width: 15rem; /* 240px */
+	}
+
+	@media (min-width: 768px) {
+		:global(.showcase-card[data-showcase-visual='stat']) {
+			/* keep absolute placement; width override */
+			width: 15rem;
+		}
+	}
+</style>
+
+<script>
+	function initMobileCounters() {
+		document.querySelectorAll<HTMLElement>('[data-showcase-mobile]').forEach((mobile) => {
+			if (mobile.dataset.countReady === 'true') return;
+			mobile.dataset.countReady = 'true';
+
+			const track = mobile.querySelector<HTMLElement>('[data-showcase-mobile-track]');
+			const label = mobile.querySelector<HTMLElement>('[data-showcase-mobile-count]');
+			if (!track || !label) return;
+
+			const slides = Array.from(track.children) as HTMLElement[];
+			const total = slides.length;
+			if (!total) return;
+
+			const update = () => {
+				const center = track.scrollLeft + track.clientWidth / 2;
+				let best = 0;
+				let bestDist = Infinity;
+				slides.forEach((slide, i) => {
+					const mid = slide.offsetLeft + slide.offsetWidth / 2;
+					const dist = Math.abs(mid - center);
+					if (dist < bestDist) {
+						bestDist = dist;
+						best = i;
+					}
+				});
+				label.textContent = `${best + 1}/${total}`;
+			};
+
+			track.addEventListener('scroll', update, { passive: true });
+			update();
+		});
+	}
+
+	initMobileCounters();
+</script>
