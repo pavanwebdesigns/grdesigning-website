@@ -1,8 +1,8 @@
 ---
-import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import DraftBadge from './DraftBadge.astro';
 import Tag from './Tag.astro';
+import ProjectCover from './visuals/ProjectCover.astro';
 import { isDraftWork } from '../lib/content';
 
 interface Props {
@@ -46,16 +46,11 @@ const displayIndex = String(index + 1).padStart(2, '0');
 		>
 			<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
 				<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
-					<Picture
-						src={data.cover}
-						alt={`PLACEHOLDER cover for ${data.title}`}
-						width={1600}
-						height={1000}
-						widths={[640, 960, 1280, 1600]}
-						sizes={featuredLayout ? '100vw' : '(min-width: 1024px) 55vw, 100vw'}
-						formats={['avif', 'webp']}
-						loading="lazy"
-						class="h-full w-full object-cover"
+					<ProjectCover
+						client={data.client}
+						slug={project.id}
+						coverColor={data.coverColor}
+						class="h-full w-full"
 					/>
 				</div>
 			</div>

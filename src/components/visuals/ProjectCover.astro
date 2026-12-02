@@ -1,0 +1,155 @@
+---
+/**
+ * Generative project cover until real screenshots exist (spec §7.2).
+ * Never fakes a client UI — initials + clay shapes from the hero family.
+ */
+
+interface Props {
+	client: string;
+	slug: string;
+	coverColor?: string;
+	class?: string;
+}
+
+const { client, slug, coverColor = 'var(--color-accent)', class: className = '' } = Astro.props;
+
+function clientInitials(name: string): string {
+	const cleaned = name
+		.replace(/^PLACEHOLDER\s*[—–-]?\s*/i, '')
+		.replace(/^PLACEHOLDER\s+/i, '')
+		.trim();
+	const words = cleaned.split(/\s+/).filter(Boolean);
+	if (words.length === 0) return '?';
+	if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+	return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+}
+
+function hashSeed(input: string): number {
+	let h = 2166136261;
+	for (let i = 0; i < input.length; i++) {
+		h ^= input.charCodeAt(i);
+		h = Math.imul(h, 16777619);
+	}
+	return h >>> 0;
+}
+
+const initials = clientInitials(client);
+const seed = hashSeed(slug);
+const layout = seed % 3;
+
+type ShapeKind = 'design' | 'code' | 'brand';
+type ShapeSlot = { kind: ShapeKind; style: string };
+
+const layouts: ShapeSlot[][] = [
+	[
+		{ kind: 'design', style: 'left: 6%; top: 14%; width: 42%; height: 48%;' },
+		{ kind: 'code', style: 'right: 8%; top: 10%; width: 34%; height: 38%;' },
+		{ kind: 'brand', style: 'left: 22%; bottom: 10%; width: 52%; height: 26%;' },
+	],
+	[
+		{ kind: 'code', style: 'left: 10%; top: 18%; width: 40%; height: 44%;' },
+		{ kind: 'brand', style: 'right: 6%; top: 22%; width: 44%; height: 28%;' },
+		{ kind: 'design', style: 'right: 14%; bottom: 8%; width: 36%; height: 40%;' },
+	],
+	[
+		{ kind: 'brand', style: 'left: 8%; top: 12%; width: 48%; height: 30%;' },
+		{ kind: 'design', style: 'right: 10%; top: 28%; width: 38%; height: 42%;' },
+		{ kind: 'code', style: 'left: 18%; bottom: 8%; width: 32%; height: 34%;' },
+	],
+];
+
+const shapeCount = 2 + (seed % 2); // 2 or 3
+const shapes = layouts[layout].slice(0, shapeCount);
+---
+
+<div
+	class:list={['project-cover relative h-full w-full overflow-hidden', className]}
+	data-project-cover
+	aria-hidden="true"
+	style={`--pc-color: ${coverColor}`}
+>
+	<div class="project-cover__wash absolute inset-0" data-pc-wash />
+
+	{
+		shapes.map((shape, i) => (
+			<div
+				class="project-cover__slot absolute"
+				style={shape.style}
+				data-pc-shape
+				data-pc-kind={shape.kind}
+				data-pc-i={i}
+			>
+				<div
+					class:list={[
+						'project-cover__clay h-full w-full',
+						shape.kind === 'design' && 'rounded-[28%]',
+						shape.kind === 'code' && 'rounded-full',
+						shape.kind === 'brand' && 'rounded-[999px]',
+						`project-cover__clay--${shape.kind}`,
+					]}
+				/>
+			</div>
+		))
+	}
+
+	<p
+		class="project-cover__initials pointer-events-none absolute inset-0 z-[1] flex items-center justify-center font-display font-semibold leading-none tracking-[var(--tracking-display)] text-ink/12"
+		data-pc-initials
+	>
+		{initials}
+	</p>
+</div>
+
+<style>
+	.project-cover__wash {
+		background: linear-gradient(
+			145deg,
+			color-mix(in srgb, var(--pc-color) 22%, var(--color-surface)) 0%,
+			color-mix(in srgb, var(--pc-color) 10%, var(--color-paper)) 55%,
+			var(--color-surface) 100%
+		);
+	}
+
+	.project-cover__initials {
+		font-size: clamp(4.5rem, 18vw, 9rem);
+	}
+
+	.project-cover__clay--design {
+		background: linear-gradient(
+			145deg,
+			color-mix(in srgb, var(--color-surface) 92%, var(--color-paper)) 0%,
+			var(--color-paper) 48%,
+			color-mix(in srgb, var(--color-paper) 82%, var(--color-ink)) 100%
+		);
+		box-shadow:
+			0 14px 32px color-mix(in srgb, var(--color-ink) 14%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent),
+			inset 0 -10px 22px color-mix(in srgb, var(--color-ink) 6%, transparent);
+	}
+
+	.project-cover__clay--code {
+		background: linear-gradient(
+			160deg,
+			color-mix(in srgb, var(--color-ink) 78%, var(--color-paper)) 0%,
+			var(--color-ink) 55%,
+			color-mix(in srgb, var(--color-ink) 92%, black) 100%
+		);
+		box-shadow:
+			0 16px 34px color-mix(in srgb, var(--color-ink) 22%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--color-paper) 18%, transparent),
+			inset 0 -12px 24px color-mix(in srgb, var(--color-paper) 8%, transparent);
+	}
+
+	.project-cover__clay--brand {
+		background: linear-gradient(
+			150deg,
+			color-mix(in srgb, var(--pc-color) 70%, white) 0%,
+			var(--pc-color) 48%,
+			color-mix(in srgb, var(--pc-color) 78%, var(--color-ink)) 100%
+		);
+		box-shadow:
+			0 12px 28px color-mix(in srgb, var(--color-ink) 16%, transparent),
+			inset 0 1px 0 color-mix(in srgb, white 35%, transparent),
+			inset 0 -8px 18px color-mix(in srgb, var(--color-ink) 12%, transparent);
+	}
+</style>

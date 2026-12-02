@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 2.9b — Generative project covers (2 Dec 2026)
+
+- `ProjectCover`: `coverColor` wash, client initials, 2–3 clay shapes seeded from slug
+- Optional `coverColor` on work schema; placeholders Alpha/Beta set
+- Replaces cover images in `ProjectCard`; M16 clip-reveal + parallax kept; subtle hover drift
+
 ## Phase 2.9a polish — Visual loops (2 Dec 2026)
 
 - Loops return to a meaningful base via 0.4s crossfade (no empty white frames)

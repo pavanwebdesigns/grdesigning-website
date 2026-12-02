@@ -14,6 +14,8 @@ const work = defineCollection({
 			services: z.array(serviceEnum).min(1),
 			summary: z.string(),
 			cover: image(),
+			/** Generative cover wash colour until a real screenshot exists (§7.2). */
+			coverColor: z.string().optional(),
 			gallery: z.array(image()).default([]),
 			challenge: z.string(),
 			approach: z.string(),

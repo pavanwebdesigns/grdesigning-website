@@ -8,6 +8,7 @@ services:
   - web
 summary: 'PLACEHOLDER summary. Replace with a real case study from Kiran before launch.'
 cover: ./placeholder-work-2.png
+coverColor: '#3a2f28'
 gallery:
   - ./placeholder-gallery.png
 challenge: 'PLACEHOLDER challenge description.'
