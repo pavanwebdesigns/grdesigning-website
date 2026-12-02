@@ -2,6 +2,10 @@
 
 (Cursor: add questions here instead of guessing. Pavan/Claude will answer.)
 
+## From Phase 3.7
+
+1. **NeuralNext year** — Schema requires a number; entry uses provisional `2024` with a front-matter TODO. Confirm the real year (and whether role is Development-only or Design & development).
+
 ## From Phase 1
 
 1. **Services collection schema** — Spec §8 defines `work` and `testimonials` fully, but not `services`. Phase 1 used fields inferred from §4.4: `title`, `intro`, `includes[]`, `order`, `faqs[]`. Confirm or replace before Phase 3 service templates.

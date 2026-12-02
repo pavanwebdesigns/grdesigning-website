@@ -46,6 +46,11 @@
 			"slug": "playhubplace",
 			"url": "https://playhubplace.com",
 			"note": "Clean duplicates/label mismatches before featuring shots."
+		},
+		{
+			"slug": "neuralnext",
+			"url": "",
+			"note": "use screenshots of the delivered build, not the current live site"
 		}
 	]
 }

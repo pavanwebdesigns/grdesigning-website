@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 3.7 — Add NeuralNext (2 Dec 2026)
+
+- New draft client entry `neuralnext` (order 8, `permissionConfirmed: false`, no `liveUrl`)
+- Screenshot config: `neuralnext` with empty URL + delivered-build note
+- Year front-matter left as provisional `2024` with TODO until Pavan confirms
+
 ## Phase 3.6 — Portfolio entry corrections (2 Dec 2026)
 
 - SchoolDesk: remove pilot school name + `~200` results from production copy; generic Hyderabad preschool summary; TODO for Naveen’s OK
