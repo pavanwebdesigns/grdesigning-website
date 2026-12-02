@@ -1,0 +1,100 @@
+---
+/**
+ * Education landing hero visual — phone branch picker + SchoolDesk enquiry toast.
+ * CSS-only motion; reduced-motion = static end state. No extra JS.
+ */
+const branches = [
+	{ name: 'Begumpet', detail: '2.1 km' },
+	{ name: 'Madhapur', detail: '4.8 km' },
+	{ name: 'Gachibowli', detail: '6.2 km' },
+];
+---
+
+<div
+	class="edu-hero-visual relative mx-auto w-full max-w-[18rem] lg:max-w-none"
+	aria-hidden="true"
+	data-edu-hero-visual
+>
+	<div
+		class="relative mx-auto w-[min(100%,15rem)] overflow-hidden rounded-[2rem] border border-line bg-ink p-[0.55rem] shadow-[0_24px_60px_color-mix(in_srgb,var(--color-ink)_14%,transparent)]"
+	>
+		<div class="overflow-hidden rounded-[1.55rem] bg-paper">
+			<div class="aspect-[390/720] bg-surface p-[var(--space-4)] text-ink">
+				<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+					School website
+				</p>
+				<p class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+					Choose your nearest branch
+				</p>
+				<ul class="mt-[var(--space-4)] m-0 flex list-none flex-col gap-[var(--space-2)] p-0">
+					{
+						branches.map((b, i) => (
+							<li
+								class:list={[
+									'edu-hero-branch flex items-center justify-between rounded-[var(--radius-md)] border px-[var(--space-3)] py-[var(--space-3)]',
+									i === 0 ? 'border-accent bg-accent/10' : 'border-line bg-paper',
+								]}
+								style={`--branch-i: ${i}`}
+							>
+								<span class="font-sans text-[length:var(--text-small)] font-semibold">{b.name}</span>
+								<span class="font-mono text-[length:var(--text-label)] text-muted">{b.detail}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div
+		class="edu-hero-toast absolute -right-2 top-[18%] z-10 w-[min(14rem,70%)] rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] shadow-[0_12px_28px_color-mix(in_srgb,var(--color-ink)_10%,transparent)] sm:right-0 lg:-right-4"
+	>
+		<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-accent">
+			SchoolDesk
+		</p>
+		<p class="mt-[var(--space-1)] font-sans text-[length:var(--text-small)] font-semibold text-ink">
+			New admission enquiry
+		</p>
+		<p class="mt-[2px] font-mono text-[length:var(--text-label)] text-muted">Nursery · just now</p>
+	</div>
+</div>
+
+<style>
+	.edu-hero-branch {
+		animation: edu-branch-in 0.55s var(--ease-out) both;
+		animation-delay: calc(0.15s + var(--branch-i) * 0.08s);
+	}
+
+	.edu-hero-toast {
+		animation: edu-toast-in 0.6s var(--ease-out) 0.55s both;
+	}
+
+	@keyframes edu-branch-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes edu-toast-in {
+		from {
+			opacity: 0;
+			transform: translateX(16px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.edu-hero-branch,
+		.edu-hero-toast {
+			animation: none;
+		}
+	}
+</style>

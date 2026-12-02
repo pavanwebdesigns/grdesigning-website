@@ -21,7 +21,7 @@ interface Props {
 	frame: 'browser' | 'laptop' | 'phone';
 	screenshot?: ImageMetadata;
 	url?: string;
-	status?: 'live' | 'pilot' | 'in-development';
+	status?: 'live' | 'pilot' | 'in-development' | 'concept';
 	cards: Card[];
 	class?: string;
 	eager?: boolean;
@@ -51,7 +51,7 @@ const showHotspots = !compact;
 
 <section
 	class:list={[
-		'project-showcase relative w-full',
+		'project-showcase relative w-full overflow-x-clip',
 		compact && 'project-showcase--compact',
 		className,
 	]}
@@ -261,6 +261,18 @@ const showHotspots = !compact;
 
 	:global(.showcase-card[data-showcase-visual='stat']) {
 		width: 15rem;
+	}
+
+	/* Prevent side cards from causing horizontal scroll on mid desktops. */
+	@media (min-width: 1024px) and (max-width: 1279px) {
+		:global(.showcase-card[data-showcase-position='l']),
+		:global(.showcase-card[data-showcase-position='r']) {
+			display: none;
+		}
+
+		.showcase-frame-slot {
+			width: min(51.25rem, 78%);
+		}
 	}
 </style>
 

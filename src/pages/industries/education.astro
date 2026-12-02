@@ -1,32 +1,47 @@
 ---
+import ArchiveProjectCard from '../../components/ArchiveProjectCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import Container from '../../components/Container.astro';
 import DraftBadge from '../../components/DraftBadge.astro';
-import PageHero from '../../components/PageHero.astro';
+import EducationHeroVisual from '../../components/industries/EducationHeroVisual.astro';
+import SchoolDeskGlance from '../../components/industries/SchoolDeskGlance.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Section from '../../components/Section.astro';
-import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
 import { site } from '../../data/site';
 import { getPublishableWork, isDraftWork } from '../../lib/content';
 import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from '../../lib/seo';
 
 const all = await getPublishableWork();
 const education = all.filter((p) => /education/i.test(p.data.industry));
+const educationFeatured = education.filter((p) => p.data.tier !== 'archive');
+const educationArchive = education.filter((p) => p.data.tier === 'archive');
 
-const schools = education.map((p) => ({
-	name: p.data.client,
-	draft: isDraftWork(p),
-	href: `/work/${p.id}/`,
-	product: p.data.type === 'product',
-	title: p.data.title,
-}));
+/** Schools only — products (SchoolDesk) stay out of this row. */
+const schools = education
+	.filter((p) => p.data.type !== 'product' && !/ed-?tech/i.test(p.data.industry))
+	.map((p) => ({
+		name: p.data.client,
+		draft: isDraftWork(p),
+		href: p.data.tier === 'archive' ? (p.data.liveUrl ?? '/work/') : `/work/${p.id}/`,
+		external: p.data.tier === 'archive' && Boolean(p.data.liveUrl),
+	}));
+
+const edtech = education
+	.filter((p) => /ed-?tech/i.test(p.data.industry))
+	.map((p) => ({
+		name: p.data.title,
+		draft: isDraftWork(p),
+		href: p.data.liveUrl ?? (p.data.tier === 'archive' ? '/work/' : `/work/${p.id}/`),
+		external: Boolean(p.data.liveUrl),
+	}));
 
 const faqs = [
 	{
 		question: 'How do you handle student data privacy?',
 		answer:
-			'PLACEHOLDER — Data stays on infrastructure you control (or agree to). Access roles, audit logs, and no selling of student data. Confirm retention and hosting region with Kiran before publish.',
+			'PLACEHOLDER — Data stays on infrastructure you control (or agree to). Access roles and no selling of student data. [CONFIRM with Pavan — SchoolDesk is his product: roles? audit log? where hosted? retention?]',
 	},
 	{
 		question: 'Who owns the data?',
@@ -99,23 +114,36 @@ const faqsDraft = true;
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
-	<PageHero
-		label="Industries"
-		labelIndex="01"
-		title="Websites and school ERP for preschools and schools in Hyderabad"
-	>
-		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
-			From branch sites parents actually use, to SchoolDesk for enquiries, fees and attendance — built with Hyderabad schools.
-		</p>
-		<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-4)]">
-			<Button href={demoHref} variant="primary" magnetic>
-				Book a free 20-minute demo
-			</Button>
-			<Button href={site.whatsappHref} variant="secondary">
-				WhatsApp
-			</Button>
-		</div>
-	</PageHero>
+	<header class="pt-[calc(var(--header-height)+var(--space-10))] pb-[var(--space-10)]">
+		<Container>
+			<div class="grid items-center gap-[var(--space-10)] lg:grid-cols-12">
+				<div class="lg:col-span-6">
+					<SectionLabel index="01" label="Industries" />
+					<h1
+						class="mt-[var(--space-4)] max-w-[18ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						Websites and school ERP for preschools and schools in Hyderabad
+					</h1>
+					<p class="mt-[var(--space-4)] max-w-2xl text-muted">
+						From branch sites parents actually use, to SchoolDesk for enquiries, fees and attendance — built with Hyderabad schools.
+					</p>
+					<div class="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-4)]">
+						<Button href={demoHref} variant="primary" magnetic>
+							Book a free 20-minute demo
+						</Button>
+						<Button href={site.whatsappHref} variant="secondary">
+							WhatsApp
+						</Button>
+					</div>
+				</div>
+				<div class="lg:col-span-6">
+					<EducationHeroVisual />
+				</div>
+			</div>
+			<div class="mt-[var(--space-8)] h-px w-full bg-line" aria-hidden="true" />
+		</Container>
+	</header>
 
 	<Section aria-labelledby="what-schools-get-heading">
 		<Container>
@@ -192,14 +220,14 @@ const faqsDraft = true;
 					</div>
 				</div>
 				<div class="lg:col-span-7">
-					<ServiceVisual variant="apps" class="aspect-[4/3] w-full max-w-none" />
+					<SchoolDeskGlance />
 				</div>
 			</div>
 		</Container>
 	</Section>
 
 	{
-		education.length > 0 && (
+		(educationFeatured.length > 0 || educationArchive.length > 0) && (
 			<Section aria-labelledby="education-proof-heading">
 				<Container>
 					<h2
@@ -209,37 +237,102 @@ const faqsDraft = true;
 					>
 						Education work
 					</h2>
-					<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-[var(--space-8)]">
-						{education.map((project, i) => (
-							<ProjectCard project={project} index={i} grid />
-						))}
-					</div>
+					{
+						educationFeatured.length > 0 && (
+							<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-[var(--space-8)]">
+								{educationFeatured.map((project, i) => (
+									<ProjectCard project={project} index={i} grid />
+								))}
+							</div>
+						)
+					}
+					{
+						educationArchive.length > 0 && (
+							<div
+								class:list={[
+									'grid grid-cols-1 gap-[var(--space-10)] md:grid-cols-3 md:gap-[var(--space-8)]',
+									educationFeatured.length > 0 ? 'mt-[var(--space-12)]' : 'mt-[var(--space-10)]',
+								]}
+							>
+								{educationArchive.map((project, i) => (
+									<ArchiveProjectCard project={project} index={i} />
+								))}
+							</div>
+						)
+					}
 				</Container>
 			</Section>
 		)
 	}
 
 	{
-		schools.length > 0 && (
+		(schools.length > 0 || edtech.length > 0) && (
 			<Section aria-labelledby="schools-heading">
 				<Container>
-					<h2
-						id="schools-heading"
-						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-						data-reveal
-					>
-						Schools we’ve worked with
-					</h2>
-					<ul class="mt-[var(--space-8)] flex list-none flex-wrap gap-[var(--space-4)] p-0">
-						{schools.map((school) => (
-							<li class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border border-line px-[var(--space-4)] py-[var(--space-2)]">
-								<a href={school.href} class="font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:text-accent">
-									{school.product ? school.title : school.name}
-								</a>
-								{school.draft && <DraftBadge />}
-							</li>
-						))}
-					</ul>
+					{
+						schools.length > 0 && (
+							<>
+								<h2
+									id="schools-heading"
+									class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+									data-reveal
+								>
+									Schools we’ve worked with
+								</h2>
+								<ul class="mt-[var(--space-8)] flex list-none flex-wrap gap-[var(--space-4)] p-0">
+									{schools.map((school) => (
+										<li class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border border-line px-[var(--space-4)] py-[var(--space-2)]">
+											<a
+												href={school.href}
+												class="font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:text-accent"
+												{...(school.external
+													? { target: '_blank', rel: 'noopener noreferrer' }
+													: {})}
+											>
+												{school.name}
+											</a>
+											{school.draft && <DraftBadge />}
+										</li>
+									))}
+								</ul>
+							</>
+						)
+					}
+					{
+						edtech.length > 0 && (
+							<>
+								<h2
+									id="edtech-heading"
+									class:list={[
+										'font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]',
+										schools.length > 0 && 'mt-[var(--space-12)]',
+									]}
+									data-reveal
+								>
+									Ed-tech we’ve worked with
+								</h2>
+								<ul class="mt-[var(--space-8)] flex list-none flex-wrap gap-[var(--space-4)] p-0">
+									{edtech.map((item) => (
+										<li class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border border-line px-[var(--space-4)] py-[var(--space-2)]">
+											<a
+												href={item.href}
+												class="font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:text-accent"
+												{...(item.external
+													? { target: '_blank', rel: 'noopener noreferrer' }
+													: {})}
+											>
+												{item.name}
+												<span class="ml-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+													Ed-tech
+												</span>
+											</a>
+											{item.draft && <DraftBadge />}
+										</li>
+									))}
+								</ul>
+							</>
+						)
+					}
 				</Container>
 			</Section>
 		)

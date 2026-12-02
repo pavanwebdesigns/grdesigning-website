@@ -1,0 +1,81 @@
+---
+/**
+ * SchoolDesk dashboard for the education “at a glance” section.
+ * Reuses SchoolDeskDemo; light CSS motion (fee bars → attendance → toast).
+ */
+import DeviceFrame from '../showcase/DeviceFrame.astro';
+import SchoolDeskDemo from '../showcase/SchoolDeskDemo.astro';
+---
+
+<div class="sd-glance relative w-full" data-sd-glance aria-hidden="true">
+	<DeviceFrame variant="laptop" alt="SchoolDesk dashboard demo" status="pilot" class="w-full max-w-none">
+		<SchoolDeskDemo />
+	</DeviceFrame>
+
+	<div
+		class="sd-glance-toast pointer-events-none absolute right-[8%] top-[12%] z-10 w-[min(15rem,42%)] rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] shadow-[0_12px_28px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+	>
+		<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-accent">
+			SchoolDesk
+		</p>
+		<p class="mt-[var(--space-1)] font-sans text-[length:var(--text-small)] font-semibold text-ink">
+			New enquiry · Nursery · just now
+		</p>
+	</div>
+</div>
+
+<style>
+	.sd-glance :global([data-schooldesk-demo] .grid.grid-cols-4 > div:nth-child(2) span) {
+		transform-origin: bottom;
+		animation: sd-fee-grow 0.7s var(--ease-out) 0.2s both;
+	}
+
+	.sd-glance :global([data-schooldesk-demo] .grid.grid-cols-4 > div:nth-child(3) p.font-display) {
+		animation: sd-att-pop 0.55s var(--ease-out) 0.55s both;
+	}
+
+	.sd-glance-toast {
+		animation: sd-toast-in 0.55s var(--ease-out) 0.95s both;
+	}
+
+	@keyframes sd-fee-grow {
+		from {
+			transform: scaleY(0.15);
+			opacity: 0.4;
+		}
+		to {
+			transform: scaleY(1);
+			opacity: 1;
+		}
+	}
+
+	@keyframes sd-att-pop {
+		from {
+			opacity: 0;
+			transform: translateY(4px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes sd-toast-in {
+		from {
+			opacity: 0;
+			transform: translateY(-8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sd-glance :global([data-schooldesk-demo] .grid.grid-cols-4 > div:nth-child(2) span),
+		.sd-glance :global([data-schooldesk-demo] .grid.grid-cols-4 > div:nth-child(3) p.font-display),
+		.sd-glance-toast {
+			animation: none;
+		}
+	}
+</style>
