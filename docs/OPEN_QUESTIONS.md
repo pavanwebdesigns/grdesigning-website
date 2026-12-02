@@ -19,7 +19,7 @@
 2. Placeholder work — set `permissionConfirmed: false` on all placeholder entries. Add a drafts flag: when `import.meta.env.DEV` OR env `PUBLIC_INCLUDE_DRAFTS=true`, unconfirmed work / unverified testimonials / unverified stats DO render, with a small visible "DRAFT" badge. Production (flag unset) excludes them. Staging builds for Kiran use `PUBLIC_INCLUDE_DRAFTS=true`.
 3. Contact — use the details from the current live site (still to be re-confirmed by Kiran): email `info@grdesigning.com`, phone + WhatsApp `+91 98859 98556`, address "4th Floor, Gumidelli Commercial Complex, 1-10-39 to 44, Old Airport Road, Begumpet, Hyderabad, Telangana 500016". Never invent contact data.
 4. Home H1 — keep option A for now.
-5. Node — local 24 is fine; deploy/CI pins Node 22 LTS. Change `engines` to `">=22.12.0"`.
+5. Node — superseded by Phase 4c: local + CI use Node 24 LTS (`.nvmrc` / Actions); `engines` stays `">=22.12.0"`.
 
 ## From Phase 2 (Step 0 + sections 1–2)
 

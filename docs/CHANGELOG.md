@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 4c — Fix staging CI (2 Dec 2026)
+
+- Align CI/local on Node 24 (`.nvmrc`, Actions); keep `engines.node` `>=22.12.0`
+- Actions: `checkout@v5`, `setup-node@v5`
+- Regenerate `package-lock.json` with npm 11 so `npm ci` works in CI
+
 ## Phase 4b — Hostinger staging deploy (2 Dec 2026)
 
 - GitHub Actions: build staging on `main` push → orphan publish to `deploy-staging`

@@ -4,8 +4,8 @@ Custom Astro site for [grdesigning.com](https://grdesigning.com). Spec: `docs/PR
 
 ## Requirements
 
-- Node **22 LTS** (see `.nvmrc`)
-- npm 10+
+- Node **24 LTS** (see `.nvmrc`; `engines` still allows `>=22.12.0`)
+- npm 11+
 
 ```bash
 nvm use   # or: nvm install
@@ -39,7 +39,7 @@ docs/             # spec, prompts, changelog, open questions
 
 ## Deploy
 
-Static output → `dist/`. Build: `npm run build`. Node **22** (see `.nvmrc` / `engines`). Hostinger Git deploy only copies files — it does **not** run `npm run build` — so CI builds and publishes `dist/` to a separate branch.
+Static output → `dist/`. Build: `npm run build`. Node **24** for local/CI (see `.nvmrc`); `engines.node` remains `>=22.12.0`. Hostinger Git deploy only copies files — it does **not** run `npm run build` — so CI builds and publishes `dist/` to a separate branch.
 
 | Environment | Env vars | Notes |
 | --- | --- | --- |
