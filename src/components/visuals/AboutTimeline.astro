@@ -1,0 +1,155 @@
+---
+/**
+ * Animated studio timeline strip for the About teaser until a real photo exists (§7.2).
+ * Does not invent a founding year — when unknown, start is labeled "Founded".
+ */
+import { site } from '../../data/site';
+
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const now = new Date().getFullYear();
+const foundingRaw = site.foundingYear;
+const hasFounding = foundingRaw !== 'PLACEHOLDER' && /^\d{4}$/.test(String(foundingRaw));
+const startYear = hasFounding ? Number(foundingRaw) : Math.max(now - 12, 2000);
+const endYear = now;
+const span = Math.max(endYear - startYear, 1);
+
+/** ~1 tick per year, capped so the strip stays readable */
+const tickCount = Math.min(span + 1, 13);
+const years = Array.from({ length: tickCount }, (_, i) =>
+	Math.round(startYear + (i * span) / Math.max(tickCount - 1, 1)),
+);
+
+const startLabel = hasFounding ? String(startYear) : 'Founded';
+const endLabel = String(endYear);
+
+const vbW = 400;
+const vbH = 160;
+const padX = 28;
+const lineY = 72;
+const usable = vbW - padX * 2;
+---
+
+<div
+	class:list={[
+		'about-timeline relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-lg)] bg-surface',
+		className,
+	]}
+	data-about-timeline
+	aria-hidden="true"
+>
+	<div class="about-timeline__wash absolute inset-0" />
+
+	<svg
+		class="relative z-[1] h-full w-full text-ink"
+		viewBox={`0 0 ${vbW} ${vbH}`}
+		fill="none"
+		preserveAspectRatio="xMidYMid meet"
+		data-at-svg
+	>
+		{/* Baseline */}
+		<path
+			d={`M ${padX} ${lineY} H ${vbW - padX}`}
+			stroke="var(--color-line)"
+			stroke-width="1.5"
+			stroke-linecap="round"
+			data-at-base
+		/>
+		{/* Accent progress underlay (fills as ticks arrive) */}
+		<path
+			d={`M ${padX} ${lineY} H ${vbW - padX}`}
+			stroke="var(--color-accent)"
+			stroke-width="1.5"
+			stroke-linecap="round"
+			data-at-progress
+		/>
+
+		{
+			years.map((year, i) => {
+				const x = padX + (usable * i) / Math.max(tickCount - 1, 1);
+				const major = i === 0 || i === tickCount - 1 || i % 3 === 0;
+				const h = major ? 18 : 10;
+				/** Only print mid years when founding year is confirmed — never invent dates. */
+				const showYear = hasFounding && major && i !== 0 && i !== tickCount - 1;
+				return (
+					<g data-at-tick data-at-major={major ? 'true' : 'false'}>
+						<path
+							d={`M ${x} ${lineY - h / 2} V ${lineY + h / 2}`}
+							stroke="var(--color-ink)"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							data-at-tick-stroke
+						/>
+						{showYear && (
+							<text
+								x={x}
+								y={lineY + 28}
+								text-anchor="middle"
+								fill="var(--color-muted)"
+								font-size="9"
+								font-family="var(--font-mono)"
+								letter-spacing="0.06em"
+								data-at-year
+							>
+								{year}
+							</text>
+						)}
+					</g>
+				);
+			})
+		}
+
+		<text
+			x={padX}
+			y={lineY - 28}
+			text-anchor="start"
+			fill="var(--color-ink)"
+			font-size="11"
+			font-family="var(--font-mono)"
+			letter-spacing="0.08em"
+			data-at-label-start
+		>
+			{startLabel.toUpperCase()}
+		</text>
+		<text
+			x={vbW - padX}
+			y={lineY - 28}
+			text-anchor="end"
+			fill="var(--color-ink)"
+			font-size="11"
+			font-family="var(--font-mono)"
+			letter-spacing="0.08em"
+			data-at-label-end
+		>
+			{endLabel}
+		</text>
+
+		<text
+			x={vbW / 2}
+			y={lineY + 52}
+			text-anchor="middle"
+			fill="var(--color-muted)"
+			font-size="10"
+			font-family="var(--font-mono)"
+			letter-spacing="0.1em"
+			data-at-place
+		>
+			HYDERABAD
+		</text>
+	</svg>
+</div>
+
+<style>
+	.about-timeline__wash {
+		background: linear-gradient(
+			160deg,
+			color-mix(in srgb, var(--color-accent) 8%, var(--color-paper)) 0%,
+			var(--color-surface) 45%,
+			color-mix(in srgb, var(--color-line) 55%, var(--color-paper)) 100%
+		);
+	}
+</style>

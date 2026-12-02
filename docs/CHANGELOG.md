@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 2.9d — About timeline (2 Dec 2026)
+
+- About teaser: placeholder photo replaced with animated `AboutTimeline` strip (ticks draw in)
+- Founding year stays PLACEHOLDER-safe (start labeled “Founded” until D5); end = current year
+
 ## Phase 2.9c — Process icons (2 Dec 2026)
 
 - `ProcessIcon` (5): magnifier, target, pen-nib, brackets, launch arrow — DrawSVG on view

@@ -16,6 +16,7 @@ import * as marks from './marks';
 import * as footerWordmark from './footer-wordmark';
 import * as visuals from './visuals';
 import * as projectCovers from './project-covers';
+import * as aboutTimeline from './about-timeline';
 
 type ModuleInit = (conditions: MotionConditions) => (() => void) | void;
 
@@ -30,6 +31,7 @@ const modules: Array<{ name: string; selector: string; init: ModuleInit }> = [
 	{ name: 'services-stack', selector: '[data-service-stack]', init: servicesStack.init },
 	{ name: 'visuals', selector: '[data-service-visual]', init: visuals.init },
 	{ name: 'project-covers', selector: '[data-project-cover]', init: projectCovers.init },
+	{ name: 'about-timeline', selector: '[data-about-timeline]', init: aboutTimeline.init },
 	{ name: 'process', selector: '[data-process]', init: process.init },
 	{ name: 'process-icons', selector: '[data-process-icon]', init: processIcons.init },
 	{ name: 'counters', selector: '[data-counter]', init: counters.init },
