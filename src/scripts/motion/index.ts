@@ -17,6 +17,8 @@ import * as footerWordmark from './footer-wordmark';
 import * as visuals from './visuals';
 import * as projectCovers from './project-covers';
 import * as aboutTimeline from './about-timeline';
+import * as workFilter from './work-filter';
+import * as caseToc from './case-toc';
 
 type ModuleInit = (conditions: MotionConditions) => (() => void) | void;
 
@@ -26,6 +28,8 @@ const modules: Array<{ name: string; selector: string; init: ModuleInit }> = [
 	{ name: 'hero-shapes', selector: '[data-hero-shapes]', init: heroShapes.init },
 	{ name: 'velocity-marquee', selector: '[data-velocity-marquee]', init: velocityMarquee.init },
 	{ name: 'work-reveals', selector: '[data-project-clip]', init: workReveals.init },
+	{ name: 'work-filter', selector: '[data-work-filter]', init: workFilter.init },
+	{ name: 'case-toc', selector: '[data-case-toc]', init: caseToc.init },
 	{ name: 'bg-morph', selector: '[data-bg-morph]', init: bgMorph.init },
 	{ name: 'reveals', selector: '[data-reveal]', init: reveals.init },
 	{ name: 'services-stack', selector: '[data-service-stack]', init: servicesStack.init },

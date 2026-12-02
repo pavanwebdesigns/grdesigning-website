@@ -321,3 +321,39 @@ body[data-bg-morph='ink'] .film-grain {
 		}
 	}
 }
+
+/* M10 — native cross-document View Transitions (no Astro ClientRouter) */
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-old(root) {
+	animation: vt-fade-out 300ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+	animation: vt-fade-rise 300ms var(--ease-out) both;
+}
+
+@keyframes vt-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes vt-fade-rise {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+}

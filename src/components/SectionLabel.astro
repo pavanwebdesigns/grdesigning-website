@@ -1,6 +1,6 @@
 ---
 interface Props {
-	index: string;
+	index?: string;
 	label: string;
 	class?: string;
 	ink?: boolean;
@@ -16,5 +16,5 @@ const { index, label, class: className = '', ink = false } = Astro.props;
 		className,
 	]}
 >
-	{index} — {label}
+	{index ? `${index} — ${label}` : label}
 </p>

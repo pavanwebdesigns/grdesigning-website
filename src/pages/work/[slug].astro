@@ -1,8 +1,16 @@
 ---
+import { Picture } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PlaceholderPage from '../../components/PlaceholderPage.astro';
-import { getPublishableWork } from '../../lib/content';
-import { render } from 'astro:content';
+import Container from '../../components/Container.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Tag from '../../components/Tag.astro';
+import ProjectCover from '../../components/visuals/ProjectCover.astro';
+import { getPublishableWork, isDraftWork } from '../../lib/content';
+import { breadcrumbJsonLd, creativeWorkJsonLd, serviceLabels } from '../../lib/seo';
 
 export async function getStaticPaths() {
 	const projects = await getPublishableWork();
@@ -13,20 +21,353 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const { data } = project;
 const { Content } = await render(project);
+const draft = isDraftWork(project);
+const all = await getPublishableWork();
+const idx = all.findIndex((p) => p.id === project.id);
+const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
+
+const testimonialEntry =
+	data.testimonialRef != null ? await getEntry(data.testimonialRef) : null;
+const testimonial =
+	testimonialEntry && testimonialEntry.data.verified ? testimonialEntry : null;
+
+const gallery = data.gallery ?? [];
+const hasResults = Boolean(data.results && data.results.length > 0);
+
+const toc = [
+	{ id: 'overview', label: 'Overview' },
+	{ id: 'challenge', label: 'Challenge' },
+	{ id: 'approach', label: 'Approach' },
+	...(gallery.length > 0 ? [{ id: 'solution', label: 'Solution' }] : []),
+	...(hasResults ? [{ id: 'results', label: 'Results' }] : []),
+];
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Work', path: '/work/' },
+	{ name: data.title, path: `/work/${project.id}/` },
+]);
+
+const creativeWork = creativeWorkJsonLd({
+	name: data.title,
+	description: data.summary,
+	year: data.year,
+	industry: data.industry,
+	path: `/work/${project.id}/`,
+});
+
+const vtName = `project-${project.id}`;
+
+/** Pair gallery: first full-bleed, then 2-col rows. */
+const galleryBlocks: Array<{ type: 'full' | 'pair'; images: typeof gallery }> = [];
+if (gallery.length > 0) {
+	galleryBlocks.push({ type: 'full', images: [gallery[0]] });
+	for (let i = 1; i < gallery.length; i += 2) {
+		galleryBlocks.push({ type: 'pair', images: gallery.slice(i, i + 2) });
+	}
+}
 ---
 
-<BaseLayout
-	title={project.data.title}
-	description={project.data.summary}
-	ogType="article"
->
-	<PlaceholderPage heading={project.data.title} body={project.data.summary}>
-		<p class="mt-[var(--space-4)] text-[length:var(--text-small)] text-muted">
-			{project.data.client} · {project.data.year} · {project.data.industry}
-		</p>
-		<div class="prose mt-[var(--space-8)] max-w-none text-ink">
-			<Content />
+<BaseLayout title={data.title} description={data.summary} ogType="article">
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(creativeWork)} />
+
+	<PageHero label="Case study" title={data.title}>
+		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
+			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+				{data.client}
+				<span aria-hidden="true"> · </span>
+				{data.year}
+				<span aria-hidden="true"> · </span>
+				{data.industry}
+			</p>
+			{draft && <DraftBadge />}
 		</div>
-	</PlaceholderPage>
+		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
+			{data.services.map((s) => <Tag>{serviceLabels[s] ?? s}</Tag>)}
+			{
+				data.liveUrl && (
+					<a
+						href={data.liveUrl}
+						class="font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:underline"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Visit live site ↗
+					</a>
+				)
+			}
+		</div>
+	</PageHero>
+
+	<Container>
+		<div
+			class="overflow-hidden rounded-[var(--radius-lg)] bg-line"
+			data-gallery-reveal
+		>
+			<div class="aspect-video overflow-hidden" data-project-clip>
+				<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+					<div
+						class="h-full w-full scale-[1.25] will-change-transform"
+						data-project-media
+						style={`view-transition-name: ${vtName}`}
+					>
+						<ProjectCover
+							client={data.client}
+							slug={project.id}
+							coverColor={data.coverColor}
+							class="h-full w-full"
+						/>
+					</div>
+				</div>
+			</div>
+		</div>
+	</Container>
+
+	<Section aria-labelledby="case-body-heading">
+		<Container>
+			<h2 id="case-body-heading" class="sr-only">Case study details</h2>
+			<div class="grid gap-[var(--space-12)] lg:grid-cols-12 lg:gap-[var(--space-16)]">
+				<nav
+					class="hidden lg:col-span-3 lg:block"
+					aria-label="On this page"
+					data-case-toc
+				>
+					<ul class="sticky top-[calc(var(--header-height)+var(--space-6))] list-none space-y-[var(--space-3)] p-0">
+						{
+							toc.map((item) => (
+								<li>
+									<a
+										href={`#${item.id}`}
+										data-case-toc-link
+										data-active="false"
+										class="case-toc-link font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted no-underline transition-colors duration-[var(--duration-fast)] data-[active=true]:text-ink data-[active=true]:underline"
+									>
+										{item.label}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</nav>
+
+				<div class="flex flex-col gap-[var(--space-16)] lg:col-span-9">
+					<section id="overview" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+						<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
+							Overview
+						</h2>
+						<div class="mt-[var(--space-6)] grid gap-[var(--space-8)] md:grid-cols-2">
+							<p class="text-muted">{data.summary}</p>
+							<dl class="grid gap-[var(--space-4)]">
+								<div>
+									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Client
+									</dt>
+									<dd class="mt-[var(--space-1)] font-semibold">{data.client}</dd>
+								</div>
+								<div>
+									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Year
+									</dt>
+									<dd class="mt-[var(--space-1)] font-semibold">{data.year}</dd>
+								</div>
+								<div>
+									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Industry
+									</dt>
+									<dd class="mt-[var(--space-1)] font-semibold">{data.industry}</dd>
+								</div>
+								<div>
+									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Services
+									</dt>
+									<dd class="mt-[var(--space-1)] font-semibold">
+										{data.services.map((s) => serviceLabels[s] ?? s).join(', ')}
+									</dd>
+								</div>
+							</dl>
+						</div>
+					</section>
+
+					<section id="challenge" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+						<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
+							Challenge
+						</h2>
+						<p class="mt-[var(--space-4)] max-w-2xl text-muted">{data.challenge}</p>
+					</section>
+
+					<section id="approach" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+						<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
+							Approach
+						</h2>
+						<p class="mt-[var(--space-4)] max-w-2xl text-muted">{data.approach}</p>
+						<div class="prose mt-[var(--space-6)] max-w-2xl text-ink">
+							<Content />
+						</div>
+					</section>
+
+					{
+						gallery.length > 0 && (
+							<section id="solution" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+								<h2
+									class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+									data-reveal
+								>
+									Solution
+								</h2>
+								<div class="mt-[var(--space-8)] flex flex-col gap-[var(--space-6)]">
+									{galleryBlocks.map((block) =>
+										block.type === 'full' ? (
+											<div
+												class="overflow-hidden rounded-[var(--radius-md)] bg-line"
+												data-gallery-reveal
+											>
+												<div class="aspect-[16/10] overflow-hidden" data-project-clip>
+													<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+														<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
+															<Picture
+																src={block.images[0]}
+																alt={`PLACEHOLDER gallery image for ${data.title}`}
+																widths={[640, 960, 1280, 1600]}
+																sizes="(min-width: 1024px) 70vw, 100vw"
+																formats={['avif', 'webp']}
+																loading="lazy"
+																class="h-full w-full object-cover"
+															/>
+														</div>
+													</div>
+												</div>
+											</div>
+										) : (
+											<div
+												class:list={[
+													'grid gap-[var(--space-6)]',
+													block.images.length > 1 ? 'md:grid-cols-2' : 'grid-cols-1',
+												]}
+											>
+												{block.images.map((img) => (
+													<div
+														class="overflow-hidden rounded-[var(--radius-md)] bg-line"
+														data-gallery-reveal
+													>
+														<div class="aspect-[4/3] overflow-hidden" data-project-clip>
+															<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+																<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
+																	<Picture
+																		src={img}
+																		alt={`PLACEHOLDER gallery image for ${data.title}`}
+																		widths={[480, 800, 1200]}
+																		sizes="(min-width: 768px) 35vw, 100vw"
+																		formats={['avif', 'webp']}
+																		loading="lazy"
+																		class="h-full w-full object-cover"
+																	/>
+																</div>
+															</div>
+														</div>
+													</div>
+												))}
+											</div>
+										),
+									)}
+								</div>
+							</section>
+						)
+					}
+
+					{
+						hasResults && data.results && (
+							<section id="results" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+								<h2
+									class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+									data-reveal
+								>
+									Results
+								</h2>
+								<ul class="mt-[var(--space-8)] grid list-none grid-cols-1 gap-[var(--space-8)] p-0 sm:grid-cols-2">
+									{data.results.map((result) => (
+										<li>
+											<p class="font-display text-[length:var(--text-display-xl)] font-semibold leading-none tracking-[var(--tracking-display)]">
+												{result.value}
+											</p>
+											<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												{result.label}
+											</p>
+										</li>
+									))}
+								</ul>
+							</section>
+						)
+					}
+
+					{
+						testimonial && (
+							<section
+								id="testimonial"
+								class="scroll-mt-[calc(var(--header-height)+var(--space-6))] border-t border-line pt-[var(--space-12)]"
+							>
+								<blockquote class="max-w-2xl">
+									<p class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+										“{testimonial.data.quote}”
+									</p>
+									<footer class="mt-[var(--space-6)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										{testimonial.data.name}
+										<span aria-hidden="true"> · </span>
+										{testimonial.data.role}, {testimonial.data.company}
+									</footer>
+								</blockquote>
+							</section>
+						)
+					}
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	{
+		next && next.id !== project.id && (
+			<Section pad={false} class="pb-[var(--section-padding-y)]" aria-labelledby="next-project-heading">
+				<Container>
+					<a
+						href={`/work/${next.id}/`}
+						class="group relative block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline"
+						data-astro-prefetch
+						data-project-card
+					>
+						<div class="aspect-[21/9] overflow-hidden md:aspect-[3/1]" data-project-clip>
+							<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+								<div
+									class="h-full w-full scale-[1.25] will-change-transform transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:scale-[1.02]"
+									data-project-media
+									style={`view-transition-name: project-${next.id}`}
+								>
+									<ProjectCover
+										client={next.data.client}
+										slug={next.id}
+										coverColor={next.data.coverColor}
+										class="h-full w-full"
+									/>
+								</div>
+							</div>
+						</div>
+						<div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/70 to-transparent p-[var(--space-8)] md:p-[var(--space-12)]">
+							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/70">
+								Next project
+							</p>
+							<h2
+								id="next-project-heading"
+								class="mt-[var(--space-2)] max-w-[16ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-paper"
+							>
+								{next.data.title}
+							</h2>
+						</div>
+					</a>
+				</Container>
+			</Section>
+		)
+	}
+
+	<CTASection />
 </BaseLayout>

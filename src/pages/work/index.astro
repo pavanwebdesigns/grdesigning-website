@@ -1,31 +1,118 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PlaceholderPage from '../../components/PlaceholderPage.astro';
+import Button from '../../components/Button.astro';
+import Container from '../../components/Container.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Section from '../../components/Section.astro';
 import { getPublishableWork } from '../../lib/content';
+import { breadcrumbJsonLd, serviceLabels } from '../../lib/seo';
 
 const projects = await getPublishableWork();
+
+const filterDefs = [
+	{ key: 'all', label: 'All' },
+	{ key: 'ui-ux', label: serviceLabels['ui-ux'] },
+	{ key: 'web', label: serviceLabels.web },
+	{ key: 'apps', label: serviceLabels.apps },
+	{ key: 'branding', label: serviceLabels.branding },
+] as const;
+
+const counts: Record<string, number> = { all: projects.length };
+for (const key of ['ui-ux', 'web', 'apps', 'branding'] as const) {
+	counts[key] = projects.filter((p) => p.data.services.includes(key)).length;
+}
+
+const chips = filterDefs.filter((f) => f.key === 'all' || counts[f.key] > 0);
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Work', path: '/work/' },
+]);
+
+const description =
+	'Products, websites and brands we’ve designed and built — selected work from GR Designing in Hyderabad.';
 ---
 
-<BaseLayout
-	title="Work"
-	description="PLACEHOLDER — Selected UI/UX, product and web design projects from GR Designing."
->
-	<PlaceholderPage
-		heading="Work"
-		body="PLACEHOLDER — Project index. Filter and grid arrive in Phase 3."
-	>
-		{
-			projects.length > 0 && (
-				<ul class="mt-[var(--space-8)] list-none space-y-[var(--space-3)] p-0">
-					{projects.map((project) => (
-						<li>
-							<a class="text-accent no-underline hover:underline" href={`/work/${project.id}/`}>
-								{project.data.title}
-							</a>
-						</li>
-					))}
-				</ul>
-			)
-		}
-	</PlaceholderPage>
+<BaseLayout title="Work" description={description}>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+	<PageHero
+		label="Work"
+		labelIndex="01"
+		title="Selected work"
+		intro="Products, websites and brands we've designed and built."
+	/>
+
+	<Section pad={false} class="pb-[var(--section-padding-y)]" aria-labelledby="work-grid-heading">
+		<Container>
+			<h2 id="work-grid-heading" class="sr-only">Project grid</h2>
+
+			{
+				projects.length === 0 ? (
+					<div class="max-w-xl">
+						<p class="text-muted">Our case studies are being prepared.</p>
+						<div class="mt-[var(--space-8)]">
+							<Button href="/start-a-project/" variant="primary">
+								Start a project
+							</Button>
+						</div>
+					</div>
+				) : (
+					<>
+						<div
+							class="flex flex-wrap gap-[var(--space-2)]"
+							role="radiogroup"
+							aria-label="Filter projects by service"
+							data-work-filter
+						>
+							{chips.map((chip, i) => (
+								<button
+									type="button"
+									role="radio"
+									aria-checked={chip.key === 'all' ? 'true' : 'false'}
+									data-filter-chip={chip.key}
+									data-active={chip.key === 'all' ? 'true' : 'false'}
+									class:list={[
+										'work-filter-chip inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-pill)] border px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+										'border-line bg-transparent text-ink',
+										'data-[active=true]:border-ink data-[active=true]:bg-ink data-[active=true]:text-paper',
+										'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+									]}
+									tabindex={i === 0 ? 0 : -1}
+								>
+									{chip.label}
+									<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
+										({counts[chip.key]})
+									</span>
+								</button>
+							))}
+						</div>
+
+						<p
+							class="mt-[var(--space-8)] hidden text-muted"
+							data-work-empty-filter
+							hidden
+						>
+							No projects in this filter.
+						</p>
+
+						<div
+							class="mt-[var(--space-12)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-x-[var(--space-8)] md:gap-y-[var(--space-16)]"
+							data-work-grid
+						>
+							{projects.map((project, i) => (
+								<div class:list={[i === 0 && 'md:col-span-2']}>
+									<ProjectCard project={project} index={i} grid featuredLayout={i === 0} />
+								</div>
+							))}
+						</div>
+					</>
+				)
+			}
+		</Container>
+	</Section>
+
+	<CTASection />
 </BaseLayout>

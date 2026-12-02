@@ -4,90 +4,177 @@ import DraftBadge from './DraftBadge.astro';
 import Tag from './Tag.astro';
 import ProjectCover from './visuals/ProjectCover.astro';
 import { isDraftWork } from '../lib/content';
+import { serviceLabels } from '../lib/seo';
 
 interface Props {
 	project: CollectionEntry<'work'>;
 	alternate?: boolean;
 	index?: number;
 	featuredLayout?: boolean;
+	/** Compact 2-col work index card */
+	grid?: boolean;
 }
 
-const { project, alternate = false, index = 0, featuredLayout = false } = Astro.props;
+const {
+	project,
+	alternate = false,
+	index = 0,
+	featuredLayout = false,
+	grid = false,
+} = Astro.props;
 const { data } = project;
 const draft = isDraftWork(project);
-const serviceLabels: Record<string, string> = {
-	'ui-ux': 'UI/UX',
-	web: 'Web',
-	apps: 'Apps & Portals',
-	branding: 'Branding',
-};
 const displayIndex = String(index + 1).padStart(2, '0');
+const servicesAttr = data.services.join(',');
+const vtName = `project-${project.id}`;
 ---
 
-<article
-	class:list={[
-		'group relative grid gap-[var(--space-6)] lg:items-center lg:gap-[var(--space-10)]',
-		featuredLayout ? 'lg:grid-cols-1' : 'lg:grid-cols-12',
-		!featuredLayout && alternate && 'lg:[&>*:first-child]:order-2',
-	]}
-	data-project-card
->
-	<a
-		href={`/work/${project.id}/`}
-		class:list={[
-			'relative block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline',
-			featuredLayout ? 'col-span-full' : 'col-span-full lg:col-span-7',
-		]}
-		aria-label={`View case study: ${data.title}`}
-	>
-		<div
-			class:list={['overflow-hidden', featuredLayout ? 'aspect-video' : 'aspect-[16/10]']}
-			data-project-clip
+{
+	grid ? (
+		<article
+			class="group relative flex flex-col gap-[var(--space-4)]"
+			data-project-card
+			data-work-item
+			data-work-services={servicesAttr}
 		>
-			<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
-				<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
-					<ProjectCover
-						client={data.client}
-						slug={project.id}
-						coverColor={data.coverColor}
-						class="h-full w-full"
-					/>
+			<a
+				href={`/work/${project.id}/`}
+				class="relative block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline"
+				aria-label={`View case study: ${data.title}`}
+				data-astro-prefetch
+			>
+				<div class="overflow-hidden aspect-[16/10]" data-project-clip>
+					<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+						<div
+							class="h-full w-full scale-[1.25] will-change-transform"
+							data-project-media
+							style={`view-transition-name: ${vtName}`}
+						>
+							<ProjectCover
+								client={data.client}
+								slug={project.id}
+								coverColor={data.coverColor}
+								class="h-full w-full"
+							/>
+						</div>
+					</div>
+				</div>
+				<span
+					class="pointer-events-none absolute left-0 top-0 z-10 hidden h-24 w-24 items-center justify-center rounded-full bg-ink font-sans text-[length:var(--text-small)] font-semibold text-paper opacity-0 lg:inline-flex"
+					data-cursor-pill
+					aria-hidden="true"
+				>
+					View
+				</span>
+			</a>
+
+			<div>
+				<div class="flex flex-wrap items-center gap-[var(--space-3)]">
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						({displayIndex})
+					</p>
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						{data.client}
+					</p>
+					<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
+						·
+					</span>
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						{data.year}
+					</p>
+					{draft && <DraftBadge />}
+				</div>
+				<h2
+					class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
+					data-reveal
+				>
+					<a href={`/work/${project.id}/`} class="text-ink no-underline hover:text-accent" data-astro-prefetch>
+						{data.title}
+					</a>
+				</h2>
+				<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
+					{data.services.map((s) => (
+						<Tag>{serviceLabels[s] ?? s}</Tag>
+					))}
 				</div>
 			</div>
-		</div>
-		<span
-			class="pointer-events-none absolute left-0 top-0 z-10 hidden h-24 w-24 items-center justify-center rounded-full bg-ink font-sans text-[length:var(--text-small)] font-semibold text-paper opacity-0 lg:inline-flex"
-			data-cursor-pill
-			aria-hidden="true"
+		</article>
+	) : (
+		<article
+			class:list={[
+				'group relative grid gap-[var(--space-6)] lg:items-center lg:gap-[var(--space-10)]',
+				featuredLayout ? 'lg:grid-cols-1' : 'lg:grid-cols-12',
+				!featuredLayout && alternate && 'lg:[&>*:first-child]:order-2',
+			]}
+			data-project-card
 		>
-			View
-		</span>
-	</a>
-
-	<div class:list={[featuredLayout ? 'col-span-full max-w-3xl' : 'col-span-full lg:col-span-5']}>
-		<div class="flex flex-wrap items-center gap-[var(--space-3)]">
-			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-				({displayIndex})
-			</p>
-			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-				{data.client}
-			</p>
-			<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">·</span>
-			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-				{data.year}
-			</p>
-			{draft && <DraftBadge />}
-		</div>
-		<h3
-			class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
-			data-reveal
-		>
-			<a href={`/work/${project.id}/`} class="text-ink no-underline hover:text-accent">
-				{data.title}
+			<a
+				href={`/work/${project.id}/`}
+				class:list={[
+					'relative block overflow-hidden rounded-[var(--radius-lg)] bg-line no-underline',
+					featuredLayout ? 'col-span-full' : 'col-span-full lg:col-span-7',
+				]}
+				aria-label={`View case study: ${data.title}`}
+				data-astro-prefetch
+			>
+				<div
+					class:list={['overflow-hidden', featuredLayout ? 'aspect-video' : 'aspect-[16/10]']}
+					data-project-clip
+				>
+					<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+						<div
+							class="h-full w-full scale-[1.25] will-change-transform"
+							data-project-media
+							style={`view-transition-name: ${vtName}`}
+						>
+							<ProjectCover
+								client={data.client}
+								slug={project.id}
+								coverColor={data.coverColor}
+								class="h-full w-full"
+							/>
+						</div>
+					</div>
+				</div>
+				<span
+					class="pointer-events-none absolute left-0 top-0 z-10 hidden h-24 w-24 items-center justify-center rounded-full bg-ink font-sans text-[length:var(--text-small)] font-semibold text-paper opacity-0 lg:inline-flex"
+					data-cursor-pill
+					aria-hidden="true"
+				>
+					View
+				</span>
 			</a>
-		</h3>
-		<div class="mt-[var(--space-4)] flex flex-wrap gap-[var(--space-2)]">
-			{data.services.map((s) => <Tag>{serviceLabels[s] ?? s}</Tag>)}
-		</div>
-	</div>
-</article>
+
+			<div class:list={[featuredLayout ? 'col-span-full max-w-3xl' : 'col-span-full lg:col-span-5']}>
+				<div class="flex flex-wrap items-center gap-[var(--space-3)]">
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						({displayIndex})
+					</p>
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						{data.client}
+					</p>
+					<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
+						·
+					</span>
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						{data.year}
+					</p>
+					{draft && <DraftBadge />}
+				</div>
+				<h3
+					class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
+					data-reveal
+				>
+					<a href={`/work/${project.id}/`} class="text-ink no-underline hover:text-accent" data-astro-prefetch>
+						{data.title}
+					</a>
+				</h3>
+				<div class="mt-[var(--space-4)] flex flex-wrap gap-[var(--space-2)]">
+					{data.services.map((s) => (
+						<Tag>{serviceLabels[s] ?? s}</Tag>
+					))}
+				</div>
+			</div>
+		</article>
+	)
+}

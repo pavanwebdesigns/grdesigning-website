@@ -8,6 +8,10 @@ export default defineConfig({
 	site: 'https://grdesigning.com',
 	output: 'static',
 	trailingSlash: 'always',
+	prefetch: {
+		prefetchAll: false,
+		defaultStrategy: 'hover',
+	},
 	integrations: [sitemap()],
 	vite: {
 		plugins: [tailwindcss()],

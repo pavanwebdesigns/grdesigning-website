@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 3a — Work index + case study (2 Dec 2026)
+
+- `/work/`: PageHero, filter chips (Flip M12 + `?filter=`), 2-col grid with ProjectCover; empty state when no publishable work
+- `/work/[slug]/`: case study template — meta, sticky TOC, Overview→Results, gallery M16, next project, CreativeWork + BreadcrumbList JSON-LD
+- Shared: `PageHero`, `lib/seo.ts`; M10 `@view-transition` + `view-transition-name: project-{slug}`; Astro prefetch on hover
+- JS gz ~69 KB (largest shared bundle)
+
 ## Phase 2.9d — About timeline (2 Dec 2026)
 
 - About teaser: placeholder photo replaced with animated `AboutTimeline` strip (ticks draw in)
