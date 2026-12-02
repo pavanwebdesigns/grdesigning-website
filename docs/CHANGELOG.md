@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 8c — Footer redesign (2 Dec 2026)
+
+- Ink footer: CTA (“Have a project in mind?”) + Start a project + WhatsApp
+- 4 columns — Studio / Services (icons) / Industries (Education soon) / Contact
+- Split wordmark: accent “GR” + outlined “Designing”, cropped ~70%, rise-in (M20); mono © · Since · Hyderabad · Privacy
+
 ## Phase 8b — Contact page + Blog (2 Dec 2026)
 
 - `/contact/`: Let’s talk, Start a project + General enquiry cards, studio details, LocalBusiness JSON-LD (PLACEHOLDER geo/hours/response)

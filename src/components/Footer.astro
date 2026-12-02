@@ -1,117 +1,194 @@
 ---
 import { site } from '../data/site';
-import { hasBlog } from '../lib/content';
+import { getServices, hasBlog } from '../lib/content';
+import Button from './Button.astro';
 import Container from './Container.astro';
+import NavIcon from './NavIcon.astro';
 
 const year = new Date().getFullYear();
-const activeSocials = site.socials.filter((s) => s.active && !String(s.href).includes('PLACEHOLDER'));
 const showBlog = await hasBlog();
+const services = await getServices();
 
-const explore = [
-	{ label: 'Home', href: '/' },
-	{ label: 'Work', href: '/work/' },
-	{ label: 'Services', href: '/services/' },
+const studio = [
 	{ label: 'About', href: '/about/' },
+	{ label: 'Work', href: '/work/' },
 	...(showBlog ? [{ label: 'Blog', href: '/blog/' }] : []),
 	{ label: 'Contact', href: '/contact/' },
-	site.cta,
-	{ label: 'Privacy', href: '/privacy/' },
 ];
+
+const serviceIcon = {
+	'ui-ux': 'palette',
+	web: 'world',
+	apps: 'apps',
+	branding: 'sparkles',
+} as const;
 ---
 
-<footer class="border-t border-line bg-paper text-ink" data-site-footer>
-	<Container class="grid gap-[var(--space-10)] py-[var(--section-padding-y)] md:grid-cols-12">
-		<div class="md:col-span-5">
-			<p class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
-				{site.name}
-			</p>
-			<p class="mt-[var(--space-3)] max-w-sm text-muted">{site.tagline}</p>
-		</div>
-
-		<div class="md:col-span-3">
-			<p class="font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)] text-muted">
-				Explore
-			</p>
-			<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
-				{
-					explore.map((item) => (
-						<li>
-							<a href={item.href} class="link-draw no-underline">
-								{item.label}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-
-		<div class="md:col-span-4">
-			<p class="font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)] text-muted">
-				Contact
-			</p>
-			<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
-				<li>
-					<a
-						href={site.address.mapsUrl}
-						class="link-draw no-underline"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						{site.address.line1}<br />
-						{site.address.line2}<br />
-						{site.address.line3}
-					</a>
-				</li>
-				<li>
-					<a href={site.phoneHref} class="link-draw no-underline">{site.phone}</a>
-				</li>
-				<li>
-					<a href={site.emailHref} class="link-draw no-underline">{site.email}</a>
-				</li>
-				<li>
-					<a
-						href={site.whatsappHref}
-						class="link-draw no-underline"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						WhatsApp
-					</a>
-				</li>
-			</ul>
-
-			{
-				activeSocials.length > 0 && (
-					<ul class="mt-[var(--space-6)] flex list-none flex-wrap gap-[var(--space-4)] p-0">
-						{activeSocials.map((social) => (
-							<li>
-								<a
-									href={social.href}
-									class="link-draw no-underline"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{social.label}
-								</a>
-							</li>
-						))}
-					</ul>
-				)
-			}
-		</div>
-
-		<div class="overflow-x-clip border-t border-line pt-[var(--space-10)] md:col-span-12">
+<footer class="bg-ink text-paper" data-site-footer>
+	{/* Top CTA */}
+	<Container class="border-b border-paper/15 py-[var(--section-padding-y)]">
+		<div class="flex flex-col gap-[var(--space-8)] lg:flex-row lg:items-end lg:justify-between">
 			<p
-				class="max-w-full font-display text-[clamp(4rem,15vw,16rem)] font-semibold leading-[0.85] tracking-[var(--tracking-display)] text-ink"
-				data-footer-wordmark
+				class="max-w-[14ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-paper"
+				data-reveal="fade"
 			>
-				{site.name}
+				Have a project in mind?
 			</p>
-			<p class="mt-[var(--space-4)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-				© {year}
-				<span aria-hidden="true"> · </span>
-				Since {site.foundingYear}
-			</p>
+			<div class="flex flex-wrap items-center gap-[var(--space-4)]">
+				<Button href={site.cta.href} variant="primary" magnetic>
+					{site.cta.label}
+				</Button>
+				<a
+					href={site.whatsappHref}
+					class="font-sans text-[length:var(--text-small)] font-semibold text-paper/80 no-underline hover:text-accent"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					WhatsApp
+				</a>
+			</div>
 		</div>
 	</Container>
+
+	{/* Middle columns */}
+	<Container class="py-[var(--section-padding-y)]">
+		<div class="grid gap-[var(--space-10)] sm:grid-cols-2 lg:grid-cols-4">
+			<div>
+				<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
+					Studio
+				</p>
+				<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
+					{
+						studio.map((item) => (
+							<li>
+								<a href={item.href} class="link-draw text-paper no-underline hover:text-accent">
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div>
+				<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
+					Services
+				</p>
+				<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
+					{
+						services.map((service) => (
+							<li>
+								<a
+									href={`/services/${service.id}/`}
+									class="link-draw inline-flex items-center gap-[var(--space-2)] text-paper no-underline hover:text-accent"
+								>
+									<NavIcon name={serviceIcon[service.data.key]} class="text-accent" />
+									{service.data.title}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div>
+				<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
+					Industries
+				</p>
+				<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
+					<li class="flex items-start gap-[var(--space-2)] text-paper">
+						<NavIcon name="school" class="mt-[2px] text-accent" />
+						<span>
+							Education
+							<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
+								Coming soon
+							</span>
+						</span>
+					</li>
+				</ul>
+			</div>
+
+			<div>
+				<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
+					Contact
+				</p>
+				<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
+					<li>
+						<a href={site.phoneHref} class="link-draw text-paper no-underline hover:text-accent">
+							{site.phone}
+						</a>
+					</li>
+					<li>
+						<a href={site.emailHref} class="link-draw text-paper no-underline hover:text-accent">
+							{site.email}
+						</a>
+					</li>
+					<li>
+						<a
+							href={site.address.mapsUrl}
+							class="link-draw text-[length:var(--text-small)] text-paper/70 no-underline hover:text-accent"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{site.address.line1}<br />
+							{site.address.line2}<br />
+							{site.address.line3}
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</Container>
+
+	{/* Split wordmark — cropped to ~top 70% */}
+	<div class="footer-wordmark-clip overflow-hidden" aria-hidden="true">
+		<Container class="!px-[var(--gutter)]">
+			<p
+				class="footer-wordmark w-full max-w-full whitespace-nowrap font-display font-semibold leading-none tracking-[var(--tracking-display)]"
+				data-footer-wordmark
+			>
+				<span class="footer-wordmark__gr text-accent">GR</span>
+				<span class="footer-wordmark__designing"> Designing</span>
+			</p>
+		</Container>
+	</div>
+
+	{/* Mono legal row */}
+	<Container class="border-t border-paper/15 py-[var(--space-6)]">
+		<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
+			© {year}
+			<span aria-hidden="true"> · </span>
+			Since {site.foundingYear}
+			<span aria-hidden="true"> · </span>
+			Hyderabad
+			<span aria-hidden="true"> · </span>
+			<a href="/privacy/" class="link-draw text-paper/50 no-underline hover:text-accent">Privacy</a>
+		</p>
+	</Container>
 </footer>
+
+<style>
+	.footer-wordmark-clip {
+		/* Crop to roughly the top 70% of the wordmark */
+		font-size: clamp(3.25rem, 16vw, 14rem);
+		max-height: 0.7em;
+	}
+
+	.footer-wordmark {
+		font-size: 1em;
+		width: 100%;
+	}
+
+	.footer-wordmark__designing,
+	.footer-wordmark__designing :global(.footer-char) {
+		color: transparent;
+		-webkit-text-stroke: 1px var(--color-paper);
+		paint-order: stroke fill;
+	}
+
+	@media (max-width: 639px) {
+		.footer-wordmark-clip {
+			font-size: clamp(2.75rem, 18vw, 5rem);
+		}
+	}
+</style>
