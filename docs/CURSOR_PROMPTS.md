@@ -562,3 +562,13 @@ Read `AGENTS.md`. Fix only these, then commit + push + confirm Actions green + S
 3. **SchoolDesk dashboard looks empty.** The laptop frame shows mostly blank white tiles. Make the demo dashboard feel real (still code-built, all labelled demo): each KPI tile gets a mini visual (enquiries → sparkline, fees due → small bar, attendance → ring 94%, notices → dots); add a "Recent enquiries" list (3 rows: child first name + class + status chip, e.g. "Aarav · Nursery · Call back") and a "Today" attendance strip. Show a clear "Demo data" mono label in the frame's top-right. Keep it calm: one accent, ink/grey.
 4. **Home is getting long.** Show a full showcase for at most **3** featured projects on Home (SchoolDesk ERP, WorkUtilities, Little Intellects, in that order); everything else lives on /work/. Keep the "View all work" link prominent after them.
 5. Verify at 1440×900 and 375×812; report the Home page total height in px before and after.
+
+---
+
+## PHASE 7d — Small showcase polish (Claude, 2 Dec 2026)
+
+Read `AGENTS.md`. Only these; commit + push + confirm Actions green + STOP.
+1. **SchoolDesk "Recent enquiries" list** stretches 3 rows across a tall box with big empty gaps. Make rows compact (fixed row height ~36px, 1px dividers, aligned at the top) and add a 4th row; show "View all →" at the bottom in mono.
+2. **SchoolDesk "Today" panel** is empty except weekday labels. Fill it with a 5-bar attendance chart (Mon–Fri, demo values, accent on today) and a one-line caption "Attendance this week (demo)".
+3. **Little Daffodils frame URL** shows `school.iampavan.com` (our staging domain) — looks unprofessional in a portfolio. For projects with `status: in-development`, the browser bar shows `Preview` (mono, muted) instead of a URL. Live projects keep their real domain.
+4. **Little Daffodils "One template, five sites" code card** cuts its text off. Wrap/shorten so the full line `branches/moosapet.json → /moosapet/` is visible at 1440 and on the mobile swipe card.
