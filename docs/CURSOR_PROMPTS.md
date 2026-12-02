@@ -364,3 +364,13 @@ Read `AGENTS.md` and `docs/CASE_STUDIES.md` rules. Content-only fixes, then comm
 2. **Honest roles for theme-based sites.** `little-intellects.md`: role → `Theme customisation & development`; `little-daffodils.md`: role → `Theme customisation, build system & development`. Stack fields: Little Daffodils `["HTML5 theme (Kidsa)", "Static build script", "GitHub → Hostinger auto-deploy"]`; Little Intellects `["HTML5 theme (Kiddino)", "GitHub → Hostinger auto-deploy"]`.
 3. **WorkUtilities stack** (from its repo): `["Next.js", "In-browser AI background removal (onnxruntime-web)", "In-browser PDF processing (pdf-lib, pdf.js, Ghostscript WASM)", "PDF service on Railway", "PWA", "Jest"]`; add result `{ label: "Free tools", value: "131" }`. No traffic numbers.
 4. **Screenshot URLs** in `scripts/screenshots.config.json`: `little-intellects` → `https://littleintellects.in`; `little-daffodils` → `https://www.littledaffodilspreschool.com` (leave a note "confirm live"). Leave `schooldesk-erp` and `returnsready` empty until a demo URL with demo data exists.
+
+---
+
+## PHASE 3.7 — Add NeuralNext (past client work) (Claude, 2 Dec 2026)
+
+Read `AGENTS.md` and row #8 in `docs/CASE_STUDIES.md`. Create `src/content/work/neuralnext.md`:
+- title "NeuralNext", client "NeuralNext", industry "Enterprise AI services", year PLACEHOLDER, type `client`, services `[web]`, role "Development" (PLACEHOLDER — Pavan to confirm design vs development), stack `["Next.js 13", "React", "Redux", "Contact form API route", "Self-hosted Node deploy"]`, status `live`, featured false, order 8, `permissionConfirmed: false` (until the courtesy message to the client is sent), no `liveUrl` (live site copy is not ours to vouch for).
+- summary: "Marketing website for an enterprise AI-solutions company: home, seven solution pages (Document, Customer Service, Healthcare, Fintech, Legal, Compliance & Risk, Intelligent Operations), blog, team and a contact form." Challenge/approach text: PLACEHOLDER.
+- Add `neuralnext` to `scripts/screenshots.config.json` with `url: ""` and note "use screenshots of the delivered build, not the current live site".
+Commit as `Phase 3.7: add NeuralNext`.
