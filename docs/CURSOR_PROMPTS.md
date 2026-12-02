@@ -538,6 +538,13 @@ Spec D15 + §7.3. Card content: `docs/SHOWCASE_CARDS.md` (use it word for word; 
 5. Performance: screenshot via `<Picture>` (avif/webp, `sizes`), lazy below the fold; showcase chunk ≤ 8 KB gz; no CLS (frame aspect reserved).
 Commit `Phase 7a: project showcase component`, push, STOP.
 
+### 7a polish (from browser review of `32894e0` at 1440×900) — do BEFORE 7b, commit as `Phase 7a polish: showcase layout`
+1. **Frame too small, cards too far away.** The browser frame is ~45% of the container and the cards float in the gutters with big gaps, so it reads as scattered. Make the frame `min(820px, 62%)` of the container, centred; cards ~280px wide (stat card can be 240px) and positioned so they OVERLAP the frame edge by ~15–25% of their width (like the reference: cards sit on the frame corners/sides). Keep at most 2 cards per side.
+2. **Connectors must be curved and short.** They are straight lines across the screenshot. Draw a cubic Bézier from the nearest card edge to the hotspot (control points pulled outward), 1.5px accent at 70% opacity, round caps, a tiny dot at the card end.
+3. **Stray long line bug.** During the reveal a connector is drawn from a card to a point far outside the frame (a long diagonal across the page). Compute connector geometry only AFTER the frame and cards have finished their entrance (and on resize via ResizeObserver), from `getBoundingClientRect()` relative to the showcase container; hide connectors until then.
+4. **Hotspot accuracy (WorkUtilities).** "Runs in your browser" must point at the "Most tools run privately in your browser" pill (≈ 45%, 37%), "India + US ready" at the Popular chips row (≈ 55%, 50%). Re-check each hotspot visually on the real screenshot.
+5. Mobile (already good): keep the swipe row; add a "1/5" style mono counter under it.
+
 ### 7b — Rest + placements
 1. Fill `showcase` for playhubplace, little-daffodils (only if its screenshot exists; else skip) and schooldesk-erp (laptop frame with a code-built dashboard inside, "Demo data" label, no screenshot).
 2. Home Selected work: each featured project renders the full showcase (alternating left/right text on desktop).
