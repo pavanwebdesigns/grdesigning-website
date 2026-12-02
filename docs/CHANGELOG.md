@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 3.1 — Inner pages polish (2 Dec 2026)
+
+- Contact WhatsApp fallback: `encodeURIComponent` (`%20` / `%0A`), human-readable service/budget/timeline labels, field order Name→Company→Email→Phone→Service→Budget→Timeline→Message
+- After WhatsApp open: inline status + mailto fallback with same body; form values kept
+- Specific validation copy; phone requires 10+ digits
+- Start a project intro response-time line marked PLACEHOLDER + Draft badge
+- About: hero Draft badge inline with intro (no lone badge gap); timeline first/last milestone labels start/end aligned to dots
+- Service detail hero visual: `lg:w-[min(520px,40vw)]` at 4:3
+
 ## Phase 3c — About, contact, 404, privacy (2 Dec 2026)
 
 - `/about/`: story timeline (story size + milestones), principles, team monogram avatars + photo slot, clients marquee, CTA

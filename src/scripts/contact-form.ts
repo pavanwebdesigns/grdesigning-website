@@ -11,6 +11,27 @@ type FieldName =
 
 const REQUIRED: FieldName[] = ['name', 'email', 'phone', 'service', 'budget', 'message'];
 
+const SERVICE_LABELS: Record<string, string> = {
+	'ui-ux': 'UI/UX',
+	web: 'Website',
+	apps: 'Apps, Portals & CRM',
+	branding: 'Branding',
+	'not-sure': 'Not sure',
+};
+
+const BUDGET_LABELS: Record<string, string> = {
+	'under-50k': 'Under ₹50k',
+	'50k-1.5l': '₹50k–1.5L',
+	'1.5l-5l': '₹1.5L–5L',
+	'5l-plus': '₹5L+',
+};
+
+const TIMELINE_LABELS: Record<string, string> = {
+	asap: 'ASAP',
+	'1-3-months': '1–3 months',
+	flexible: 'Flexible',
+};
+
 function qs(form: HTMLFormElement, name: string) {
 	return form.elements.namedItem(name) as
 		| HTMLInputElement
@@ -37,6 +58,17 @@ function fieldValue(form: HTMLFormElement, name: FieldName): string {
 	}
 	const el = qs(form, name) as HTMLInputElement | HTMLTextAreaElement | null;
 	return el?.value?.trim() ?? '';
+}
+
+function radioLabel(form: HTMLFormElement, name: FieldName, fallbackMap: Record<string, string>) {
+	const value = fieldValue(form, name);
+	if (!value) return '';
+	const checked = form.querySelector<HTMLInputElement>(
+		`input[name="${name}"][value="${CSS.escape(value)}"]`,
+	);
+	const face = checked?.parentElement?.querySelector('.pill-option__face');
+	const fromDom = face?.textContent?.trim();
+	return fromDom || fallbackMap[value] || value;
 }
 
 function setError(form: HTMLFormElement, name: FieldName, message: string | null) {
@@ -66,10 +98,31 @@ function validateEmail(value: string) {
 function validateField(form: HTMLFormElement, name: FieldName): string | null {
 	const value = fieldValue(form, name);
 	if (name === 'website') return null;
-	if (REQUIRED.includes(name) && !value) return 'This field is required.';
-	if (name === 'email' && value && !validateEmail(value)) return 'Enter a valid email address.';
-	if (name === 'phone' && value && value.replace(/\D/g, '').length < 8) {
-		return 'Enter a valid phone or WhatsApp number.';
+
+	if (!value) {
+		switch (name) {
+			case 'name':
+				return 'Please enter your name';
+			case 'email':
+				return 'Please enter your email';
+			case 'phone':
+				return 'Please enter a phone or WhatsApp number';
+			case 'service':
+				return 'Please choose a service';
+			case 'budget':
+				return 'Please choose a budget range';
+			case 'message':
+				return 'Tell us a little about the project';
+			default:
+				return null;
+		}
+	}
+
+	if (name === 'email' && !validateEmail(value)) {
+		return "That email doesn't look right";
+	}
+	if (name === 'phone' && value.replace(/\D/g, '').length < 10) {
+		return 'Please enter a phone or WhatsApp number';
 	}
 	return null;
 }
@@ -106,24 +159,40 @@ function payload(form: HTMLFormElement) {
 	};
 }
 
-function whatsappUrl(data: ReturnType<typeof payload>, baseHref: string) {
+/** Prefill body: Name, Company, Email, Phone/WhatsApp, Service, Budget, Timeline, Message */
+function enquiryMessage(form: HTMLFormElement, data: ReturnType<typeof payload>) {
+	const service = radioLabel(form, 'service', SERVICE_LABELS);
+	const budget = radioLabel(form, 'budget', BUDGET_LABELS);
+	const timeline = radioLabel(form, 'timeline', TIMELINE_LABELS);
+
 	const lines = [
 		"Hi GR Designing, I'd like to discuss a project.",
 		'',
 		`Name: ${data.name}`,
+		data.company ? `Company: ${data.company}` : null,
 		`Email: ${data.email}`,
 		`Phone/WhatsApp: ${data.phone}`,
-		data.company ? `Company: ${data.company}` : null,
-		`Service: ${data.service}`,
-		`Budget: ${data.budget}`,
-		data.timeline ? `Timeline: ${data.timeline}` : null,
+		`Service: ${service}`,
+		`Budget: ${budget}`,
+		timeline ? `Timeline: ${timeline}` : null,
 		'',
 		data.message,
-	].filter(Boolean);
+	].filter((line): line is string => line !== null);
 
-	const url = new URL(baseHref);
-	url.searchParams.set('text', lines.join('\n'));
-	return url.toString();
+	return lines.join('\n');
+}
+
+/** Spaces → %20, newlines → %0A (not URLSearchParams +). */
+function whatsappUrl(message: string, baseHref: string) {
+	const base = new URL(baseHref);
+	const number = base.pathname.replace(/^\//, '') || '919885998556';
+	return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+function mailtoUrl(email: string, message: string) {
+	const subject = encodeURIComponent('Project enquiry — GR Designing');
+	const body = encodeURIComponent(message);
+	return `mailto:${email}?subject=${subject}&body=${body}`;
 }
 
 function setButtonLabel(button: HTMLButtonElement, label: string) {
@@ -137,12 +206,31 @@ function setButtonLabel(button: HTMLButtonElement, label: string) {
 	button.textContent = label;
 }
 
+function showWhatsAppStatus(status: HTMLElement, email: string, message: string) {
+	status.hidden = false;
+	status.dataset.state = 'whatsapp';
+	status.replaceChildren();
+
+	status.append(
+		document.createTextNode(
+			"WhatsApp opened with your details — press Send there. Didn't open? ",
+		),
+	);
+
+	const link = document.createElement('a');
+	link.href = mailtoUrl(email, message);
+	link.className = 'text-accent underline';
+	link.textContent = `Email us at ${email}`;
+	status.append(link);
+}
+
 export function initContactForm(): void {
 	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 	if (!form) return;
 
 	const endpoint = form.dataset.endpoint || '';
 	const whatsappBase = form.dataset.whatsapp || '';
+	const email = form.dataset.email || 'info@grdesigning.com';
 	const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 	const status = form.querySelector<HTMLElement>('[data-form-status]');
 	const emailAlt = form.querySelector<HTMLElement>('[data-form-email-alt]');
@@ -183,7 +271,7 @@ export function initContactForm(): void {
 		event.preventDefault();
 		if (status) {
 			status.hidden = true;
-			status.textContent = '';
+			status.replaceChildren();
 			status.dataset.state = '';
 		}
 
@@ -196,9 +284,11 @@ export function initContactForm(): void {
 		}
 
 		const data = payload(form);
+		const message = enquiryMessage(form, data);
 
 		if (!endpoint) {
-			window.open(whatsappUrl(data, whatsappBase), '_blank', 'noopener,noreferrer');
+			window.open(whatsappUrl(message, whatsappBase), '_blank', 'noopener,noreferrer');
+			if (status) showWhatsAppStatus(status, email, message);
 			return;
 		}
 
@@ -212,7 +302,12 @@ export function initContactForm(): void {
 			const res = await fetch(endpoint, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-				body: JSON.stringify(data),
+				body: JSON.stringify({
+					...data,
+					serviceLabel: radioLabel(form, 'service', SERVICE_LABELS),
+					budgetLabel: radioLabel(form, 'budget', BUDGET_LABELS),
+					timelineLabel: radioLabel(form, 'timeline', TIMELINE_LABELS),
+				}),
 			});
 
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);

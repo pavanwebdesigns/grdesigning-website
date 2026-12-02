@@ -27,17 +27,17 @@ const description =
 <BaseLayout title="About" description={description}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 
-	<PageHero
-		label="About"
-		labelIndex="01"
-		title={aboutPage.hero.title}
-		intro={aboutPage.hero.intro}
-	>
-		{aboutPage.hero.intro.includes('PLACEHOLDER') && (
-			<div class="mt-[var(--space-3)]">
-				<DraftBadge />
-			</div>
-		)}
+	<PageHero label="About" labelIndex="01" title={aboutPage.hero.title}>
+		{
+			aboutPage.hero.intro.includes('PLACEHOLDER') ? (
+				<p class="mt-[var(--space-4)] flex max-w-2xl flex-wrap items-baseline gap-x-[var(--space-3)] gap-y-[var(--space-2)] text-muted">
+					<span>{aboutPage.hero.intro}</span>
+					<DraftBadge />
+				</p>
+			) : (
+				<p class="mt-[var(--space-4)] max-w-2xl text-muted">{aboutPage.hero.intro}</p>
+			)
+		}
 	</PageHero>
 
 	<Section aria-labelledby="story-heading">

@@ -8,13 +8,13 @@ const hasEndpoint = Boolean(endpoint);
 const services = [
 	{ value: 'ui-ux', label: 'UI/UX' },
 	{ value: 'web', label: 'Website' },
-	{ value: 'apps', label: 'Apps & Portals' },
+	{ value: 'apps', label: 'Apps, Portals & CRM' },
 	{ value: 'branding', label: 'Branding' },
 	{ value: 'not-sure', label: 'Not sure' },
 ];
 
 const budgets = [
-	{ value: 'under-50k', label: '< ₹50k' },
+	{ value: 'under-50k', label: 'Under ₹50k' },
 	{ value: '50k-1.5l', label: '₹50k–1.5L' },
 	{ value: '1.5l-5l', label: '₹1.5L–5L' },
 	{ value: '5l-plus', label: '₹5L+' },
@@ -32,6 +32,7 @@ const timelines = [
 	data-contact-form
 	data-endpoint={endpoint}
 	data-whatsapp={site.whatsappHref}
+	data-email={site.email}
 	novalidate
 >
 	<div class="grid gap-[var(--space-6)] md:grid-cols-2">

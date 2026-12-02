@@ -147,29 +147,34 @@ const milestoneSlots =
 		</text>
 
 		{
-			milestoneSlots.map((m) => (
-				<g data-at-milestone>
-					<circle
-						cx={m.x}
-						cy={lineY}
-						r="4"
-						fill="var(--color-accent)"
-						data-at-milestone-dot
-					/>
-					<text
-						x={m.x}
-						y={lineY + 36}
-						text-anchor="middle"
-						fill="var(--color-ink)"
-						font-size={isStory ? '10' : '8'}
-						font-family="var(--font-mono)"
-						letter-spacing="0.04em"
-						data-at-milestone-label
-					>
-						{m.label.replace(/^PLACEHOLDER\s*[—–-]?\s*/i, '').slice(0, 28)}
-					</text>
-				</g>
-			))
+			milestoneSlots.map((m, i) => {
+				const isFirst = i === 0;
+				const isLast = i === milestoneSlots.length - 1;
+				const anchor = isFirst ? 'start' : isLast ? 'end' : 'middle';
+				return (
+					<g data-at-milestone>
+						<circle
+							cx={m.x}
+							cy={lineY}
+							r="4"
+							fill="var(--color-accent)"
+							data-at-milestone-dot
+						/>
+						<text
+							x={m.x}
+							y={lineY + 36}
+							text-anchor={anchor}
+							fill="var(--color-ink)"
+							font-size={isStory ? '10' : '8'}
+							font-family="var(--font-mono)"
+							letter-spacing="0.04em"
+							data-at-milestone-label
+						>
+							{m.label.replace(/^PLACEHOLDER\s*[—–-]?\s*/i, '').slice(0, 28)}
+						</text>
+					</g>
+				);
+			})
 		}
 
 		{
