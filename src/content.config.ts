@@ -1,7 +1,7 @@
 import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const serviceEnum = z.enum(['ui-ux', 'web', 'branding']);
+const serviceEnum = z.enum(['ui-ux', 'web', 'apps', 'branding']);
 
 const work = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),

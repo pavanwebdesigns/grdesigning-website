@@ -6,7 +6,7 @@ includes:
   - 'PLACEHOLDER — Brand guidelines'
   - 'PLACEHOLDER — Packaging'
   - 'PLACEHOLDER — Print & social creatives'
-order: 3
+order: 4
 key: branding
 icon: branding
 faqs:

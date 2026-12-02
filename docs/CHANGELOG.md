@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 2.8 — Apps, Portals & CRM offer (2 Dec 2026)
+
+- Service enum: added `apps` (tag label “Apps & Portals”)
+- New service `apps-portals-crm`; Websites renamed (was Websites & Development); Branding order 4
+- Home: hero “design and build”, new sub-line, Design + Build services (4 cards + DESIGN/BUILD labels), marquee copy
+- Site tagline + home meta / Organization JSON-LD description updated to design & development one-liner
+- Hero desktop clamp tightened so H1 + CTAs stay above the fold
+
 ## Phase 2.7 — Home leftovers (2 Dec 2026)
 
 - Final CTA: `data-reveal="fade"` (rise+fade, no line-mask) so the ellipse isn’t clipped; mask padding kept as belt-and-braces

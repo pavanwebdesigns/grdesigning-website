@@ -1,11 +1,13 @@
 ---
-title: 'Websites & Development'
-intro: 'PLACEHOLDER — Marketing websites, web apps, CMS sites, e-commerce, performance & SEO, and maintenance.'
+title: 'Websites'
+intro: 'PLACEHOLDER — Business & marketing websites, CMS sites, e-commerce, landing pages, performance & SEO, and maintenance.'
 includes:
-  - 'PLACEHOLDER — Marketing websites'
-  - 'PLACEHOLDER — Web apps & CMS'
+  - 'PLACEHOLDER — Business & marketing websites'
+  - 'PLACEHOLDER — CMS sites'
   - 'PLACEHOLDER — E-commerce'
+  - 'PLACEHOLDER — Landing pages'
   - 'PLACEHOLDER — Performance & SEO'
+  - 'PLACEHOLDER — Maintenance'
 order: 2
 key: web
 icon: web

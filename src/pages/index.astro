@@ -16,7 +16,10 @@ import { site } from '../data/site';
 const projects = await getFeaturedWork();
 const services = await getServices();
 const testimonials = await getPublishableTestimonials();
-const description = `${site.tagline}. UX research, interface design, websites and brand identity.`;
+const description =
+	site.foundingYear === 'PLACEHOLDER'
+		? 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.'
+		: `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${site.foundingYear}.`;
 ---
 
 <BaseLayout title="Home" description={description} transparentHeader>

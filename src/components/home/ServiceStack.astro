@@ -10,6 +10,13 @@ interface Props {
 }
 
 const { services } = Astro.props;
+
+const groupLabel: Record<string, 'DESIGN' | 'BUILD'> = {
+	'ui-ux': 'DESIGN',
+	web: 'BUILD',
+	apps: 'BUILD',
+	branding: 'DESIGN',
+};
 ---
 
 {
@@ -18,7 +25,7 @@ const { services } = Astro.props;
 			<Container>
 				<SectionLabel index="03" label="Services" ink />
 				<h2 id="services-heading" class="mt-[var(--space-4)] max-w-xl text-paper" data-reveal>
-					Three ways we help
+					Design + Build
 				</h2>
 
 				<div
@@ -44,7 +51,7 @@ const { services } = Astro.props;
 
 								<div class="relative flex flex-wrap items-start justify-between gap-[var(--space-4)]">
 									<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/70">
-										{String(index + 1).padStart(2, '0')}
+										{groupLabel[service.data.key] ?? 'DESIGN'}
 									</p>
 									<span
 										class="inline-flex transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)]"

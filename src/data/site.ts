@@ -6,7 +6,7 @@
 export const site = {
 	name: 'GR Designing',
 	legalName: 'GR Designing',
-	tagline: 'UI/UX, Product & Web Design Studio — Hyderabad',
+	tagline: 'Design & development studio — Hyderabad',
 	url: 'https://grdesigning.com',
 	locale: 'en_IN',
 	foundingYear: 'PLACEHOLDER',

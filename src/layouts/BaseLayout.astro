@@ -70,6 +70,10 @@ const {
 				'@type': 'Organization',
 				name: site.name,
 				url: site.url,
+				description:
+					site.foundingYear === 'PLACEHOLDER'
+						? 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.'
+						: `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${site.foundingYear}.`,
 				email: site.email,
 				telephone: site.phone,
 				address: {

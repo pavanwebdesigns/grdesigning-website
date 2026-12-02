@@ -119,7 +119,8 @@ function formatMeta(item: { label: string; value: string }) {
 <style>
 	@media (min-width: 1024px) {
 		.hero-title {
-			font-size: clamp(3rem, 7vw, 7.5rem);
+			/* Slightly tighter max so “and build” H1 + CTAs stay above the fold */
+			font-size: clamp(3rem, 6.5vw, 6.75rem);
 		}
 	}
 

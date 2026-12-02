@@ -3,11 +3,11 @@ import { site } from './site';
 
 export const home = {
 	hero: {
-		headline: 'We design digital products people actually enjoy using.',
+		headline: 'We design and build digital products people actually enjoy using.',
 		/** Word that receives the hand-drawn underline (M13) */
 		markWord: 'enjoy',
 		subline:
-			'UX research, interface design, websites and brand identity — designed and built by one team in Hyderabad.',
+			'UI/UX, websites, apps, portals, CRMs and brand identity — designed and built by one team in Hyderabad.',
 		primaryCta: { label: 'Start a project', href: '/start-a-project/' },
 		secondaryCta: { label: 'See our work', href: '/work/' },
 	},
