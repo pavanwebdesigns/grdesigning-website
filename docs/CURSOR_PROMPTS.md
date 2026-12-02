@@ -430,3 +430,31 @@ Fix:
 2. Verify in a 375px viewport with touch emulation (Chrome DevTools device mode): hero lines animate within ~100ms of load, reveals run, lazy chunks (`hero`, `hero-shapes`, `visuals`, …) are requested, `.is-visible` is set on the hero H1.
 3. Also on `/work/`: the two chip rows both start with "All" — merge into ONE row: `All · Client work · Our products | UI/UX · Websites · Apps & Portals · Branding` with a thin divider, single "All".
 4. Commit as `Phase 4d: fix mobile motion init` and push (staging redeploys automatically).
+
+---
+
+## PHASE 5 — Make clients say yes (conversion & trust) (Claude, 2 Dec 2026)
+
+Goal: a visitor understands what we do, trusts us, and contacts us within one visit. Read `AGENTS.md`. Do 5a, commit, stop; then 5b, commit, stop.
+
+### 5a — Measure + speed (no visual change)
+1. **Lighthouse audit** (mobile, simulated throttling) of `/`, `/work/`, `/services/apps-portals-crm/`, `/start-a-project/` on the production build (`npm run build && npm run preview`). Report Performance / Accessibility / Best Practices / SEO + LCP, CLS, TBT. Fix anything below: Perf 90, A11y 95, BP 95, SEO 95 (SEO is expected lower on staging due to noindex — test production build). Likely items: preload hero font weight only, `fetchpriority` on LCP, defer non-critical motion chunks until `requestIdleCallback`, don't load `cursor`/`magnetic` chunks on touch devices.
+2. **Analytics (GA4)**: env `PUBLIC_GA4_ID` (empty = no script). Load with `@next`-free plain gtag, after `load`/idle. Events: `generate_lead` (form submit → WhatsApp or endpoint), `click_whatsapp`, `click_phone`, `click_email`, `view_case_study` (slug), `select_service` (on form). Disabled entirely when `PUBLIC_SITE_ENV=staging`.
+3. Commit `Phase 5a: performance + analytics`. STOP and report scores.
+
+### 5b — Education industry page (our strongest proof today)
+We already have 4 education projects: SchoolDesk ERP, Little Daffodils, Little Intellects (+ the school-ERP demo). Build `/industries/education/`:
+- Hero: H1 "Websites and school ERP for preschools and schools in Hyderabad", sub-line, CTA "Book a free 20-minute demo" (→ Start a project with `?service=apps&industry=education`).
+- "What schools get": 2 columns — **School website** (branch pages, admissions enquiry, blog, gallery link, maintenance) and **SchoolDesk ERP** (admissions & enquiries, fees, attendance, parents, analytics).
+- Proof: the education case studies (cards) + a "Schools we've worked with" row (only permission-confirmed names; drafts flag otherwise).
+- A code-built animated visual of the SchoolDesk dashboard (reuse ServiceVisual `apps` pattern: fee collection bar, attendance %, new admission enquiry toast) — demo data only.
+- FAQs (PLACEHOLDER answers): data privacy for student data, who owns data, setup time, training for staff, cost model (one-time vs monthly).
+- Link it from: Services → Apps page, Work education case studies, Footer ("Industries: Education").
+- JSON-LD: Service with `audience` = EducationalOrganization.
+Commit `Phase 5b: education industry page`. STOP.
+
+---
+
+## PHASE 3.8 — Apply case study copy (Claude, 2 Dec 2026)
+
+Read `AGENTS.md` and `docs/CASE_STUDY_COPY.md`. For each project 1–6, put Summary/Challenge/Approach/Outcome/Facts into the matching `src/content/work/*.md` (replace PLACEHOLDER text). Keep every `[CONFIRM …]` note as a visible DRAFT marker on staging (render `[CONFIRM …]` inside a small DraftBadge-styled span; strip nothing). Do not change `permissionConfirmed`. Add a "What you always get" block to About using the list in that file, marked DRAFT. Commit as `Phase 3.8: case study copy v1`.
