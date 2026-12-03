@@ -1,5 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { includeDrafts } from './drafts';
+import { includeDrafts, showDraftMarkers } from './drafts';
+
+/** Placeholder blog scaffolding — hidden from public HTML when draft markers are off. */
+function isPlaceholderBlog(entry: CollectionEntry<'blog'>): boolean {
+	const blob = `${entry.data.title}\n${entry.data.description}\n${entry.body ?? ''}`;
+	return /PLACEHOLDER/i.test(blob);
+}
 
 export async function getPublishableWork(): Promise<CollectionEntry<'work'>[]> {
 	const entries = await getCollection('work', ({ data }) => {
@@ -41,8 +47,9 @@ export async function hasBlog(): Promise<boolean> {
 }
 
 export async function getPublishableBlog(): Promise<CollectionEntry<'blog'>[]> {
-	const entries = await getCollection('blog', ({ data }) => {
-		if (!data.draft) return true;
+	const entries = await getCollection('blog', (entry) => {
+		if (!showDraftMarkers && isPlaceholderBlog(entry)) return false;
+		if (!entry.data.draft) return true;
 		return includeDrafts;
 	});
 	return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());

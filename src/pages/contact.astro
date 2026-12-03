@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Container from '../components/Container.astro';
+import ConfirmCopy from '../components/ConfirmCopy.astro';
 import DraftBadge from '../components/DraftBadge.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import PageHero from '../components/PageHero.astro';
@@ -9,14 +10,17 @@ import Section from '../components/Section.astro';
 import { site } from '../data/site';
 import { breadcrumbJsonLd, localBusinessJsonLd } from '../lib/seo';
 import { hasConfirmNote } from '../lib/confirm-text';
+import { showDraftMarkers } from '../lib/drafts';
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
 	{ name: 'Contact', path: '/contact/' },
 ]);
 
-const hoursPlaceholder = site.hours.includes('PLACEHOLDER') || hasConfirmNote(site.hours);
+const hoursUnconfirmed = site.hours.includes('PLACEHOLDER') || hasConfirmNote(site.hours);
 const responsePlaceholder = site.responseTime.includes('PLACEHOLDER') || hasConfirmNote(site.responseTime);
+/** Hide hours row when unconfirmed and markers are off (Phase 11a). */
+const showHours = showDraftMarkers || !hoursUnconfirmed;
 ---
 
 <BaseLayout
@@ -140,15 +144,23 @@ const responsePlaceholder = site.responseTime.includes('PLACEHOLDER') || hasConf
 							Open in Google Maps
 						</a>
 					</li>
-					<li>
-						<div class="flex flex-wrap items-center gap-[var(--space-2)]">
-							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-								Hours
-							</p>
-							{hoursPlaceholder && <DraftBadge />}
-						</div>
-						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{site.hours}</p>
-					</li>
+					{
+						showHours && (
+							<li>
+								<div class="flex flex-wrap items-center gap-[var(--space-2)]">
+									<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										Hours
+									</p>
+									{hoursUnconfirmed && <DraftBadge />}
+								</div>
+								<ConfirmCopy
+									text={site.hours}
+									as="p"
+									class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted"
+								/>
+							</li>
+						)
+					}
 				</ul>
 			</div>
 		</Container>

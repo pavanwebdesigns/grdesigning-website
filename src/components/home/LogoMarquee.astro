@@ -4,6 +4,7 @@ import DraftBadge from '../DraftBadge.astro';
 import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
 import { getClientWordmarks } from '../../lib/content';
+import { showDraftMarkers } from '../../lib/drafts';
 
 interface Props {
 	labelIndex?: string;
@@ -42,11 +43,11 @@ const headingId = 'clients-heading';
 						<li
 							class:list={[
 								'shrink-0 select-none whitespace-nowrap rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-6)] py-[var(--space-3)] font-semibold text-[length:var(--text-small)] text-ink transition-colors hover:border-ink',
-								w.draft && 'opacity-50',
+								showDraftMarkers && w.draft && 'opacity-50',
 							]}
 						>
 							{w.name}
-							{w.draft && (
+							{showDraftMarkers && w.draft && (
 								<span class="ml-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase text-muted">
 									Draft
 								</span>
@@ -58,7 +59,7 @@ const headingId = 'clients-heading';
 						<li
 							class:list={[
 								'shrink-0 select-none whitespace-nowrap rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-6)] py-[var(--space-3)] font-semibold text-[length:var(--text-small)] text-ink',
-								w.draft && 'opacity-50',
+								showDraftMarkers && w.draft && 'opacity-50',
 							]}
 							aria-hidden="true"
 						>

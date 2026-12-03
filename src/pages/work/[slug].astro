@@ -13,7 +13,8 @@ import ProjectShowcase from '../../components/showcase/ProjectShowcase.astro';
 import DeviceFrame from '../../components/visuals/DeviceFrame.astro';
 import ProjectCover from '../../components/visuals/ProjectCover.astro';
 import { getPublishableWork, isDraftWork } from '../../lib/content';
-import { hasConfirmNote } from '../../lib/confirm-text';
+import { hasConfirmNote, isConfirmOnly } from '../../lib/confirm-text';
+import { showDraftMarkers } from '../../lib/drafts';
 import {
 	breadcrumbJsonLd,
 	creativeWorkJsonLd,
@@ -268,22 +269,24 @@ if (gallery.length > 0) {
 										</div>
 									)
 								}
-								<div>
-									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										Role
-									</dt>
-									{
-										hasConfirmNote(data.role) ? (
-											<ConfirmCopy
-												text={data.role}
-												as="dd"
-												class="mt-[var(--space-1)] font-semibold"
-											/>
-										) : (
-											<dd class="mt-[var(--space-1)] font-semibold">{data.role}</dd>
-										)
-									}
-								</div>
+								{
+									(showDraftMarkers || !isConfirmOnly(data.role)) && (
+										<div>
+											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												Role
+											</dt>
+											{hasConfirmNote(data.role) ? (
+												<ConfirmCopy
+													text={data.role}
+													as="dd"
+													class="mt-[var(--space-1)] font-semibold"
+												/>
+											) : (
+												<dd class="mt-[var(--space-1)] font-semibold">{data.role}</dd>
+											)}
+										</div>
+									)
+								}
 								<div>
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										Services
@@ -315,7 +318,8 @@ if (gallery.length > 0) {
 					</section>
 
 					{
-						data.challenge?.trim() && (
+						data.challenge?.trim() &&
+							(showDraftMarkers || !isConfirmOnly(data.challenge)) && (
 							<section id="challenge" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
 								<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
 									Challenge

@@ -9,12 +9,14 @@ import ProcessIcon from '../../components/visuals/ProcessIcon.astro';
 import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
 import { home } from '../../data/home';
 import { getPublishableWork, getServices } from '../../lib/content';
+import ConfirmCopy from '../../components/ConfirmCopy.astro';
 import {
 	breadcrumbJsonLd,
 	faqPageJsonLd,
 	serviceGroupLabel,
 	serviceJsonLd,
 } from '../../lib/seo';
+import { stripConfirmNotes } from '../../lib/confirm-text';
 
 export async function getStaticPaths() {
 	const services = await getServices();
@@ -33,6 +35,11 @@ const related = (await getPublishableWork()).filter((project) =>
 
 const group = serviceGroupLabel[data.key] ?? 'DESIGN';
 const faqs = data.faqs ?? [];
+/** JSON-LD never includes [CONFIRM] markers. */
+const faqsForLd = faqs.map((faq) => ({
+	...faq,
+	answer: stripConfirmNotes(faq.answer),
+}));
 const processSteps = home.process;
 
 type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
@@ -50,7 +57,7 @@ const serviceLd = serviceJsonLd({
 	path: `/services/${service.id}/`,
 });
 
-const faqLd = faqs.length > 0 ? faqPageJsonLd(faqs) : null;
+const faqLd = faqsForLd.length > 0 ? faqPageJsonLd(faqsForLd) : null;
 
 const startHref = `/start-a-project/?service=${data.key}`;
 ---
@@ -202,7 +209,7 @@ const startHref = `/start-a-project/?service=${data.key}`;
 									</span>
 								</summary>
 								<div class="faq-panel overflow-hidden pb-[var(--space-5)]" data-faq-panel>
-									<p class="max-w-prose text-muted">{faq.answer}</p>
+									<ConfirmCopy text={faq.answer} class="max-w-prose text-muted" />
 								</div>
 							</details>
 						))}

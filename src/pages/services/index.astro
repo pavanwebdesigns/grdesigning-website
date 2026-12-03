@@ -7,14 +7,15 @@ import Section from '../../components/Section.astro';
 import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
 import { getServices } from '../../lib/content';
 import { breadcrumbJsonLd, serviceGroupLabel } from '../../lib/seo';
-import { site } from '../../data/site';
+import { foundingYearClean, site } from '../../data/site';
 
 const services = await getServices();
 
+const cleanYear = foundingYearClean();
 const intro =
-	site.foundingYear === 'PLACEHOLDER'
-		? 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.'
-		: `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${site.foundingYear}.`;
+	cleanYear && cleanYear !== 'PLACEHOLDER'
+		? `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${cleanYear}.`
+		: 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.';
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },

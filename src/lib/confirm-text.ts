@@ -27,3 +27,13 @@ export function splitConfirmNotes(input: string): ConfirmTextPart[] {
 export function hasConfirmNote(input: string): boolean {
 	return /\[CONFIRM[^\]]*\]/i.test(input);
 }
+
+/** Strip `[CONFIRM …]` markers for public UI when draft markers are hidden. */
+export function stripConfirmNotes(input: string): string {
+	return input.replace(/\s*\[CONFIRM[^\]]*\]/gi, '').replace(/\s{2,}/g, ' ').trim();
+}
+
+/** True when the string is only a confirm marker (no remaining copy). */
+export function isConfirmOnly(input: string): boolean {
+	return hasConfirmNote(input) && stripConfirmNotes(input) === '';
+}

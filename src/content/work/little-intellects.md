@@ -68,5 +68,3 @@ showcase:
       icon: handshake
       position: r
 ---
-
-Needs Naveen’s OK before `permissionConfirmed: true`. Ask Naveen for a 1–2 line testimonial when ready ([CONFIRM] in outcome).

@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 11a — Hide draft scaffolding on staging (3 Dec 2026)
+
+- `PUBLIC_SHOW_DRAFT_MARKERS` (default false): hides DRAFT badges/tints and `[CONFIRM …]` UI; confirm-only elements omitted
+- Removed visible STAGING pill (noindex / robots Disallow / `PUBLIC_SITE_ENV=staging` unchanged)
+- Staging HTML grep: DRAFT / `[CONFIRM` / PLACEHOLDER / STAGING visible text = 0
+
 ## Phase 11b — Hero rotating word (3 Dec 2026)
 
 - Home H1 = 3 lines: "We design & build" / outlined rotator (websites→apps→portals→CRMs→brands) / "people enjoy using." (underline on enjoy)

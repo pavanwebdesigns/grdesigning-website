@@ -1,6 +1,7 @@
 ---
 import DraftBadge from './DraftBadge.astro';
-import { splitConfirmNotes } from '../lib/confirm-text';
+import { showDraftMarkers } from '../lib/drafts';
+import { isConfirmOnly, splitConfirmNotes, stripConfirmNotes } from '../lib/confirm-text';
 
 interface Props {
 	text: string;
@@ -9,17 +10,23 @@ interface Props {
 }
 
 const { text, class: className = '', as: Tag = 'p' } = Astro.props;
+const hideEntirely = !showDraftMarkers && isConfirmOnly(text);
+const clean = stripConfirmNotes(text);
 const parts = splitConfirmNotes(text);
 ---
 
-<Tag class={className}>
-	{
-		parts.map((part) =>
-			part.type === 'confirm' ? (
-				<DraftBadge label={part.value} class="mx-[0.25em] align-baseline normal-case" />
-			) : (
-				part.value
-			),
-		)
-	}
-</Tag>
+{
+	hideEntirely ? null : showDraftMarkers ? (
+		<Tag class={className}>
+			{parts.map((part) =>
+				part.type === 'confirm' ? (
+					<DraftBadge label={part.value} class="mx-[0.25em] align-baseline normal-case" />
+				) : (
+					part.value
+				),
+			)}
+		</Tag>
+	) : (
+		<Tag class={className}>{clean}</Tag>
+	)
+}

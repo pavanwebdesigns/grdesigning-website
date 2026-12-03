@@ -4,9 +4,8 @@ import FloatingCta from '../components/FloatingCta.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import SEO from '../components/SEO.astro';
-import StagingBanner from '../components/StagingBanner.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import { site } from '../data/site';
+import { foundingYearClean, site } from '../data/site';
 import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 
 interface Props {
@@ -74,7 +73,6 @@ const {
 		<Footer />
 		<FloatingCta />
 		<WhatsAppButton />
-		<StagingBanner />
 		<script>
 			import { initMotion } from '../scripts/motion/index';
 			import '../scripts/analytics';
@@ -88,10 +86,12 @@ const {
 				'@type': 'Organization',
 				name: site.name,
 				url: site.url,
-				description:
-					site.foundingYear === 'PLACEHOLDER'
-						? 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.'
-						: `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${site.foundingYear}.`,
+				description: (() => {
+					const year = foundingYearClean();
+					return year && year !== 'PLACEHOLDER'
+						? `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${year}.`
+						: 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.';
+				})(),
 				email: site.email,
 				telephone: site.phone,
 				address: {

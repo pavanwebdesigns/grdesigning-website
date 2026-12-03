@@ -3,19 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Container from '../components/Container.astro';
+import ConfirmCopy from '../components/ConfirmCopy.astro';
 import DraftBadge from '../components/DraftBadge.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { site } from '../data/site';
 import { hasConfirmNote } from '../lib/confirm-text';
+import { showDraftMarkers } from '../lib/drafts';
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
 	{ name: 'Start a project', path: '/start-a-project/' },
 ]);
 
-const hoursPlaceholder = site.hours.includes('PLACEHOLDER') || hasConfirmNote(site.hours);
+const hoursUnconfirmed = site.hours.includes('PLACEHOLDER') || hasConfirmNote(site.hours);
+const showHours = showDraftMarkers || !hoursUnconfirmed;
 ---
 
 <BaseLayout
@@ -89,17 +92,23 @@ const hoursPlaceholder = site.hours.includes('PLACEHOLDER') || hasConfirmNote(si
 								{site.address.line3}
 							</a>
 						</li>
-						<li>
-							<div class="flex flex-wrap items-center gap-[var(--space-2)]">
-								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									Hours
-								</p>
-								{hoursPlaceholder && <DraftBadge />}
-							</div>
-							<p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">
-								{site.hours}
-							</p>
-						</li>
+						{
+							showHours && (
+								<li>
+									<div class="flex flex-wrap items-center gap-[var(--space-2)]">
+										<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+											Hours
+										</p>
+										{hoursUnconfirmed && <DraftBadge />}
+									</div>
+									<ConfirmCopy
+										text={site.hours}
+										as="p"
+										class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted"
+									/>
+								</li>
+							)
+						}
 					</ul>
 				</aside>
 			</div>

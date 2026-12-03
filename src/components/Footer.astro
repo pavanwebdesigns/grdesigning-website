@@ -6,11 +6,15 @@ import ConfirmCopy from './ConfirmCopy.astro';
 import Container from './Container.astro';
 import IndustryIcon from './IndustryIcon.astro';
 import NavIcon from './NavIcon.astro';
+import { showDraftMarkers } from '../lib/drafts';
+import { hasConfirmNote } from '../lib/confirm-text';
 
 const year = new Date().getFullYear();
 const showBlog = await hasBlog();
 const services = await getServices();
 const work = await getPublishableWork();
+/** Hide unconfirmed “Since …” when draft markers are off (Phase 11a). */
+const showSince = showDraftMarkers || !hasConfirmNote(String(site.foundingYear));
 // Footer shows only the first 5 priority industries (by slug).
 const FOOTER_INDUSTRY_SLUGS = ['education', 'healthcare', 'restaurants', 'realty', 'fintech'];
 const allIndustryLinks = industriesWithProjects(work);
@@ -154,13 +158,19 @@ const serviceIcon = {
 	<Container class="border-t border-paper/15 py-[var(--space-6)]">
 		<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
 			© {year}
-			<span aria-hidden="true"> · </span>
-			Since{' '}
-			<ConfirmCopy
-				text={String(site.foundingYear)}
-				as="span"
-				class="inline font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50"
-			/>
+			{
+				showSince && (
+					<>
+						<span aria-hidden="true"> · </span>
+						Since{' '}
+						<ConfirmCopy
+							text={String(site.foundingYear)}
+							as="span"
+							class="inline font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50"
+						/>
+					</>
+				)
+			}
 			<span aria-hidden="true"> · </span>
 			Hyderabad
 			<span aria-hidden="true"> · </span>
