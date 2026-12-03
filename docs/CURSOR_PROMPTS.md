@@ -691,3 +691,34 @@ Commit as `Phase 8d.1: archive + O'Luna fixes`. Do NOT touch the hero, nav, foot
    - Solution section is empty (just "SE" initials). Fill it with a 4-image gallery from the real screens: Waiter Floor View, Waiter Menu & Order, KDS Queue, Admin Financial Report (log in through the UI, PIN 0000). Right now the gallery repeats the same desktop fold image 3×.
 6. **Production guard (new, important).** The About page is NOT a draft and currently contains "PLACEHOLDER —" text and a `[CONFIRM …]` note, so production would leak them. Add `scripts/check-placeholders.mjs` that scans `dist/**/*.html` after build and FAILS the build if it finds `PLACEHOLDER` or `[CONFIRM` — only when `PUBLIC_SITE_ENV=production`. Wire it into `npm run build:prod`. Staging keeps showing them. Add a line to AGENTS.md: "Never write internal notes into public copy; use [CONFIRM …] markers only."
 7. Report must include the GitHub Actions run number + link (or say "Actions not triggered"). "Pushed" alone is not a deploy.
+
+## PHASE 8d.2 — Stock Analyzer (Pavan's trading tool) as a portfolio product (Claude, 3 Dec 2026)
+
+Two parts, run in two different Cursor projects. Do A first.
+
+### 8d.2-A — run in the `/Volumes/Work/Pavan/Stock_analyser` project (NOT this repo)
+Goal: screenshots of the app with **fictional demo data**, without the paused production DB, without Kite/Zerodha, without touching production.
+Safety: work on a NEW git branch `demo-mode`. Do not change `main`, do not deploy, do not touch or commit `backend/.env`, do not call any real API.
+1. Frontend only: add `VITE_DEMO=1` mode. In `frontend/src/api/client.js` (axios + the raw `fetch` calls), when demo mode is on, answer from local fixtures in `frontend/src/demo/fixtures/*.json` instead of the network. Disable WebSocket/SSE streams (`/prices/stream`, `/screener/stream`) and push notifications in demo mode; `KiteGate` / auth must pass straight through in demo mode.
+2. Fixtures — only what these screens need: `/dashboard`, `/market/indices`, `/market/nifty`, `/kite/status`, `/analyses/recent`, `/analyse/:symbol`, `/analysis/history/:symbol`, `/price/:symbol`, `/screener`, `/screener/breakouts`, `/stock-universe`, `/nifty50-list`. Anything else → empty but valid shape (no crashes, no error toasts).
+3. **Fictional tickers only** — e.g. `NOVA`, `ORBIT`, `KESTREL`, `MERIDIAN`, `ATLASX`, `QUILL` with made-up prices. NO real Nifty 50 company names or symbols anywhere in the screenshots (no real BUY/SELL calls on real stocks). Index ticker bar: label it "DEMO INDEX".
+4. Add a small fixed "DEMO DATA" pill in the corner of the layout when `VITE_DEMO=1`.
+5. Do NOT capture Trades, Analytics (win rate / P&L / equity curve) or Backtest results — even fake performance numbers read as performance claims.
+6. Playwright script `frontend/scripts/demo-screens.mjs`: run `vite` with `VITE_DEMO=1`, capture WebP (q82) desktop 1440×900 + one mobile 390×844 of: Dashboard, Analyze (one stock: score gauge + indicator breakdown + price chart), Screener (table + breakouts tab). Save to `/Volumes/Work/KR Designing/GR Designing Website/src/assets/work/stock-analyzer/`.
+7. Commit on `demo-mode` only. Report the file list.
+
+
+### 8d.2-A.1 — screenshot polish (run in Stock_analyser, branch demo-mode) — Claude review of the 8 screenshots, 3 Dec
+1. Price chart fixture is a perfect sine wave with identical volume bars — looks fake. Generate a seeded random walk (gentle up-trend, realistic candles/closes, varied volume, EMA20/50/200 computed from that series).
+2. Dashboard stats show TOTAL TRADES 0 / WIN RATE 0.0% / PROFITABLE CALLS 0 — reads as broken. In demo mode hide that stats row (do NOT fill it with fake performance numbers).
+3. Dashboard "Kite connected · Demo" with a red "Reconnect" button — in demo mode show only a neutral "Demo mode" chip, no Reconnect.
+4. Keep the yellow "Signals not validated…" banner as is (it is honest). Re-capture the same 8 files, commit on demo-mode, stop.
+
+### 8d.2-B — run in this repo (GR Designing Website)
+1. Add work status `'private'` → pill "PRIVATE TOOL", no link, browser bar "Private".
+2. New entry `src/content/work/stock-analyzer.md`: title "Stock Analyzer", client "GR Designing" (own product), type `product`, status `private`, tier `featured`, industry "Fintech", services `apps, ui-ux`, `permissionConfirmed: true` (own product — but keep `[CONFIRM year]` if unknown), screenshots from `src/assets/work/stock-analyzer/`, frame `browser`. Showcase/cover screenshot = `analyze-nova-desktop` (score gauge + breakdown); gallery order: analyze, screener, screener-breakouts, dashboard; mobile = analyze or screener mobile.
+   - Summary: "A private market-data dashboard: live prices, an indicator-based scoring engine and a screener, built as a fast installable web app."
+   - Facts you MAY use (from the code): live prices over WebSocket, Nifty 50 universe, indicator score with breakdown, screener with breakouts and mean-reversion views, backtest & optimiser, trade journal, AI weekly review, push notifications, installable PWA, PDF reports. Stack: React 18 + Vite + Tailwind + Recharts; Node/Express API.
+   - Showcase cards: "Live prices over WebSocket", "Score breakdown per stock", "Screener: breakouts & mean reversion", "Installable web app (PWA)".
+   - FORBIDDEN on the page: accuracy, win rate, returns, profit, "signals you can trade", any buy/sell recommendation, any real stock name. Add one line in the case study: "Demo data shown. This is a private analysis tool, not investment advice."
+3. Both builds must pass; placeholder guard must pass for production. Report the Actions run number + link.
