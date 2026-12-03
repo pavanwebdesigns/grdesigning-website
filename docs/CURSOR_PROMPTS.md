@@ -847,3 +847,24 @@ Source: UI8 MCP design guide + craft guides (ui-review, unslop-design, marketing
 Claude's fault: the Phase 12 intro said "KEEP the outlined rotating word" while item 0 said change it — contradiction. Item 0 wins. Commit `Phase 12.1: solid rotator + blog date filter`.
 1. Hero rotating word (websites/apps/portals/CRMs/brands): remove the outline (`-webkit-text-stroke: 0`), solid fill `--color-accent`, same size/weight, keep the slide-up rotation and the fixed width (CLS 0). Reduced-motion static word "digital products" also accent. Verify large-text contrast ≥ 3:1 in light and dark.
 2. Blog index still lists the Dec 17 draft "One website, five branches". List only posts with `draft: false` AND `date <= build date` (index, related posts, RSS, sitemap, nav count). Drafts stay reachable by direct URL on staging only.
+
+## PHASE 13 — "Organized" layout pass (Pavan: our site doesn't feel as organised as UI8 "Webify") (Claude, 3 Dec 2026)
+Measured on staging Home at 1440×900 (after Phase 12):
+- Page height **12,870px ≈ 14 screens**. Hero 1,668px (1.9 screens) · Selected work 3,392px (3.8) · Services 2,504px (2.8 — pinned stacked cards, one per screen) · How we work 2,503px (2.8 — pinned horizontal scroll for 5 short steps) · CTA 478px.
+- Heading system is inconsistent: hero + CTA centred, all others left; Industries h2 is 28.8px while other h2s are 50.4px; CTA h2 115px.
+- Too many layout "modes" on one page: centred hero, marquee, big alternating showcases, dark pinned stack, horizontal scroller with huge outlined numerals, chips, dark CTA band.
+Webify (UI8, Figma — use only as a LAYOUT reference; no stock photos, keep our fonts/colours/tokens) feels organised because: one container width, one section rhythm, every section header styled the same, short sections, one card style, no scroll theatre.
+
+Keep: content, brand colours/fonts, hero rotating word (solid accent per 12.1), Build animation, real screenshots, floating CTA, dark mode. Change the LAYOUT SYSTEM:
+0. **Brand orange (from 12.1 review).** 12.1 changed `--color-accent` globally from #FF5A1F to #E84E12 — that darkens every button, the logo dot and all accents, and makes dark mode WORSE (#FF5A1F on ink = 6.2:1, #E84E12 = 5.1:1). Brand colour changes need Kiran's OK. Fix: restore `--color-accent: #ff5a1f` (light + dark) and add `--color-accent-text`: #e84e12 in light mode, #ff5a1f in dark mode. Use `--color-accent-text` ONLY for accent-coloured text (hero rotating word, text links in accent); buttons/fills keep `--color-accent`.
+1. **One container** `max-width: 1200px` + gutter for every section (hero too). **One section rhythm**: 120px top/bottom desktop, 80px tablet, 64px mobile. **One section header component** used everywhere: auto-numbered label (14px mono) + h2 (same size on every section, ~48px desktop / 32px mobile) + optional one-line intro (max 60ch) — all **centred**, matching hero and CTA. Industries h2 becomes the same size as the others.
+2. **One card style**: same radius, border, background, padding, hover (lift 2px + shadow) for work, services, industries, process, blog cards.
+3. **Hero ≤ 1.3 screens**: tighten spacing; the Build animation frame sits directly under the CTAs at max 1000px wide and is cropped to ~520px tall.
+4. **Selected work ≤ 1.6 screens**: replace the 6 full-height alternating showcases with a 2-column grid of 4 featured cards (SchoolDesk, Little Daffodils, O'Luna POS, Stock Analyzer): screenshot in a browser frame (16:10) + name + one line + 2 tags. The full showcase with floating cards stays on each case study page. Button "View all work →".
+5. **Services ≤ 1 screen**: remove the pinned stacked cards. 2×2 grid of equal cards (icon, title, 2-line description, "Explore →"). Light background (drop the dark band here — the only dark bands left are the footer and the final CTA).
+6. **Industries**: chips row stays, centred under the standard header, max 2 rows at 1440 + "All industries →".
+7. **How we work ≤ 0.7 screen**: remove the pinned horizontal scroll and the big outlined numerals. 5 equal columns on desktop (3+2 on tablet, stacked list on mobile): small icon, step title, 2-line body, connected by a thin line.
+8. **About teaser**: 2 columns — left: heading + 3-line story + "About the studio" link; right: "12+ years · 12 industries" as two plain lines (not a stat strip). 
+9. Targets (report before/after): Home total height ≤ 8,000px at 1440×900; no pinned/scroll-jacked sections left on Home; every section header identical in style; Lighthouse mobile still ≥ 95 perf, CLS 0.
+10. Apply the same container/header/card system to /work/, /services/, /industries/, /about/, /blog/ so every page shares the rhythm.
+Commit `Phase 13: organised layout system`, report the Actions run.
