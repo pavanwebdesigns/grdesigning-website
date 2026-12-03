@@ -906,3 +906,10 @@ Fix (all 4 service pages via `src/pages/services/[slug].astro`), commit `Phase 1
 3. If a service has 0 visible projects (Branding today), hide the Related work section entirely — no empty state.
 4. Same rule for the Industries page links and Education page "Education work" (use the shared card; include archive entries).
 5. Check every card image actually loads (no empty frames) at 1440 and 390; report the project count per service page + section height + Actions run.
+
+### 14b — Hero headline in 2 lines on desktop (Pavan, 3 Dec)
+Measured at 1024px: H1 font 71.7px, but the H1 box is capped at 625px wide, so it wraps to 3 lines. "We design & build" = 582px, widest rotating word "websites" = 296px → line 1 needs ≈ 900px, which fits the container at ≥1024px (≈ 960px usable; at 1440 ≈ 950px of 1200px).
+1. ≥1024px: exactly 2 lines — line 1 "We design & build [rotating word]", line 2 "people enjoy using." (underline on "enjoy" stays). Remove the 625px max-width on the H1 for this breakpoint (use the container width); keep `text-wrap: balance` off for this H1 so the browser doesn't rebalance into 3 lines.
+2. The rotating slot keeps a FIXED width = widest word ("websites"), word left-aligned inside the slot, so nothing moves when words change (CLS 0). Accept the small trailing space after short words; do NOT animate the slot width.
+3. 768–1023px: 3 lines (current layout). <768px: current mobile layout (max 4 lines), rotating word never overflows.
+4. Hero height at 1440 should drop by ~one line (~80px). Check 1024, 1280, 1440, 1920 for a clean 2-line break (no word wrapping onto a third line at any of them). Commit `Phase 14b: two-line hero` together with Phase 14 or right after it.
