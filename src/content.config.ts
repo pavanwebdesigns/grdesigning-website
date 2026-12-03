@@ -128,7 +128,7 @@ const testimonials = defineCollection({
 		}),
 });
 
-/** Blog posts (seeded in Phase 8b). `hasBlog` requires ≥ 4 non-draft entries. */
+/** Blog posts. `hasBlog` requires ≥ 2 non-draft entries (Phase 11c). */
 const blog = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
 	schema: ({ image }) =>

@@ -9,6 +9,7 @@ import Section from '../../components/Section.astro';
 import ProjectCover from '../../components/visuals/ProjectCover.astro';
 import { site } from '../../data/site';
 import {
+	extractPostCta,
 	extractToc,
 	formatBlogDate,
 	readingTimeMinutes,
@@ -48,6 +49,11 @@ const articleLd = articleJsonLd({
 	updated: data.updated,
 	author: data.author,
 });
+
+const postCta = extractPostCta(body) ?? {
+	label: site.cta.label,
+	href: site.cta.href,
+};
 ---
 
 <BaseLayout
@@ -177,17 +183,17 @@ const articleLd = articleJsonLd({
 					class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
 					data-reveal
 				>
-					Have a project in mind?
+					Next step
 				</h2>
 				<p class="mx-auto mt-[var(--space-3)] max-w-[40ch] text-muted">
-					Tell us what you’re building — we’ll reply with next steps.
+					Continue from this article — or tell us what you’re building.
 				</p>
 				<div class="mt-[var(--space-6)] flex flex-wrap justify-center gap-[var(--space-4)]">
-					<Button href={site.cta.href} variant="primary" magnetic>
-						{site.cta.label}
+					<Button href={postCta.href} variant="primary" magnetic>
+						{postCta.label}
 					</Button>
-					<Button href={site.whatsappHref} variant="secondary">
-						WhatsApp
+					<Button href={site.cta.href} variant="secondary">
+						{site.cta.label}
 					</Button>
 				</div>
 			</div>

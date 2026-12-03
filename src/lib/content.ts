@@ -40,10 +40,10 @@ export function isDraftTestimonial(entry: CollectionEntry<'testimonials'>): bool
 	return !entry.data.verified;
 }
 
-/** Nav/footer: show Blog only when ≥ 4 published (non-draft) posts exist. */
+/** Nav/footer: show Blog when ≥ 2 published (non-draft) posts exist (Phase 11c). */
 export async function hasBlog(): Promise<boolean> {
 	const published = await getCollection('blog', ({ data }) => !data.draft);
-	return published.length >= 4;
+	return published.length >= 2;
 }
 
 export async function getPublishableBlog(): Promise<CollectionEntry<'blog'>[]> {

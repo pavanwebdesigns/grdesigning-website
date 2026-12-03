@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 11c — Blog live (3 Dec 2026)
+
+- Replaced placeholder posts with `docs/blog-drafts/` (2 published 2026-12-03; `one-website-five-branches` draft 2026-12-17; cost post stays draft)
+- Nav/footer Blog link when ≥2 published; BlogPosting JSON-LD; end CTA uses post’s last internal link
+- Sitemap includes both published posts; drafts excluded from production
+
 ## Phase 11a — Hide draft scaffolding on staging (3 Dec 2026)
 
 - `PUBLIC_SHOW_DRAFT_MARKERS` (default false): hides DRAFT badges/tints and `[CONFIRM …]` UI; confirm-only elements omitted

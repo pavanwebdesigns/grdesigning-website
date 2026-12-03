@@ -53,3 +53,11 @@ export function formatBlogDate(date: Date): string {
 		year: 'numeric',
 	}).format(date);
 }
+
+/** Last in-article internal link — used for the end-of-post CTA (Phase 11c). */
+export function extractPostCta(body: string): { label: string; href: string } | null {
+	const matches = [...body.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)];
+	const last = matches.at(-1);
+	if (!last) return null;
+	return { label: last[1].trim(), href: last[2] };
+}

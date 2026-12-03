@@ -157,7 +157,7 @@ export function articleJsonLd(input: {
 }) {
 	return {
 		'@context': 'https://schema.org',
-		'@type': 'Article',
+		'@type': 'BlogPosting',
 		headline: input.title,
 		description: input.description,
 		datePublished: input.date.toISOString(),
