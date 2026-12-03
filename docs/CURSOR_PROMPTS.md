@@ -913,3 +913,13 @@ Measured at 1024px: H1 font 71.7px, but the H1 box is capped at 625px wide, so i
 2. The rotating slot keeps a FIXED width = widest word ("websites"), word left-aligned inside the slot, so nothing moves when words change (CLS 0). Accept the small trailing space after short words; do NOT animate the slot width.
 3. 768–1023px: 3 lines (current layout). <768px: current mobile layout (max 4 lines), rotating word never overflows.
 4. Hero height at 1440 should drop by ~one line (~80px). Check 1024, 1280, 1440, 1920 for a clean 2-line break (no word wrapping onto a third line at any of them). Commit `Phase 14b: two-line hero` together with Phase 14 or right after it.
+
+### 14c — Fixed nav loses its look on scroll (Pavan, 3 Dec)
+Measured on staging Home at 1440 after scrolling:
+- The nav bar gets `background: paper / 0.8` but `backdrop-filter: none` (no blur is applied), so section headings and screenshots show straight through it (e.g. "to put our name on" visible behind the links) — it reads as "no background".
+- It also hides on every scroll-down (translateY −92px) and only comes back on scroll-up, so over long sections (e.g. the dark Services band) there is no nav at all.
+Fix, commit `Phase 14c: solid glass nav`:
+1. Scrolled state (after 24px): pill/bar background `color-mix(in oklab, var(--color-paper) 88%, transparent)` + `backdrop-filter: blur(16px) saturate(160%)` (with `-webkit-` prefix), 1px border `--color-line`, soft shadow (0 8px 24px rgb(0 0 0 / .06)). If `@supports not (backdrop-filter: blur(1px))` → background 97% opaque. Dark mode: same with `--color-surface`.
+2. Keep it ALWAYS visible (remove hide-on-scroll-down) — it's only 72px.
+3. At the top of the page (not scrolled) it may stay transparent as now; transition background/border/shadow 200ms ease.
+4. Check over: hero, the dark Services band, screenshots in Selected work, the dark CTA, and in dark mode. Text/icons in the nav must stay ≥ 4.5:1 everywhere.
