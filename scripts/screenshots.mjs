@@ -455,13 +455,131 @@ function slugFromFolder(folder) {
 	return base || 'local-site';
 }
 
+/** Dismiss tour / toast overlays before capture. Keep DEMO · SAMPLE DATA chip. */
+async function dismissSchooldeskOverlays(page) {
+	try {
+		const skip = page.getByRole('button', { name: /^Skip$/i });
+		if (await skip.isVisible({ timeout: 600 })) await skip.click({ timeout: 1000 });
+	} catch {
+		/* no tour */
+	}
+	await page.evaluate(() => {
+		const texts = ['skip', 'start demo tour', 'got it', 'dismiss', 'close'];
+		for (const btn of document.querySelectorAll('button, [role="button"], a')) {
+			const t = (btn.textContent || '').trim().toLowerCase();
+			if (texts.some((x) => t === x || t.includes(x))) {
+				try {
+					btn.click();
+				} catch {
+					/* ignore */
+				}
+			}
+		}
+		for (const el of document.querySelectorAll('body *')) {
+			if (!(el instanceof HTMLElement)) continue;
+			const label = (el.textContent || '').toLowerCase();
+			if (label.includes('demo tour') && label.includes('step')) {
+				el.style.setProperty('display', 'none', 'important');
+			}
+		}
+	});
+	await page.waitForTimeout(400);
+}
+
+/**
+ * SchoolDesk demo at admin.littleintellects.in — sample data only.
+ * node scripts/screenshots.mjs --schooldesk
+ */
+async function captureSchooldesk(browser) {
+	const base = 'https://admin.littleintellects.in/';
+	const outDir = path.join(outRoot, 'schooldesk');
+	await mkdir(outDir, { recursive: true });
+	const files = [];
+
+	async function shot(page, name) {
+		await dismissSchooldeskOverlays(page);
+		await page.waitForTimeout(2500); // charts finish animating
+		const buf = await page.screenshot({ fullPage: false, type: 'png' });
+		const file = `${name}.webp`;
+		await saveWebp(buf, path.join(outDir, file));
+		files.push(file);
+		console.log('  saved', file);
+	}
+
+	const desktop = await browser.newContext({
+		viewport: DEFAULT_VIEWPORTS.desktop,
+		deviceScaleFactor: 1,
+	});
+	const page = await desktop.newPage();
+	await page.goto(base, { waitUntil: 'networkidle', timeout: 90_000 });
+	await page.getByRole('button', { name: /Admin \(Naveen\)/i }).click();
+	await page.waitForTimeout(2000);
+	await dismissSchooldeskOverlays(page);
+
+	const routes = [
+		{ hash: '#/', name: 'dashboard-desktop' },
+		{ hash: '#/enquiries', name: 'enquiries-desktop' },
+		{ hash: '#/fees', name: 'fees-desktop' },
+		{ hash: '#/attendance', name: 'attendance-desktop' },
+		{ hash: '#/students', name: 'students-desktop' },
+	];
+
+	for (const route of routes) {
+		await page.goto(base + route.hash, { waitUntil: 'networkidle', timeout: 60_000 });
+		await page.waitForTimeout(800);
+		await shot(page, route.name);
+	}
+
+	// Log out → Parent on mobile
+	await page.evaluate(() => {
+		try {
+			localStorage.clear();
+			sessionStorage.clear();
+		} catch {
+			/* ignore */
+		}
+	});
+	await desktop.close();
+
+	const mobile = await browser.newContext({
+		viewport: DEFAULT_VIEWPORTS.mobile,
+		deviceScaleFactor: 1,
+		isMobile: true,
+		hasTouch: true,
+	});
+	const mPage = await mobile.newPage();
+	await mPage.goto(base, { waitUntil: 'networkidle', timeout: 90_000 });
+	await mPage.getByRole('button', { name: /^Parent$/i }).click();
+	await mPage.waitForTimeout(2000);
+	await dismissSchooldeskOverlays(mPage);
+	await shot(mPage, 'parent-mobile');
+	await mobile.close();
+
+	await writeFile(
+		path.join(outDir, 'manifest.json'),
+		JSON.stringify(
+			{ slug: 'schooldesk', url: base, capturedAt: new Date().toISOString(), files },
+			null,
+			'\t',
+		) + '\n',
+	);
+}
+
 async function main() {
 	const argv = process.argv.slice(2);
 	const local = parseLocal(argv);
+	const schooldesk = argv.includes('--schooldesk');
 
 	const browser = await chromium.launch({ headless: true });
 
 	try {
+		if (schooldesk) {
+			console.log('Capturing SchoolDesk demo screenshots…');
+			await captureSchooldesk(browser);
+			console.log('Done. Screenshots are in src/assets/work/schooldesk/');
+			return;
+		}
+
 		if (local) {
 			const absFolder = path.resolve(local.folder);
 			if (local.oluna || /osole|o.?luna/i.test(absFolder)) {

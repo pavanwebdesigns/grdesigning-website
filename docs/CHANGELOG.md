@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 10b — SchoolDesk real screenshots (3 Dec 2026)
+
+- `screenshots.mjs --schooldesk` against admin.littleintellects.in demo (Admin + Parent; sample data)
+- Case study: browser showcase + dashboard screenshot; gallery enquiries/fees/attendance/students/parent; feature cards updated; code-built demo removed
+- Home / Work / Education glance use the real dashboard (enquiry toast kept on Education)
+
 ## Phase 10 — Content application (3 Dec 2026)
 
 - `src/data/site.ts`: foundingYear `'2014 [CONFIRM A1]'`; hours `'Mon–Sat, 10:00 am – 7:00 pm IST [CONFIRM A2]'`; responseTime confirmed; geo 17.4435/78.4710; Facebook social active; added `foundingYearClean()` helper
