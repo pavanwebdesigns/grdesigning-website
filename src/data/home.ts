@@ -44,27 +44,27 @@ export const home = {
 		{
 			key: 'discover',
 			title: 'Discover',
-			body: 'We start with a call and your goals: who the site or app is for, what it must do, and what success looks like.',
+			body: "A call about your goals and who it's for.",
 		},
 		{
 			key: 'define',
 			title: 'Define',
-			body: 'You get a written scope, timeline and quote before any design starts — so the brief is clear for everyone.',
+			body: 'Written scope, timeline and quote first.',
 		},
 		{
 			key: 'design',
 			title: 'Design',
-			body: 'Wireframes, then full designs you can click through. You review each round; we refine until it feels right.',
+			body: 'Clickable designs you review with us.',
 		},
 		{
 			key: 'build',
 			title: 'Build',
-			body: 'The same team builds it: fast, accessible, and easy for you to update after launch without a specialist.',
+			body: 'Fast, accessible and easy to update.',
 		},
 		{
 			key: 'launch',
 			title: 'Launch & Grow',
-			body: 'We launch, hand over everything you own, and stay on for fixes and improvements as the product grows.',
+			body: 'We launch, hand over and keep improving.',
 		},
 	],
 	aboutTeaser: {

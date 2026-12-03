@@ -2,7 +2,7 @@
 import Container from '../Container.astro';
 import DraftBadge from '../DraftBadge.astro';
 import Section from '../Section.astro';
-import SectionLabel from '../SectionLabel.astro';
+import SectionHeader from '../SectionHeader.astro';
 import { getClientWordmarks } from '../../lib/content';
 import { showDraftMarkers } from '../../lib/drafts';
 
@@ -11,10 +11,9 @@ interface Props {
 	label?: string;
 }
 
-const { labelIndex = '02', label = 'Clients' } = Astro.props;
+const { labelIndex = '01', label = 'Clients' } = Astro.props;
 const wordmarks = await getClientWordmarks();
 const draft = wordmarks.some((w) => w.draft);
-// Minimum 6 to render; in production permissionConfirmed entries only.
 const show = wordmarks.length >= 6;
 const headingId = 'clients-heading';
 ---
@@ -23,18 +22,16 @@ const headingId = 'clients-heading';
 	show && (
 		<Section class="overflow-x-clip !py-[var(--space-16)]" aria-labelledby={headingId}>
 			<Container>
-				<div class="mb-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-3)]">
-					<SectionLabel index={labelIndex} label={label} />
-					{draft && <DraftBadge />}
-				</div>
-				<h2 id={headingId} class="sr-only">
-					{label}
-				</h2>
+				<SectionHeader index={labelIndex} label={label} title="Clients" titleId={headingId}>
+					{draft && (
+						<div class="mt-[var(--space-3)] flex justify-center">
+							<DraftBadge />
+						</div>
+					)}
+				</SectionHeader>
 			</Container>
 
-			{/* Marquee outer — hover/focus-within pauses animation */}
-			<div class="client-marquee" data-marquee aria-hidden="true">
-				{/* Track is duplicated; translateX(-50%) scrolls by exactly one full set */}
+			<div class="client-marquee mt-[var(--space-8)]" data-marquee aria-hidden="true">
 				<ul
 					class="client-marquee__track m-0 flex w-max list-none items-center gap-[var(--space-10)] px-[var(--gutter)] p-0"
 					aria-hidden="true"
@@ -54,7 +51,6 @@ const headingId = 'clients-heading';
 							)}
 						</li>
 					))}
-					{/* Duplicate track for seamless loop */}
 					{wordmarks.map((w) => (
 						<li
 							class:list={[
@@ -86,13 +82,11 @@ const headingId = 'clients-heading';
 		animation: marquee-scroll 40s linear infinite;
 	}
 
-	/* Pause on hover or keyboard focus within */
 	.client-marquee:hover .client-marquee__track,
 	.client-marquee:focus-within .client-marquee__track {
 		animation-play-state: paused;
 	}
 
-	/* Reduced-motion: static wrapping list, no animation */
 	@media (prefers-reduced-motion: reduce) {
 		.client-marquee__track {
 			animation: none;
@@ -103,14 +97,12 @@ const headingId = 'clients-heading';
 </style>
 
 <script>
-	/** Adjust animation duration so the scroll speed is ~40 px/s regardless of content width. */
 	function calibrateMarquee() {
 		const track = document.querySelector<HTMLElement>('[data-marquee] .client-marquee__track');
 		if (!track) return;
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		// Track width = 2× one set of items; we want to cover half that in duration seconds.
 		const halfWidth = track.scrollWidth / 2;
-		const duration = Math.max(10, halfWidth / 40); // ≥10 s
+		const duration = Math.max(10, halfWidth / 40);
 		track.style.animationDuration = `${duration}s`;
 	}
 

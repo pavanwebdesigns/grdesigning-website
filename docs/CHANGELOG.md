@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 13.1 — No truncation + numbering (3 Dec 2026)
+
+- Home work + process: removed line-clamp; short blurbs that fit ≤2 lines (SchoolDesk / Little Daffodils / O'Luna / Stock Analyzer + 5 process steps)
+- Explicit section numbers 01–06 on Home; label spacing `01 — Clients` (nbsp); Clients uses centred SectionHeader
+
 ## Phase 13 — Organised layout system (3 Dec 2026)
 
 - Restored brand `--color-accent: #ff5a1f`; added `--color-accent-text` (#e84e12 light / #ff5a1f dark) for large accent text only

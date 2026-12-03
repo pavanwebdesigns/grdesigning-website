@@ -6,15 +6,17 @@ interface Props {
 	title: string;
 	titleId: string;
 	intro?: string;
+	/** Explicit section number, e.g. "02" (Phase 13.1). */
+	index?: string;
 	ink?: boolean;
 	class?: string;
 }
 
-const { label, title, titleId, intro, ink = false, class: className = '' } = Astro.props;
+const { label, title, titleId, intro, index, ink = false, class: className = '' } = Astro.props;
 ---
 
 <div class:list={['mx-auto max-w-[40rem] text-center', className]}>
-	<SectionLabel label={label} ink={ink} class="justify-center" />
+	<SectionLabel label={label} index={index} ink={ink} class="justify-center" />
 	<h2
 		id={titleId}
 		class:list={[

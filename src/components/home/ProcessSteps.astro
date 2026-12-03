@@ -12,7 +12,7 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 
 <Section aria-labelledby="process-heading">
 	<Container>
-		<SectionHeader label="Process" title="How we work" titleId="process-heading" />
+		<SectionHeader index="05" label="Process" title="How we work" titleId="process-heading" />
 
 		<ol
 			class="process-grid mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-4)] p-0 sm:grid-cols-3 lg:grid-cols-5"
@@ -34,7 +34,7 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 							<h3 class="font-display text-[length:var(--text-body)] font-semibold tracking-[var(--tracking-display)]">
 								{step.title}
 							</h3>
-							<p class="line-clamp-2 text-[length:var(--text-small)] text-muted">{step.body}</p>
+							<p class="text-[length:var(--text-small)] text-muted">{step.body}</p>
 						</article>
 					</li>
 				))

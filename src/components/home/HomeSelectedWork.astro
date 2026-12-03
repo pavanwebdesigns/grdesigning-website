@@ -14,6 +14,14 @@ interface Props {
 	projects: CollectionEntry<'work'>[];
 }
 
+/** Home card one-liners (Phase 13.1) — never truncate; fit ≤2 lines at 1440/1024. */
+const HOME_BLURBS: Record<string, string> = {
+	'schooldesk-erp': 'School ERP for admissions, fees, attendance and parents.',
+	'little-daffodils': 'One website for a preschool with five Hyderabad branches.',
+	'oluna-restaurant-pos': 'Waiter, kitchen and admin apps for a two-branch restaurant.',
+	'stock-analyzer': 'Private market dashboard with live prices and a screener.',
+};
+
 const { projects } = Astro.props;
 ---
 
@@ -22,6 +30,7 @@ const { projects } = Astro.props;
 		<Section aria-labelledby="selected-work-heading">
 			<Container>
 				<SectionHeader
+					index="02"
 					label="Selected work"
 					title="Work we’re proud to put our name on"
 					titleId="selected-work-heading"
@@ -34,6 +43,7 @@ const { projects } = Astro.props;
 						const showcase = data.showcase;
 						const screenshot = showcase?.screenshot;
 						const frame = showcase?.frame === 'phone' ? 'phone' : 'browser';
+						const blurb = HOME_BLURBS[project.id] ?? data.summary;
 
 						return (
 							<li>
@@ -66,9 +76,7 @@ const { projects } = Astro.props;
 										<h3 class="mt-[var(--space-1)] font-display text-[length:var(--text-body)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent-text md:text-[length:var(--text-h3)]">
 											{data.title}
 										</h3>
-										<p class="mt-[var(--space-1)] line-clamp-1 text-[length:var(--text-small)] text-muted">
-											{data.summary}
-										</p>
+										<p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">{blurb}</p>
 										<div class="mt-[var(--space-2)] flex flex-wrap gap-[var(--space-2)]">
 											<Tag>{workTypeLabels[data.type]}</Tag>
 											<Tag>{workStatusPill(data.status, data.statusPill)}</Tag>

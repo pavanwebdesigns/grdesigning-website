@@ -90,13 +90,14 @@
 		counter-reset: section-label;
 	}
 
-	/* Phase 12 — auto section numbers from DOM order */
-	.section-label[data-section-label] {
+	/* Phase 12 / 13.1 — auto section numbers (only when no explicit index) */
+	.section-label--auto[data-section-label] {
 		counter-increment: section-label;
 	}
 
-	.section-label[data-section-label]::before {
-		content: counter(section-label, decimal-leading-zero) ' — ';
+	.section-label--auto[data-section-label]::before {
+		/* nbsp so the gap after the dash never collapses */
+		content: counter(section-label, decimal-leading-zero) '\00a0—\00a0';
 	}
 
 	h1,
