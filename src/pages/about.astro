@@ -12,7 +12,8 @@ import TeamAvatar from '../components/visuals/TeamAvatar.astro';
 import { aboutPage, getAboutMilestones } from '../data/about';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { includeDrafts } from '../lib/drafts';
-import { site } from '../data/site';
+import { site, foundingYearClean } from '../data/site';
+import { hasConfirmNote } from '../lib/confirm-text';
 
 const { items: milestones, draft: milestonesDraft } = getAboutMilestones();
 const breadcrumbs = breadcrumbJsonLd([
@@ -20,26 +21,17 @@ const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'About', path: '/about/' },
 ]);
 
-const description =
-	site.foundingYear === 'PLACEHOLDER'
-		? 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.'
-		: `GR Designing is a design & development studio in Hyderabad — since ${site.foundingYear}.`;
+const cleanYear = foundingYearClean();
+const description = cleanYear
+	? `GR Designing is a design & development studio in Hyderabad — since ${cleanYear}.`
+	: 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.';
 ---
 
 <BaseLayout title="About" description={description}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 
 	<PageHero label="About" labelIndex="01" title={aboutPage.hero.title}>
-		{
-			aboutPage.hero.intro.includes('PLACEHOLDER') ? (
-				<p class="mt-[var(--space-4)] flex max-w-2xl flex-wrap items-baseline gap-x-[var(--space-3)] gap-y-[var(--space-2)] text-muted">
-					<span>{aboutPage.hero.intro}</span>
-					<DraftBadge />
-				</p>
-			) : (
-				<p class="mt-[var(--space-4)] max-w-2xl text-muted">{aboutPage.hero.intro}</p>
-			)
-		}
+		<p class="mt-[var(--space-4)] max-w-2xl text-muted">{aboutPage.hero.intro}</p>
 	</PageHero>
 
 	<Section aria-labelledby="story-heading">
@@ -52,7 +44,13 @@ const description =
 				>
 					Our story
 				</h2>
-				{milestonesDraft && <DraftBadge />}
+			</div>
+
+			{/* Story prose paragraphs */}
+			<div class="max-w-[68ch] space-y-[var(--space-5)]">
+				{aboutPage.story.map((para) => (
+					<p class="text-muted">{para}</p>
+				))}
 			</div>
 
 			<AboutTimeline size="story" milestones={milestones} />
@@ -85,7 +83,6 @@ const description =
 				>
 					What we believe
 				</h2>
-				<DraftBadge />
 			</div>
 			<ol class="list-none space-y-[var(--space-10)] p-0">
 				{
@@ -156,7 +153,8 @@ const description =
 				>
 					Team
 				</h2>
-				<DraftBadge />
+				{/* A5 — Kiran's title still needs confirmation */}
+				{aboutPage.team.some((m) => hasConfirmNote(m.role)) && <DraftBadge />}
 			</div>
 
 			<div class="grid gap-[var(--space-8)] sm:grid-cols-2 lg:grid-cols-3">
@@ -169,29 +167,33 @@ const description =
 							<h3 class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
 								{member.name}
 							</h3>
-							<p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">{member.role}</p>
-							{'note' in member && member.note ? (
-								<ConfirmCopy
-									text={member.note}
-									class="mt-[var(--space-3)] max-w-sm text-[length:var(--text-small)] text-muted"
-								/>
-							) : null}
+							<ConfirmCopy
+								text={member.role}
+								as="p"
+								class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted"
+							/>
+							<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{member.bio}</p>
 						</article>
 					))
 				}
-				<article class="flex flex-col">
-					<div
-						class="flex aspect-square max-w-[12rem] items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-line bg-surface px-[var(--space-4)] text-center"
-						aria-hidden="true"
-					>
-						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-							{aboutPage.photoSlot.label}
-						</p>
-					</div>
-					<p class="mt-[var(--space-4)] max-w-[16rem] text-[length:var(--text-small)] text-muted">
-						{aboutPage.photoSlot.note}
-					</p>
-				</article>
+				{/* Photo slot — hidden until a real studio photo exists */}
+				{
+					aboutPage.photoSlot.show && (
+						<article class="flex flex-col">
+							<div
+								class="flex aspect-square max-w-[12rem] items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-line bg-surface px-[var(--space-4)] text-center"
+								aria-hidden="true"
+							>
+								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									{aboutPage.photoSlot.label}
+								</p>
+							</div>
+							<p class="mt-[var(--space-4)] max-w-[16rem] text-[length:var(--text-small)] text-muted">
+								{aboutPage.photoSlot.note}
+							</p>
+						</article>
+					)
+				}
 			</div>
 		</Container>
 	</Section>

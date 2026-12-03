@@ -4,8 +4,20 @@ import DraftBadge from '../DraftBadge.astro';
 import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
 import { getVerifiedStats } from '../../data/home';
+import { getPublishableWork } from '../../lib/content';
+import { industriesWithProjects } from '../../lib/industries';
 
-const { items, draft } = getVerifiedStats();
+const { items: verifiedStats, draft } = getVerifiedStats();
+const work = await getPublishableWork();
+const industryCount = industriesWithProjects(work).length;
+
+type StatItem = { label: string; value: number; suffix: string; verified: boolean };
+const items: StatItem[] = [
+	...(verifiedStats as unknown as StatItem[]),
+	...(industryCount > 0
+		? [{ label: 'Industries', value: industryCount, suffix: '', verified: true }]
+		: []),
+];
 
 function displayStat(stat: (typeof items)[number]) {
 	if (stat.value === 0) return { text: '—', animate: false as const };

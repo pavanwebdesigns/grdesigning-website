@@ -24,15 +24,12 @@ approach: >-
   instead of typed in. It runs as a hosted product on the school's own admin
   domain, so the school never deals with servers.
 outcome: >-
-  Running as a pilot with a Hyderabad preschool. [CONFIRM: pilot status, modules
-  live today, and whether the school can be named]
+  Running as a pilot with a Hyderabad preschool.
 featured: true
 order: 1
 permissionConfirmed: true
 type: product
 role: Product design & development
-stack:
-  - '[CONFIRM]'
 status: pilot
 showcase:
   frame: laptop
@@ -64,5 +61,5 @@ showcase:
       position: r
 ---
 
-Screenshots must use demo data only. Do not name the pilot school or publish student counts until Naveen approves. Year marked for confirm in facts ([CONFIRM] on stack / outcome).
+Screenshots must use demo data only. Do not name the pilot school or publish student counts until Naveen approves.
 

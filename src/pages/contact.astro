@@ -8,14 +8,15 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import { site } from '../data/site';
 import { breadcrumbJsonLd, localBusinessJsonLd } from '../lib/seo';
+import { hasConfirmNote } from '../lib/confirm-text';
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
 	{ name: 'Contact', path: '/contact/' },
 ]);
 
-const hoursPlaceholder = site.hours.includes('PLACEHOLDER');
-const responsePlaceholder = site.responseTime.includes('PLACEHOLDER');
+const hoursPlaceholder = site.hours.includes('PLACEHOLDER') || hasConfirmNote(site.hours);
+const responsePlaceholder = site.responseTime.includes('PLACEHOLDER') || hasConfirmNote(site.responseTime);
 ---
 
 <BaseLayout

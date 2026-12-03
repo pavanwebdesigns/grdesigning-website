@@ -3,7 +3,7 @@ import Container from '../Container.astro';
 import DraftBadge from '../DraftBadge.astro';
 import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
-import { getClientLogos } from '../../data/home';
+import { getClientWordmarks } from '../../lib/content';
 
 interface Props {
 	labelIndex?: string;
@@ -11,8 +11,10 @@ interface Props {
 }
 
 const { labelIndex = '02', label = 'Clients' } = Astro.props;
-const { items, draft } = getClientLogos();
-const show = items.length >= 6 || draft;
+const wordmarks = await getClientWordmarks();
+const draft = wordmarks.some((w) => w.draft);
+// Minimum 6 to render; in production permissionConfirmed entries only.
+const show = wordmarks.length >= 6;
 const headingId = 'clients-heading';
 ---
 
@@ -29,41 +31,38 @@ const headingId = 'clients-heading';
 				</h2>
 			</Container>
 
-			<div class="logo-marquee" data-logo-marquee>
+			{/* Marquee outer — hover/focus-within pauses animation */}
+			<div class="client-marquee" data-marquee aria-hidden="true">
+				{/* Track is duplicated; translateX(-50%) scrolls by exactly one full set */}
 				<ul
-					class="logo-marquee__track m-0 flex w-max list-none items-center gap-[var(--space-10)] px-[var(--gutter)] p-0"
-					aria-label="Client logos"
+					class="client-marquee__track m-0 flex w-max list-none items-center gap-[var(--space-10)] px-[var(--gutter)] p-0"
+					aria-hidden="true"
 				>
-					{items.map((logo) => (
-						<li class="flex h-16 w-36 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface grayscale transition-[filter] duration-[var(--duration-fast)] hover:grayscale-0">
-							{logo.src ? (
-								<img
-									src={logo.src}
-									alt={logo.name}
-									width="120"
-									height="40"
-									loading="lazy"
-									class="max-h-8 w-auto"
-								/>
-							) : (
-								<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									Logo
+					{wordmarks.map((w) => (
+						<li
+							class:list={[
+								'shrink-0 select-none whitespace-nowrap rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-6)] py-[var(--space-3)] font-semibold text-[length:var(--text-small)] text-ink transition-colors hover:border-ink',
+								w.draft && 'opacity-50',
+							]}
+						>
+							{w.name}
+							{w.draft && (
+								<span class="ml-[var(--space-2)] font-mono text-[length:var(--text-label)] uppercase text-muted">
+									Draft
 								</span>
 							)}
 						</li>
 					))}
-					{items.map((logo) => (
+					{/* Duplicate track for seamless loop */}
+					{wordmarks.map((w) => (
 						<li
-							class="flex h-16 w-36 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-surface grayscale"
+							class:list={[
+								'shrink-0 select-none whitespace-nowrap rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-6)] py-[var(--space-3)] font-semibold text-[length:var(--text-small)] text-ink',
+								w.draft && 'opacity-50',
+							]}
 							aria-hidden="true"
 						>
-							{logo.src ? (
-								<img src={logo.src} alt="" width="120" height="40" loading="lazy" class="max-h-8 w-auto" />
-							) : (
-								<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									Logo
-								</span>
-							)}
+							{w.name}
 						</li>
 					))}
 				</ul>
@@ -71,3 +70,49 @@ const headingId = 'clients-heading';
 		</Section>
 	)
 }
+
+<style>
+	@keyframes marquee-scroll {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	.client-marquee__track {
+		animation: marquee-scroll 40s linear infinite;
+	}
+
+	/* Pause on hover or keyboard focus within */
+	.client-marquee:hover .client-marquee__track,
+	.client-marquee:focus-within .client-marquee__track {
+		animation-play-state: paused;
+	}
+
+	/* Reduced-motion: static wrapping list, no animation */
+	@media (prefers-reduced-motion: reduce) {
+		.client-marquee__track {
+			animation: none;
+			flex-wrap: wrap;
+			width: auto;
+		}
+	}
+</style>
+
+<script>
+	/** Adjust animation duration so the scroll speed is ~40 px/s regardless of content width. */
+	function calibrateMarquee() {
+		const track = document.querySelector<HTMLElement>('[data-marquee] .client-marquee__track');
+		if (!track) return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		// Track width = 2× one set of items; we want to cover half that in duration seconds.
+		const halfWidth = track.scrollWidth / 2;
+		const duration = Math.max(10, halfWidth / 40); // ≥10 s
+		track.style.animationDuration = `${duration}s`;
+	}
+
+	calibrateMarquee();
+	window.addEventListener('resize', calibrateMarquee, { passive: true });
+</script>

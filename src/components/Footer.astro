@@ -11,7 +11,13 @@ const year = new Date().getFullYear();
 const showBlog = await hasBlog();
 const services = await getServices();
 const work = await getPublishableWork();
-const industryLinks = industriesWithProjects(work);
+// Footer shows only the first 5 priority industries (by slug).
+const FOOTER_INDUSTRY_SLUGS = ['education', 'healthcare', 'restaurants', 'realty', 'fintech'];
+const allIndustryLinks = industriesWithProjects(work);
+const industryLinks = FOOTER_INDUSTRY_SLUGS
+	.map((slug) => allIndustryLinks.find((i) => i.slug === slug))
+	.filter((i): i is NonNullable<typeof i> => Boolean(i))
+	.slice(0, 5);
 
 const studio = [
 	{ label: 'About', href: '/about/' },
@@ -151,7 +157,7 @@ const serviceIcon = {
 			<span aria-hidden="true"> · </span>
 			Since{' '}
 			<ConfirmCopy
-				text="[CONFIRM founding year with Kiran]"
+				text={String(site.foundingYear)}
 				as="span"
 				class="inline font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50"
 			/>

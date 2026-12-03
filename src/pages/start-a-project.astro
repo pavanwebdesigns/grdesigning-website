@@ -8,13 +8,14 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { site } from '../data/site';
+import { hasConfirmNote } from '../lib/confirm-text';
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
 	{ name: 'Start a project', path: '/start-a-project/' },
 ]);
 
-const hoursPlaceholder = site.hours.includes('PLACEHOLDER');
+const hoursPlaceholder = site.hours.includes('PLACEHOLDER') || hasConfirmNote(site.hours);
 ---
 
 <BaseLayout
@@ -25,11 +26,7 @@ const hoursPlaceholder = site.hours.includes('PLACEHOLDER');
 
 	<PageHero label="Contact" labelIndex="01" title="Start a project">
 		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
-			Tell us what you’re building. We’ll reply with next steps —
-			<span class="inline-flex flex-wrap items-center gap-[var(--space-2)]">
-				PLACEHOLDER — usually within one business day.
-				<DraftBadge />
-			</span>
+			Tell us what you’re building. We’ll reply with next steps — {site.responseTime}
 		</p>
 	</PageHero>
 

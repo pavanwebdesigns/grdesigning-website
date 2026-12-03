@@ -12,7 +12,10 @@ interface Props {
 }
 
 const { testimonials } = Astro.props;
-const show = testimonials.length >= 3 || (includeDrafts && testimonials.length > 0);
+// Show section only when ≥1 real (verified) testimonial exists.
+// In staging, show if any testimonials at all; in production require verified.
+const verifiedCount = testimonials.filter((t) => !isDraftTestimonial(t)).length;
+const show = verifiedCount >= 1 || (includeDrafts && testimonials.length > 0);
 const draftMode = testimonials.some(isDraftTestimonial);
 ---
 

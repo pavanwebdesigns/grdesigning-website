@@ -25,7 +25,7 @@ approach: >-
   and calculators are covered by automated tests.
 outcome: >-
   131 tools live, with each tool clearly marked as in-browser or
-  server-processed. [CONFIRM after the privacy-label fix is live]
+  server-processed.
 results:
   - label: Free tools
     value: '131'
@@ -87,5 +87,3 @@ showcase:
       value: Cached ✓
       position: r
 ---
-
-Do not add a live link until the privacy-label fix is confirmed live ([CONFIRM] in outcome).

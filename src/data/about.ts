@@ -1,67 +1,78 @@
-import { includeDrafts } from '../lib/drafts';
-
 export const aboutPage = {
 	hero: {
 		title: 'A design & development studio in Hyderabad.',
 		intro:
-			'PLACEHOLDER — We design and build digital products people enjoy using — UI/UX, websites, apps, portals, CRMs and brand identity, by one team.',
+			'We design and build websites, apps, portals and CRMs — and the brands behind them — from our studio in Begumpet, Hyderabad.',
 	},
+	/**
+	 * Three short paragraphs for the "Our story" prose block.
+	 * Rendered above the milestones timeline in about.astro.
+	 */
+	story: [
+		'GR Designing began in 2014 as a branding and design studio in Begumpet \u2014 logos, brochures, advertising and websites for Hyderabad businesses.',
+		'As clients\u2019 needs moved online, so did the work. In 2026 Kiran and Pavan brought design and engineering into one team, so the studio now takes a product from first sketch to launch: websites, school ERPs, client portals and CRMs.',
+		'We\u2019re still small on purpose. You talk to the people who design and build your product \u2014 no hand-offs, no lost intent.',
+	],
 	milestones: [
 		{
-			label: 'PLACEHOLDER — Studio begins',
-			detail: 'PLACEHOLDER — Founding story arrives with Kiran.',
+			label: '2014 — Studio begins',
+			detail: 'Branding, print and websites for local businesses.',
 		},
 		{
-			label: 'PLACEHOLDER — First product work',
-			detail: 'PLACEHOLDER — Early product and web projects.',
+			label: '2014–2025 — Brands & websites',
+			detail: 'Logos, campaigns and sites across education, healthcare, real estate and more.',
 		},
 		{
-			label: 'PLACEHOLDER — Design + build together',
-			detail: 'PLACEHOLDER — One team owns craft from concept to code.',
+			label: '2026 — Design + build in one team',
+			detail: 'Kiran and Pavan join forces; apps, portals and CRMs join the services.',
 		},
 		{
-			label: 'PLACEHOLDER — Today',
-			detail: 'PLACEHOLDER — Still shipping from Begumpet, Hyderabad.',
+			label: '2026 — SchoolDesk',
+			detail: 'Our own school ERP, piloting with a Hyderabad preschool.',
 		},
 	],
 	principles: [
 		{
 			title: 'Clarity over decoration',
-			body: 'PLACEHOLDER — Make the useful thing obvious before making it ornate.',
+			body: 'Make the useful thing obvious before making it ornate.',
 		},
 		{
 			title: 'Design and code in one team',
-			body: 'PLACEHOLDER — The people who design it help build it, so intent survives shipping.',
+			body: 'The people who design it help build it, so intent survives shipping.',
 		},
 		{
 			title: 'Honest timelines',
-			body: 'PLACEHOLDER — Say what we can deliver, when, and what would change that.',
+			body: 'Say what we can deliver, when, and what would change that.',
 		},
 		{
 			title: 'Built to last',
-			body: 'PLACEHOLDER — Prefer systems and code a future teammate can maintain.',
+			body: 'Prefer systems and code a future teammate can maintain.',
 		},
 	],
 	team: [
 		{
 			name: 'Kiran',
-			role: 'PLACEHOLDER — Founder / Design lead',
+			/** Title wording: confirm with Kiran [CONFIRM A5]. */
+			role: 'Founder · Design lead [CONFIRM A5]',
+			bio: 'Leads brand and product design.',
 			initials: 'K',
 			clay: 'brand' as const,
 		},
 		{
 			name: 'Pavan',
-			role: 'PLACEHOLDER — Design & engineering',
+			role: 'Design & engineering',
+			bio: 'UI/UX designer and full-stack developer, 8+ years building websites and web apps.',
 			initials: 'P',
 			clay: 'code' as const,
-			note: 'Pavan has run his own web studio, WebArrow Design Solutions, since 2022. [CONFIRM start year with Pavan — Gmail shows the profile existed by Dec 2022; it may be older]',
 		},
 	],
 	photoSlot: {
-		label: 'PLACEHOLDER — Team photo',
-		note: 'Real studio / team photo lands here (D12 exception).',
+		/** Set show: true when a real studio / team photo is available. */
+		show: false,
+		label: 'Team photo',
+		note: 'Real studio / team photo lands here.',
 	},
-	/** Trust list — DRAFT until Kiran confirms each item. */
+	/** Trust list — DRAFT until Kiran confirms each item [CONFIRM A6]. */
 	alwaysGet: {
 		title: 'What you always get',
 		items: [
@@ -71,12 +82,11 @@ export const aboutPage = {
 			'Handover notes',
 			'Post-launch support period',
 		],
-		confirmNote:
-			'[CONFIRM each with Kiran — only list what you will really do]',
+		confirmNote: '[CONFIRM A6 — Kiran to confirm all 5 items before publishing]',
 	},
 } as const;
 
 export function getAboutMilestones() {
-	if (includeDrafts) return { items: aboutPage.milestones, draft: true as const };
-	return { items: [] as typeof aboutPage.milestones, draft: false as const };
+	// Milestones are now real facts — always return them, non-draft.
+	return { items: aboutPage.milestones, draft: false as const };
 }

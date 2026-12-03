@@ -1,5 +1,24 @@
 # Changelog
 
+## Phase 10 — Content application (3 Dec 2026)
+
+- `src/data/site.ts`: foundingYear `'2014 [CONFIRM A1]'`; hours `'Mon–Sat, 10:00 am – 7:00 pm IST [CONFIRM A2]'`; responseTime confirmed; geo 17.4435/78.4710; Facebook social active; added `foundingYearClean()` helper
+- `src/data/home.ts`: process bodies from CONTENT_FINAL; aboutTeaser story; stats → Years 12+ verified; Projects/Clients tiles removed (A3/A4 pending); `getClientLogos` stub; `getHeroMeta` uses `foundingYearClean()`; Industries computed dynamically in StatCounter
+- `src/data/about.ts`: hero intro real; `story` 3-paragraph array; milestones 4 real entries; principles drop PLACEHOLDER; team Kiran/Pavan real roles + bios, WebArrow note removed; photoSlot `show:false`; alwaysGet `[CONFIRM A6]`; `getAboutMilestones` → non-draft always
+- `src/pages/about.astro`: story paragraphs rendered; principles DraftBadge removed; team uses `bio` field; photoSlot conditional on `show`; `hasConfirmNote` for team DraftBadge
+- `src/pages/index.astro` + `about.astro`: description uses `foundingYearClean()`
+- `src/components/Footer.astro`: industries limited to first 5 priority slugs; founding year via `ConfirmCopy`
+- `src/components/home/LogoMarquee.astro`: sources client wordmarks from work entries via `getClientWordmarks()`; text wordmarks; CSS `@keyframes marquee-scroll`; pause on hover/focus-within; reduced-motion = static wrap; JS calibrates speed to 40 px/s
+- `src/components/home/StatCounter.astro`: dynamic industries count from `industriesWithProjects()`
+- `src/lib/content.ts`: added `getClientWordmarks()`
+- `src/content/services/*.md`: drop PLACEHOLDER; Mobile apps → Installable web apps (PWA); FAQs with [CONFIRM A8]/[CONFIRM A9]; body paragraphs from CONTENT_FINAL
+- `src/pages/privacy.astro`: real short policy; December 2026; no PLACEHOLDER; DraftBadge removed
+- `src/pages/start-a-project.astro` + `contact.astro`: response line = `site.responseTime`; `hasConfirmNote` for hours flag
+- `src/components/home/TestimonialSlider.astro`: show when ≥1 verified testimonial (was ≥3 placeholders)
+- Placeholder testimonials moved to `docs/parked-work/`; `src/content/testimonials/` now empty (section hidden in both prod + staging)
+
+**Open confirms remaining:** A1 (founding year), A2 (office hours), A3 (projects count), A4 (clients count), A5 (Kiran's title), A6 (alwaysGet items), A7 (native apps), A8 (timelines), A9 (ownership), A10 (testimonials)
+
 ## Phase 9c — Dark mode (3 Dec 2026)
 
 - Default light; header + mobile sun/moon toggle; `localStorage` + inline head script (no flash)

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/Container.astro';
-import DraftBadge from '../components/DraftBadge.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import { breadcrumbJsonLd } from '../lib/seo';
@@ -15,16 +14,13 @@ const breadcrumbs = breadcrumbJsonLd([
 
 <BaseLayout
 	title="Privacy"
-	description="PLACEHOLDER — How GR Designing handles enquiry form data on grdesigning.com."
+	description="How GR Designing handles enquiry form data on grdesigning.com."
 >
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 
 	<PageHero label="Legal" labelIndex="01" title="Privacy">
-		<div class="mt-[var(--space-3)] flex flex-wrap items-center gap-[var(--space-3)]">
-			<p class="text-[length:var(--text-small)] text-muted">
-				PLACEHOLDER — to be reviewed
-			</p>
-			<DraftBadge />
+		<div class="mt-[var(--space-3)]">
+			<p class="text-[length:var(--text-small)] text-muted">Last updated: December 2026</p>
 		</div>
 	</PageHero>
 
@@ -41,10 +37,14 @@ const breadcrumbs = breadcrumbJsonLd([
 						What we collect
 					</h3>
 					<p class="mt-[var(--space-3)]">
-						PLACEHOLDER — When you use the Start a project form, we collect the details you submit:
-						name, email, phone or WhatsApp number, company (optional), service interest, budget range,
-						timeline (optional), and your message. We do not intentionally collect other personal data
-						through this website.
+						When you use the Start a project or general enquiry forms, we collect the details you submit:
+						name, email address, phone or WhatsApp number, company name (optional), service interest,
+						budget range, timeline (optional), and your message. We do not intentionally collect other
+						personal data through this website.
+					</p>
+					<p class="mt-[var(--space-3)]">
+						This site uses Google Analytics 4 (GA4) in production only. GA4 is configured with IP
+						anonymisation. We do not use advertising or cross-site tracking features.
 					</p>
 				</section>
 
@@ -53,11 +53,12 @@ const breadcrumbs = breadcrumbJsonLd([
 						id="why-heading"
 						class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink"
 					>
-						Why
+						Why we use it
 					</h3>
 					<p class="mt-[var(--space-3)]">
-						PLACEHOLDER — We use enquiry details only to respond to your project request, prepare a
-						quote or next steps, and follow up about that conversation. We do not sell this information.
+						Enquiry details are used only to reply to your project request, prepare a quote or next steps,
+						and follow up about that conversation. We do not sell or share this information with third
+						parties. The GR Designing team receives enquiries by email.
 					</p>
 				</section>
 
@@ -69,9 +70,8 @@ const breadcrumbs = breadcrumbJsonLd([
 						How long we keep it
 					</h3>
 					<p class="mt-[var(--space-3)]">
-						PLACEHOLDER — We keep enquiry records only as long as needed to handle the conversation and
-						any related project work, then remove or archive them according to our internal process
-						(exact retention period to be confirmed before launch).
+						Enquiry records are kept for up to 24 months from the date of first contact, then deleted.
+						Records related to an ongoing project are kept for the duration of that project plus 12 months.
 					</p>
 				</section>
 
@@ -83,9 +83,8 @@ const breadcrumbs = breadcrumbJsonLd([
 						Your rights
 					</h3>
 					<p class="mt-[var(--space-3)]">
-						PLACEHOLDER — You can ask us what enquiry data we hold about you, request a correction, or
-						ask us to delete it where we are not required to keep it. Contact us using the details below
-						and we will respond.
+						You can ask us what enquiry data we hold about you, request a correction, or ask us to delete
+						it. Contact us using the details below and we will respond within 5 working days.
 					</p>
 				</section>
 
@@ -97,7 +96,7 @@ const breadcrumbs = breadcrumbJsonLd([
 						Contact
 					</h3>
 					<p class="mt-[var(--space-3)]">
-						PLACEHOLDER — Privacy questions: {' '}
+						Privacy questions:{' '}
 						<a class="text-accent no-underline hover:underline" href={site.emailHref}>{site.email}</a>
 						{' '}·{' '}
 						<a class="text-accent no-underline hover:underline" href={site.phoneHref}>{site.phone}</a>

@@ -1,5 +1,6 @@
 import { includeDrafts } from '../lib/drafts';
 import { site } from './site';
+import { foundingYearClean } from './site';
 
 export const home = {
 	hero: {
@@ -17,52 +18,50 @@ export const home = {
 		},
 		metaRow: 'Hyderabad · Design + Build · Websites, apps, portals, CRMs',
 	},
-	/** Used by hero meta; verified stats only show when flagged true */
+	/**
+	 * Verified stats only render in production.
+	 * Projects delivered (A3) and Clients (A4) are omitted until Pavan/Kiran confirm numbers.
+	 * Industries count is computed dynamically in StatCounter.astro from work entries.
+	 */
 	stats: [
-		{ label: 'Years designing', value: 12, suffix: '+', verified: false },
-		{ label: 'Projects delivered', value: 0, suffix: '+', verified: false },
-		{ label: 'Clients', value: 0, suffix: '+', verified: false },
-		{ label: 'Industries', value: 0, suffix: '', verified: false },
+		{ label: 'Years designing', value: 12, suffix: '+', verified: true },
 	],
-	/** Never invent client names — drafts show grey LOGO boxes only */
-	clientLogos: [
-		{ name: 'PLACEHOLDER', src: null, verified: false },
-		{ name: 'PLACEHOLDER', src: null, verified: false },
-		{ name: 'PLACEHOLDER', src: null, verified: false },
-		{ name: 'PLACEHOLDER', src: null, verified: false },
-		{ name: 'PLACEHOLDER', src: null, verified: false },
-		{ name: 'PLACEHOLDER', src: null, verified: false },
-	],
+	/**
+	 * Client wordmarks are sourced from work entries in LogoMarquee.astro.
+	 * See src/lib/content.ts → getClientWordmarks().
+	 * This static array is intentionally empty.
+	 */
+	clientLogos: [] as Array<{ name: string; src: null; verified: boolean }>,
 	process: [
 		{
 			key: 'discover',
 			title: 'Discover',
-			body: 'PLACEHOLDER — Listen, research, and map the problem space.',
+			body: 'We start with a call and your goals: who the site or app is for, what it must do, and what success looks like.',
 		},
 		{
 			key: 'define',
 			title: 'Define',
-			body: 'PLACEHOLDER — Align on goals, audience, and success metrics.',
+			body: 'You get a written scope, timeline and quote before any design starts.',
 		},
 		{
 			key: 'design',
 			title: 'Design',
-			body: 'PLACEHOLDER — Explore, iterate, and refine the experience.',
+			body: 'Wireframes, then full designs you can click through. You review, we refine.',
 		},
 		{
 			key: 'build',
 			title: 'Build',
-			body: 'PLACEHOLDER — Ship clean, accessible interfaces that perform.',
+			body: 'The same team builds it: fast, accessible, and easy for you to update.',
 		},
 		{
 			key: 'launch',
 			title: 'Launch & Grow',
-			body: 'PLACEHOLDER — Measure, learn, and keep improving.',
+			body: 'We launch, hand over everything you own, and stay on for fixes and improvements.',
 		},
 	],
 	aboutTeaser: {
 		story:
-			'PLACEHOLDER — We are a small Hyderabad studio that designs products people enjoy using. Real team story arrives with Kiran.',
+			'GR Designing has designed brands, print and websites for Hyderabad businesses since 2014. Today design and engineering sit in one team — so the people who design your product also build it.',
 		cta: { label: 'About the studio', href: '/about/' },
 	},
 	finalCta: {
@@ -81,27 +80,22 @@ export function getVerifiedStats() {
 }
 
 export function getClientLogos() {
-	const verified = home.clientLogos.filter((l) => l.verified);
-	if (verified.length >= 6) return { items: verified, draft: false as const };
-	if (includeDrafts) return { items: home.clientLogos, draft: true as const };
+	// Client wordmarks are now computed from work entries in LogoMarquee.astro.
+	// This function is kept for backward compatibility but always returns empty.
 	return { items: [] as typeof home.clientLogos, draft: false as const };
 }
 
 export function getHeroMeta() {
 	const items: { label: string; value: string }[] = [];
-	if (site.foundingYear !== 'PLACEHOLDER') {
-		items.push({ label: 'Since', value: String(site.foundingYear) });
-	} else if (includeDrafts) {
-		items.push({ label: 'Since', value: 'PLACEHOLDER' });
+
+	const cleanYear = foundingYearClean();
+	if (cleanYear) {
+		items.push({ label: 'Since', value: cleanYear });
 	}
 	items.push({ label: 'City', value: 'Hyderabad' });
 
-	const projectsStat = home.stats.find((s) => s.label.toLowerCase().includes('project'));
-	if (projectsStat?.verified) {
-		items.push({ label: 'Projects', value: `${projectsStat.value}${projectsStat.suffix}` });
-	} else if (includeDrafts) {
-		items.push({ label: 'Projects', value: 'PLACEHOLDER' });
-	}
+	// Projects delivered (A3) — omit until confirmed
+	// When A3 is answered, add: items.push({ label: 'Projects', value: `${count}+` });
 
 	return items;
 }

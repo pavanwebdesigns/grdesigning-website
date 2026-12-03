@@ -51,3 +51,24 @@ export async function getPublishableBlog(): Promise<CollectionEntry<'blog'>[]> {
 export function isDraftBlog(entry: CollectionEntry<'blog'>): boolean {
 	return entry.data.draft;
 }
+
+/**
+ * Returns unique client wordmarks (text names) for the marquee strip.
+ * Production: only entries with permissionConfirmed:true, excluding "GR Designing" (internal projects).
+ * Staging: all client names with draft flag.
+ * Returns fewer than 6 → caller hides the strip.
+ */
+export async function getClientWordmarks(): Promise<{ name: string; draft: boolean }[]> {
+	const all = await getCollection('work');
+	// Exclude self-initiated / internal projects
+	const INTERNAL = 'GR Designing';
+
+	if (!includeDrafts) {
+		const confirmed = all.filter((e) => e.data.permissionConfirmed);
+		const unique = [...new Set(confirmed.map((e) => e.data.client).filter((c) => c !== INTERNAL))];
+		return unique.map((name) => ({ name, draft: false }));
+	} else {
+		const unique = [...new Set(all.map((e) => e.data.client).filter((c) => c !== INTERNAL))];
+		return unique.map((name) => ({ name, draft: true }));
+	}
+}

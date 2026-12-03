@@ -19,8 +19,7 @@ approach: >-
   and performance — on top of a partner game feed, with automatic deploys from
   GitHub.
 outcome: >-
-  Live catalogue across ~20 categories. [CONFIRM: monthly visitors from GA4
-  before adding any number]
+  Live catalogue across ~20 categories.
 featured: false
 order: 6
 permissionConfirmed: true
@@ -29,7 +28,7 @@ role: Design & development
 stack:
   - React
   - Vite
-  - 'Tailwind [CONFIRM current stack]'
+  - Tailwind CSS
 status: live
 liveUrl: https://playhubplace.com
 showcase:
@@ -62,5 +61,5 @@ showcase:
       position: br
 ---
 
-Games come from a partner feed; we built the platform. Feature on Home only if GA4 shows strong real traffic ([CONFIRM] in outcome).
+Games come from a partner feed; we built the platform.
 

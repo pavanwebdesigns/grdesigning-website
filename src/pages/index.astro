@@ -12,7 +12,7 @@ import TestimonialSlider from '../components/home/TestimonialSlider.astro';
 import HomeAboutTeaser from '../components/home/HomeAboutTeaser.astro';
 import CTASection from '../components/home/CTASection.astro';
 import { getFeaturedWork, getPublishableTestimonials, getServices } from '../lib/content';
-import { site } from '../data/site';
+import { site, foundingYearClean } from '../data/site';
 
 /** Home Selected work: at most 3 full showcases, fixed order (Phase 7c). */
 const HOME_SHOWCASE_SLUGS = ['schooldesk-erp', 'workutilities', 'little-intellects'] as const;
@@ -22,10 +22,10 @@ const projects = HOME_SHOWCASE_SLUGS.map((id) => featured.find((p) => p.id === i
 );
 const services = await getServices();
 const testimonials = await getPublishableTestimonials();
-const description =
-	site.foundingYear === 'PLACEHOLDER'
-		? 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.'
-		: `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${site.foundingYear}.`;
+const cleanYear = foundingYearClean();
+const description = cleanYear
+	? `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${cleanYear}.`
+	: 'GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs.';
 ---
 
 <BaseLayout title="Home" description={description} transparentHeader>
