@@ -6,10 +6,10 @@ import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import ProjectCover from '../../components/visuals/ProjectCover.astro';
 import { allTags, formatBlogDate, readingTimeMinutes } from '../../lib/blog';
-import { getPublishableBlog, isDraftBlog } from '../../lib/content';
+import { getListedBlog, isDraftBlog } from '../../lib/content';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
-const posts = await getPublishableBlog();
+const posts = await getListedBlog();
 const featured = posts[0];
 const rest = posts.slice(1);
 const tags = allTags(posts);

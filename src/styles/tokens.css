@@ -10,7 +10,8 @@
 	/* ≥ 4.5:1 on paper and on surface/ink washes (Phase 5a a11y) */
 	--color-muted: #5a5956;
 	--color-line: #e2dfd8;
-	--color-accent: #ff5a1f;
+	/* #e84e12: ≥3:1 on paper for large accent type (Phase 12.1); was #ff5a1f at 2.81:1 */
+	--color-accent: #e84e12;
 	--color-accent-ink: #0e0e10;
 	/* Body text on ink sections — ≥ 4.5:1 on --color-ink */
 	--color-on-ink: #b8b5ae;
@@ -86,7 +87,7 @@
 	--color-surface: #1a1a1e;
 	--color-muted: #a8a59e;
 	--color-line: #2e2e33;
-	--color-accent: #ff5a1f;
+	--color-accent: #e84e12;
 	--color-accent-ink: #0e0e10;
 	--color-on-ink: #5c5a55;
 }

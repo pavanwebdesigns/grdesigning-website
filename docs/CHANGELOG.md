@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 12.1 — Solid rotator + blog date filter (3 Dec 2026)
+
+- Hero rotator: solid `--color-accent` fill (no outline); reduced-motion “digital products” same; accent token `#e84e12` for ≥3:1 on paper (was 2.81:1)
+- Blog lists / related / RSS / nav / sitemap: `draft: false` AND `date <= build day`; staging still builds draft direct URLs
+
 ## Phase 12 — UI8 craft pass (3 Dec 2026)
 
 - Home shortened: removed Numbers + Testimonials; order Hero → Clients → Work → Services → Industries → Process → About (12+ years line) → CTA

@@ -7,6 +7,18 @@ function isPlaceholderBlog(entry: CollectionEntry<'blog'>): boolean {
 	return /PLACEHOLDER/i.test(blob);
 }
 
+/** End of build day (UTC) — future-dated posts stay off lists until their date (Phase 12.1). */
+function buildDayEnd(): Date {
+	const now = new Date();
+	return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59, 999));
+}
+
+/** Listed posts: not draft and date ≤ build day (index, related, RSS, nav, sitemap). */
+export function isListedBlog(entry: CollectionEntry<'blog'>): boolean {
+	if (entry.data.draft) return false;
+	return entry.data.date.valueOf() <= buildDayEnd().valueOf();
+}
+
 export async function getPublishableWork(): Promise<CollectionEntry<'work'>[]> {
 	const entries = await getCollection('work', ({ data }) => {
 		if (data.permissionConfirmed) return true;
@@ -40,17 +52,35 @@ export function isDraftTestimonial(entry: CollectionEntry<'testimonials'>): bool
 	return !entry.data.verified;
 }
 
-/** Nav/footer: show Blog when ≥ 2 published (non-draft) posts exist (Phase 11c). */
+/** Nav/footer: show Blog when ≥ 2 listed posts exist (Phase 11c / 12.1). */
 export async function hasBlog(): Promise<boolean> {
-	const published = await getCollection('blog', ({ data }) => !data.draft);
-	return published.length >= 2;
+	const listed = await getListedBlog();
+	return listed.length >= 2;
 }
 
+/**
+ * Posts that appear in index / related / RSS / nav counts.
+ * `draft: false` AND `date <= build day` (Phase 12.1).
+ */
+export async function getListedBlog(): Promise<CollectionEntry<'blog'>[]> {
+	const entries = await getCollection('blog', (entry) => {
+		if (!showDraftMarkers && isPlaceholderBlog(entry)) return false;
+		return isListedBlog(entry);
+	});
+	return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+/**
+ * Static paths: listed posts always; drafts only when includeDrafts (staging direct URL).
+ * Future-dated non-drafts are not listed but still get a page once listed would include them —
+ * until then they are excluded from production builds.
+ */
 export async function getPublishableBlog(): Promise<CollectionEntry<'blog'>[]> {
 	const entries = await getCollection('blog', (entry) => {
 		if (!showDraftMarkers && isPlaceholderBlog(entry)) return false;
-		if (!entry.data.draft) return true;
-		return includeDrafts;
+		if (isListedBlog(entry)) return true;
+		if (entry.data.draft && includeDrafts) return true;
+		return false;
 	});
 	return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }

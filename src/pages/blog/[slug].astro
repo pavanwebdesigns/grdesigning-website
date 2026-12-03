@@ -15,7 +15,7 @@ import {
 	readingTimeMinutes,
 	relatedPosts,
 } from '../../lib/blog';
-import { getPublishableBlog, isDraftBlog } from '../../lib/content';
+import { getListedBlog, getPublishableBlog, isDraftBlog } from '../../lib/content';
 import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
@@ -32,8 +32,8 @@ const { data, body } = post;
 const draft = isDraftBlog(post);
 const minutes = readingTimeMinutes(body);
 const toc = extractToc(body);
-const all = await getPublishableBlog();
-const related = relatedPosts(post, all);
+const listed = await getListedBlog();
+const related = relatedPosts(post, listed);
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
