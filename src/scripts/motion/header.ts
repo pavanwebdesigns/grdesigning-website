@@ -1,6 +1,7 @@
 import { gsap, type MotionConditions } from './gsap';
 
-const PILL_AFTER = 80;
+/** Phase 14c — glass pill after 24px; nav never hides on scroll-down. */
+const PILL_AFTER = 24;
 const MORPH_DURATION = 0.4;
 
 export function init(conditions: MotionConditions): (() => void) | void {
@@ -9,8 +10,6 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const bar = document.querySelector<HTMLElement>('[data-header-bar]');
 	if (!header || !shell || !bar) return;
 
-	let lastY = window.scrollY;
-	let hidden = false;
 	let pill = false;
 	let morphTween: gsap.core.Tween | gsap.core.Timeline | null = null;
 
@@ -18,10 +17,10 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	const applyPillStyles = (on: boolean) => {
 		bar.dataset.pill = on ? 'true' : 'false';
+		// Clear inline bg so CSS glass can win (was stuck on transparent after top-of-page).
+		bar.style.backgroundColor = '';
 		if (!on && header.dataset.transparent === 'true') {
 			bar.style.backgroundColor = 'transparent';
-		} else if (!on) {
-			bar.style.backgroundColor = '';
 		}
 	};
 
@@ -69,37 +68,8 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		}
 	};
 
-	const setHidden = (shouldHide: boolean) => {
-		if (shouldHide === hidden) return;
-		hidden = shouldHide;
-		if (reduce) {
-			shell.style.transform = shouldHide ? 'translateY(-110%)' : 'translateY(0)';
-			return;
-		}
-		gsap.to(shell, {
-			y: shouldHide ? '-110%' : '0%',
-			duration: 0.35,
-			ease: 'power2.out',
-			overwrite: 'auto',
-		});
-	};
-
 	const onScroll = () => {
-		if (document.documentElement.dataset.menuOpen === 'true') {
-			setHidden(false);
-			return;
-		}
-
-		const y = window.scrollY;
-		setPill(y > PILL_AFTER);
-
-		const goingDown = y > lastY && y > PILL_AFTER;
-		const goingUp = y < lastY;
-
-		if (goingDown) setHidden(true);
-		else if (goingUp || y <= PILL_AFTER) setHidden(false);
-
-		lastY = y;
+		setPill(window.scrollY > PILL_AFTER);
 	};
 
 	const staggerItems = () => {
@@ -125,11 +95,12 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	const onMenuEvent = (event: Event) => {
 		const detail = (event as CustomEvent<{ open: boolean }>).detail;
-		if (detail?.open) {
-			setHidden(false);
-			staggerItems();
-		}
+		if (detail?.open) staggerItems();
 	};
+
+	// Ensure shell never stays translated away from a prior hide-on-scroll session.
+	gsap.set(shell, { clearProps: 'y,transform' });
+	shell.style.transform = '';
 
 	window.addEventListener('scroll', onScroll, { passive: true });
 	document.addEventListener('gr:mobile-menu', onMenuEvent);

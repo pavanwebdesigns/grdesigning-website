@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 14c — Solid glass nav (3 Dec 2026)
+
+- Scrolled nav: 88% paper/surface glass + blur(16px) saturate(160%), line border, soft shadow; 97% opaque fallback without backdrop-filter
+- Always visible (removed hide-on-scroll-down); transparent only at top of hero pages; fixed inline transparent bg overriding glass
+
 ## Phase 14b — Two-line hero (3 Dec 2026)
 
 - ≥1024px: H1 is exactly 2 lines — "We design & build [word]" / "people enjoy using."; no `text-wrap: balance`; full container width
