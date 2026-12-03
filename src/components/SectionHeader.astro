@@ -15,14 +15,17 @@ interface Props {
 const { label, title, titleId, intro, index, ink = false, class: className = '' } = Astro.props;
 ---
 
-<div class:list={['mx-auto max-w-[40rem] text-center', className]}>
-	<SectionLabel label={label} index={index} ink={ink} class="justify-center" />
+<div class:list={['mx-auto max-w-[40rem] text-center', className]} data-reveal-group>
+	<div data-reveal>
+		<SectionLabel label={label} index={index} ink={ink} class="justify-center" />
+	</div>
 	<h2
 		id={titleId}
 		class:list={[
 			'mt-[var(--space-3)] font-display text-[length:var(--text-section)] font-semibold tracking-[var(--tracking-display)]',
 			ink ? 'text-paper' : 'text-ink',
 		]}
+		data-reveal
 	>
 		{title}
 	</h2>
@@ -33,6 +36,7 @@ const { label, title, titleId, intro, index, ink = false, class: className = '' 
 					'mx-auto mt-[var(--space-3)] max-w-[60ch] text-[length:var(--text-body)]',
 					ink ? 'text-paper/70' : 'text-muted',
 				]}
+				data-reveal
 			>
 				{intro}
 			</p>

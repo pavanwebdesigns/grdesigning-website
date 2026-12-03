@@ -1,42 +1,50 @@
-import { gsap, type MotionConditions } from './gsap';
+import { gsap, ScrollTrigger, type MotionConditions } from './gsap';
 
 /**
- * Sticky stacking via CSS; GSAP only scrubs the previous card
- * (scale + dim) as the next one covers it. No ScrollTrigger pin.
+ * Phase 13.3 — services dark band: scrubbed card rise (no pin).
+ * Mini visuals are handled by visuals.ts (play once at ≥50% visible).
  */
 export function init(conditions: MotionConditions): (() => void) | void {
-	const stack = document.querySelector<HTMLElement>('[data-service-stack]');
-	if (!stack) return;
+	const section = document.querySelector<HTMLElement>('[data-services-scroll]');
+	if (!section) return;
 
-	const cards = gsap.utils.toArray<HTMLElement>(stack.querySelectorAll('[data-service-card]'));
+	const cards = gsap.utils.toArray<HTMLElement>(section.querySelectorAll('[data-service-card]'));
 	if (cards.length === 0) return;
 
-	if (conditions.reduceMotion || !conditions.isDesktop) {
-		gsap.set(cards, { clearProps: 'transform,filter' });
+	if (conditions.reduceMotion) {
+		gsap.set(cards, { clearProps: 'transform' });
 		return;
 	}
 
-	const tweens: gsap.core.Tween[] = [];
+	gsap.set(cards, { y: 60, scale: 0.96, transformOrigin: 'center bottom' });
 
-	cards.forEach((card, index) => {
-		if (index === cards.length - 1) return;
+	const tl = gsap.timeline({
+		scrollTrigger: {
+			trigger: section,
+			start: 'top 80%',
+			end: 'center 45%',
+			scrub: true,
+			invalidateOnRefresh: true,
+		},
+	});
 
-		const tween = gsap.to(card, {
-			scale: 0.95,
-			filter: 'brightness(0.85)',
-			ease: 'none',
-			scrollTrigger: {
-				trigger: cards[index + 1],
-				start: 'top 55%',
-				end: 'top top+=96',
-				scrub: true,
+	cards.forEach((card, i) => {
+		tl.to(
+			card,
+			{
+				y: 0,
+				scale: 1,
+				duration: 1,
+				ease: 'none',
 			},
-		});
-		tweens.push(tween);
+			i * 0.22,
+		);
 	});
 
 	return () => {
-		tweens.forEach((t) => t.kill());
-		gsap.set(cards, { clearProps: 'transform,filter' });
+		tl.scrollTrigger?.kill();
+		tl.kill();
+		gsap.set(cards, { clearProps: 'transform' });
+		ScrollTrigger.refresh();
 	};
 }

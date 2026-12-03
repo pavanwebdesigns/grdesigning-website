@@ -52,11 +52,17 @@ const lazyModules: LazyModule[] = [
 	{ name: 'bg-morph', selector: '[data-bg-morph]', load: () => import('./bg-morph'), priority: 'idle' },
 	{
 		name: 'services-stack',
-		selector: '[data-service-stack]',
+		selector: '[data-services-scroll]',
 		load: () => import('./services-stack'),
 		priority: 'idle',
 	},
 	{ name: 'visuals', selector: '[data-service-visual]', load: () => import('./visuals'), priority: 'idle' },
+	{
+		name: 'work-parallax',
+		selector: '.home-work-card',
+		load: () => import('./work-parallax'),
+		priority: 'idle',
+	},
 	{
 		name: 'project-covers',
 		selector: '[data-project-cover]',

@@ -1,61 +1,79 @@
-import { gsap, type MotionConditions } from './gsap';
+import { gsap, ScrollTrigger, type MotionConditions } from './gsap';
 
+/**
+ * Phase 13.3 — process connector line + numeral fill, scrubbed 1:1 (no pin).
+ * Desktop: horizontal scaleX. Mobile: vertical scaleY.
+ */
 export function init(conditions: MotionConditions): (() => void) | void {
-	const section = document.querySelector<HTMLElement>('[data-process]');
-	if (!section) return;
+	const root = document.querySelector<HTMLElement>('[data-process]');
+	if (!root) return;
 
-	const pin = section.querySelector<HTMLElement>('[data-process-pin]');
-	const track = section.querySelector<HTMLElement>('[data-process-track]');
-	const progress = section.querySelector<HTMLElement>('[data-process-progress]');
+	const section = root.closest('section') ?? root;
+	const line = root.querySelector<HTMLElement>('[data-process-line]');
+	const nums = gsap.utils.toArray<HTMLElement>(root.querySelectorAll('[data-process-num]'));
 
-	if (conditions.reduceMotion || !conditions.isDesktop) {
-		if (progress) gsap.set(progress, { scaleX: 1, transformOrigin: 'left center' });
-		if (track) gsap.set(track, { clearProps: 'transform' });
+	if (!line || nums.length === 0) return;
+
+	const fillNumeral = (el: HTMLElement) => {
+		gsap.set(el, {
+			color: 'var(--color-accent)',
+			webkitTextFillColor: 'var(--color-accent)',
+			webkitTextStrokeColor: 'transparent',
+		});
+	};
+
+	if (conditions.reduceMotion) {
+		gsap.set(line, { scaleX: 1, scaleY: 1, transformOrigin: 'left top' });
+		nums.forEach(fillNumeral);
 		return;
 	}
 
-	if (!pin || !track) return;
+	const isDesktop = conditions.isDesktop;
+	const prop = isDesktop ? 'scaleX' : 'scaleY';
+	const origin = isDesktop ? 'left center' : 'center top';
 
-	if (progress) gsap.set(progress, { scaleX: 0, transformOrigin: 'left center' });
-
-	const getTravel = () => Math.max(track.scrollWidth - pin.clientWidth, 0);
+	gsap.set(line, { [prop]: 0, transformOrigin: origin });
+	nums.forEach((el) => {
+		gsap.set(el, {
+			color: 'transparent',
+			webkitTextFillColor: 'transparent',
+			webkitTextStrokeColor: 'var(--color-ink)',
+			webkitTextStrokeWidth: '1px',
+		});
+	});
 
 	const tl = gsap.timeline({
 		scrollTrigger: {
-			trigger: pin,
-			start: 'top top+=96',
-			end: () => `+=${Math.max(getTravel(), window.innerWidth * 0.6)}`,
-			pin: true,
-			scrub: 1,
+			trigger: section,
+			start: 'top 70%',
+			end: 'bottom 55%',
+			scrub: true,
 			invalidateOnRefresh: true,
-			anticipatePin: 1,
 		},
 	});
 
-	tl.to(
-		track,
-		{
-			x: () => -getTravel(),
-			ease: 'none',
-		},
-		0,
-	);
+	tl.to(line, { [prop]: 1, ease: 'none', duration: 1 }, 0);
 
-	if (progress) {
+	nums.forEach((el, i) => {
+		const at = nums.length === 1 ? 0 : i / (nums.length - 1);
 		tl.to(
-			progress,
+			el,
 			{
-				scaleX: 1,
+				color: 'var(--color-accent)',
+				webkitTextFillColor: 'var(--color-accent)',
+				webkitTextStrokeColor: 'transparent',
+				duration: 0.08,
 				ease: 'none',
 			},
-			0,
+			at,
 		);
-	}
+	});
 
 	return () => {
 		tl.scrollTrigger?.kill();
 		tl.kill();
-		gsap.set(track, { clearProps: 'transform' });
-		if (progress) gsap.set(progress, { clearProps: 'transform' });
+		gsap.set(line, { clearProps: 'transform' });
+		nums.forEach((el) => gsap.set(el, { clearProps: 'color,webkitTextFillColor,webkitTextStrokeColor' }));
+		ScrollTrigger.refresh();
 	};
 }

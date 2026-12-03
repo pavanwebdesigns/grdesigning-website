@@ -25,63 +25,64 @@ type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 
 {
 	services.length > 0 && (
-		<Section ink class="overflow-x-clip" aria-labelledby="services-heading" data-bg-morph="ink">
-			<Container>
-				<SectionHeader
-					index="03"
-					label="Services"
-					title="Design + Build"
-					titleId="services-heading"
-					intro="One team designs and ships websites, apps, portals, CRMs and brands."
-					ink
-				/>
+		<Section
+			ink
+			class="overflow-x-clip"
+			aria-labelledby="services-heading"
+			data-bg-morph="ink"
+			data-services-section={true}
+		>
+			<div data-services-scroll>
+				<Container>
+					<SectionHeader
+						index="03"
+						label="Services"
+						title="Design + Build"
+						titleId="services-heading"
+						intro="One team designs and ships websites, apps, portals, CRMs and brands."
+						ink
+					/>
 
-				<ul class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 sm:grid-cols-2">
-					{services.map((service) => {
-						const blurb = HOME_SERVICE_BLURBS[service.data.key] ?? service.data.intro;
-						return (
-							<li>
-								<a
-									href={`/services/${service.id}/`}
-									class="service-hybrid group grid h-full grid-cols-1 items-center gap-[var(--space-5)] rounded-[var(--radius-md)] border border-paper/15 bg-paper/[0.04] p-[var(--space-5)] text-paper no-underline transition-[transform,border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-paper/30 hover:shadow-[0_12px_32px_rgba(0,0,0,0.28)] md:grid-cols-[1.1fr_0.9fr] md:gap-[var(--space-4)]"
-									data-astro-prefetch
-								>
-									<div class="order-2 min-w-0 md:order-1">
-										<span class="inline-flex text-accent">
-											<ServiceIcon name={service.data.icon} class="h-8 w-8" />
-										</span>
-										<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-paper">
-											{service.data.title}
-										</h3>
-										<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-on-ink">{blurb}</p>
-										<span class="mt-[var(--space-4)] inline-flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-paper underline decoration-accent underline-offset-2">
-											Explore
-											<span aria-hidden="true">→</span>
-										</span>
-									</div>
-									<div class="order-1 w-full md:order-2">
-										<ServiceVisual
-											variant={service.data.key as VisualVariant}
-											class="aspect-[4/3] w-full max-w-none"
-											static
-										/>
-									</div>
-								</a>
-							</li>
-						);
-					})}
-				</ul>
-			</Container>
+					<ul
+						class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 sm:grid-cols-2"
+						data-reveal-stagger
+					>
+						{services.map((service) => {
+							const blurb = HOME_SERVICE_BLURBS[service.data.key] ?? service.data.intro;
+							return (
+								<li data-reveal>
+									<a
+										href={`/services/${service.id}/`}
+										class="service-hybrid group grid h-full grid-cols-1 items-center gap-[var(--space-5)] rounded-[var(--radius-md)] border border-paper/15 bg-paper/[0.04] p-[var(--space-5)] text-paper no-underline transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:border-paper/30 hover:shadow-[0_12px_32px_rgba(0,0,0,0.28)] md:grid-cols-[1.1fr_0.9fr] md:gap-[var(--space-4)]"
+										data-service-card
+										data-astro-prefetch
+									>
+										<div class="order-2 min-w-0 md:order-1">
+											<span class="inline-flex text-accent">
+												<ServiceIcon name={service.data.icon} class="h-8 w-8" />
+											</span>
+											<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-paper">
+												{service.data.title}
+											</h3>
+											<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-on-ink">{blurb}</p>
+											<span class="mt-[var(--space-4)] inline-flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-paper underline decoration-accent underline-offset-2">
+												Explore
+												<span aria-hidden="true">→</span>
+											</span>
+										</div>
+										<div class="order-1 w-full md:order-2">
+											<ServiceVisual
+												variant={service.data.key as VisualVariant}
+												class="aspect-[4/3] w-full max-w-none"
+											/>
+										</div>
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				</Container>
+			</div>
 		</Section>
 	)
 }
-
-<style>
-	@media (prefers-reduced-motion: reduce) {
-		.service-hybrid,
-		.service-hybrid:hover {
-			transition: none;
-			transform: none;
-		}
-	}
-</style>

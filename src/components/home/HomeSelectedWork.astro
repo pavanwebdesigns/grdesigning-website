@@ -36,7 +36,10 @@ const { projects } = Astro.props;
 					titleId="selected-work-heading"
 				/>
 
-				<ul class="mt-[var(--space-8)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 md:grid-cols-2">
+				<ul
+					class="mt-[var(--space-8)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 md:grid-cols-2"
+					data-reveal-stagger
+				>
 					{projects.map((project) => {
 						const { data } = project;
 						const draft = isDraftWork(project);
@@ -46,7 +49,7 @@ const { projects } = Astro.props;
 						const blurb = HOME_BLURBS[project.id] ?? data.summary;
 
 						return (
-							<li>
+							<li data-reveal>
 								<a
 									href={`/work/${project.id}/`}
 									class="surface-card home-work-card group flex h-full flex-col gap-[var(--space-3)] !p-[var(--space-4)] text-ink no-underline"
@@ -101,6 +104,12 @@ const { projects } = Astro.props;
 <style>
 	.home-work-card :global([data-showcase-frame-clip]) {
 		aspect-ratio: 16 / 9;
+		overflow: hidden;
+	}
+
+	.home-work-card :global([data-showcase-frame-clip] img),
+	.home-work-card :global([data-showcase-frame-clip] picture) {
+		will-change: transform;
 	}
 
 	.home-work-card :global([data-showcase-frame] > div:first-child) {

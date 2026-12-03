@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 13.3 — Scroll-linked motion (3 Dec 2026)
+
+- Reveals back: section headers + card grids (y 24→0, opacity, 500ms, stagger 80ms, once at top 85%)
+- Services: scrubbed card rise (no pin); mini visuals build once at ≥50% visible
+- Process: scrubbed connector line + numeral accent fill (horizontal desktop / vertical mobile)
+- Selected work: screenshot parallax −24px scrubbed; hero once-per-session kept
+- Home height 6,578px; JS ≈73 KB gz; Lighthouse mobile Perf 96 · A11y 100 · CLS 0
+
 ## Phase 13.2 — Rich services, process, industries (3 Dec 2026)
 
 - Services: dark band + 2×2 hybrid cards with mini ServiceVisual (~40%); no pin (875px @1440)

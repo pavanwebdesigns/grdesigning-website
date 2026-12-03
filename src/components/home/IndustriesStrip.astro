@@ -34,9 +34,12 @@ const linked = chips.map((chip) => {
 					</a>
 				</SectionHeader>
 
-				<ul class="mx-auto mt-[var(--space-8)] m-0 flex max-w-[62.5rem] list-none flex-wrap justify-center gap-[var(--space-3)] p-0">
+				<ul
+					class="mx-auto mt-[var(--space-8)] m-0 flex max-w-[62.5rem] list-none flex-wrap justify-center gap-[var(--space-3)] p-0"
+					data-reveal-stagger
+				>
 					{linked.map((item) => (
-						<li>
+						<li data-reveal>
 							<a
 								href={item.href}
 								class="inline-flex h-12 items-center gap-[var(--space-3)] rounded-[var(--radius-sm)] border border-line bg-surface py-[var(--space-1)] pl-[var(--space-1)] pr-[var(--space-4)] font-sans text-base font-semibold text-ink no-underline transition-[transform,box-shadow,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_12px_32px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"

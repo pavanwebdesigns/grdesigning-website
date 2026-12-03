@@ -340,6 +340,22 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		const tl = build(root);
 		timelines.push(tl);
 
+		/** Home hybrid cards: build once when the card is ≥50% visible (Phase 13.3). */
+		const card = root.closest<HTMLElement>('[data-service-card]');
+		if (card) {
+			tl.repeat(0);
+			const trigger = ScrollTrigger.create({
+				trigger: card,
+				start: 'top 50%',
+				once: true,
+				onEnter: () => {
+					tl.play(0);
+				},
+			});
+			triggers.push(trigger);
+			return;
+		}
+
 		const trigger = ScrollTrigger.create({
 			trigger: root,
 			start: 'top 85%',
