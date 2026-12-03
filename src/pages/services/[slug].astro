@@ -3,12 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import Container from '../../components/Container.astro';
 import CTASection from '../../components/home/CTASection.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import RelatedWorkCard from '../../components/RelatedWorkCard.astro';
 import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
 import ProcessIcon from '../../components/visuals/ProcessIcon.astro';
 import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
 import { home } from '../../data/home';
-import { getPublishableWork, getServices } from '../../lib/content';
+import {
+	getPublishableWork,
+	getServices,
+	relatedWorkCountLine,
+	relatedWorkForService,
+} from '../../lib/content';
 import ConfirmCopy from '../../components/ConfirmCopy.astro';
 import {
 	breadcrumbJsonLd,
@@ -29,9 +35,8 @@ export async function getStaticPaths() {
 const { service } = Astro.props;
 const { data } = service;
 
-const related = (await getPublishableWork()).filter((project) =>
-	project.data.services.includes(data.key),
-);
+const related = relatedWorkForService(await getPublishableWork(), data.key);
+const relatedIntro = relatedWorkCountLine(data.key, related.length);
 
 const group = serviceGroupLabel[data.key] ?? 'DESIGN';
 const faqs = data.faqs ?? [];
@@ -137,18 +142,22 @@ const startHref = `/start-a-project/?service=${data.key}`;
 		related.length > 0 && (
 			<Section aria-labelledby="related-work-heading">
 				<Container>
-					<h2
-						id="related-work-heading"
-						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-						data-reveal
+					<SectionHeader
+						label="Work"
+						title="Related work"
+						titleId="related-work-heading"
+						intro={relatedIntro}
+					/>
+					<ul
+						class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-6)] p-0 sm:grid-cols-2 lg:grid-cols-3"
+						data-reveal-stagger
 					>
-						Related work
-					</h2>
-					<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-[var(--space-8)]">
-						{related.map((project, i) => (
-							<ProjectCard project={project} index={i} grid />
+						{related.map((project) => (
+							<li data-reveal>
+								<RelatedWorkCard project={project} />
+							</li>
 						))}
-					</div>
+					</ul>
 				</Container>
 			</Section>
 		)

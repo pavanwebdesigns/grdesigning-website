@@ -1,5 +1,4 @@
 ---
-import ArchiveProjectCard from '../../components/ArchiveProjectCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import Container from '../../components/Container.astro';
@@ -7,8 +6,9 @@ import ConfirmCopy from '../../components/ConfirmCopy.astro';
 import DraftBadge from '../../components/DraftBadge.astro';
 import EducationHeroVisual from '../../components/industries/EducationHeroVisual.astro';
 import SchoolDeskGlance from '../../components/industries/SchoolDeskGlance.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import RelatedWorkCard from '../../components/RelatedWorkCard.astro';
 import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
 import { site } from '../../data/site';
 import { getPublishableWork, isDraftWork } from '../../lib/content';
@@ -17,8 +17,13 @@ import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from '../../lib/seo';
 
 const all = await getPublishableWork();
 const education = all.filter((p) => /education/i.test(p.data.industry));
-const educationFeatured = education.filter((p) => p.data.tier !== 'archive');
-const educationArchive = education.filter((p) => p.data.tier === 'archive');
+const educationFeatured = education
+	.filter((p) => p.data.tier !== 'archive')
+	.sort((a, b) => a.data.order - b.data.order);
+const educationArchive = education
+	.filter((p) => p.data.tier === 'archive')
+	.sort((a, b) => a.data.order - b.data.order);
+const educationWork = [...educationFeatured, ...educationArchive];
 
 /** Schools only — products (SchoolDesk) stay out of this row. */
 const schools = education
@@ -231,39 +236,25 @@ const faqsDraft = true;
 	</Section>
 
 	{
-		(educationFeatured.length > 0 || educationArchive.length > 0) && (
+		educationWork.length > 0 && (
 			<Section aria-labelledby="education-proof-heading">
 				<Container>
-					<h2
-						id="education-proof-heading"
-						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-						data-reveal
+					<SectionHeader
+						label="Work"
+						title="Education work"
+						titleId="education-proof-heading"
+						intro={`${educationWork.length} education projects we've designed and built`}
+					/>
+					<ul
+						class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-6)] p-0 sm:grid-cols-2 lg:grid-cols-3"
+						data-reveal-stagger
 					>
-						Education work
-					</h2>
-					{
-						educationFeatured.length > 0 && (
-							<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-[var(--space-8)]">
-								{educationFeatured.map((project, i) => (
-									<ProjectCard project={project} index={i} grid />
-								))}
-							</div>
-						)
-					}
-					{
-						educationArchive.length > 0 && (
-							<div
-								class:list={[
-									'grid grid-cols-1 gap-[var(--space-10)] md:grid-cols-3 md:gap-[var(--space-8)]',
-									educationFeatured.length > 0 ? 'mt-[var(--space-12)]' : 'mt-[var(--space-10)]',
-								]}
-							>
-								{educationArchive.map((project, i) => (
-									<ArchiveProjectCard project={project} index={i} />
-								))}
-							</div>
-						)
-					}
+						{educationWork.map((project) => (
+							<li data-reveal>
+								<RelatedWorkCard project={project} />
+							</li>
+						))}
+					</ul>
 				</Container>
 			</Section>
 		)

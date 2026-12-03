@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 14 — Service pages related work (3 Dec 2026)
+
+- Related work on all service pages: every publishable project for that service key (featured/order first, then archive); branding with 0 projects hides the section
+- Shared `RelatedWorkCard` (browser frame 16:10, one line, type·status, Visit site when `liveUrl`); 3-col ≥1024 — replaced old ProjectShowcase grids
+- Education industry page uses the same card grid (includes archive)
+- Staging counts: Web 12 · Apps 4 · UI/UX 3 · Branding 0; web related section ~2,368px @1440
+
 ## Phase 13.3 — Scroll-linked motion (3 Dec 2026)
 
 - Reveals back: section headers + card grids (y 24→0, opacity, 500ms, stagger 80ms, once at top 85%)

@@ -32,6 +32,33 @@ export async function getFeaturedWork(): Promise<CollectionEntry<'work'>[]> {
 	return entries.filter((entry) => entry.data.featured);
 }
 
+/** Related work for a service key: non-archive first (by order), then archive (Phase 14). */
+export function relatedWorkForService(
+	entries: CollectionEntry<'work'>[],
+	serviceKey: string,
+): CollectionEntry<'work'>[] {
+	const related = entries.filter((entry) => entry.data.services.includes(serviceKey as never));
+	const primary = related
+		.filter((entry) => entry.data.tier !== 'archive')
+		.sort((a, b) => a.data.order - b.data.order);
+	const archive = related
+		.filter((entry) => entry.data.tier === 'archive')
+		.sort((a, b) => a.data.order - b.data.order);
+	return [...primary, ...archive];
+}
+
+/** Count line for Related work SectionHeader intro (Phase 14). */
+export function relatedWorkCountLine(serviceKey: string, count: number): string {
+	const nouns: Record<string, string> = {
+		web: 'websites',
+		apps: 'apps, portals and CRMs',
+		'ui-ux': 'UI/UX projects',
+		branding: 'brand projects',
+	};
+	const noun = nouns[serviceKey] ?? 'projects';
+	return `${count} ${noun} we've designed and built`;
+}
+
 export async function getPublishableTestimonials(): Promise<CollectionEntry<'testimonials'>[]> {
 	return getCollection('testimonials', ({ data }) => {
 		if (data.verified) return true;
