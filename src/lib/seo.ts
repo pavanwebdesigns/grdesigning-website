@@ -54,14 +54,23 @@ export const workTypeLabels: Record<'client' | 'product', string> = {
 };
 
 export const workStatusLabels: Record<
-	'live' | 'pilot' | 'in-development' | 'concept',
+	'live' | 'pilot' | 'in-development' | 'concept' | 'delivered',
 	string
 > = {
 	live: 'Live',
 	pilot: 'Pilot',
 	'in-development': 'In development',
 	concept: 'Client demo',
+	delivered: 'Delivered',
 };
+
+/** Status pill text — optional frontmatter `statusPill` wins. */
+export function workStatusPill(
+	status: keyof typeof workStatusLabels,
+	override?: string,
+): string {
+	return override?.trim() || workStatusLabels[status];
+}
 
 export const serviceGroupLabel: Record<string, 'DESIGN' | 'BUILD'> = {
 	'ui-ux': 'DESIGN',

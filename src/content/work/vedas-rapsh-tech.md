@@ -6,9 +6,7 @@ industry: IT training
 services:
   - web
 summary: >-
-  IT training site delivered as theme customisation + development. Screenshots
-  only from the delivered build — the live site has since been changed by the
-  client; no `liveUrl`. [CONFIRM year] [CONFIRM role]
+  Website for an IT training company. [CONFIRM year] [CONFIRM role]
 cover: ./placeholder-work-1.png
 coverColor: '#1a3a5a'
 gallery: []
@@ -19,9 +17,9 @@ type: client
 role: '[CONFIRM role]'
 stack:
   - Theme-based HTML
-status: in-development
+status: delivered
 tier: archive
 build: theme
 ---
 
-Archive entry from Batch 2 (#16). Never link the current live domain. Screenshots from local `Chandra/HTML Website` only.
+Archive entry from Batch 2. Live site has changed — no `liveUrl`.

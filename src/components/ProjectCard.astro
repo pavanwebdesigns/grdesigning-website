@@ -5,7 +5,7 @@ import Tag from './Tag.astro';
 import ProjectCover from './visuals/ProjectCover.astro';
 import ProjectShowcase from './showcase/ProjectShowcase.astro';
 import { isDraftWork } from '../lib/content';
-import { serviceLabels, workStatusLabels, workTypeLabels } from '../lib/seo';
+import { serviceLabels, workStatusPill, workTypeLabels } from '../lib/seo';
 
 interface Props {
 	project: CollectionEntry<'work'>;
@@ -32,6 +32,7 @@ const showcaseDemo =
 	project.id === 'schooldesk-erp' && !showcase?.screenshot
 		? ('schooldesk' as const)
 		: undefined;
+const statusLabel = workStatusPill(data.status, data.statusPill);
 ---
 
 {
@@ -114,7 +115,7 @@ const showcaseDemo =
 				</h2>
 				<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
 					<Tag>{workTypeLabels[data.type]}</Tag>
-					<Tag>{workStatusLabels[data.status]}</Tag>
+					<Tag>{statusLabel}</Tag>
 					{data.build === 'theme' && <Tag>Theme</Tag>}
 					{data.services.map((s) => (
 						<Tag>{serviceLabels[s] ?? s}</Tag>
@@ -194,7 +195,7 @@ const showcaseDemo =
 				</h3>
 				<div class="mt-[var(--space-4)] flex flex-wrap gap-[var(--space-2)]">
 					<Tag>{workTypeLabels[data.type]}</Tag>
-					<Tag>{workStatusLabels[data.status]}</Tag>
+					<Tag>{statusLabel}</Tag>
 					{data.build === 'theme' && <Tag>Theme</Tag>}
 					{data.services.map((s) => (
 						<Tag>{serviceLabels[s] ?? s}</Tag>

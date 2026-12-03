@@ -34,7 +34,9 @@ stack:
   - HTML5 theme
   - Static build script
   - GitHub → Hostinger auto-deploy
-status: in-development
+status: delivered
+statusPill: Launching soon
+liveUrl: https://school.iampavan.com
 showcase:
   frame: browser
   screenshot: ../../assets/work/little-daffodils/desktop-1440-fold.webp

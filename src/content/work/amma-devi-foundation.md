@@ -6,10 +6,8 @@ industry: NGOs
 services:
   - web
 summary: >-
-  NGO caring for children in Malakpet, Hyderabad — causes, volunteer, donate.
-  ThemeForest NGO theme customisation + development (not a custom design from
-  scratch). [CONFIRM year] [CONFIRM live URL] [CONFIRM role]
-  [CONFIRM NGO permission before showing photos of children]
+  Website for an NGO in Malakpet, Hyderabad — causes, volunteer and donate.
+  [CONFIRM year] [CONFIRM role] [CONFIRM NGO permission for any child photos]
 cover: ./placeholder-work-1.png
 coverColor: '#5a3a4a'
 gallery: []
@@ -20,9 +18,9 @@ type: client
 role: '[CONFIRM role]'
 stack:
   - ThemeForest NGO theme
-status: in-development
+status: delivered
 tier: archive
 build: theme
 ---
 
-Archive entry from Batch 2. Describe only as theme customisation + development. Hold child photos until the NGO confirms.
+Archive entry from Batch 2. Theme customisation + development.

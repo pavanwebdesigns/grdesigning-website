@@ -5,7 +5,7 @@ import DraftBadge from './DraftBadge.astro';
 import Tag from './Tag.astro';
 import ProjectCover from './visuals/ProjectCover.astro';
 import { isDraftWork } from '../lib/content';
-import { workStatusLabels, workTypeLabels } from '../lib/seo';
+import { workStatusPill, workTypeLabels } from '../lib/seo';
 import { getWorkScreenshots } from '../lib/work-screenshots';
 
 interface Props {
@@ -19,7 +19,10 @@ const draft = isDraftWork(project);
 const shots = getWorkScreenshots(project.id);
 const thumb = shots.desktopFold ?? shots.desktopFull;
 const oneLine = data.summary.split('[CONFIRM')[0].trim().replace(/\s+/g, ' ');
-const shortLine = oneLine.length > 140 ? `${oneLine.slice(0, 137)}…` : oneLine;
+const shortLine = oneLine.length > 110 ? `${oneLine.slice(0, 107)}…` : oneLine;
+const stackLine = (data.stack ?? []).filter((s) => !/\[CONFIRM/i.test(s)).slice(0, 3);
+const linkLabel = data.status === 'delivered' ? 'Preview ↗' : 'Visit site ↗';
+const statusLabel = workStatusPill(data.status, data.statusPill);
 ---
 
 <article
@@ -76,9 +79,16 @@ const shortLine = oneLine.length > 140 ? `${oneLine.slice(0, 137)}…` : oneLine
 		<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{shortLine}</p>
 		<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
 			<Tag>{workTypeLabels[data.type]}</Tag>
-			<Tag>{workStatusLabels[data.status]}</Tag>
+			<Tag>{statusLabel}</Tag>
 			{data.build === 'theme' && <Tag>Theme</Tag>}
 		</div>
+		{
+			stackLine.length > 0 && (
+				<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] text-muted">
+					{stackLine.join(' · ')}
+				</p>
+			)
+		}
 		{
 			data.liveUrl && (
 				<p class="mt-[var(--space-3)]">
@@ -88,7 +98,7 @@ const shortLine = oneLine.length > 140 ? `${oneLine.slice(0, 137)}…` : oneLine
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						Visit site ↗
+						{linkLabel}
 					</a>
 				</p>
 			)

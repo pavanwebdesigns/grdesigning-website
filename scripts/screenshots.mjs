@@ -156,12 +156,54 @@ async function hidePreloaders(page) {
 	});
 }
 
+/** Close / hide modal popups that cover the fold on local captures. */
+async function dismissOverlays(page) {
+	const closeSelectors = [
+		'.modal .close',
+		'.modal [data-dismiss="modal"]',
+		'.modal .btn-close',
+		'[aria-label="Close"]',
+		'.popup-close',
+		'#popup .close',
+		'.mfp-close',
+	];
+	for (const sel of closeSelectors) {
+		try {
+			const el = page.locator(sel).first();
+			if (await el.isVisible({ timeout: 400 })) {
+				await el.click({ timeout: 1000 });
+				await page.waitForTimeout(200);
+			}
+		} catch {
+			/* ignore */
+		}
+	}
+
+	await page.evaluate(() => {
+		document.querySelectorAll('.modal, .popup, .mfp-wrap, [class*="popup" i], [id*="popup" i]').forEach((node) => {
+			if (!(node instanceof HTMLElement)) return;
+			const style = window.getComputedStyle(node);
+			if (style.position === 'fixed' || style.position === 'absolute' || node.classList.contains('modal')) {
+				node.style.setProperty('display', 'none', 'important');
+				node.classList.remove('show', 'in', 'open');
+			}
+		});
+		document.querySelectorAll('.modal-backdrop, .mfp-bg').forEach((node) => {
+			if (node instanceof HTMLElement) node.remove();
+		});
+		document.body.classList.remove('modal-open');
+		document.body.style.removeProperty('overflow');
+	});
+}
+
 async function settleLocal(page) {
 	await hidePreloaders(page);
 	await hideCookieBanners(page);
 	await hidePreviewBadges(page);
+	await dismissOverlays(page);
 	await page.waitForTimeout(2500);
 	await hidePreloaders(page);
+	await dismissOverlays(page);
 }
 
 /**

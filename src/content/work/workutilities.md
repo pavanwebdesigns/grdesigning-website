@@ -44,6 +44,7 @@ stack:
   - PWA
   - Jest
 status: live
+liveUrl: https://workutilities.com
 showcase:
   frame: browser
   screenshot: ../../assets/work/workutilities/desktop-1440-fold.webp

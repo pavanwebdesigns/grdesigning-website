@@ -27,5 +27,6 @@ Project: GR Designing studio website (grdesigning.com). Full spec: `docs/PROJECT
 - Content must be visible without JavaScript (no `opacity:0` in CSS that only JS removes; set initial states from JS).
 - Semantic HTML, one `<h1>` per page, visible focus styles, keyboard-usable menu, alt text on every meaningful image.
 - Never invent client names, logos, numbers, testimonials or results. Use content marked `PLACEHOLDER` until real content arrives.
+- Never write internal notes into public copy; use `[CONFIRM …]` markers only.
 - Keep JS budget: total JS on any page ≤ 90 KB gzipped.
 - After each phase: run `npm run build` with zero errors and zero warnings, then update `docs/CHANGELOG.md`.

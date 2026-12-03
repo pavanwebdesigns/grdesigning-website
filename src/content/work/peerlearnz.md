@@ -6,9 +6,8 @@ industry: Education / Ed-tech
 services:
   - web
 summary: >-
-  Hyderabad ed-tech: tech classes in schools for Grades 1–10 — programs,
-  packages & pricing, book-a-demo. HTML + Bootstrap + Swiper, 11 pages. Live at
-  peerlearnz.com. [CONFIRM year] [CONFIRM role and engagement type]
+  Site for a Hyderabad ed-tech that runs tech classes in schools for Grades 1–10.
+  [CONFIRM year] [CONFIRM role and engagement type]
 cover: ./placeholder-work-1.png
 coverColor: '#2a4a6a'
 gallery: []
@@ -27,4 +26,4 @@ build: custom
 liveUrl: https://peerlearnz.com
 ---
 
-Archive entry from Batch 2. Linked from `/industries/education/` when drafts are included. Confirm permission before publish.
+Archive entry from Batch 2. Linked from `/industries/education/` when drafts are included.

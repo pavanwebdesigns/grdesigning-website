@@ -6,10 +6,8 @@ industry: Corporate groups
 services:
   - web
 summary: >-
-  Multi-vertical corporate group site (infrastructure, healthcare tech, EV
-  mobility, corporate services, Singapore holdings) — 28 pages, HTML + Tailwind
-  + Swiper. Unreleased: saanvigroup.com redirects to a domain-for-sale page —
-  never link that domain. [CONFIRM year] [CONFIRM role]
+  Corporate site for a multi-vertical group spanning infrastructure, healthcare
+  tech and EV mobility. [CONFIRM year] [CONFIRM role]
 cover: ./placeholder-work-1.png
 coverColor: '#2c3e50'
 gallery: []
@@ -22,9 +20,9 @@ stack:
   - HTML
   - Tailwind CSS
   - Swiper
-status: in-development
+status: delivered
 tier: archive
 build: custom
 ---
 
-Archive entry from Batch 2. Screenshots only. Do not add `liveUrl`. Status treated as unreleased / in development until a real launch.
+Archive entry from Batch 2. Never link saanvigroup.com (domain for sale).

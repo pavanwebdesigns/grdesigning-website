@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 8d.1 — Archive + O'Luna fixes (3 Dec 2026)
+
+- Status: `delivered` (+ optional `statusPill`); past sites no longer show “In development”; Little Daffodils = Delivered / Launching soon + Preview link
+- Parked NeuralNext + ReturnsReady → `docs/parked-work/` (`git mv`)
+- Archive cards: buyer-facing one-liners, stack meta (max 3), clearer section subtitle; FK Healthcare re-shot without popup
+- O'Luna: challenge `[CONFIRM…]`, removed public internal note, 4-screen gallery (Waiter / Menu / KDS / Admin)
+- `scripts/check-placeholders.mjs` + `npm run build:prod`; AGENTS: no internal notes in public copy
+
 ## Phase 8d — Work archive + batch 2 (2 Dec 2026)
 
 - Schema: `tier` (featured|archive), `status: concept` (“Client demo” / browser “Demo”), `build` (custom|theme); archive skips `[slug]` pages

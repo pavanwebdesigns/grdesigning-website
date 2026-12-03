@@ -6,9 +6,8 @@ industry: Import & export
 services:
   - web
 summary: >-
-  Import & export company site — theme customisation + development. Screenshots
-  only; no `liveUrl`. Capture products, certificates and services sections with
-  real copy; skip the hero (placeholder text). [CONFIRM year] [CONFIRM role]
+  Website for an import & export company covering products and certificates.
+  [CONFIRM year] [CONFIRM role]
 cover: ./placeholder-work-1.png
 coverColor: '#3a3a4a'
 gallery: []
@@ -19,9 +18,9 @@ type: client
 role: '[CONFIRM role]'
 stack:
   - Theme-based HTML
-status: in-development
+status: delivered
 tier: archive
 build: theme
 ---
 
-Archive entry from Batch 2 (#17). Screenshots from local `Subba Reddy/HTML` only — avoid placeholder hero copy in portfolio shots.
+Archive entry from Batch 2. Screenshots skip placeholder hero copy.

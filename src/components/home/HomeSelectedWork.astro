@@ -9,7 +9,7 @@ import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
 import Tag from '../Tag.astro';
 import { isDraftWork } from '../../lib/content';
-import { serviceLabels, workStatusLabels, workTypeLabels } from '../../lib/seo';
+import { serviceLabels, workStatusPill, workTypeLabels } from '../../lib/seo';
 
 interface Props {
 	projects: CollectionEntry<'work'>[];
@@ -104,7 +104,7 @@ const { projects } = Astro.props;
 											]}
 										>
 											<Tag>{workTypeLabels[data.type]}</Tag>
-											<Tag>{workStatusLabels[data.status]}</Tag>
+											<Tag>{workStatusPill(data.status, data.statusPill)}</Tag>
 											{data.services.map((s) => (
 												<Tag>{serviceLabels[s] ?? s}</Tag>
 											))}

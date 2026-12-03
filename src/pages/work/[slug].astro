@@ -18,7 +18,7 @@ import {
 	breadcrumbJsonLd,
 	creativeWorkJsonLd,
 	serviceLabels,
-	workStatusLabels,
+	workStatusPill,
 	workTypeLabels,
 } from '../../lib/seo';
 import { getWorkScreenshots } from '../../lib/work-screenshots';
@@ -77,6 +77,8 @@ const creativeWork = creativeWorkJsonLd({
 });
 
 const vtName = `project-${project.id}`;
+const statusLabel = workStatusPill(data.status, data.statusPill);
+const externalLinkLabel = data.status === 'delivered' ? 'Preview ↗' : 'Visit live site ↗';
 
 /** Pair gallery: first full-bleed, then 2-col rows. */
 const galleryBlocks: Array<{ type: 'full' | 'pair'; images: typeof gallery }> = [];
@@ -110,7 +112,7 @@ if (gallery.length > 0) {
 		</div>
 		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
 			<Tag>{workTypeLabels[data.type]}</Tag>
-			<Tag>{workStatusLabels[data.status]}</Tag>
+			<Tag>{statusLabel}</Tag>
 			{data.build === 'theme' && <Tag>Theme customisation + development</Tag>}
 			{data.services.map((s) => <Tag>{serviceLabels[s] ?? s}</Tag>)}
 			{
@@ -131,7 +133,7 @@ if (gallery.length > 0) {
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						Visit live site ↗
+						{externalLinkLabel}
 					</a>
 				)
 			}
@@ -252,7 +254,7 @@ if (gallery.length > 0) {
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										Status
 									</dt>
-									<dd class="mt-[var(--space-1)] font-semibold">{workStatusLabels[data.status]}</dd>
+									<dd class="mt-[var(--space-1)] font-semibold">{statusLabel}</dd>
 								</div>
 								{
 									data.build === 'theme' && (

@@ -31,6 +31,7 @@ stack:
   - Vite
   - 'Tailwind [CONFIRM current stack]'
 status: live
+liveUrl: https://playhubplace.com
 showcase:
   frame: browser
   screenshot: ../../assets/work/playhubplace/desktop-1440-fold.webp

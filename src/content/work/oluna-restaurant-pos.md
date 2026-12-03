@@ -7,19 +7,17 @@ services:
   - apps
   - ui-ux
 summary: >-
-  Restaurant operations suite for Waiter (floor view, menu & order, cart,
-  confirmation, table actions), Kitchen Display (queue, order detail, history),
-  and Admin (overview, menu, staff roster, financial report, branch settings).
-  Two branches (O'Luna, O'Sole), staff PIN login, waiter → kitchen live sync.
-  Local client-presentation demo. [CONFIRM year] [CONFIRM whether real client
-  pitch or internal concept]
+  Restaurant operations suite for Waiter, Kitchen Display and Admin — two
+  branches, staff PIN login, waiter → kitchen live sync. [CONFIRM year]
+  [CONFIRM whether real client pitch or internal concept]
 cover: ./placeholder-work-1.png
 coverColor: '#2c4a3e'
-gallery: []
-challenge: >-
-  Restaurant floor, kitchen and back-office were split across paper tickets and
-  ad-hoc chats. Staff needed one flow from table → kitchen → admin, across two
-  branches, without inventing a second product for each role.
+gallery:
+  - ../../assets/work/oluna-restaurant-pos/waiter-floor-desktop-1440-fold.webp
+  - ../../assets/work/oluna-restaurant-pos/waiter-menu-desktop-1440-fold.webp
+  - ../../assets/work/oluna-restaurant-pos/kds-queue-desktop-1440-fold.webp
+  - ../../assets/work/oluna-restaurant-pos/admin-financial-desktop-1440-fold.webp
+challenge: '[CONFIRM challenge with Pavan]'
 approach: >-
   Custom UI (HTML + Tailwind + JS) with role-specific apps that share a local
   store: Waiter floor and ordering, Kitchen Display queue, and Admin reporting
@@ -67,5 +65,3 @@ showcase:
       value: Demo data
       position: br
 ---
-
-Client demo — not a live production URL. Screenshots use demo staff PIN only; never capture real personal data. Keep `permissionConfirmed: false` until Pavan confirms client vs concept and permission to show.

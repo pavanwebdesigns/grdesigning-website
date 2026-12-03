@@ -32,6 +32,7 @@ stack:
   - HTML5 theme
   - GitHub → Hostinger auto-deploy
 status: live
+liveUrl: https://littleintellects.in
 showcase:
   frame: browser
   screenshot: ../../assets/work/little-intellects/desktop-1440-fold.webp
