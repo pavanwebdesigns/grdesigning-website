@@ -34,3 +34,9 @@ Project: GR Designing studio website (grdesigning.com). Full spec: `docs/PROJECT
 ## Facts rule (added 3 Dec 2026 after two invented case-study challenges)
 - Challenge / Approach / Outcome / year / role / numbers in `src/content/work/*` must come ONLY from `docs/CASE_STUDIES.md`, `docs/CASE_STUDY_COPY.md`, the prompt text, or the project's own code/git history. If a fact is missing, write `[CONFIRM <what>]` — never write a plausible story.
 - In every report, list any field you filled with `[CONFIRM …]`.
+
+## UI8 MCP rules (added 3 Dec 2026)
+- The repo must be PRIVATE before any UI8 file is committed (raw UI8 files in a public repo = redistribution, breaks the licence). If `git remote` points to a public repo, stop and ask Pavan.
+- In THIS repo, UI8 may be used only for: (a) one outline icon pack, (b) reading `ui8_craft_guide` / `ui8_design_guide` as review checklists, (c) studying a product with `ui8_product_reference` for component details. NOT allowed here: copying a kit's page layouts, RAW stock photos (spec D12), illustration/3D packs.
+- Before any download: `ui8_product_contents` first, then `ui8_fetch_product` with `include` globs (only the files needed) — max 2 product fetches per task (they count against Pavan's daily limit). Put files in `src/assets/vendor/ui8/<product-slug>/` and keep the generated `.ui8-source.json`.
+- Our design system wins: UI8 code/components must be converted to our tokens (`tokens.css`), fonts and spacing — never import a kit's own CSS/theme wholesale.

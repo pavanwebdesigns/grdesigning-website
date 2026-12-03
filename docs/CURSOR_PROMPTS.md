@@ -842,3 +842,8 @@ Source: UI8 MCP design guide + craft guides (ui-review, unslop-design, marketing
 8. **Blog:** add RSS at `/blog/rss.xml` (@astrojs/rss), linked in `<head>` and the blog index.
 9. **Dead UI check:** every visible control must do something (header avatar/bell-style elements, chips that look clickable but aren't → make them plain text or remove).
 10. Report before/after: number of Home sections, smallest real font size, count of scroll-triggered reveals removed, Lighthouse mobile scores.
+
+### 12.1 — two Phase 12 items not applied (browser review of `89657bf`, Claude, 3 Dec)
+Claude's fault: the Phase 12 intro said "KEEP the outlined rotating word" while item 0 said change it — contradiction. Item 0 wins. Commit `Phase 12.1: solid rotator + blog date filter`.
+1. Hero rotating word (websites/apps/portals/CRMs/brands): remove the outline (`-webkit-text-stroke: 0`), solid fill `--color-accent`, same size/weight, keep the slide-up rotation and the fixed width (CLS 0). Reduced-motion static word "digital products" also accent. Verify large-text contrast ≥ 3:1 in light and dark.
+2. Blog index still lists the Dec 17 draft "One website, five branches". List only posts with `draft: false` AND `date <= build date` (index, related posts, RSS, sitemap, nav count). Drafts stay reachable by direct URL on staging only.
