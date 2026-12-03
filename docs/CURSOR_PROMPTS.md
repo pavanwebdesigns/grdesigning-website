@@ -923,3 +923,10 @@ Fix, commit `Phase 14c: solid glass nav`:
 2. Keep it ALWAYS visible (remove hide-on-scroll-down) — it's only 72px.
 3. At the top of the page (not scrolled) it may stay transparent as now; transition background/border/shadow 200ms ease.
 4. Check over: hero, the dark Services band, screenshots in Selected work, the dark CTA, and in dark mode. Text/icons in the nav must stay ≥ 4.5:1 everywhere.
+
+### 14c.1 — the blur never ships (root cause found in the built CSS) (Claude, 3 Dec)
+Staging `BaseLayout.*.css` contains for the pill: `-webkit-backdrop-filter: blur(var(--header-glass-blur)) saturate(160%)` but **no unprefixed `backdrop-filter`** — the CSS minifier (Lightning CSS) collapsed the prefixed + unprefixed pair and kept only the `-webkit-` one. Chrome/Edge ignore `-webkit-backdrop-filter`, so computed `backdrop-filter` = `none` and the nav is just 88% paper with no blur (content shows through). Background, always-visible and shadow parts of 14c are fine.
+Fix, commit `Phase 14c.1: ship backdrop-filter`:
+1. In `Header.astro` write ONLY the standard property (`backdrop-filter: …`) in the base and pill rules — let Lightning CSS add the `-webkit-` prefix for Safari from the browserslist targets. Remove the hand-written `-webkit-backdrop-filter` lines and the `backdrop-filter: none` base declaration (use `backdrop-filter: blur(0)` or just omit it).
+2. After `npm run build`, grep `dist/_astro/*.css` and confirm BOTH `backdrop-filter:blur(` and `-webkit-backdrop-filter:blur(` exist for `[data-pill=true]`. Report the grep output.
+3. Also fix the CI warning: `npm ci` fails on lockfile drift and falls back to `npm install`. Run `rm -rf node_modules && npm install && npm ci` locally, commit the updated `package-lock.json` (AGENTS.md dependency rule).
