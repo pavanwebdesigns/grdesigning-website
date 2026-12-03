@@ -7,10 +7,20 @@ import { includeDrafts } from '../../lib/drafts';
 import HeroBuildFrame from './HeroBuildFrame.astro';
 import HeroShapes from './HeroShapes.astro';
 
-const { headline, markWord, subline, primaryCta, secondaryCta, badge, metaRow } = home.hero;
-
-/** Split around mark word for underline; design/build get special fills. */
-const markParts = headline.split(markWord);
+const {
+	headline,
+	line1,
+	rotateWords,
+	reducedMotionWord,
+	line3Before,
+	markWord,
+	line3After,
+	subline,
+	primaryCta,
+	secondaryCta,
+	badge,
+	metaRow,
+} = home.hero;
 ---
 
 <section
@@ -56,41 +66,64 @@ const markParts = headline.split(markWord);
 				class="hero-title font-display font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
 				data-hero-title
 			>
-				{
-					markParts.length === 2 ? (
-						<>
-							We{' '}
-							<span class="hero-word hero-word--design">design</span>
-							{' '}and{' '}
-							<span class="hero-word hero-word--build">build</span>
-							{' '}digital products people actually{' '}
-							<span class="relative inline-block whitespace-nowrap">
-								{markWord}
-								<svg
-									class="pointer-events-none absolute left-0 top-[90%] h-[0.35em] w-full overflow-visible"
-									viewBox="0 0 120 12"
-									fill="none"
-									aria-hidden="true"
-									data-mark
-									data-hero-mark
-									preserveAspectRatio="none"
-								>
-									<path
-										data-mark-path
-										d="M2 8 C30 2, 50 11, 70 6 S105 3, 118 7"
-										stroke="var(--color-accent)"
-										stroke-width="2.5"
-										stroke-linecap="round"
-										fill="none"
-									/>
-								</svg>
+				<span class="sr-only">{headline}</span>
+				<span class="hero-title__visual" aria-hidden="true">
+					<span class="hero-title__line block" data-hero-line>{line1}</span>
+					<span class="hero-rotate-mask mx-auto block overflow-hidden" data-hero-rotate-mask>
+					<span class="hero-rotate block" data-hero-rotate>
+						<span class="hero-rotate__sizer" data-hero-rotate-sizer>
+							{rotateWords.map((word) => (
+								<span class="hero-word hero-word--outline whitespace-nowrap">{word}</span>
+							))}
+							<span class="hero-word hero-word--outline hero-rotate__rm whitespace-nowrap">
+								{reducedMotionWord}
 							</span>
-							{markParts[1]}
-						</>
-					) : (
-						headline
-					)
-				}
+						</span>
+						<span class="hero-rotate__viewport" data-hero-rotate-viewport>
+							{rotateWords.map((word, i) => (
+								<span
+									class="hero-rotate__word hero-word hero-word--outline whitespace-nowrap"
+									data-hero-rotate-word
+									data-active={i === 0 ? 'true' : undefined}
+								>
+									{word}
+								</span>
+							))}
+							<span
+								class="hero-rotate__word hero-word hero-word--outline hero-rotate__rm whitespace-nowrap"
+								data-hero-rotate-static
+							>
+								{reducedMotionWord}
+							</span>
+						</span>
+					</span>
+					</span>
+					<span class="hero-title__line block" data-hero-line>
+						{line3Before}{' '}
+						<span class="relative inline-block whitespace-nowrap">
+							{markWord}
+							<svg
+								class="pointer-events-none absolute left-0 top-[90%] h-[0.35em] w-full overflow-visible"
+								viewBox="0 0 120 12"
+								fill="none"
+								aria-hidden="true"
+								data-mark
+								data-hero-mark
+								preserveAspectRatio="none"
+							>
+								<path
+									data-mark-path
+									d="M2 8 C30 2, 50 11, 70 6 S105 3, 118 7"
+									stroke="var(--color-accent)"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									fill="none"
+								/>
+							</svg>
+						</span>{' '}
+						{line3After}
+					</span>
+				</span>
 			</h1>
 
 			<p class="mt-[var(--space-6)] max-w-[60ch] text-muted">{subline}</p>
@@ -167,19 +200,93 @@ const markParts = headline.split(markWord);
 
 <style>
 	.hero-title {
-		font-size: clamp(2.75rem, 7vw, 6.5rem);
+		/* Mobile: keep rotating word inside viewport; desktop stays 3 lines */
+		font-size: clamp(2.25rem, 8.2vw, 6.5rem);
 		text-wrap: balance;
 	}
 
-	.hero-word--design {
+	@media (min-width: 768px) {
+		.hero-title {
+			font-size: clamp(3.25rem, 6.5vw, 6.5rem);
+		}
+	}
+
+	.hero-title__visual {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0;
+	}
+
+	.hero-word--outline {
 		color: var(--color-paper);
 		-webkit-text-fill-color: var(--color-paper);
 		-webkit-text-stroke: 2px var(--color-ink);
 		paint-order: stroke fill;
 	}
 
-	.hero-word--build {
-		color: var(--color-accent);
+	.hero-rotate {
+		display: grid;
+		justify-items: center;
+		width: max-content;
+		max-width: 100%;
+	}
+
+	.hero-rotate__sizer,
+	.hero-rotate__viewport {
+		grid-area: 1 / 1;
+	}
+
+	.hero-rotate__sizer {
+		display: grid;
+		justify-items: center;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.hero-rotate__sizer > span {
+		grid-area: 1 / 1;
+	}
+
+	.hero-rotate__viewport {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		overflow: hidden;
+		width: 100%;
+		height: 100%;
+	}
+
+	.hero-rotate__word {
+		grid-area: 1 / 1;
+		will-change: transform;
+		visibility: hidden;
+	}
+
+	/* No-JS / first paint: show the first word until GSAP takes over */
+	.hero-rotate__word:first-child,
+	.hero-rotate__word[data-active] {
+		visibility: visible;
+	}
+
+	/* Reduced motion: static "digital products"; hide rotator words via CSS too */
+	.hero-rotate__rm {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-rotate__word:not([data-hero-rotate-static]) {
+			display: none;
+		}
+
+		.hero-rotate__rm {
+			display: block;
+			visibility: visible;
+		}
+
+		.hero-rotate__sizer > span:not(.hero-rotate__rm) {
+			display: none;
+		}
 	}
 
 	.hero-v2__grid {

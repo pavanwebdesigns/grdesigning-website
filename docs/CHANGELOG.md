@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 11b — Hero rotating word (3 Dec 2026)
+
+- Home H1 = 3 lines: "We design & build" / outlined rotator (websites→apps→portals→CRMs→brands) / "people enjoy using." (underline on enjoy)
+- Slide-up mask rotation 2.2s, pause off-screen/tab-hidden; width locked to widest word; sr-only full sentence; reduced-motion → "digital products"
+
 ## Phase 10b.1 — Distinct SchoolDesk screens (3 Dec 2026)
 
 - `screenshots.mjs --schooldesk`: Skip tour if present; navigate via sidebar + heading waits (hash alone was blocked); logout → Parent mobile; fail on identical md5 or visible `DEMO TOUR`

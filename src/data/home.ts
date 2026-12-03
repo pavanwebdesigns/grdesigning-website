@@ -4,9 +4,17 @@ import { foundingYearClean } from './site';
 
 export const home = {
 	hero: {
-		headline: 'We design and build digital products people actually enjoy using.',
+		/** Screen-reader H1 + SEO sentence (Phase 11b). */
+		headline: 'We design and build websites, apps, portals, CRMs and brands people enjoy using.',
+		line1: 'We design & build',
+		/** Outlined slide-up rotator (Phase 11b). */
+		rotateWords: ['websites', 'apps', 'portals', 'CRMs', 'brands'] as const,
+		/** Static line-2 under prefers-reduced-motion. */
+		reducedMotionWord: 'digital products',
+		line3Before: 'people',
 		/** Word that receives the hand-drawn underline (M13) */
 		markWord: 'enjoy',
+		line3After: 'using.',
 		subline:
 			'UI/UX, websites, apps, portals, CRMs and brand identity — designed and built by one team in Hyderabad.',
 		primaryCta: { label: 'Start a project', href: '/start-a-project/' },
