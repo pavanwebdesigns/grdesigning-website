@@ -1,40 +1,44 @@
 import type { CollectionEntry } from 'astro:content';
+import { industries, type Industry, type IndustryIcon } from '../data/industries';
+
+export type { Industry, IndustryIcon };
+export { industries };
 
 export type IndustryChip = {
 	id: string;
 	label: string;
-	icon: 'education' | 'healthcare' | 'realty' | 'restaurant' | 'ngo' | 'agency' | 'corporate' | 'fintech' | 'tools' | 'games' | 'ai' | 'trade' | 'training';
+	icon: IndustryIcon;
 };
 
-/** Map raw work.industry strings → strip chips (deduped, stable order). */
-const RULES: Array<{ test: RegExp; chip: IndustryChip }> = [
-	{ test: /education|preschool|ed-?tech|school/i, chip: { id: 'education', label: 'Education', icon: 'education' } },
-	{ test: /health/i, chip: { id: 'healthcare', label: 'Healthcare', icon: 'healthcare' } },
-	{ test: /real estate|construction|realty/i, chip: { id: 'realty', label: 'Real estate & construction', icon: 'realty' } },
-	{ test: /restaurant/i, chip: { id: 'restaurants', label: 'Restaurants', icon: 'restaurant' } },
-	{ test: /ngo/i, chip: { id: 'ngos', label: 'NGOs', icon: 'ngo' } },
-	{ test: /marketing|agency/i, chip: { id: 'agencies', label: 'Marketing agencies', icon: 'agency' } },
-	{ test: /corporate/i, chip: { id: 'corporate', label: 'Corporate groups', icon: 'corporate' } },
-	{ test: /tax|fintech|professional services/i, chip: { id: 'fintech', label: 'Fintech/tax', icon: 'fintech' } },
-	{ test: /productivity|online tools/i, chip: { id: 'tools', label: 'Online tools', icon: 'tools' } },
-	{ test: /entertainment|games/i, chip: { id: 'games', label: 'Games & entertainment', icon: 'games' } },
-	{ test: /enterprise ai|ai services/i, chip: { id: 'ai', label: 'Enterprise AI', icon: 'ai' } },
-	{ test: /import|export/i, chip: { id: 'trade', label: 'Import & export', icon: 'trade' } },
-	{ test: /it training|training/i, chip: { id: 'training', label: 'IT training', icon: 'training' } },
-];
+export function industryForWork(entry: CollectionEntry<'work'>): Industry | undefined {
+	return industries.find((item) => item.match.test(entry.data.industry));
+}
 
-export function industriesFromWork(entries: CollectionEntry<'work'>[]): IndustryChip[] {
-	const seen = new Set<string>();
-	const out: IndustryChip[] = [];
+export function industryHref(industry: Industry): string {
+	return industry.href ?? `/work/?industry=${industry.slug}`;
+}
 
+export function countByIndustry(entries: CollectionEntry<'work'>[]): Map<string, number> {
+	const counts = new Map<string, number>();
 	for (const entry of entries) {
-		const industry = entry.data.industry;
-		const rule = RULES.find((r) => r.test.test(industry));
-		if (!rule) continue;
-		if (seen.has(rule.chip.id)) continue;
-		seen.add(rule.chip.id);
-		out.push(rule.chip);
+		const industry = industryForWork(entry);
+		if (!industry) continue;
+		counts.set(industry.slug, (counts.get(industry.slug) ?? 0) + 1);
 	}
+	return counts;
+}
 
-	return out;
+/** Industries that have ≥1 publishable project in the current build. */
+export function industriesWithProjects(entries: CollectionEntry<'work'>[]): Industry[] {
+	const counts = countByIndustry(entries);
+	return industries.filter((item) => (counts.get(item.slug) ?? 0) > 0);
+}
+
+/** Home strip chips — same order as the canonical list, only those with work. */
+export function industriesFromWork(entries: CollectionEntry<'work'>[]): IndustryChip[] {
+	return industriesWithProjects(entries).map((item) => ({
+		id: item.slug,
+		label: item.name,
+		icon: item.icon,
+	}));
 }

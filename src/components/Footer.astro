@@ -1,13 +1,17 @@
 ---
 import { site } from '../data/site';
-import { getServices, hasBlog } from '../lib/content';
-import Button from './Button.astro';
+import { getServices, getPublishableWork, hasBlog } from '../lib/content';
+import { industriesWithProjects, industryHref } from '../lib/industries';
+import ConfirmCopy from './ConfirmCopy.astro';
 import Container from './Container.astro';
+import IndustryIcon from './IndustryIcon.astro';
 import NavIcon from './NavIcon.astro';
 
 const year = new Date().getFullYear();
 const showBlog = await hasBlog();
 const services = await getServices();
+const work = await getPublishableWork();
+const industryLinks = industriesWithProjects(work);
 
 const studio = [
 	{ label: 'About', href: '/about/' },
@@ -25,32 +29,7 @@ const serviceIcon = {
 ---
 
 <footer class="bg-ink text-paper" data-site-footer>
-	{/* Top CTA */}
-	<Container class="border-b border-paper/15 py-[var(--section-padding-y)]">
-		<div class="flex flex-col gap-[var(--space-8)] lg:flex-row lg:items-end lg:justify-between">
-			<p
-				class="max-w-[14ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-paper"
-				data-reveal="fade"
-			>
-				Have a project in mind?
-			</p>
-			<div class="flex flex-wrap items-center gap-[var(--space-4)]">
-				<Button href={site.cta.href} variant="primary" magnetic>
-					{site.cta.label}
-				</Button>
-				<a
-					href={site.whatsappHref}
-					class="font-sans text-[length:var(--text-small)] font-semibold text-paper/80 no-underline hover:text-accent"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					WhatsApp
-				</a>
-			</div>
-		</div>
-	</Container>
-
-	{/* Middle columns */}
+	{/* Link columns */}
 	<Container class="py-[var(--section-padding-y)]">
 		<div class="grid gap-[var(--space-10)] sm:grid-cols-2 lg:grid-cols-4">
 			<div>
@@ -96,13 +75,25 @@ const serviceIcon = {
 					Industries
 				</p>
 				<ul class="mt-[var(--space-4)] flex list-none flex-col gap-[var(--space-3)] p-0">
+					{
+						industryLinks.map((industry) => (
+							<li>
+								<a
+									href={industryHref(industry)}
+									class="link-draw inline-flex items-center gap-[var(--space-2)] text-paper no-underline hover:text-accent"
+								>
+									<IndustryIcon name={industry.icon} class="text-accent" />
+									{industry.name}
+								</a>
+							</li>
+						))
+					}
 					<li>
 						<a
-							href="/industries/education/"
-							class="link-draw inline-flex items-center gap-[var(--space-2)] text-paper no-underline hover:text-accent"
+							href="/industries/"
+							class="link-draw text-[length:var(--text-small)] font-semibold text-accent no-underline"
 						>
-							<NavIcon name="school" class="text-accent" />
-							Education
+							All industries →
 						</a>
 					</li>
 				</ul>
@@ -148,7 +139,7 @@ const serviceIcon = {
 				data-footer-wordmark
 			>
 				<span class="footer-wordmark__gr text-accent">GR</span>
-				<span class="footer-wordmark__designing"> Designing</span>
+				<span class="footer-wordmark__designing text-[var(--color-on-ink)]"> Designing</span>
 			</p>
 		</Container>
 	</div>
@@ -158,7 +149,12 @@ const serviceIcon = {
 		<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50">
 			© {year}
 			<span aria-hidden="true"> · </span>
-			Since {site.foundingYear}
+			Since{' '}
+			<ConfirmCopy
+				text="[CONFIRM founding year with Kiran]"
+				as="span"
+				class="inline font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/50"
+			/>
 			<span aria-hidden="true"> · </span>
 			Hyderabad
 			<span aria-hidden="true"> · </span>
@@ -179,13 +175,12 @@ const serviceIcon = {
 		width: 100%;
 	}
 
-	/* Ink fill covers variable-font contour overlaps; paper stroke = outline */
 	.footer-wordmark__designing,
 	.footer-wordmark__designing :global(.footer-char) {
-		color: var(--color-ink);
-		-webkit-text-fill-color: var(--color-ink);
-		-webkit-text-stroke: 1px var(--color-paper);
-		paint-order: stroke fill;
+		color: var(--color-on-ink);
+		-webkit-text-fill-color: var(--color-on-ink);
+		-webkit-text-stroke: 0;
+		paint-order: normal;
 	}
 
 	@media (max-width: 639px) {

@@ -1,65 +1,53 @@
 ---
 import Container from '../Container.astro';
+import IndustryIcon from '../IndustryIcon.astro';
 import Section from '../Section.astro';
 import SectionLabel from '../SectionLabel.astro';
 import { getPublishableWork } from '../../lib/content';
-import { industriesFromWork, type IndustryChip } from '../../lib/industries';
+import { industriesFromWork, industries, industryHref } from '../../lib/industries';
 
 const projects = await getPublishableWork();
-const industries = industriesFromWork(projects);
+const chips = industriesFromWork(projects);
 const headingId = 'industries-strip-heading';
 
-const iconPaths: Record<IndustryChip['icon'], string> = {
-	education: 'M4 10l8-4 8 4-8 4-8-4Zm2 4.5v3L12 21l6-3.5v-3',
-	healthcare: 'M12 4v16M4 12h16',
-	realty: 'M4 20V10l8-5 8 5v10H4Zm5 0v-5h6v5',
-	restaurant: 'M8 4v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M10 14v6M16 4v16M16 8h3',
-	ngo: 'M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z',
-	agency: 'M4 19h16M6 19V9l6-4 6 4v10',
-	corporate: 'M4 20V8h6v12M10 20V4h10v16M13 8h4M13 12h4M13 16h4',
-	fintech: 'M7 6h10M7 10h10M13 6c0 6-6 6-6 10h8M10 20l3-4',
-	tools: 'M14.5 6.5l3 3M4 20l6.5-6.5M15 4l5 5-3.5 3.5-5-5L15 4Z',
-	games: 'M6 10h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8Zm3 2v4M9 14h.01M15 12h.01M16.5 14h.01',
-	ai: 'M12 3v3M12 18v3M3 12h3M18 12h3M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z',
-	trade: 'M4 7h11l5 5v5H4V7Zm11 0v5h5',
-	training: 'M4 19h16M6 19V9l6-4 6 4v10M10 12h4',
-};
+const linked = chips.map((chip) => {
+	const industry = industries.find((item) => item.slug === chip.id)!;
+	return { ...chip, href: industryHref(industry) };
+});
 ---
 
 {
-	industries.length > 0 && (
+	linked.length > 0 && (
 		<Section class="!py-[var(--space-16)]" aria-labelledby={headingId}>
 			<Container>
-				<div class="mb-[var(--space-6)]">
-					<SectionLabel index="03" label="Industries" />
-				</div>
-				<h2
-					id={headingId}
-					class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
-					data-reveal
-				>
-					Industries we've built for
-				</h2>
-				<ul class="mt-[var(--space-8)] m-0 flex list-none flex-wrap gap-[var(--space-3)] p-0">
-					{industries.map((item) => (
-						<li
-							class="inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink"
+				<div class="mb-[var(--space-6)] flex flex-wrap items-end justify-between gap-[var(--space-4)]">
+					<div>
+						<SectionLabel index="03" label="Industries" />
+						<h2
+							id={headingId}
+							class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
+							data-reveal
 						>
-							<svg
-								class="h-4 w-4 shrink-0 text-accent"
-								viewBox="0 0 24 24"
-								fill="none"
-								aria-hidden="true"
+							Industries we've built for
+						</h2>
+					</div>
+					<a
+						href="/industries/"
+						class="link-draw font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline"
+					>
+						All industries →
+					</a>
+				</div>
+				<ul class="mt-[var(--space-8)] m-0 flex list-none flex-wrap gap-[var(--space-3)] p-0">
+					{linked.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								class="inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:border-ink"
 							>
-								<path
-									d={iconPaths[item.icon]}
-									stroke="currentColor"
-									stroke-width="1.75"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</svg>
-							{item.label}
+								<IndustryIcon name={item.icon} class="h-4 w-4 text-accent" />
+								{item.label}
+							</a>
 						</li>
 					))}
 				</ul>

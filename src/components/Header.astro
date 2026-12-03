@@ -1,10 +1,13 @@
 ---
 import { site } from '../data/site';
-import { getServices, hasBlog } from '../lib/content';
+import { getPublishableWork, getServices, hasBlog } from '../lib/content';
+import { industriesWithProjects, industryHref } from '../lib/industries';
 import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
 import GrMonogram from './GrMonogram.astro';
+import IndustryIcon from './IndustryIcon.astro';
 import MobileMenu from './MobileMenu.astro';
+import NavChevron from './NavChevron.astro';
 import NavIcon from './NavIcon.astro';
 import ServiceVisual from './visuals/ServiceVisual.astro';
 
@@ -16,6 +19,7 @@ const { transparentOverHero = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const services = await getServices();
 const showBlog = await hasBlog();
+const industryNav = industriesWithProjects(await getPublishableWork());
 
 const homeActive = pathname === '/';
 const workActive = pathname === '/work/' || pathname.startsWith('/work/');
@@ -25,6 +29,11 @@ const blogActive = pathname === '/blog/' || pathname.startsWith('/blog/');
 const contactActive = pathname === '/contact/' || pathname.startsWith('/contact/');
 const industriesActive = pathname.startsWith('/industries/');
 const moreActive = industriesActive || blogActive || contactActive;
+
+const navItem =
+	'nav-item link-draw relative inline-flex h-10 items-center font-sans text-[length:var(--text-small)] font-medium no-underline';
+const navTrigger =
+	'nav-item link-draw relative inline-flex h-10 items-center gap-[var(--space-1)] border-0 bg-transparent p-0 font-sans text-[length:var(--text-small)] font-medium text-ink';
 
 const serviceIcon = {
 	'ui-ux': 'palette',
@@ -77,10 +86,7 @@ function oneLine(intro: string) {
 			>
 				<a
 					href="/"
-					class:list={[
-						'link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline',
-						homeActive && 'text-ink',
-					]}
+					class:list={[navItem, homeActive && 'text-ink']}
 					aria-current={homeActive ? 'page' : undefined}
 				>
 					Home
@@ -89,10 +95,7 @@ function oneLine(intro: string) {
 
 				<a
 					href="/work/"
-					class:list={[
-						'link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline',
-						workActive && 'text-ink',
-					]}
+					class:list={[navItem, workActive && 'text-ink']}
 					aria-current={workActive ? 'page' : undefined}
 				>
 					Work
@@ -103,17 +106,14 @@ function oneLine(intro: string) {
 				<div class="relative" data-nav-dropdown data-dropdown="services">
 					<button
 						type="button"
-						class:list={[
-							'link-draw relative inline-flex items-center gap-[var(--space-1)] font-sans text-[length:var(--text-small)] font-medium text-ink',
-							servicesActive && 'text-ink',
-						]}
+						class:list={[navTrigger, servicesActive && 'text-ink']}
 						aria-expanded="false"
 						aria-haspopup="true"
 						aria-controls="header-services-panel"
 						data-dropdown-trigger
 					>
 						Services
-						<span aria-hidden="true" class="font-mono text-[length:var(--text-label)] text-muted">▾</span>
+						<NavChevron />
 						{servicesActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
 					</button>
 
@@ -170,50 +170,65 @@ function oneLine(intro: string) {
 				<div class="relative hidden xl:block" data-nav-dropdown data-dropdown="industries">
 					<button
 						type="button"
-						class="link-draw relative inline-flex items-center gap-[var(--space-1)] font-sans text-[length:var(--text-small)] font-medium text-ink"
+						class:list={[navTrigger, industriesActive && 'text-ink']}
 						aria-expanded="false"
 						aria-haspopup="true"
 						aria-controls="header-industries-panel"
 						data-dropdown-trigger
 					>
 						Industries
-						<span aria-hidden="true" class="font-mono text-[length:var(--text-label)] text-muted">▾</span>
+						<NavChevron />
+						{industriesActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
 					</button>
 
 					<div
 						id="header-industries-panel"
-						class="invisible absolute left-1/2 top-[calc(100%+var(--space-4))] z-[70] w-[min(22rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-4)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+						class="invisible absolute left-1/2 top-[calc(100%+var(--space-4))] z-[70] w-[min(22rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
 						role="region"
 						aria-label="Industries"
 						hidden
 						data-dropdown-panel
 					>
-						<a
-							href="/industries/education/"
-							class="flex items-start gap-[var(--space-3)] rounded-[var(--radius-sm)] p-[var(--space-2)] text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:bg-surface"
-							data-dropdown-link
-						>
-							<span class="mt-[2px] text-accent">
-								<NavIcon name="school" />
-							</span>
-							<span>
-								<span class="block font-sans text-[length:var(--text-small)] font-semibold">
-									Education — websites + school ERP
-								</span>
-								<span class="mt-[var(--space-2)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									Preschools & schools
-								</span>
-							</span>
-						</a>
+						<ul class="m-0 flex max-h-[min(70vh,28rem)] list-none flex-col gap-[var(--space-1)] overflow-y-auto p-0">
+							{
+								industryNav.map((industry) => (
+									<li>
+										<a
+											href={industryHref(industry)}
+											class="flex items-start gap-[var(--space-3)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:bg-surface"
+											data-dropdown-link
+										>
+											<span class="mt-[2px] text-accent">
+												<IndustryIcon name={industry.icon} />
+											</span>
+											<span>
+												<span class="block font-sans text-[length:var(--text-small)] font-semibold">
+													{industry.name}
+												</span>
+												<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+													{industry.oneLine}
+												</span>
+											</span>
+										</a>
+									</li>
+								))
+							}
+						</ul>
+						<div class="mt-[var(--space-2)] border-t border-line px-[var(--space-3)] pt-[var(--space-3)]">
+							<a
+								href="/industries/"
+								class="link-draw inline-flex items-center font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline"
+								data-dropdown-link
+							>
+								All industries →
+							</a>
+						</div>
 					</div>
 				</div>
 
 				<a
 					href="/about/"
-					class:list={[
-						'link-draw relative font-sans text-[length:var(--text-small)] font-medium no-underline',
-						aboutActive && 'text-ink',
-					]}
+					class:list={[navItem, aboutActive && 'text-ink']}
 					aria-current={aboutActive ? 'page' : undefined}
 				>
 					About
@@ -224,10 +239,7 @@ function oneLine(intro: string) {
 					showBlog && (
 						<a
 							href="/blog/"
-							class:list={[
-								'link-draw relative hidden font-sans text-[length:var(--text-small)] font-medium no-underline xl:inline',
-								blogActive && 'text-ink',
-							]}
+							class:list={[navItem, 'hidden xl:inline-flex', blogActive && 'text-ink']}
 							aria-current={blogActive ? 'page' : undefined}
 						>
 							Blog
@@ -238,10 +250,7 @@ function oneLine(intro: string) {
 
 				<a
 					href="/contact/"
-					class:list={[
-						'link-draw relative hidden font-sans text-[length:var(--text-small)] font-medium no-underline xl:inline',
-						contactActive && 'text-ink',
-					]}
+					class:list={[navItem, 'hidden xl:inline-flex', contactActive && 'text-ink']}
 					aria-current={contactActive ? 'page' : undefined}
 				>
 					Contact
@@ -252,42 +261,54 @@ function oneLine(intro: string) {
 				<div class="relative xl:hidden" data-nav-dropdown data-dropdown="more">
 					<button
 						type="button"
-						class:list={[
-							'link-draw relative inline-flex items-center gap-[var(--space-1)] font-sans text-[length:var(--text-small)] font-medium text-ink',
-							moreActive && 'text-ink',
-						]}
+						class:list={[navTrigger, moreActive && 'text-ink']}
 						aria-expanded="false"
 						aria-haspopup="true"
 						aria-controls="header-more-panel"
 						data-dropdown-trigger
 					>
 						More
-						<span aria-hidden="true" class="font-mono text-[length:var(--text-label)] text-muted">▾</span>
+						<NavChevron />
 						{moreActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
 					</button>
 
 					<div
 						id="header-more-panel"
-						class="invisible absolute left-1/2 top-[calc(100%+var(--space-4))] z-[70] w-[min(18rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+						class="invisible absolute left-1/2 top-[calc(100%+var(--space-4))] z-[70] w-[min(20rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
 						role="region"
 						aria-label="More"
 						hidden
 						data-dropdown-panel
 					>
-						<ul class="flex list-none flex-col gap-[var(--space-1)] p-0">
+						<ul class="flex max-h-[min(60vh,24rem)] list-none flex-col gap-[var(--space-1)] overflow-y-auto p-0">
+							{
+								industryNav.map((industry) => (
+									<li>
+										<a
+											href={industryHref(industry)}
+											class="flex items-start gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline hover:bg-surface"
+											data-dropdown-link
+										>
+											<IndustryIcon name={industry.icon} class="mt-[2px] text-accent" />
+											<span>
+												<span class="block font-sans text-[length:var(--text-small)] font-semibold">
+													{industry.name}
+												</span>
+												<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+													{industry.oneLine}
+												</span>
+											</span>
+										</a>
+									</li>
+								))
+							}
 							<li>
 								<a
-									href="/industries/education/"
-									class="flex flex-col rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline hover:bg-surface"
+									href="/industries/"
+									class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:bg-surface"
 									data-dropdown-link
 								>
-									<span class="flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold">
-										<NavIcon name="school" class="text-accent" />
-										Education
-									</span>
-									<span class="mt-[var(--space-1)] pl-[calc(1.125rem+var(--space-2))] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										Websites + school ERP
-									</span>
+									All industries →
 								</a>
 							</li>
 							{
@@ -338,7 +359,7 @@ function oneLine(intro: string) {
 						{site.cta.label}
 					</Button>
 				</div>
-				<MobileMenu services={services} showBlog={showBlog} />
+				<MobileMenu services={services} showBlog={showBlog} industries={industryNav} />
 			</div>
 		</div>
 	</div>
@@ -368,6 +389,20 @@ function oneLine(intro: string) {
 
 	[data-dropdown-panel]:not([hidden]) {
 		visibility: visible;
+	}
+
+	[data-nav-dropdown][data-open='true'] :global(.nav-chevron) {
+		transform: rotate(180deg);
+	}
+
+	:global(.nav-chevron) {
+		transition: transform var(--duration-fast) var(--ease-out);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(.nav-chevron) {
+			transition: none;
+		}
 	}
 </style>
 

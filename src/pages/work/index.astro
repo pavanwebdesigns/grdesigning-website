@@ -8,6 +8,7 @@ import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Section from '../../components/Section.astro';
 import { getPublishableWork } from '../../lib/content';
+import { industriesWithProjects, industryForWork } from '../../lib/industries';
 import { breadcrumbJsonLd, serviceLabels } from '../../lib/seo';
 
 const all = await getPublishableWork();
@@ -35,6 +36,12 @@ const typeCounts: Record<string, number> = {
 	client: projects.filter((p) => p.data.type === 'client').length,
 	product: projects.filter((p) => p.data.type === 'product').length,
 };
+
+const industryChips = industriesWithProjects(projects).map((industry) => ({
+	key: industry.slug,
+	label: industry.name,
+	count: projects.filter((p) => industryForWork(p)?.slug === industry.slug).length,
+}));
 
 const serviceChips = serviceFilterDefs.filter((f) => serviceCounts[f.key] > 0);
 const typeChips = typeFilterDefs.filter((f) => typeCounts[f.key] > 0);
@@ -151,6 +158,36 @@ const description =
 									</button>
 								))
 							}
+
+							{
+								industryChips.length > 0 && (
+									<span
+										class="mx-[var(--space-1)] hidden h-5 w-px shrink-0 bg-line sm:block"
+										aria-hidden="true"
+										data-work-filter-divider
+									/>
+								)
+							}
+
+							{
+								industryChips.map((chip) => (
+									<button
+										type="button"
+										role="radio"
+										aria-checked="false"
+										data-filter-chip={chip.key}
+										data-filter-kind="industry"
+										data-active="false"
+										class:list={chipClass}
+										tabindex={-1}
+									>
+										{chip.label}
+										<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
+											({chip.count})
+										</span>
+									</button>
+								))
+							}
 						</div>
 
 						<p
@@ -171,6 +208,7 @@ const description =
 									data-work-item
 									data-work-services={project.data.services.join(',')}
 									data-work-type={project.data.type}
+									data-work-industry={industryForWork(project)?.slug ?? ''}
 								>
 									<ProjectCard project={project} index={i} grid />
 								</div>

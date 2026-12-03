@@ -1,0 +1,125 @@
+---
+const path = Astro.url.pathname;
+const hide =
+	path.startsWith('/start-a-project') ||
+	path === '/contact' ||
+	path.startsWith('/contact/');
+---
+
+{
+	!hide && (
+		<>
+			<a
+				href="/start-a-project/"
+				class="floating-cta fixed z-40 inline-flex h-12 items-center justify-center rounded-[var(--radius-pill)] bg-accent px-[var(--space-5)] font-sans text-[length:var(--text-small)] font-semibold text-accent-ink no-underline shadow-[0_10px_28px_color-mix(in_srgb,var(--color-ink)_18%,transparent)] [[data-menu-open=true]_&]:hidden"
+				data-floating-cta
+				hidden
+			>
+				Let's build yours →
+			</a>
+			<script>
+				function initFloatingCta() {
+					const cta = document.querySelector<HTMLElement>('[data-floating-cta]');
+					if (!cta || cta.dataset.ready === 'true') return;
+					cta.dataset.ready = 'true';
+
+					const hero =
+						document.querySelector<HTMLElement>('[data-page-hero]') ??
+						document.querySelector<HTMLElement>('main > section');
+					const endCta = document.querySelector<HTMLElement>('[data-page-cta]');
+					const footer = document.querySelector<HTMLElement>('[data-site-footer]');
+					const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+					let pastHero = false;
+					let endInView = false;
+
+					const sync = () => {
+						const show = pastHero && !endInView;
+						cta.hidden = !show;
+						cta.dataset.visible = show ? 'true' : 'false';
+						if (reduceMotion) {
+							cta.style.opacity = show ? '1' : '0';
+							cta.style.transform = 'none';
+						}
+					};
+
+					if (hero) {
+						const heroIo = new IntersectionObserver(
+							([entry]) => {
+								if (!entry) return;
+								// Past ~70% of the first viewport / hero: show once mostly scrolled away
+								pastHero = entry.intersectionRatio < 0.3 || (!entry.isIntersecting && entry.boundingClientRect.top < 0);
+								sync();
+							},
+							{ threshold: [0, 0.3, 0.7, 1] },
+						);
+						heroIo.observe(hero);
+					} else {
+						pastHero = true;
+					}
+
+					const endTargets = [endCta, footer].filter((el): el is HTMLElement => Boolean(el));
+					if (endTargets.length > 0 && 'IntersectionObserver' in window) {
+						const endIo = new IntersectionObserver(
+							(entries) => {
+								endInView = entries.some((e) => e.isIntersecting);
+								sync();
+							},
+							{ threshold: 0, rootMargin: '0px' },
+						);
+						endTargets.forEach((el) => endIo.observe(el));
+					}
+
+					const onScrollFallback = () => {
+						if (!hero) {
+							pastHero = window.scrollY > window.innerHeight * 0.7;
+							sync();
+						}
+					};
+					if (!hero) {
+						window.addEventListener('scroll', onScrollFallback, { passive: true });
+						onScrollFallback();
+					}
+
+					sync();
+				}
+
+				initFloatingCta();
+				document.addEventListener('astro:page-load', initFloatingCta);
+			</script>
+		</>
+	)
+}
+
+<style>
+	.floating-cta {
+		right: var(--space-4);
+		bottom: max(16px, env(safe-area-inset-bottom, 0px));
+		opacity: 0;
+		transform: translateY(8px);
+		pointer-events: none;
+		transition:
+			opacity 200ms var(--ease-out),
+			transform 200ms var(--ease-out);
+	}
+
+	.floating-cta[data-visible='true'] {
+		opacity: 1;
+		transform: translateY(0);
+		pointer-events: auto;
+	}
+
+	/* Sit above the mobile WhatsApp FAB */
+	@media (max-width: 767px) {
+		.floating-cta {
+			bottom: max(calc(16px + 52px + 12px), calc(env(safe-area-inset-bottom, 0px) + 64px));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.floating-cta {
+			transform: none;
+			transition: opacity 200ms var(--ease-out);
+		}
+	}
+</style>

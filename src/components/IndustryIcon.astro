@@ -1,0 +1,37 @@
+---
+import type { IndustryIcon as IndustryIconName } from '../data/industries';
+
+interface Props {
+	name: IndustryIconName;
+	class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+
+const paths: Record<IndustryIconName, string> = {
+	education: 'M4 10l8-4 8 4-8 4-8-4Zm2 4.5v3L12 21l6-3.5v-3',
+	healthcare: 'M12 4v16M4 12h16',
+	realty: 'M4 20V10l8-5 8 5v10H4Zm5 0v-5h6v5',
+	restaurant: 'M8 4v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M10 14v6M16 4v16M16 8h3',
+	ngo: 'M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z',
+	agency: 'M4 19h16M6 19V9l6-4 6 4v10',
+	corporate: 'M4 20V8h6v12M10 20V4h10v16M13 8h4M13 12h4M13 16h4',
+	fintech: 'M7 6h10M7 10h10M13 6c0 6-6 6-6 10h8M10 20l3-4',
+	tools: 'M14.5 6.5l3 3M4 20l6.5-6.5M15 4l5 5-3.5 3.5-5-5L15 4Z',
+	games: 'M6 10h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8Zm3 2v4M9 14h.01M15 12h.01M16.5 14h.01',
+	trade: 'M4 7h11l5 5v5H4V7Zm11 0v5h5',
+	training: 'M4 19h16M6 19V9l6-4 6 4v10M10 12h4',
+};
+---
+
+<svg
+	class:list={['size-[1.125rem] shrink-0 stroke-current', className]}
+	viewBox="0 0 24 24"
+	fill="none"
+	stroke-width="1.5"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+>
+	<path d={paths[name]} />
+</svg>

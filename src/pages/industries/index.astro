@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import IndustryIcon from '../../components/IndustryIcon.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { industries } from '../../data/industries';
+import { getPublishableWork } from '../../lib/content';
+import { countByIndustry, industryHref } from '../../lib/industries';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const work = await getPublishableWork();
+const counts = countByIndustry(work);
+
+const cards = industries.map((industry) => ({
+	...industry,
+	count: counts.get(industry.slug) ?? 0,
+	href: industryHref(industry),
+}));
+
+const breadcrumbs = breadcrumbJsonLd([
+	{ name: 'Home', path: '/' },
+	{ name: 'Industries', path: '/industries/' },
+]);
+
+const description =
+	'Industries GR Designing builds for — education, healthcare, restaurants, real estate, agencies and more.';
+---
+
+<BaseLayout title="Industries" description={description}>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+	<PageHero
+		label="Industries"
+		labelIndex="04"
+		title="Industries we build for"
+		intro="From schools and clinics to agencies and trade — products and sites shaped for how each industry actually works."
+	/>
+
+	<Section pad={false} class="pb-[var(--section-padding-y)]" aria-labelledby="industries-grid-heading">
+		<Container>
+			<h2 id="industries-grid-heading" class="sr-only">All industries</h2>
+			<ul class="m-0 grid list-none grid-cols-1 gap-[var(--space-4)] p-0 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					cards.map((industry) => (
+						<li>
+							<a
+								href={industry.href}
+								class="group flex h-full flex-col gap-[var(--space-3)] rounded-[var(--radius-md)] border border-line bg-surface p-[var(--space-6)] text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:border-ink"
+								data-reveal
+							>
+								<span class="inline-flex items-center gap-[var(--space-2)] text-accent">
+									<IndustryIcon name={industry.icon} class="h-5 w-5" />
+									<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+										{industry.count === 1 ? '1 project' : `${industry.count} projects`}
+									</span>
+								</span>
+								<span class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent">
+									{industry.name}
+								</span>
+								<span class="text-[length:var(--text-small)] text-muted">{industry.oneLine}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</Container>
+	</Section>
+
+	<CTASection />
+</BaseLayout>

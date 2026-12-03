@@ -7,6 +7,7 @@ interface Props {
 	pad?: boolean;
 	'aria-labelledby'?: string;
 	'data-bg-morph'?: string;
+	'data-page-cta'?: string | boolean;
 	'data-process'?: string | boolean;
 	'data-services-section'?: string | boolean;
 }
@@ -19,6 +20,7 @@ const {
 	pad = true,
 	'aria-labelledby': ariaLabelledby,
 	'data-bg-morph': dataBgMorph,
+	'data-page-cta': dataPageCta,
 	'data-process': dataProcess,
 	'data-services-section': dataServicesSection,
 } = Astro.props;
@@ -28,6 +30,7 @@ const {
 	id={id}
 	aria-labelledby={ariaLabelledby}
 	data-bg-morph={dataBgMorph}
+	data-page-cta={dataPageCta === true ? '' : dataPageCta || undefined}
 	data-process={dataProcess === true ? '' : dataProcess || undefined}
 	data-services-section={dataServicesSection === true ? '' : dataServicesSection || undefined}
 	class:list={[

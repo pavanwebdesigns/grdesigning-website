@@ -1,17 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import type { Industry } from '../data/industries';
 import { site } from '../data/site';
+import { industryHref } from '../lib/industries';
 import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
+import IndustryIcon from './IndustryIcon.astro';
 import NavIcon from './NavIcon.astro';
 
 interface Props {
 	id?: string;
 	services: CollectionEntry<'services'>[];
 	showBlog?: boolean;
+	industries?: Industry[];
 }
 
-const { id = 'mobile-menu', services, showBlog = false } = Astro.props;
+const { id = 'mobile-menu', services, showBlog = false, industries = [] } = Astro.props;
 const panelId = `${id}-panel`;
 
 const serviceIcon = {
@@ -113,19 +117,36 @@ const serviceIcon = {
 						<NavIcon name="building" class="text-accent" />
 						Industries
 					</span>
-					<a
-						href="/industries/education/"
-						class="mt-[var(--space-2)] flex items-start gap-[var(--space-3)] pl-[calc(1.125rem+var(--space-3))] font-sans text-[length:var(--text-small)] text-ink no-underline"
-						data-menu-link
-					>
-						<NavIcon name="school" class="mt-[2px] text-accent" />
-						<span>
-							Education — websites + school ERP
-							<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-								Preschools & schools
-							</span>
-						</span>
-					</a>
+					<ul class="mt-[var(--space-2)] flex list-none flex-col gap-[var(--space-2)] pl-[calc(1.125rem+var(--space-3))] p-0">
+						{
+							industries.map((industry) => (
+								<li>
+									<a
+										href={industryHref(industry)}
+										class="flex items-start gap-[var(--space-3)] font-sans text-[length:var(--text-small)] text-ink no-underline"
+										data-menu-link
+									>
+										<IndustryIcon name={industry.icon} class="mt-[2px] text-accent" />
+										<span>
+											{industry.name}
+											<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												{industry.oneLine}
+											</span>
+										</span>
+									</a>
+								</li>
+							))
+						}
+						<li>
+							<a
+								href="/industries/"
+								class="font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline"
+								data-menu-link
+							>
+								All industries →
+							</a>
+						</li>
+					</ul>
 				</li>
 				<li>
 					<a

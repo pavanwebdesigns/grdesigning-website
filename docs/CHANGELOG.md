@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 9a — Layout fixes (3 Dec 2026)
+
+- Footer: removed duplicate CTA; “Designing” solid `--color-on-ink` (no outline); founding year → `[CONFIRM founding year with Kiran]`
+- Hero “design” outline: 2px ink stroke at full opacity; nav items equal height + SVG chevron
+- `src/data/industries.ts` + `/industries/` grid; Education keeps dedicated page; Work `?industry=` filter; nav/footer/mobile list visible industries + All industries
+- Floating CTA “Let's build yours →” (scroll-gated, hides over page CTA/footer; off on contact/start-a-project)
+- Accent buttons keep `--color-accent-ink` (ink on orange) for WCAG AA
+
 ## Phase 8d.2-B — Stock Analyzer product case study (3 Dec 2026)
 
 - Status `private` → pill “Private tool”, browser bar “Private”, no live link

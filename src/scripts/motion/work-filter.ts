@@ -3,8 +3,9 @@ import { Flip } from 'gsap/Flip';
 
 gsap.registerPlugin(Flip);
 
-/** M12 — Work index filters (type + service) with GSAP Flip + URL sync.
- *  One chip row: All · types | services. Flip only card wrappers. */
+/** M12 — Work index filters (type + service + industry) with GSAP Flip + URL sync.
+ *  One chip row: All · types | services | industries. Flip only card wrappers.
+ *  Without JS every project stays visible (industry URL is progressive enhancement). */
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const root = document.querySelector<HTMLElement>('[data-work-filter]');
@@ -17,7 +18,10 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const serviceChips = gsap.utils.toArray<HTMLButtonElement>(
 		root.querySelectorAll('[data-filter-kind="service"]'),
 	);
-	const chips = [allChip, ...typeChips, ...serviceChips].filter(
+	const industryChips = gsap.utils.toArray<HTMLButtonElement>(
+		root.querySelectorAll('[data-filter-kind="industry"]'),
+	);
+	const chips = [allChip, ...typeChips, ...serviceChips, ...industryChips].filter(
 		(c): c is HTMLButtonElement => Boolean(c),
 	);
 	const cards = gsap.utils.toArray<HTMLElement>(document.querySelectorAll('[data-work-item]'));
@@ -26,9 +30,10 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	let activeType = 'all';
 	let activeService = 'all';
+	let activeIndustry = 'all';
 
 	const setChipState = () => {
-		const bothAll = activeType === 'all' && activeService === 'all';
+		const bothAll = activeType === 'all' && activeService === 'all' && activeIndustry === 'all';
 		if (allChip) {
 			allChip.dataset.active = bothAll ? 'true' : 'false';
 			allChip.setAttribute('aria-pressed', bothAll ? 'true' : 'false');
@@ -40,6 +45,11 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		});
 		serviceChips.forEach((chip) => {
 			const active = chip.dataset.filterChip === activeService;
+			chip.dataset.active = active ? 'true' : 'false';
+			chip.setAttribute('aria-checked', active ? 'true' : 'false');
+		});
+		industryChips.forEach((chip) => {
+			const active = chip.dataset.filterChip === activeIndustry;
 			chip.dataset.active = active ? 'true' : 'false';
 			chip.setAttribute('aria-checked', active ? 'true' : 'false');
 		});
@@ -67,6 +77,8 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		else url.searchParams.set('type', activeType);
 		if (activeService === 'all') url.searchParams.delete('filter');
 		else url.searchParams.set('filter', activeService);
+		if (activeIndustry === 'all') url.searchParams.delete('industry');
+		else url.searchParams.set('industry', activeIndustry);
 		history.replaceState({}, '', url);
 	};
 
@@ -76,9 +88,14 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		const matches = cards.filter((card) => {
 			const typeOk = activeType === 'all' || card.dataset.workType === activeType;
 			if (!typeOk) return false;
-			if (activeService === 'all') return true;
-			const services = (card.dataset.workServices ?? '').split(',').filter(Boolean);
-			return services.includes(activeService);
+			if (activeService !== 'all') {
+				const services = (card.dataset.workServices ?? '').split(',').filter(Boolean);
+				if (!services.includes(activeService)) return false;
+			}
+			if (activeIndustry !== 'all' && card.dataset.workIndustry !== activeIndustry) {
+				return false;
+			}
+			return true;
 		});
 
 		const run = () => {
@@ -126,9 +143,13 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const params = new URLSearchParams(window.location.search);
 	const typeParam = params.get('type') || 'all';
 	const serviceParam = params.get('filter') || 'all';
+	const industryParam = params.get('industry') || 'all';
 	activeType = typeChips.some((c) => c.dataset.filterChip === typeParam) ? typeParam : 'all';
 	activeService = serviceChips.some((c) => c.dataset.filterChip === serviceParam)
 		? serviceParam
+		: 'all';
+	activeIndustry = industryChips.some((c) => c.dataset.filterChip === industryParam)
+		? industryParam
 		: 'all';
 	applyFilter(false);
 
@@ -139,10 +160,13 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		if (kind === 'all') {
 			activeType = 'all';
 			activeService = 'all';
+			activeIndustry = 'all';
 		} else if (kind === 'type') {
 			activeType = value;
 		} else if (kind === 'service') {
 			activeService = value;
+		} else if (kind === 'industry') {
+			activeIndustry = activeIndustry === value ? 'all' : value;
 		}
 		applyFilter(true);
 		syncUrl();
