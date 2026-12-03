@@ -761,3 +761,28 @@ Today `PUBLIC_FORM_ENDPOINT` is empty, so both forms only fall back to WhatsApp 
 3. Tokens: add `[data-theme="dark"]` overrides in `tokens.css` only (no per-component hardcoded colours): paper → near-black (#0E0E10 range), ink → off-white, surfaces one step lighter than the page so cards still separate, borders visible, accent unchanged, accent-ink stays dark. Sections that are already ink-coloured in light mode (footer, dark bands) must still look distinct in dark mode (use a slightly lighter surface).
 4. Check: every text/background pair ≥ 4.5:1 in dark mode (run Lighthouse a11y on `/`, `/work/`, `/industries/education/`, one case study, in dark mode via the toggle state). Showcase cards, code-built visuals, form fields, focus rings, DRAFT/status pills and the hero outline word must all read clearly. Screenshots/device frames unchanged.
 5. View Transitions: theme persists across page navigations with no flicker.
+
+### 9a.1 — fixes from browser review of `0ff88b4` (do FIRST in the 9b run, commit separately `Phase 9a.1: industry filter`)
+1. **Industry filter is broken for 7 of 12 industries.** `/industries/` links to `/work/?industry=healthcare` etc., but the Work page filter only knows the featured grid's industries (Education, Restaurants, Fintech, Online tools, Games). Healthcare, Real estate, Agencies, Corporate, NGOs, IT training, Import & export open the UNFILTERED page. Fix: the filter (chips + `?industry=`) must cover featured AND "More client work" archive cards. Chips = every industry with ≥1 visible project. When a filter is active and no featured project matches, hide the featured grid, show "No featured case study yet — client sites below" and the matching archive cards. Unknown slug → show all + no active chip.
+2. Copy: "Games, venues and entertainment" → "Games and entertainment sites" (we have no venue work). Check the other 11 one-liners against real projects only.
+3. Mobile floating CTA is icon-only (52px) — make sure it has `aria-label="Let's build yours — start a project"`.
+
+## PHASE 10 — Real content everywhere + footer/marquee + SchoolDesk (Claude, 3 Dec 2026)
+Commit as `Phase 10: real content`. Run AFTER 8d.2-C, 9a.1, 9b, 9c.
+1. Apply `docs/CONTENT_FINAL.md` exactly. Every "PLACEHOLDER" string must be gone from non-draft pages. The only markers allowed are `[CONFIRM A#]` items from its Open answers list (staging only). Production placeholder guard must pass for everything except those A# items — list in the report which A# block the production build.
+2. Footer Industries column: show the first 5 (Education, Healthcare, Restaurants, Real estate & construction, Fintech), then "All industries →" (/industries/).
+3. About: remove the WebArrow line under Pavan completely (data + render).
+4. Client marquee: true infinite loop — duplicate the track, animate translateX(0 → -50%) linearly, no gap/jump at the seam, pause on hover/focus, speed ≈ 40px/s, reduced-motion = static wrapped list. Source = CONTENT_FINAL.md "Client strip".
+5. SchoolDesk: the case study and the Education page still use the code-built demo dashboard. Replace with REAL screenshots once `docs/CASE_STUDIES.md` has the SchoolDesk screenshot source (see 10b). Do not start this item until that source is filled in.
+
+### 10b — SchoolDesk REAL screenshots (source found, Claude, 3 Dec 2026)
+Source: **https://admin.littleintellects.in/** — SchoolDesk demo instance with SAMPLE data (login page says "Demo access — any password works", every screen shows "DEMO · SAMPLE DATA"). Use the "QUICK DEMO ACCESS" buttons — never type real credentials.
+1. Extend `scripts/screenshots.mjs` with a `schooldesk` job (Playwright, 1440×900 desktop + 390×844 mobile, WebP q82, wait for charts to finish animating ≈ 2.5 s):
+   - Click "Admin (Naveen)" → capture `#/` Dashboard, `#/enquiries` (CRM pipeline), `#/fees`, `#/attendance`, `#/students`.
+   - Log out → click "Parent" → capture the parent home on mobile 390×844.
+   - Close the "Start demo tour" popup / any toast before each capture. Keep the "DEMO · SAMPLE DATA" chip visible.
+   - Save to `src/assets/work/schooldesk/`.
+2. SchoolDesk case study: showcase `screenshot` = dashboard; frame `browser`; keep the floating feature cards, update them to real modules: "Enquiries → admissions pipeline", "Fees, dues & reminders", "Attendance across 2 branches", "Parent app". Gallery = enquiries, fees, attendance, students + parent mobile. Remove the code-built demo dashboard from this case study.
+3. Same real dashboard screenshot replaces the code-built dashboard in: Home featured SchoolDesk card, Work grid SchoolDesk card, Education page "SchoolDesk at a glance" (keep the animated enquiry toast on top of the screenshot).
+4. Facts you may add (verified on the demo): 16 modules (Dashboard, Reports, Enquiries, Students, Attendance, Fees & Payments, Communication, Day Care, Transport, Classes & Timetable, Exams & Reports, Calendar & Events, Staff & HR, Finance, Inventory, Settings); 5 roles (Admin, Principal, Accountant, Teacher, Parent); branch switcher (Alkapur Township / Narsingi). Do NOT quote the sample numbers (440 students, ₹18.4L…) as real results.
+Commit as `Phase 10b: SchoolDesk real screenshots`.
