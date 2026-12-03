@@ -795,3 +795,35 @@ md5: dashboard/enquiries/fees/attendance/students-desktop.webp are byte-identica
 4. Rebuild; case study gallery must show 5 different screens + parent mobile.
 5. Enquiry email (9b): the staging mail arrived (Inbox → Updates) but is sent as `noreply@grdesigning.com` from Pavan's Hostinger — that domain's SPF doesn't cover this server, so it may land in spam later. Staging From = `noreply@iampavan.com`; production From = a mailbox on the production host's domain (`[CONFIRM A11 with Kiran]`, add A11 to CONTENT_FINAL.md Open answers).
 Commit `Phase 10b.1: distinct SchoolDesk screens`.
+
+## PHASE 11 — Demo-ready staging: no DRAFT badges, new hero, blog (Claude, 3 Dec 2026)
+Commit per item group: 11a, 11b, 11c. Report Actions run number + link for each push (AGENTS.md rule).
+
+### 11a — Remove visible draft scaffolding from staging (Pavan: "no DRAFT tags — real content or remove")
+1. Add env flag `PUBLIC_SHOW_DRAFT_MARKERS` (default **false**, also false on staging). When false: hide every DRAFT badge/tint and every `[CONFIRM …]` marker in the UI. The DATA rules don't change: unconfirmed work entries still render on staging and are still excluded from production; the production placeholder guard stays.
+2. Where a `[CONFIRM A#]` marker is the ONLY content of an element, hide that element when the flag is false (e.g. footer "Since" → hide the "Since" part, show "© 2026 · Hyderabad · Privacy"; office hours line → hide). Never show an empty label.
+3. Remove the "STAGING — not the live site" pill completely (keep noindex meta, `robots.txt Disallow: /`, and the `PUBLIC_SITE_ENV=staging` logic — only the visible pill goes).
+4. Grep the built staging HTML for `DRAFT`, `[CONFIRM`, `PLACEHOLDER`, `STAGING` (visible text only) — report counts; all must be 0 except inside `<meta>`/comments.
+
+### 11b — Hero: 3 lines + rotating word
+Current H1 wraps to 4 lines at 1440px ("We design and build / digital products / people actually / enjoy using."). New H1 = exactly 3 lines on desktop (≥1024px):
+- Line 1: "We design & build"
+- Line 2: rotating word in the existing outlined style: **websites → apps → portals → CRMs → brands** (loop)
+- Line 3: "people enjoy using." (keep the hand-drawn underline on "enjoy")
+Rules:
+- Rotation: vertical slide-up mask (outgoing word slides up and out, incoming slides up from below), 2.2 s per word, ease `power3.inOut`, GSAP in the hero module (no new library). Pause rotation when the hero is off-screen or the tab is hidden.
+- No layout shift: line 2 width/height fixed to the widest word (measure once; CLS must stay 0). Centred.
+- Accessibility: H1 has the full sentence for screen readers — `<span class="sr-only">We design and build websites, apps, portals, CRMs and brands people enjoy using.</span>`; the animated words are `aria-hidden="true"`.
+- `prefers-reduced-motion`: no rotation, line 2 shows "digital products" statically.
+- Mobile (<768px): allowed to wrap to 4 lines max; rotating word must never overflow the viewport (scale font with clamp()).
+- SplitText intro animation still runs on lines 1 and 3; the hero build animation and LCP must not regress (check Lighthouse mobile LCP ≤ 2.5 s on staging).
+
+### 11c — Blog live
+1. Replace the 4 placeholder posts with the files in `docs/blog-drafts/` (copy frontmatter + body exactly into `src/content/blog/*.mdx`):
+   - `school-erp-preschools` — published 2026-12-03
+   - `static-vs-wordpress` — published 2026-12-03
+   - `one-website-five-branches` — draft, date 2026-12-17 (second post of December)
+   - `website-cost-hyderabad-2026` — stays draft (needs Pavan/Kiran's real price ranges)
+2. Nav/footer "Blog" link threshold: change from ≥4 to **≥2 published posts**.
+3. Blog index: card per post (title, description, date, reading time, tag), newest first. Post page: reading time, author name, "Related" (same tag) and the end-of-post CTA linking to the post's own CTA target. Article JSON-LD (BlogPosting) with datePublished/author/publisher.
+4. Internal links in posts (`/industries/education/`, `/start-a-project/`) must resolve. Add both published posts to the sitemap; drafts never in production.
