@@ -895,3 +895,14 @@ Phase 12 removed all scroll reveals and Phase 13 removed the pinned sections. Pa
 3. **Process:** a horizontal line connecting 01→05 draws with scroll (scrub, `scaleX` 0→1 from the left) while the section is in view; each outlined numeral fills with accent as the line passes it (scrubbed, reversible). Mobile (vertical list): the line runs vertically down the left side, same behaviour.
 4. **Selected work:** screenshots inside the browser frames get a subtle 1:1 parallax (translateY −24px over the card's scroll range). No other scroll effects there.
 5. Keep the hero intro once-per-session rule. Lighthouse mobile perf must stay ≥ 95, CLS 0; JS budget ≤ 90 KB gz. Report numbers + Actions run.
+
+## PHASE 14 — Service pages: show ALL related work with screenshots (Pavan, 3 Dec: "/services/web-development/ lo chala websites ki screenshots levu")
+Measured on staging `/services/web-development/` (after 13.3):
+- "Related work" shows only the 4 FEATURED web projects (Little Daffodils, WorkUtilities, Little Intellects, PlayHubPlace) — the 8 archive web projects (FK Healthcare, Digital Strategiez, PEERLEARNZ, Lorven Realty, Saanvi Group, Amma Devi, Vedas Rapsh Tech, Atla) are missing although their entries have `services: [web]`.
+- It still uses the OLD big alternating showcases (section 3,358px tall) whose floating feature cards are clipped at the card edge ("Each branch has its own…" cut off) — it never got the Phase 13 card system.
+Fix (all 4 service pages via `src/pages/services/[slug].astro`), commit `Phase 14: service pages related work`:
+1. Related work = every visible work entry whose `services` includes this page's key — featured first (by `order`), then archive. Render with the SAME card component as the Phase 13 Home work grid / Work page archive cards (screenshot in browser frame 16:10, name, one line, type·status tags, "Visit site ↗" only if `liveUrl`). 3 columns ≥1024px, 2 tablet, 1 mobile. Featured cards link to their case study; archive cards have no detail page.
+2. Remove the old showcase blocks (and their floating cards) from service pages. Section header via `SectionHeader` ("Related work" + count line e.g. "12 websites we've designed and built").
+3. If a service has 0 visible projects (Branding today), hide the Related work section entirely — no empty state.
+4. Same rule for the Industries page links and Education page "Education work" (use the shared card; include archive entries).
+5. Check every card image actually loads (no empty frames) at 1440 and 390; report the project count per service page + section height + Actions run.
