@@ -62,3 +62,5 @@ Two tiers so the portfolio is not diluted:
 - **EveryDay Selling** (`vector sell/web html`) → never show (licence risk). Final.
 
 **Trust signal unlocked (truthful, no client names needed):** an "Industries we've built for" strip — Education, Healthcare, Real estate & construction, Restaurants, NGOs, Marketing agencies, Corporate groups, Fintech/tax. Use only industries that have at least one confirmed project.
+
+**Parked (Pavan, 3 Dec 2026):** #5 ReturnsReady and #8 NeuralNext are removed from the site for now (not ready, no screens). Content files kept in `docs/parked-work/`. Bring back only with real screenshots and a confirmed status.
