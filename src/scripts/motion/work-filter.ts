@@ -4,8 +4,19 @@ import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
 
 /** M12 — Work index filters (type + service + industry) with GSAP Flip + URL sync.
- *  One chip row: All · types | services | industries. Flip only card wrappers.
- *  Without JS every project stays visible (industry URL is progressive enhancement). */
+ *  Featured + archive cards. Unknown ?industry= → show all. Without JS everything stays visible. */
+
+function setVisible(el: HTMLElement, show: boolean) {
+	el.classList.toggle('is-filtered-out', !show);
+	el.setAttribute('aria-hidden', show ? 'false' : 'true');
+	if (show) {
+		el.removeAttribute('hidden');
+		el.style.display = '';
+	} else {
+		el.style.display = 'none';
+		el.setAttribute('hidden', '');
+	}
+}
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const root = document.querySelector<HTMLElement>('[data-work-filter]');
@@ -24,13 +35,35 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const chips = [allChip, ...typeChips, ...serviceChips, ...industryChips].filter(
 		(c): c is HTMLButtonElement => Boolean(c),
 	);
-	const cards = gsap.utils.toArray<HTMLElement>(document.querySelectorAll('[data-work-item]'));
+	const featuredCards = gsap.utils.toArray<HTMLElement>(
+		document.querySelectorAll('[data-work-item][data-work-tier="featured"]'),
+	);
+	const archiveCards = gsap.utils.toArray<HTMLElement>(
+		document.querySelectorAll('[data-work-item][data-work-tier="archive"]'),
+	);
+	const cards = [...featuredCards, ...archiveCards];
 	const empty = document.querySelector<HTMLElement>('[data-work-empty-filter]');
+	const featuredEmpty = document.querySelector<HTMLElement>('[data-work-featured-empty]');
+	const featuredGrid = document.querySelector<HTMLElement>('[data-work-grid]');
+	const archiveSection = document.querySelector<HTMLElement>('[data-work-archive]');
 	if (chips.length === 0 || cards.length === 0) return;
 
 	let activeType = 'all';
 	let activeService = 'all';
 	let activeIndustry = 'all';
+
+	const matchesCard = (card: HTMLElement) => {
+		const typeOk = activeType === 'all' || card.dataset.workType === activeType;
+		if (!typeOk) return false;
+		if (activeService !== 'all') {
+			const services = (card.dataset.workServices ?? '').split(',').filter(Boolean);
+			if (!services.includes(activeService)) return false;
+		}
+		if (activeIndustry !== 'all' && card.dataset.workIndustry !== activeIndustry) {
+			return false;
+		}
+		return true;
+	};
 
 	const setChipState = () => {
 		const bothAll = activeType === 'all' && activeService === 'all' && activeIndustry === 'all';
@@ -56,13 +89,13 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	};
 
 	const updateSpan = () => {
-		const visible = cards.filter((card) => !card.hasAttribute('hidden'));
-		cards.forEach((card) => card.classList.remove('is-span-full'));
+		const visible = featuredCards.filter((card) => !card.hasAttribute('hidden'));
+		featuredCards.forEach((card) => card.classList.remove('is-span-full'));
 		visible[0]?.classList.add('is-span-full');
 	};
 
 	const clearFlipStyles = () => {
-		cards.forEach((card) => {
+		featuredCards.forEach((card) => {
 			gsap.set(card, {
 				clearProps:
 					'transform,width,height,maxWidth,position,top,left,right,bottom,margin,padding,boxSizing,gridArea,zIndex',
@@ -85,35 +118,34 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const applyFilter = (animate: boolean) => {
 		setChipState();
 
-		const matches = cards.filter((card) => {
-			const typeOk = activeType === 'all' || card.dataset.workType === activeType;
-			if (!typeOk) return false;
-			if (activeService !== 'all') {
-				const services = (card.dataset.workServices ?? '').split(',').filter(Boolean);
-				if (!services.includes(activeService)) return false;
-			}
-			if (activeIndustry !== 'all' && card.dataset.workIndustry !== activeIndustry) {
-				return false;
-			}
-			return true;
-		});
+		const featuredMatches = featuredCards.filter(matchesCard);
+		const archiveMatches = archiveCards.filter(matchesCard);
+		const anyMatch = featuredMatches.length + archiveMatches.length > 0;
 
 		const run = () => {
-			cards.forEach((card) => {
-				const show = matches.includes(card);
-				card.classList.toggle('is-filtered-out', !show);
-				card.setAttribute('aria-hidden', show ? 'false' : 'true');
-				if (show) {
-					card.removeAttribute('hidden');
-					card.style.display = '';
-				} else {
-					card.style.display = 'none';
-					card.setAttribute('hidden', '');
-				}
-			});
+			featuredCards.forEach((card) => setVisible(card, featuredMatches.includes(card)));
+			archiveCards.forEach((card) => setVisible(card, archiveMatches.includes(card)));
 			updateSpan();
+
+			const featuredOnlyEmpty = featuredMatches.length === 0 && archiveMatches.length > 0;
+			const filtersIdle =
+				activeType === 'all' && activeService === 'all' && activeIndustry === 'all';
+
+			if (featuredEmpty) {
+				featuredEmpty.hidden = !featuredOnlyEmpty;
+				featuredEmpty.classList.toggle('hidden', !featuredOnlyEmpty);
+			}
+			if (featuredGrid) {
+				featuredGrid.hidden = featuredOnlyEmpty;
+				featuredGrid.classList.toggle('hidden', featuredOnlyEmpty);
+			}
+			if (archiveSection) {
+				const showArchive = filtersIdle || archiveMatches.length > 0;
+				archiveSection.hidden = !showArchive;
+				archiveSection.classList.toggle('hidden', !showArchive);
+			}
 			if (empty) {
-				const none = matches.length === 0;
+				const none = !anyMatch;
 				empty.hidden = !none;
 				empty.classList.toggle('hidden', !none);
 			}
@@ -125,7 +157,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			return;
 		}
 
-		const state = Flip.getState(cards);
+		const state = Flip.getState(featuredCards);
 		run();
 		Flip.from(state, {
 			duration: 0.6,
@@ -148,6 +180,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	activeService = serviceChips.some((c) => c.dataset.filterChip === serviceParam)
 		? serviceParam
 		: 'all';
+	// Unknown industry slug → show all, no active chip
 	activeIndustry = industryChips.some((c) => c.dataset.filterChip === industryParam)
 		? industryParam
 		: 'all';

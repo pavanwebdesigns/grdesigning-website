@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 9a.1 — Industry filter (3 Dec 2026)
+
+- Work `?industry=` + chips cover featured and archive; archive-only industries show “No featured case study yet — client sites below”
+- Industry one-liners checked against real projects (Games line no longer mentions venues)
+- Floating CTA `aria-label="Let's build yours — start a project"`
+
 ## Phase 8d.2-C — Stock Analyzer fixes (3 Dec 2026)
 
 - Challenge replaced with Pavan’s factual brief; year → 2026; Overview notes ~3 months / 52 commits

@@ -10,6 +10,7 @@ interface Props {
 	'data-page-cta'?: string | boolean;
 	'data-process'?: string | boolean;
 	'data-services-section'?: string | boolean;
+	'data-work-archive'?: string | boolean;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
 	'data-page-cta': dataPageCta,
 	'data-process': dataProcess,
 	'data-services-section': dataServicesSection,
+	'data-work-archive': dataWorkArchive,
 } = Astro.props;
 ---
 
@@ -33,6 +35,7 @@ const {
 	data-page-cta={dataPageCta === true ? '' : dataPageCta || undefined}
 	data-process={dataProcess === true ? '' : dataProcess || undefined}
 	data-services-section={dataServicesSection === true ? '' : dataServicesSection || undefined}
+	data-work-archive={dataWorkArchive === true ? '' : dataWorkArchive || undefined}
 	class:list={[
 		pad && 'py-[var(--section-padding-y)]',
 		ink ? 'bg-ink text-paper' : 'bg-paper text-ink',

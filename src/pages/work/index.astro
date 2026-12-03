@@ -37,10 +37,10 @@ const typeCounts: Record<string, number> = {
 	product: projects.filter((p) => p.data.type === 'product').length,
 };
 
-const industryChips = industriesWithProjects(projects).map((industry) => ({
+const industryChips = industriesWithProjects(all).map((industry) => ({
 	key: industry.slug,
 	label: industry.name,
-	count: projects.filter((p) => industryForWork(p)?.slug === industry.slug).length,
+	count: all.filter((p) => industryForWork(p)?.slug === industry.slug).length,
 }));
 
 const serviceChips = serviceFilterDefs.filter((f) => serviceCounts[f.key] > 0);
@@ -198,6 +198,14 @@ const description =
 							No projects in this filter.
 						</p>
 
+						<p
+							class="mt-[var(--space-8)] hidden text-muted"
+							data-work-featured-empty
+							hidden
+						>
+							No featured case study yet — client sites below
+						</p>
+
 						<div
 							class="mt-[var(--space-12)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-x-[var(--space-8)] md:gap-y-[var(--space-16)]"
 							data-work-grid
@@ -206,6 +214,7 @@ const description =
 								<div
 									class:list={['min-w-0', i === 0 && 'is-span-full']}
 									data-work-item
+									data-work-tier="featured"
 									data-work-services={project.data.services.join(',')}
 									data-work-type={project.data.type}
 									data-work-industry={industryForWork(project)?.slug ?? ''}
@@ -222,7 +231,7 @@ const description =
 
 	{
 		archive.length > 0 && (
-			<Section aria-labelledby="work-archive-heading">
+			<Section aria-labelledby="work-archive-heading" data-work-archive>
 				<Container>
 					<h2
 						id="work-archive-heading"
@@ -236,7 +245,16 @@ const description =
 					</p>
 					<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-10)] md:grid-cols-3 md:gap-[var(--space-8)]">
 						{archive.map((project, i) => (
-							<ArchiveProjectCard project={project} index={i} />
+							<div
+								class="min-w-0"
+								data-work-item
+								data-work-tier="archive"
+								data-work-services={project.data.services.join(',')}
+								data-work-type={project.data.type}
+								data-work-industry={industryForWork(project)?.slug ?? ''}
+							>
+								<ArchiveProjectCard project={project} index={i} />
+							</div>
 						))}
 					</div>
 				</Container>
