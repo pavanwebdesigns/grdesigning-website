@@ -868,3 +868,22 @@ Keep: content, brand colours/fonts, hero rotating word (solid accent per 12.1), 
 9. Targets (report before/after): Home total height ≤ 8,000px at 1440×900; no pinned/scroll-jacked sections left on Home; every section header identical in style; Lighthouse mobile still ≥ 95 perf, CLS 0.
 10. Apply the same container/header/card system to /work/, /services/, /industries/, /about/, /blog/ so every page shares the rhythm.
 Commit `Phase 13: organised layout system`, report the Actions run.
+
+### 13.1 — bugs from browser review of `37f1192` (Claude, 3 Dec) — last fixes before Kiran's demo
+1. **Copy cut off with "…" in 9 places** (Home work cards: SchoolDesk, Little Daffodils, O'Luna, Stock Analyzer; all 5 "How we work" cards). Never truncate copy. Remove line-clamp/ellipsis; rewrite each line to fit 2 lines at 1440 and 1024 instead:
+   - SchoolDesk: "School ERP for admissions, fees, attendance and parents."
+   - Little Daffodils: "One website for a preschool with five Hyderabad branches."
+   - O'Luna POS: "Waiter, kitchen and admin apps for a two-branch restaurant."
+   - Stock Analyzer: "Private market dashboard with live prices and a screener."
+   - Process: Discover "A call about your goals and who it's for." · Define "Written scope, timeline and quote first." · Design "Clickable designs you review with us." · Build "Fast, accessible and easy to update." · Launch & Grow "We launch, hand over and keep improving."
+2. **Section numbering out of order:** "05 — Process" is followed by "04 — About". Numbers must follow on-page order (01 Clients, 02 Selected work, 03 Services, 04 Industries, 05 Process, 06 About).
+3. Label spacing: labels render "01 —CLIENTS" (no space after the dash). Should be "01 — Clients".
+4. Clients section header is left-aligned at 50px while every other section header is the centred SectionHeader — use the same component.
+Commit `Phase 13.1: no truncation + numbering`, report the Actions run.
+
+### 13.2 — bring personality back without the length (Pavan: Phase 13 Services/Process look plain; industry icons too small) (Claude, 3 Dec)
+Do after 13.1, commit `Phase 13.2: rich services, process, industries`. Keep every Phase 13 rule (container, centred SectionHeader, no pinned/scroll-jacked sections).
+1. **Services (hybrid):** bring back the dark band (`--color-ink` background, on-ink text) and the old per-service mini visuals (the product-overview mock etc. from the pre-Phase-13 stacked cards). Layout = 2×2 grid of equal dark-surface cards: left = icon + title + 2-line text + "Explore →", right/top = that service's mini visual (~40% of card). No pinning, no stacking scroll. Target height ≤ 1,100px at 1440.
+2. **Process (hybrid):** bring back the big outlined numerals 01–05 (the old style), in ONE row of 5 equal columns on desktop (3+2 tablet, vertical list mobile): numeral (~96px, outline) → icon → title → the short 13.1 copy. No horizontal scroll, no pinning. Hover/focus: numeral fills with accent (transform/opacity/colour only, 200ms). Target ≤ 700px at 1440.
+3. **Industries icons:** today icons are 16×16 inside 22px-tall chips (also below the 44px touch target). Make each industry a chip/tile 48px tall: 24px icon inside a 40px rounded square (accent tint background, accent icon), name 16px, gap 12px. Same treatment on /industries/ cards (icon 32px in a 56px tile).
+4. Report Home total height at 1440 (target ≤ 7,500px) and Lighthouse mobile.
