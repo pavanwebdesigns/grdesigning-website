@@ -722,3 +722,42 @@ Safety: work on a NEW git branch `demo-mode`. Do not change `main`, do not deplo
    - Showcase cards: "Live prices over WebSocket", "Score breakdown per stock", "Screener: breakouts & mean reversion", "Installable web app (PWA)".
    - FORBIDDEN on the page: accuracy, win rate, returns, profit, "signals you can trade", any buy/sell recommendation, any real stock name. Add one line in the case study: "Demo data shown. This is a private analysis tool, not investment advice."
 3. Both builds must pass; placeholder guard must pass for production. Report the Actions run number + link.
+
+## PHASE 8d.2-C — Stock Analyzer fixes (browser review of `899078e`, Claude, 3 Dec)
+Pre-step: 8d.2-A.1 was SKIPPED — the screenshots on the site are still the old ones (sine-wave chart, "Win rate 0.0%" row, red Reconnect). Run 8d.2-A.1 in the Stock_analyser project first, then do this in this repo. Commit as `Phase 8d.2-C: stock analyzer fixes`.
+1. **Invented challenge — remove.** "Day-to-day market watching was split across terminals, spreadsheets and ad-hoc charts…" was never given to us. Replace with this factual text (from Pavan): "Pavan wanted one private place to test a swing-trading scoring idea on the Nifty 50 — live prices, a transparent score and a screener — and to measure it honestly with paper trades and backtests before risking real money."
+2. **Year is wrong.** Git history: built Jun–Aug 2026 (52 commits). Set `year: 2026`. Add to Overview: "Built over about three months (52 commits)."
+3. Approach: remove "Screenshots use fictional demo tickers only." from the Approach paragraph (the disclaimer line under it already covers this).
+4. Re-run the screenshot import after 8d.2-A.1 so the new images replace the old ones (same filenames).
+
+## PHASE 9 — Pavan's 10-point list + Claude review (3 Dec 2026)
+Run as 3 separate commits: 9a, 9b, 9c. Report the Actions run number after each push (or do the manual deploy-staging publish if Actions doesn't trigger).
+
+### 9a — Layout fixes (commit `Phase 9a: footer, nav, industries, floating CTA`)
+1. **Duplicate CTA.** Every page ends with the "Have a project in mind?" section AND the footer repeats "Have a project in mind?" + Start a project + WhatsApp. Remove the CTA block from the footer. Footer starts with the link columns.
+2. **Footer wordmark "Designing" is invisible** (dark stroke on the ink background — 3rd attempt at outline text). Stop using outline text here: "GR" stays accent, "Designing" = solid `--color-on-ink` fill, no stroke. Same problem in the HOME HERO: the outlined "design" in "We design and build" is too faint on the paper background — use a 2px stroke in `--color-ink` at full opacity (fill = paper, `paint-order: stroke fill`), and check it reads clearly at 375px and 1440px.
+3. **Footer "© 2026 · SINCE PLACEHOLDER"** → `[CONFIRM founding year with Kiran]` marker (staging only; the production placeholder guard will block it until filled).
+4. **Nav alignment.** Services ▾ and Industries ▾ buttons sit 2px lower than the links (centre y 38 vs 36 at 1440px). Make all nav items the same height with `inline-flex items-center`, and replace the text "▾" with the same 12px SVG chevron used elsewhere (rotates on open). Measure: every item's vertical centre must be equal.
+5. **Industries — show all.** Single source: `src/data/industries.ts` (slug, name, icon, one line) for: Education, Healthcare, Restaurants, Real estate & construction, Marketing agencies, Corporate groups, NGOs, IT training, Import & export, Fintech, Online tools, Games & entertainment.
+   - New page `/industries/` — grid of all industries; each card shows the count of visible projects and links to `/work/?industry=<slug>` (add that filter to the Work page, URL-driven, works with JS off by showing all).
+   - Education keeps its dedicated page (`/industries/education/`); the card links there instead.
+   - Header Industries dropdown + mobile menu + footer column: list all industries that have ≥1 visible project in the current build (production shows only confirmed ones), + "All industries →".
+   - Do NOT create thin per-industry pages for the others.
+6. **Floating CTA (bottom-right).** Pill button "Let's build yours →" linking to `/start-a-project/`. Appears after the user scrolls past the hero (≈ 70% of the first viewport), hides while the page-end CTA section or the footer is in view, never shows on `/start-a-project/` and `/contact/`. Accent bg + ink text, shadow, 48px tall, safe-area aware on mobile (bottom: max(16px, env(safe-area-inset-bottom))). Slide/fade in 200ms; reduced motion = no slide. Must not overlap the staging pill (bottom-left) or cookie/other UI.
+7. **Orange buttons keep DARK text — decided, don't switch to white.** Measured: white on #FF5A1F = 3.1:1 (fails WCAG AA for button-size text), ink #0E0E10 on #FF5A1F = 6.2:1 (passes). Make sure ALL accent buttons use `--color-accent-ink`.
+
+### 9b — Contact/enquiry email (commit `Phase 9b: enquiry email endpoint`)
+Today `PUBLIC_FORM_ENDPOINT` is empty, so both forms only fall back to WhatsApp — no email reaches anyone.
+1. Add `public/api/enquiry.php` (Hostinger PHP): accepts POST from both forms (ContactForm, EnquiryForm), validates server-side (name, email or phone, message length), honeypot field + minimum 3-second fill time, simple per-IP rate limit (5 per hour, file-based in a non-public folder), JSON response.
+2. Sends one email via PHP `mail()` with: From = a mailbox on the hosting domain (config), **Reply-To = the visitor's email**, subject `New enquiry — <name> — <service>`, plain-text body with all fields + page URL + time (IST).
+   - Recipients from `api/enquiry-config.php`: production → To `info@grdesigning.com`, CC `pavan.webdesigns@gmail.com`; **staging → To `pavan.webdesigns@gmail.com` only** (so test submissions never reach Kiran's inbox). Choose by host name.
+3. Set `PUBLIC_FORM_ENDPOINT=/api/enquiry.php` in the workflow env for staging and in `build:prod`. Forms: loading state, success message, and on any failure show the WhatsApp fallback with the message prefilled.
+4. `.htaccess`: block direct GET on `/api/*.php` except POST; deny access to the rate-limit folder.
+5. Test on staging with a real submission and report: HTTP status + whether the mail arrived at pavan.webdesigns@gmail.com (ask Pavan to confirm the inbox). Add to `docs/CONTENT_FROM_KIRAN.md`: "[CONFIRM] production host runs PHP and allows mail() — else switch to SMTP".
+
+### 9c — Dark mode (commit `Phase 9c: dark mode`)
+1. Default = LIGHT for every first-time visitor (do not follow prefers-color-scheme). Toggle in the header (sun/moon icon button, 44px, aria-pressed, label "Dark mode"), also in the mobile menu. Choice saved in localStorage (wrapped in try/catch).
+2. No flash: tiny inline script in `<head>` sets `data-theme` before paint.
+3. Tokens: add `[data-theme="dark"]` overrides in `tokens.css` only (no per-component hardcoded colours): paper → near-black (#0E0E10 range), ink → off-white, surfaces one step lighter than the page so cards still separate, borders visible, accent unchanged, accent-ink stays dark. Sections that are already ink-coloured in light mode (footer, dark bands) must still look distinct in dark mode (use a slightly lighter surface).
+4. Check: every text/background pair ≥ 4.5:1 in dark mode (run Lighthouse a11y on `/`, `/work/`, `/industries/education/`, one case study, in dark mode via the toggle state). Showcase cards, code-built visuals, form fields, focus rings, DRAFT/status pills and the hero outline word must all read clearly. Screenshots/device frames unchanged.
+5. View Transitions: theme persists across page navigations with no flicker.

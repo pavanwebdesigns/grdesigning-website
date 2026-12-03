@@ -30,3 +30,7 @@ Project: GR Designing studio website (grdesigning.com). Full spec: `docs/PROJECT
 - Never write internal notes into public copy; use `[CONFIRM …]` markers only.
 - Keep JS budget: total JS on any page ≤ 90 KB gzipped.
 - After each phase: run `npm run build` with zero errors and zero warnings, then update `docs/CHANGELOG.md`.
+
+## Facts rule (added 3 Dec 2026 after two invented case-study challenges)
+- Challenge / Approach / Outcome / year / role / numbers in `src/content/work/*` must come ONLY from `docs/CASE_STUDIES.md`, `docs/CASE_STUDY_COPY.md`, the prompt text, or the project's own code/git history. If a fact is missing, write `[CONFIRM <what>]` — never write a plausible story.
+- In every report, list any field you filled with `[CONFIRM …]`.
