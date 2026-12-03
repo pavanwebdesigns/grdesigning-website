@@ -44,6 +44,11 @@ const {
 		<link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
 		<script is:inline>
 			document.documentElement.classList.add('js');
+			try {
+				var t = localStorage.getItem('gr-theme');
+				if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+				else document.documentElement.removeAttribute('data-theme');
+			} catch (e) {}
 		</script>
 		<SEO
 			title={title}
@@ -73,6 +78,7 @@ const {
 		<script>
 			import { initMotion } from '../scripts/motion/index';
 			import '../scripts/analytics';
+			import '../scripts/theme';
 			initMotion();
 		</script>
 		<script

@@ -7,6 +7,7 @@ import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
 import IndustryIcon from './IndustryIcon.astro';
 import NavIcon from './NavIcon.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
 	id?: string;
@@ -191,6 +192,7 @@ const serviceIcon = {
 				class="mt-auto flex flex-col gap-[var(--space-4)] border-t border-line pt-[var(--space-6)]"
 				data-menu-stagger
 			>
+				<ThemeToggle class="w-full justify-start px-[var(--space-4)]" showLabel />
 				<Button href={site.cta.href} variant="primary" class="w-full" data-menu-link="">
 					{site.cta.label}
 				</Button>

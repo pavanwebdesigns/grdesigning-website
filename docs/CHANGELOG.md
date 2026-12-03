@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 9c — Dark mode (3 Dec 2026)
+
+- Default light; header + mobile sun/moon toggle; `localStorage` + inline head script (no flash)
+- `[data-theme="dark"]` token overrides in `tokens.css` only; accent + accent-ink unchanged
+
 ## Phase 9b — Enquiry email endpoint (3 Dec 2026)
 
 - `public/api/enquiry.php` + config (staging → pavan only; production → info@ + CC pavan); honeypot, 3s min fill, IP rate limit

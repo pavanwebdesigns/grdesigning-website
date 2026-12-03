@@ -73,3 +73,19 @@
 	--header-pill-inset: 0.75rem; /* 12px */
 	--header-glass-blur: 14px;
 }
+
+/**
+ * Dark theme — default remains light for first visit (Phase 9c).
+ * Ink-coloured bands (footer, CTA) invert to a lighter surface so they stay distinct.
+ */
+[data-theme='dark'] {
+	color-scheme: dark;
+	--color-ink: #f2f0ea;
+	--color-paper: #0e0e10;
+	--color-surface: #1a1a1e;
+	--color-muted: #a8a59e;
+	--color-line: #2e2e33;
+	--color-accent: #ff5a1f;
+	--color-accent-ink: #0e0e10;
+	--color-on-ink: #5c5a55;
+}

@@ -9,6 +9,7 @@ import IndustryIcon from './IndustryIcon.astro';
 import MobileMenu from './MobileMenu.astro';
 import NavChevron from './NavChevron.astro';
 import NavIcon from './NavIcon.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import ServiceVisual from './visuals/ServiceVisual.astro';
 
 interface Props {
@@ -341,6 +342,7 @@ function oneLine(intro: string) {
 			</nav>
 
 			<div class="relative z-[1] ml-auto flex items-center gap-[var(--space-3)]">
+				<ThemeToggle class="hidden lg:inline-flex" />
 				<a
 					href={site.whatsappHref}
 					class="hidden h-11 w-11 items-center justify-center rounded-full border border-line text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:border-accent hover:text-accent lg:inline-flex"
