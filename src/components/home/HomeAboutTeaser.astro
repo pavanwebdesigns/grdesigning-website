@@ -14,10 +14,13 @@ import { home } from '../../data/home';
 				<AboutTimeline />
 			</div>
 			<div class="lg:col-span-7">
-				<SectionLabel index="07" label="About" />
-				<h2 id="about-teaser-heading" class="mt-[var(--space-4)] max-w-xl" data-reveal>
+				<SectionLabel label="About" />
+				<h2 id="about-teaser-heading" class="mt-[var(--space-4)] max-w-xl">
 					A studio in Hyderabad
 				</h2>
+				<p class="mt-[var(--space-3)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+					{home.aboutTeaser.yearsLine}
+				</p>
 				<p class="mt-[var(--space-4)] max-w-xl text-muted">{home.aboutTeaser.story}</p>
 				<div class="mt-[var(--space-8)]">
 					<Button href={home.aboutTeaser.cta.href} variant="secondary">

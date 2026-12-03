@@ -1,20 +1,22 @@
 ---
 interface Props {
+	/** @deprecated Phase 12 — numbers come from CSS counters on `[data-section-label]`. */
 	index?: string;
 	label: string;
 	class?: string;
 	ink?: boolean;
 }
 
-const { index, label, class: className = '', ink = false } = Astro.props;
+const { label, class: className = '', ink = false } = Astro.props;
 ---
 
 <p
 	class:list={[
-		'font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)]',
+		'section-label font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)]',
 		ink ? 'text-paper/70' : 'text-muted',
 		className,
 	]}
+	data-section-label
 >
-	{index ? `${index} — ${label}` : label}
+	{label}
 </p>

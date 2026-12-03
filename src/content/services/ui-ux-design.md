@@ -1,6 +1,6 @@
 ---
 title: 'UI/UX & Product Design'
-intro: 'UX audits, user research, wireframes, UI design, design systems, interactive prototypes, and mobile app design.'
+intro: 'UX audits, research, wireframes, UI design, design systems, prototypes, and mobile app design for products people enjoy.'
 includes:
   - 'UX audits & research'
   - 'Wireframes & UI design'

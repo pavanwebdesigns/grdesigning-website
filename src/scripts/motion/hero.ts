@@ -5,12 +5,33 @@ import { gsap, type MotionConditions } from './gsap';
 gsap.registerPlugin(SplitText, DrawSVGPlugin);
 
 export const HERO_COMPLETE = 'gr:hero-complete';
+/** Phase 12 — hero intro + build play once per tab session. */
+export const HERO_SESSION_KEY = 'gr:hero-intro-seen';
+
+/** True when this page load skipped the hero intro (session already saw it). Read by hero-build. */
+export let heroIntroSkipped = false;
 
 const ROTATE_HOLD = 2.2;
 const ROTATE_EASE = 'power3.inOut';
 
 function emitHeroComplete() {
 	window.dispatchEvent(new CustomEvent(HERO_COMPLETE));
+}
+
+function heroSeenThisSession(): boolean {
+	try {
+		return sessionStorage.getItem(HERO_SESSION_KEY) === '1';
+	} catch {
+		return false;
+	}
+}
+
+function markHeroSeen(): void {
+	try {
+		sessionStorage.setItem(HERO_SESSION_KEY, '1');
+	} catch {
+		/* private mode */
+	}
 }
 
 function initRotator(root: HTMLElement, reduceMotion: boolean): (() => void) | void {
@@ -124,6 +145,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	if (conditions.reduceMotion) {
 		rotateCleanup = initRotator(rotateRoot ?? title, true);
+		markHeroSeen();
 		emitHeroComplete();
 		return () => rotateCleanup?.();
 	}
@@ -134,16 +156,28 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	let completed = false;
 	let rotateStarted = false;
 	let lineTween: gsap.core.Tween | null = null;
+	const skipIntro = heroSeenThisSession();
 
 	const finish = () => {
 		if (completed) return;
 		completed = true;
+		markHeroSeen();
 		if (!rotateStarted && rotateRoot) {
 			rotateStarted = true;
 			rotateCleanup = initRotator(rotateRoot, false);
 		}
 		emitHeroComplete();
 	};
+
+	if (skipIntro) {
+		heroIntroSkipped = true;
+		if (mark) {
+			mark.classList.add('is-visible');
+			gsap.set(mark, { drawSVG: '100%' });
+		}
+		finish();
+		return () => rotateCleanup?.();
+	}
 
 	const lineEls = gsap.utils.toArray<HTMLElement>('[data-hero-line]', title);
 	if (!lineEls.length) {

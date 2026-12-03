@@ -12,8 +12,8 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 
 <Section class="overflow-x-clip" aria-labelledby="process-heading" data-process>
 	<Container>
-		<SectionLabel index="04" label="Process" />
-		<h2 id="process-heading" class="mt-[var(--space-4)] max-w-xl" data-reveal>
+		<SectionLabel label="Process" />
+		<h2 id="process-heading" class="mt-[var(--space-4)] max-w-xl">
 			How we work
 		</h2>
 	</Container>
@@ -41,10 +41,10 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 									Step {String(i + 1).padStart(2, '0')}
 								</p>
-								<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
+								<h3 class="process-panel__title mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
 									{step.title}
 								</h3>
-								<p class="mt-[var(--space-3)] max-w-sm text-[length:var(--text-body)] text-muted">{step.body}</p>
+								<p class="process-panel__body mt-[var(--space-3)] max-w-sm text-[length:var(--text-body)] text-muted">{step.body}</p>
 							</div>
 						</article>
 					))
@@ -95,6 +95,16 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 	/* Extra gutter after the last panel so Launch & Grow never kisses the edge */
 	[data-process-track] {
 		padding-right: calc(var(--gutter) * 2);
+	}
+
+	@media (min-width: 1024px) {
+		.process-panel__title {
+			min-height: calc(1 * var(--leading-heading) * 1em);
+		}
+
+		.process-panel__body {
+			min-height: calc(4 * var(--leading-body) * 1em);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

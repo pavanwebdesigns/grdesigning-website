@@ -22,10 +22,7 @@ const { label, labelIndex, title, intro, class: className = '' } = Astro.props;
 >
 	<Container>
 		<SectionLabel index={labelIndex} label={label} />
-		<h1
-			class="mt-[var(--space-4)] max-w-[18ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)]"
-			data-reveal
-		>
+		<h1 class="mt-[var(--space-4)] max-w-[18ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)]">
 			{title}
 		</h1>
 		{intro && <p class="mt-[var(--space-4)] max-w-2xl text-muted">{intro}</p>}

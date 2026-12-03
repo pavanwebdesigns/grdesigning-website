@@ -1,6 +1,6 @@
 ---
 title: 'Websites'
-intro: 'Business & marketing websites, CMS sites, e-commerce, landing pages, performance & SEO, and maintenance.'
+intro: 'Business and marketing websites, CMS, e-commerce, landing pages, performance, SEO, and ongoing maintenance.'
 includes:
   - 'Business & marketing websites'
   - 'CMS sites'

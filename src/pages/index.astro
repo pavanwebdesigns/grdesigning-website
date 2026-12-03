@@ -7,12 +7,10 @@ import LogoMarquee from '../components/home/LogoMarquee.astro';
 import IndustriesStrip from '../components/home/IndustriesStrip.astro';
 import ServiceStack from '../components/home/ServiceStack.astro';
 import ProcessSteps from '../components/home/ProcessSteps.astro';
-import StatCounter from '../components/home/StatCounter.astro';
-import TestimonialSlider from '../components/home/TestimonialSlider.astro';
 import HomeAboutTeaser from '../components/home/HomeAboutTeaser.astro';
 import CTASection from '../components/home/CTASection.astro';
-import { getFeaturedWork, getPublishableTestimonials, getServices } from '../lib/content';
-import { site, foundingYearClean } from '../data/site';
+import { getFeaturedWork, getServices } from '../lib/content';
+import { foundingYearClean } from '../data/site';
 
 /** Home Selected work: at most 3 full showcases, fixed order (Phase 7c). */
 const HOME_SHOWCASE_SLUGS = ['schooldesk-erp', 'workutilities', 'little-intellects'] as const;
@@ -21,7 +19,6 @@ const projects = HOME_SHOWCASE_SLUGS.map((id) => featured.find((p) => p.id === i
 	(p): p is NonNullable<typeof p> => Boolean(p),
 );
 const services = await getServices();
-const testimonials = await getPublishableTestimonials();
 const cleanYear = foundingYearClean();
 const description = cleanYear
 	? `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${cleanYear}.`
@@ -29,15 +26,14 @@ const description = cleanYear
 ---
 
 <BaseLayout title="Home" description={description} transparentHeader>
+	{/* Phase 12 order: Hero → Clients → Selected work → Services → Industries → Process → About → CTA */}
 	<HomeHero />
 	<VelocityMarquee />
-	<HomeSelectedWork projects={projects} />
 	<LogoMarquee />
-	<IndustriesStrip />
+	<HomeSelectedWork projects={projects} />
 	<ServiceStack services={services} />
+	<IndustriesStrip />
 	<ProcessSteps />
-	<StatCounter />
-	<TestimonialSlider testimonials={testimonials} />
 	<HomeAboutTeaser />
 	<CTASection />
 </BaseLayout>

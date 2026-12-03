@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 12 — UI8 craft pass (3 Dec 2026)
+
+- Home shortened: removed Numbers + Testimonials; order Hero → Clients → Work → Services → Industries → Process → About (12+ years line) → CTA
+- Section labels auto-numbered via CSS counters; `--text-label` → 14px; thin overlay scrollbar; mock-UI `role="img"`
+- Scroll-triggered reveals removed (~39 `data-reveal` sites); hero intro + Build once per session
+- Sibling card line equalization (services / process / industries); RSS at `/blog/rss.xml`
+- Lighthouse mobile `/` (prod): Perf 100 · A11y 100 · BP 100 · SEO 100; LCP 1.3s, CLS 0
+
 ## Phase 11c — Blog live (3 Dec 2026)
 
 - Replaced placeholder posts with `docs/blog-drafts/` (2 published 2026-12-03; `one-website-five-branches` draft 2026-12-17; cost post stays draft)

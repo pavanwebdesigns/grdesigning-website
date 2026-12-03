@@ -20,7 +20,8 @@
 	--font-body: 'Manrope Variable', Manrope, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-	--text-label: 0.75rem;
+	/* Phase 12: min 14px for labels / meta / pills / footer legal */
+	--text-label: 0.875rem;
 	--tracking-label: 0.08em;
 
 	--text-display-xl: clamp(3rem, 8vw, 8rem);

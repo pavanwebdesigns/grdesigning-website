@@ -56,10 +56,10 @@ const description =
 										{industry.count === 1 ? '1 project' : `${industry.count} projects`}
 									</span>
 								</span>
-								<span class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent">
+								<span class="industry-card__title font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent">
 									{industry.name}
 								</span>
-								<span class="text-[length:var(--text-small)] text-muted">{industry.oneLine}</span>
+								<span class="industry-card__body text-[length:var(--text-small)] text-muted">{industry.oneLine}</span>
 							</a>
 						</li>
 					))
@@ -70,3 +70,15 @@ const description =
 
 	<CTASection />
 </BaseLayout>
+
+<style>
+	@media (min-width: 1024px) {
+		.industry-card__title {
+			min-height: calc(2 * var(--leading-heading) * 1em);
+		}
+
+		.industry-card__body {
+			min-height: calc(2 * var(--leading-body) * 1em);
+		}
+	}
+</style>

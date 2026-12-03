@@ -1,6 +1,6 @@
 ---
 title: 'Apps, Portals & CRM'
-intro: 'Custom web apps, portals and CRMs that your team and customers actually like using.'
+intro: 'Custom web apps, portals and CRMs — built so your team and customers actually like using them daily.'
 includes:
   - 'Custom web applications'
   - 'Customer/vendor/student portals'

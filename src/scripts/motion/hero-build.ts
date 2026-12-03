@@ -1,5 +1,5 @@
 import { gsap, type MotionConditions } from './gsap';
-import { HERO_COMPLETE } from './hero';
+import { HERO_COMPLETE, heroIntroSkipped } from './hero';
 
 const URL = 'lumencafe.in';
 const HEADLINE = 'Slow coffee, fast mornings.';
@@ -94,12 +94,13 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		if (replay) replay.classList.add('hidden');
 	};
 
-	if (conditions.reduceMotion) {
+	if (conditions.reduceMotion || heroIntroSkipped) {
 		showLaunchStatic();
 		chips.forEach((c) => {
 			c.classList.add('border-ink', 'text-ink');
 			c.classList.remove('text-muted', 'border-line');
 		});
+		if (replay) replay.classList.remove('hidden');
 		return;
 	}
 

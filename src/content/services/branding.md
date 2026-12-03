@@ -1,6 +1,6 @@
 ---
 title: 'Branding & Identity'
-intro: 'Logo & identity systems, brand guidelines, packaging, print and social creatives.'
+intro: 'Logo and identity systems, brand guidelines, packaging, print and social creatives that stay consistent.'
 includes:
   - 'Logo & identity systems'
   - 'Brand guidelines'

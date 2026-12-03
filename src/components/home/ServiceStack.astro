@@ -26,8 +26,8 @@ type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 	services.length > 0 && (
 		<Section ink class="overflow-x-clip" aria-labelledby="services-heading" data-services-section data-bg-morph="ink">
 			<Container>
-				<SectionLabel index="03" label="Services" ink />
-				<h2 id="services-heading" class="mt-[var(--space-4)] max-w-xl text-paper" data-reveal>
+				<SectionLabel label="Services" ink />
+				<h2 id="services-heading" class="mt-[var(--space-4)] max-w-xl text-paper">
 					Design + Build
 				</h2>
 
@@ -70,10 +70,10 @@ type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 											</span>
 										</div>
 
-										<h3 class="relative mt-[var(--space-6)] max-w-[18ch] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-paper">
+										<h3 class="service-card__title relative mt-[var(--space-6)] max-w-[18ch] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-paper">
 											{service.data.title}
 										</h3>
-										<p class="relative mt-[var(--space-3)] max-w-2xl text-[length:var(--text-body)] text-on-ink">
+										<p class="service-card__intro relative mt-[var(--space-3)] max-w-2xl text-[length:var(--text-body)] text-on-ink">
 											{service.data.intro}
 										</p>
 										<ul class="relative mt-[var(--space-6)] grid list-none gap-x-[var(--space-6)] gap-y-[var(--space-3)] p-0 sm:grid-cols-2">
@@ -108,7 +108,16 @@ type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 }
 
 <style>
+	/* Phase 12 — sibling card titles/bodies share line count at ≥1024 */
 	@media (min-width: 1024px) {
+		.service-card__title {
+			min-height: calc(2 * var(--leading-heading) * 1em);
+		}
+
+		.service-card__intro {
+			min-height: calc(3 * var(--leading-body) * 1em);
+		}
+
 		[data-service-card] {
 			position: sticky;
 			top: calc(var(--header-height) + var(--space-6) + (var(--i, 0) * 1.5rem));

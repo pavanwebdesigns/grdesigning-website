@@ -54,6 +54,25 @@
 	html {
 		scroll-behavior: auto;
 		-webkit-text-size-adjust: 100%;
+		/* Phase 12 — thin overlay scrollbar (light + dark) */
+		scrollbar-width: thin;
+		scrollbar-color: rgb(127 127 127 / 0.35) transparent;
+	}
+
+	html::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+
+	html::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	html::-webkit-scrollbar-thumb {
+		background-color: rgb(127 127 127 / 0.35);
+		border-radius: 10px;
+		border: 2px solid transparent;
+		background-clip: content-box;
 	}
 
 	body {
@@ -66,6 +85,16 @@
 		line-height: var(--leading-body);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
+		counter-reset: section-label;
+	}
+
+	/* Phase 12 — auto section numbers from DOM order */
+	.section-label[data-section-label] {
+		counter-increment: section-label;
+	}
+
+	.section-label[data-section-label]::before {
+		content: counter(section-label, decimal-leading-zero) ' — ';
 	}
 
 	h1,
@@ -96,6 +125,15 @@
 
 	p {
 		text-wrap: pretty;
+	}
+
+	/* Phase 12 — decorative mock-UI type (hero Build, showcase chrome) */
+	.mock-ui {
+		user-select: none;
+	}
+
+	.mock-ui[role='img'] {
+		pointer-events: none;
 	}
 
 	a {

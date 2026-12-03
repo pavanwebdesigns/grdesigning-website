@@ -49,25 +49,26 @@ export const home = {
 		{
 			key: 'define',
 			title: 'Define',
-			body: 'You get a written scope, timeline and quote before any design starts.',
+			body: 'You get a written scope, timeline and quote before any design starts — so the brief is clear for everyone.',
 		},
 		{
 			key: 'design',
 			title: 'Design',
-			body: 'Wireframes, then full designs you can click through. You review, we refine.',
+			body: 'Wireframes, then full designs you can click through. You review each round; we refine until it feels right.',
 		},
 		{
 			key: 'build',
 			title: 'Build',
-			body: 'The same team builds it: fast, accessible, and easy for you to update.',
+			body: 'The same team builds it: fast, accessible, and easy for you to update after launch without a specialist.',
 		},
 		{
 			key: 'launch',
 			title: 'Launch & Grow',
-			body: 'We launch, hand over everything you own, and stay on for fixes and improvements.',
+			body: 'We launch, hand over everything you own, and stay on for fixes and improvements as the product grows.',
 		},
 	],
 	aboutTeaser: {
+		yearsLine: '12+ years designing',
 		story:
 			'GR Designing has designed brands, print and websites for Hyderabad businesses since 2014. Today design and engineering sit in one team — so the people who design your product also build it.',
 		cta: { label: 'About the studio', href: '/about/' },

@@ -1,5 +1,6 @@
 /**
  * Canonical industry list (Phase 9a). Single source for /industries/, nav, footer, work filter.
+ * oneLine lengths aligned for sibling cards (Phase 12).
  */
 export type IndustryIcon =
 	| 'education'
@@ -30,7 +31,7 @@ export const industries: Industry[] = [
 		slug: 'education',
 		name: 'Education',
 		icon: 'education',
-		oneLine: 'Preschools, schools and ed-tech',
+		oneLine: 'Preschools, schools and ed-tech products',
 		href: '/industries/education/',
 		match: /education|preschool|ed-?tech|school/i,
 	},
@@ -38,7 +39,7 @@ export const industries: Industry[] = [
 		slug: 'healthcare',
 		name: 'Healthcare',
 		icon: 'healthcare',
-		oneLine: 'Clinic and healthcare sites',
+		oneLine: 'Clinics and healthcare websites',
 		match: /health/i,
 	},
 	{
@@ -52,7 +53,7 @@ export const industries: Industry[] = [
 		slug: 'realty',
 		name: 'Real estate & construction',
 		icon: 'realty',
-		oneLine: 'Real estate and construction sites',
+		oneLine: 'Realty and construction websites',
 		match: /real estate|construction|realty/i,
 	},
 	{
@@ -73,14 +74,14 @@ export const industries: Industry[] = [
 		slug: 'ngos',
 		name: 'NGOs',
 		icon: 'ngo',
-		oneLine: 'NGO and foundation sites',
+		oneLine: 'NGO and foundation websites',
 		match: /ngo/i,
 	},
 	{
 		slug: 'training',
 		name: 'IT training',
 		icon: 'training',
-		oneLine: 'IT training institute sites',
+		oneLine: 'IT training institute websites',
 		match: /it training|training/i,
 	},
 	{
@@ -94,7 +95,7 @@ export const industries: Industry[] = [
 		slug: 'fintech',
 		name: 'Fintech',
 		icon: 'fintech',
-		oneLine: 'Private finance tools',
+		oneLine: 'Private finance tools and apps',
 		match: /tax|fintech|professional services/i,
 	},
 	{
