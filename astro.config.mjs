@@ -26,5 +26,11 @@ export default defineConfig({
 	integrations: isStaging ? [mdx()] : [mdx(), sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
+		// Phase 14c.1 — Safari < 18 needs -webkit-backdrop-filter; Lightning CSS
+		// only emits it when cssTarget includes those Safari versions (hand-writing
+		// both props collapses to -webkit-only and Chrome gets no blur).
+		build: {
+			cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari15', 'ios15'],
+		},
 	},
 });

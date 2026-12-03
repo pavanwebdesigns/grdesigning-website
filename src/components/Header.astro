@@ -368,26 +368,22 @@ function oneLine(intro: string) {
 </header>
 
 <style>
-	/* Phase 14c — solid glass when scrolled; always visible (no hide-on-scroll) */
+	/* Phase 14c.1 — standard backdrop-filter only; Lightning CSS adds -webkit- for Safari */
 	[data-header-bar] {
 		border: 1px solid transparent;
 		border-radius: 0;
 		box-shadow: none;
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
 		transition:
 			background-color 200ms var(--ease-out),
 			border-color 200ms var(--ease-out),
 			box-shadow 200ms var(--ease-out),
-			backdrop-filter 200ms var(--ease-out),
-			-webkit-backdrop-filter 200ms var(--ease-out);
+			backdrop-filter 200ms var(--ease-out);
 	}
 
 	[data-header-bar][data-pill='true'] {
 		border-color: var(--color-line);
 		background-color: color-mix(in oklab, var(--color-paper) 88%, transparent);
 		backdrop-filter: blur(var(--header-glass-blur)) saturate(160%);
-		-webkit-backdrop-filter: blur(var(--header-glass-blur)) saturate(160%);
 		box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
 	}
 

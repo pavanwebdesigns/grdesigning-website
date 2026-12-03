@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 14c.1 — Ship backdrop-filter (3 Dec 2026)
+
+- Header glass: write only unprefixed `backdrop-filter` (hand-writing both collapsed to `-webkit-` only; Chrome ignored it)
+- Set Vite `build.cssTarget` to include Safari 15 so Lightning CSS emits both standard + `-webkit-` blur
+- Regenerated `package-lock.json` so CI `npm ci` no longer falls back to `npm install`
+
 ## Phase 14c — Solid glass nav (3 Dec 2026)
 
 - Scrolled nav: 88% paper/surface glass + blur(16px) saturate(160%), line border, soft shadow; 97% opaque fallback without backdrop-filter
