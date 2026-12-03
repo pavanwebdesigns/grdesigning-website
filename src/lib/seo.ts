@@ -54,7 +54,7 @@ export const workTypeLabels: Record<'client' | 'product', string> = {
 };
 
 export const workStatusLabels: Record<
-	'live' | 'pilot' | 'in-development' | 'concept' | 'delivered',
+	'live' | 'pilot' | 'in-development' | 'concept' | 'delivered' | 'private',
 	string
 > = {
 	live: 'Live',
@@ -62,6 +62,7 @@ export const workStatusLabels: Record<
 	'in-development': 'In development',
 	concept: 'Client demo',
 	delivered: 'Delivered',
+	private: 'Private tool',
 };
 
 /** Status pill text — optional frontmatter `statusPill` wins. */

@@ -57,7 +57,7 @@ const work = defineCollection({
 			type: z.enum(['client', 'product']),
 			role: z.string(),
 			stack: z.array(z.string()).default([]),
-			status: z.enum(['live', 'pilot', 'in-development', 'concept', 'delivered']),
+			status: z.enum(['live', 'pilot', 'in-development', 'concept', 'delivered', 'private']),
 			/** Override status pill text (e.g. Little Daffodils → "Launching soon"). */
 			statusPill: z.string().min(1).optional(),
 			/** featured = case study; archive = /work/ "More client work" only. */

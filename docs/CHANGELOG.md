@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 8d.2-B — Stock Analyzer product case study (3 Dec 2026)
+
+- Status `private` → pill “Private tool”, browser bar “Private”, no live link
+- Featured product entry `stock-analyzer` (demo screenshots; disclaimer in body; no performance claims)
+
 ## Phase 8d.1 — Archive + O'Luna fixes (3 Dec 2026)
 
 - Status: `delivered` (+ optional `statusPill`); past sites no longer show “In development”; Little Daffodils = Delivered / Launching soon + Preview link

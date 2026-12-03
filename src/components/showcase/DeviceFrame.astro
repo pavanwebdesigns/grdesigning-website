@@ -12,8 +12,8 @@ interface Props {
 	src?: ImageMetadata;
 	alt: string;
 	url?: string;
-	/** in-development → Preview; concept → Demo; else live URL host. */
-	status?: 'live' | 'pilot' | 'in-development' | 'concept' | 'delivered';
+	/** in-development → Preview; concept → Demo; private → Private; else live URL host. */
+	status?: 'live' | 'pilot' | 'in-development' | 'concept' | 'delivered' | 'private';
 	class?: string;
 	loading?: 'lazy' | 'eager';
 	fetchpriority?: 'high' | 'low' | 'auto';
@@ -34,10 +34,17 @@ const priority = fetchpriority ?? (loading === 'eager' ? 'high' : undefined);
 
 const isPreview = status === 'in-development';
 const isDemo = status === 'concept';
-const host = !isPreview && !isDemo && url
+const isPrivate = status === 'private';
+const host = !isPreview && !isDemo && !isPrivate && url
 	? url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 	: undefined;
-const barLabel = isDemo ? 'Demo' : isPreview ? 'Preview' : (host ?? 'preview');
+const barLabel = isPrivate
+	? 'Private'
+	: isDemo
+		? 'Demo'
+		: isPreview
+			? 'Preview'
+			: (host ?? 'preview');
 ---
 
 {
@@ -59,7 +66,7 @@ const barLabel = isDemo ? 'Demo' : isPreview ? 'Preview' : (host ?? 'preview');
 				<span
 					class:list={[
 						'ml-[var(--space-3)] flex min-w-0 flex-1 items-center rounded-[var(--radius-pill)] bg-paper/10 px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)]',
-						isPreview || isDemo ? 'text-paper/45' : 'text-paper/70',
+						isPreview || isDemo || isPrivate ? 'text-paper/45' : 'text-paper/70',
 					]}
 				>
 					<span class="truncate">{barLabel}</span>
