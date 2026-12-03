@@ -11,9 +11,12 @@ $isProduction =
 	(bool) preg_match('/(^|\.)grdesigning\.com$/i', $host) &&
 	!preg_match('/staging/i', $host);
 
+// Staging From must match Hostinger SPF (iampavan.com). Production From TBD [CONFIRM A11].
+$from = $isProduction ? 'noreply@grdesigning.com' : 'noreply@iampavan.com';
+
 return [
 	'is_production' => $isProduction,
-	'from' => 'noreply@grdesigning.com',
+	'from' => $from,
 	'from_name' => 'GR Designing website',
 	'to' => $isProduction ? 'info@grdesigning.com' : 'pavan.webdesigns@gmail.com',
 	'cc' => $isProduction ? ['pavan.webdesigns@gmail.com'] : [],

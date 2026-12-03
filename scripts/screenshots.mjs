@@ -15,6 +15,7 @@
  * Full-page shots are cropped to max 6000px height.
  */
 
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -455,39 +456,54 @@ function slugFromFolder(folder) {
 	return base || 'local-site';
 }
 
-/** Dismiss tour / toast overlays before capture. Keep DEMO · SAMPLE DATA chip. */
-async function dismissSchooldeskOverlays(page) {
-	try {
+/** Skip demo tour overlay if present. Keep DEMO · SAMPLE DATA chip + "Start demo tour". */
+async function skipSchooldeskTour(page) {
+	for (let i = 0; i < 3; i += 1) {
+		const body = await page.locator('body').innerText();
+		// Exact "DEMO TOUR" (tour banner) — not "Start demo tour"
+		if (!body.includes('DEMO TOUR')) return;
 		const skip = page.getByRole('button', { name: /^Skip$/i });
-		if (await skip.isVisible({ timeout: 600 })) await skip.click({ timeout: 1000 });
-	} catch {
-		/* no tour */
+		try {
+			if (await skip.isVisible({ timeout: 800 })) {
+				await skip.click({ timeout: 1500 });
+				await page.waitForTimeout(400);
+			}
+		} catch {
+			/* no Skip yet */
+		}
+		await page.waitForTimeout(300);
 	}
-	await page.evaluate(() => {
-		const texts = ['skip', 'start demo tour', 'got it', 'dismiss', 'close'];
-		for (const btn of document.querySelectorAll('button, [role="button"], a')) {
-			const t = (btn.textContent || '').trim().toLowerCase();
-			if (texts.some((x) => t === x || t.includes(x))) {
-				try {
-					btn.click();
-				} catch {
-					/* ignore */
-				}
-			}
+	const still = await page.locator('body').innerText();
+	if (still.includes('DEMO TOUR')) {
+		throw new Error('SchoolDesk demo tour still visible after Skip — cannot capture');
+	}
+}
+
+async function assertNoDemoTour(page, label) {
+	const body = await page.locator('body').innerText();
+	if (body.includes('DEMO TOUR')) {
+		throw new Error(`Capture blocked: "${label}" still contains DEMO TOUR`);
+	}
+}
+
+async function assertDistinctWebps(outDir, files) {
+	/** @type {Map<string, string>} */
+	const hashes = new Map();
+	for (const file of files) {
+		const buf = await readFile(path.join(outDir, file));
+		const digest = createHash('md5').update(buf).digest('hex');
+		const prior = [...hashes.entries()].find(([, h]) => h === digest);
+		if (prior) {
+			throw new Error(`Identical screenshots: ${prior[0]} and ${file} (md5 ${digest})`);
 		}
-		for (const el of document.querySelectorAll('body *')) {
-			if (!(el instanceof HTMLElement)) continue;
-			const label = (el.textContent || '').toLowerCase();
-			if (label.includes('demo tour') && label.includes('step')) {
-				el.style.setProperty('display', 'none', 'important');
-			}
-		}
-	});
-	await page.waitForTimeout(400);
+		hashes.set(file, digest);
+		console.log(`  md5 ${digest.slice(0, 8)}… ${file}`);
+	}
 }
 
 /**
  * SchoolDesk demo at admin.littleintellects.in — sample data only.
+ * Navigate via sidebar (hash alone is blocked by the tour).
  * node scripts/screenshots.mjs --schooldesk
  */
 async function captureSchooldesk(browser) {
@@ -497,13 +513,23 @@ async function captureSchooldesk(browser) {
 	const files = [];
 
 	async function shot(page, name) {
-		await dismissSchooldeskOverlays(page);
+		await assertNoDemoTour(page, name);
 		await page.waitForTimeout(2500); // charts finish animating
+		await assertNoDemoTour(page, name);
 		const buf = await page.screenshot({ fullPage: false, type: 'png' });
 		const file = `${name}.webp`;
 		await saveWebp(buf, path.join(outDir, file));
 		files.push(file);
 		console.log('  saved', file);
+	}
+
+	async function openSidebar(page, linkText, headingRe) {
+		await page.locator('aside, nav').getByText(linkText, { exact: true }).first().click();
+		await page.getByRole('heading', { name: headingRe }).first().waitFor({
+			state: 'visible',
+			timeout: 20_000,
+		});
+		await page.waitForTimeout(600);
 	}
 
 	const desktop = await browser.newContext({
@@ -513,31 +539,34 @@ async function captureSchooldesk(browser) {
 	const page = await desktop.newPage();
 	await page.goto(base, { waitUntil: 'networkidle', timeout: 90_000 });
 	await page.getByRole('button', { name: /Admin \(Naveen\)/i }).click();
-	await page.waitForTimeout(2000);
-	await dismissSchooldeskOverlays(page);
+	await page.getByRole('heading', { name: /^Dashboard$/i }).first().waitFor({
+		state: 'visible',
+		timeout: 20_000,
+	});
+	await skipSchooldeskTour(page);
+	await page.waitForTimeout(800);
+	await shot(page, 'dashboard-desktop');
 
-	const routes = [
-		{ hash: '#/', name: 'dashboard-desktop' },
-		{ hash: '#/enquiries', name: 'enquiries-desktop' },
-		{ hash: '#/fees', name: 'fees-desktop' },
-		{ hash: '#/attendance', name: 'attendance-desktop' },
-		{ hash: '#/students', name: 'students-desktop' },
-	];
+	await openSidebar(page, 'Enquiries', /Enquiries\s*&\s*Admissions/i);
+	await shot(page, 'enquiries-desktop');
 
-	for (const route of routes) {
-		await page.goto(base + route.hash, { waitUntil: 'networkidle', timeout: 60_000 });
-		await page.waitForTimeout(800);
-		await shot(page, route.name);
-	}
+	await openSidebar(page, 'Fees & Payments', /Fees\s*&\s*Payments/i);
+	await shot(page, 'fees-desktop');
 
-	// Log out → Parent on mobile
-	await page.evaluate(() => {
-		try {
-			localStorage.clear();
-			sessionStorage.clear();
-		} catch {
-			/* ignore */
-		}
+	await openSidebar(page, 'Attendance', /^Attendance$/i);
+	await shot(page, 'attendance-desktop');
+
+	await openSidebar(page, 'Students', /^Students$/i);
+	await shot(page, 'students-desktop');
+
+	// Log out via avatar menu → Parent on mobile
+	await page.getByText(/Naveen/i).first().click();
+	await page.waitForTimeout(400);
+	const logout = page.getByText(/log\s*out|sign\s*out/i).first();
+	await logout.click({ timeout: 5000 });
+	await page.getByRole('button', { name: /^Parent$/i }).waitFor({
+		state: 'visible',
+		timeout: 15_000,
 	});
 	await desktop.close();
 
@@ -548,12 +577,21 @@ async function captureSchooldesk(browser) {
 		hasTouch: true,
 	});
 	const mPage = await mobile.newPage();
-	await mPage.goto(base, { waitUntil: 'networkidle', timeout: 90_000 });
+	await mPage.goto(base + '#/login', { waitUntil: 'networkidle', timeout: 90_000 });
 	await mPage.getByRole('button', { name: /^Parent$/i }).click();
 	await mPage.waitForTimeout(2000);
-	await dismissSchooldeskOverlays(mPage);
+	await skipSchooldeskTour(mPage);
+	// Parent home — wait until we're not on the login screen
+	await mPage.getByRole('button', { name: /^Parent$/i }).waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => {});
+	await mPage.waitForTimeout(1000);
+	const parentText = await mPage.locator('body').innerText();
+	if (/QUICK DEMO ACCESS/i.test(parentText)) {
+		throw new Error('Parent capture still on login screen');
+	}
 	await shot(mPage, 'parent-mobile');
 	await mobile.close();
+
+	await assertDistinctWebps(outDir, files);
 
 	await writeFile(
 		path.join(outDir, 'manifest.json'),

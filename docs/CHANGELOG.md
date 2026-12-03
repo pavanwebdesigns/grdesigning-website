@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 10b.1 — Distinct SchoolDesk screens (3 Dec 2026)
+
+- `screenshots.mjs --schooldesk`: Skip tour if present; navigate via sidebar + heading waits (hash alone was blocked); logout → Parent mobile; fail on identical md5 or visible `DEMO TOUR`
+- Recaptured 6 distinct WebPs (dashboard/enquiries/fees/attendance/students + parent)
+- Staging enquiry From → `noreply@iampavan.com` (SPF); production From still `[CONFIRM A11]`
+
 ## Phase 10b — SchoolDesk real screenshots (3 Dec 2026)
 
 - `screenshots.mjs --schooldesk` against admin.littleintellects.in demo (Admin + Parent; sample data)
