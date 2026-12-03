@@ -47,7 +47,7 @@ const description =
 						<li>
 							<a
 								href={industry.href}
-								class="group flex h-full flex-col gap-[var(--space-3)] rounded-[var(--radius-md)] border border-line bg-surface p-[var(--space-6)] text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:border-ink"
+								class="surface-card group flex h-full flex-col gap-[var(--space-3)] text-ink no-underline"
 								data-reveal
 							>
 								<span class="inline-flex items-center gap-[var(--space-2)] text-accent">
@@ -56,7 +56,7 @@ const description =
 										{industry.count === 1 ? '1 project' : `${industry.count} projects`}
 									</span>
 								</span>
-								<span class="industry-card__title font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent">
+								<span class="industry-card__title font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent-text">
 									{industry.name}
 								</span>
 								<span class="industry-card__body text-[length:var(--text-small)] text-muted">{industry.oneLine}</span>

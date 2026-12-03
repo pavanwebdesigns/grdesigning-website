@@ -12,12 +12,19 @@ import CTASection from '../components/home/CTASection.astro';
 import { getFeaturedWork, getServices } from '../lib/content';
 import { foundingYearClean } from '../data/site';
 
-/** Home Selected work: at most 3 full showcases, fixed order (Phase 7c). */
-const HOME_SHOWCASE_SLUGS = ['schooldesk-erp', 'workutilities', 'little-intellects'] as const;
+/** Home Selected work: 4 compact cards (Phase 13 preferred order). */
+const HOME_FEATURED_SLUGS = [
+	'schooldesk-erp',
+	'little-daffodils',
+	'oluna-restaurant-pos',
+	'stock-analyzer',
+] as const;
 const featured = await getFeaturedWork();
-const projects = HOME_SHOWCASE_SLUGS.map((id) => featured.find((p) => p.id === id)).filter(
+const preferred = HOME_FEATURED_SLUGS.map((id) => featured.find((p) => p.id === id)).filter(
 	(p): p is NonNullable<typeof p> => Boolean(p),
 );
+const extras = featured.filter((p) => !(HOME_FEATURED_SLUGS as readonly string[]).includes(p.id));
+const projects = [...preferred, ...extras].slice(0, 4);
 const services = await getServices();
 const cleanYear = foundingYearClean();
 const description = cleanYear

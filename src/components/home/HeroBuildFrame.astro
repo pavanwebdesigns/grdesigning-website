@@ -329,8 +329,9 @@ const codeLines = [
 	@media (min-width: 768px) {
 		.hero-build__canvas {
 			aspect-ratio: 16 / 9;
-			max-height: calc(100vh - 220px);
-			width: min(100%, calc((100vh - 220px) * 16 / 9));
+			/* Phase 13 — crop ~520px tall in HomeHero wrapper */
+			max-height: 30rem;
+			width: 100%;
 			margin-inline: auto;
 		}
 	}

@@ -1,7 +1,7 @@
 ---
 import Container from '../Container.astro';
 import Section from '../Section.astro';
-import SectionLabel from '../SectionLabel.astro';
+import SectionHeader from '../SectionHeader.astro';
 import ProcessIcon from '../visuals/ProcessIcon.astro';
 import { home } from '../../data/home';
 
@@ -10,80 +10,32 @@ const steps = home.process;
 type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 ---
 
-<Section class="overflow-x-clip" aria-labelledby="process-heading" data-process>
+<Section aria-labelledby="process-heading">
 	<Container>
-		<SectionLabel label="Process" />
-		<h2 id="process-heading" class="mt-[var(--space-4)] max-w-xl">
-			How we work
-		</h2>
-	</Container>
+		<SectionHeader label="Process" title="How we work" titleId="process-heading" />
 
-	{/* Desktop — pinned horizontal scroll (M18) */}
-	<div class="mt-[var(--space-12)] hidden lg:block" data-process-desktop>
-		<div class="process-pin relative flex min-h-[min(70vh,44rem)] flex-col justify-center" data-process-pin>
-			<div
-				class="flex w-max items-stretch gap-[var(--space-8)] pl-[var(--gutter)] pr-[var(--gutter)] will-change-transform"
-				data-process-track
-			>
-				{
-					steps.map((step, i) => (
-						<article class="process-panel flex w-[min(40vw,520px)] shrink-0 flex-col justify-between border-t border-line pt-[var(--space-8)]">
-							<div class="flex items-start justify-between gap-[var(--space-4)]">
-								<p
-									class="font-display text-[clamp(6rem,10vw,10rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)]"
-									aria-hidden="true"
-								>
-									{String(i + 1).padStart(2, '0')}
-								</p>
-								<ProcessIcon variant={step.key as IconVariant} class="mt-[var(--space-2)] shrink-0" />
-							</div>
-							<div class="mt-[var(--space-8)]">
-								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									Step {String(i + 1).padStart(2, '0')}
-								</p>
-								<h3 class="process-panel__title mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
-									{step.title}
-								</h3>
-								<p class="process-panel__body mt-[var(--space-3)] max-w-sm text-[length:var(--text-body)] text-muted">{step.body}</p>
-							</div>
-						</article>
-					))
-				}
-			</div>
-
-			<div class="mt-[var(--space-8)] px-[var(--gutter)]" aria-hidden="true">
-				<div class="h-px w-full overflow-hidden bg-line">
-					<div class="h-full w-full origin-left scale-x-0 bg-accent" data-process-progress></div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	{/* Mobile / reduced-motion — vertical list with static line + accent dots */}
-	<Container class="process-mobile lg:hidden">
 		<ol
-			class="relative mt-[var(--space-10)] flex list-none flex-col gap-[var(--space-8)] border-l border-line p-0 pl-[var(--space-6)]"
-			data-process-mobile
+			class="process-grid mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-4)] p-0 sm:grid-cols-3 lg:grid-cols-5"
+			data-process
 		>
 			{
 				steps.map((step, i) => (
 					<li class="relative">
-						<span
-							class="absolute -left-[calc(var(--space-6)+0.3rem)] top-[0.35rem] h-2 w-2 rounded-full bg-accent"
-							aria-hidden="true"
-						/>
-						<div class="flex items-start justify-between gap-[var(--space-4)]">
-							<div>
-								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									{String(i + 1).padStart(2, '0')}
-								</p>
-								<h3 class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
-									{step.title}
-								</h3>
-							</div>
+						{
+							i < steps.length - 1 && (
+								<span
+									class="process-connector pointer-events-none absolute left-[calc(50%+1.25rem)] right-[-0.5rem] top-[1.25rem] hidden h-px bg-line lg:block"
+									aria-hidden="true"
+								/>
+							)
+						}
+						<article class="surface-card flex h-full flex-col gap-[var(--space-3)]">
 							<ProcessIcon variant={step.key as IconVariant} class="h-8 w-8 shrink-0" />
-						</div>
-						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{step.body}</p>
+							<h3 class="font-display text-[length:var(--text-body)] font-semibold tracking-[var(--tracking-display)]">
+								{step.title}
+							</h3>
+							<p class="line-clamp-2 text-[length:var(--text-small)] text-muted">{step.body}</p>
+						</article>
 					</li>
 				))
 			}
@@ -92,28 +44,21 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 </Section>
 
 <style>
-	/* Extra gutter after the last panel so Launch & Grow never kisses the edge */
-	[data-process-track] {
-		padding-right: calc(var(--gutter) * 2);
-	}
-
-	@media (min-width: 1024px) {
-		.process-panel__title {
-			min-height: calc(1 * var(--leading-heading) * 1em);
+	@media (min-width: 640px) and (max-width: 1023px) {
+		.process-grid {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}
 
-		.process-panel__body {
-			min-height: calc(4 * var(--leading-body) * 1em);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		[data-process-desktop] {
-			display: none !important;
+		.process-grid > li:nth-child(-n + 3) {
+			grid-column: span 2;
 		}
 
-		.process-mobile {
-			display: block !important;
+		.process-grid > li:nth-child(4) {
+			grid-column: 2 / span 2;
+		}
+
+		.process-grid > li:nth-child(5) {
+			grid-column: 4 / span 2;
 		}
 	}
 </style>

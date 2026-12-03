@@ -37,7 +37,7 @@ const statusLabel = workStatusPill(data.status, data.statusPill);
 
 {
 	grid ? (
-		<article class="group relative flex flex-col gap-[var(--space-4)]" data-project-card>
+		<article class="surface-card group relative flex flex-col gap-[var(--space-4)]" data-project-card>
 			<a
 				href={`/work/${project.id}/`}
 				class:list={[
@@ -109,17 +109,13 @@ const statusLabel = workStatusPill(data.status, data.statusPill);
 					class="mt-[var(--space-2)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
 					data-reveal
 				>
-					<a href={`/work/${project.id}/`} class="text-ink no-underline hover:text-accent" data-astro-prefetch>
+					<a href={`/work/${project.id}/`} class="text-ink no-underline hover:text-accent-text" data-astro-prefetch>
 						{data.title}
 					</a>
 				</h2>
 				<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
 					<Tag>{workTypeLabels[data.type]}</Tag>
 					<Tag>{statusLabel}</Tag>
-					{data.build === 'theme' && <Tag>Theme</Tag>}
-					{data.services.map((s) => (
-						<Tag>{serviceLabels[s] ?? s}</Tag>
-					))}
 				</div>
 			</div>
 		</article>

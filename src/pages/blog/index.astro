@@ -31,7 +31,7 @@ const breadcrumbs = breadcrumbJsonLd([
 		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
 			Practical writing on design, builds, and running digital products — published when it’s finished.
 			{' '}
-			<a href="/blog/rss.xml" class="font-semibold text-accent no-underline hover:underline">RSS</a>
+			<a href="/blog/rss.xml" class="font-semibold text-ink underline decoration-accent underline-offset-2">RSS</a>
 		</p>
 	</PageHero>
 
@@ -103,7 +103,7 @@ const breadcrumbs = breadcrumbJsonLd([
 										{isDraftBlog(featured) && <DraftBadge />}
 									</div>
 									<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]">
-										<a href={`/blog/${featured.id}/`} class="text-ink no-underline hover:text-accent">
+										<a href={`/blog/${featured.id}/`} class="text-ink no-underline hover:text-accent-text">
 											{featured.data.title}
 										</a>
 									</h3>
@@ -119,7 +119,7 @@ const breadcrumbs = breadcrumbJsonLd([
 						<ul class="grid list-none gap-[var(--space-10)] p-0 md:grid-cols-2 lg:grid-cols-3">
 							{rest.map((post) => (
 								<li data-blog-card data-tags={post.data.tags.join(',')}>
-									<article class="flex h-full flex-col gap-[var(--space-4)]">
+									<article class="surface-card flex h-full flex-col gap-[var(--space-4)]">
 										<a
 											href={`/blog/${post.id}/`}
 											class="relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-md)] border border-line"
@@ -143,7 +143,7 @@ const breadcrumbs = breadcrumbJsonLd([
 											{isDraftBlog(post) && <DraftBadge />}
 										</div>
 										<h3 class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
-											<a href={`/blog/${post.id}/`} class="text-ink no-underline hover:text-accent">
+											<a href={`/blog/${post.id}/`} class="text-ink no-underline hover:text-accent-text">
 												{post.data.title}
 											</a>
 										</h3>

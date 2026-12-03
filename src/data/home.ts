@@ -68,7 +68,7 @@ export const home = {
 		},
 	],
 	aboutTeaser: {
-		yearsLine: '12+ years designing',
+		yearsLine: '12+ years',
 		story:
 			'GR Designing has designed brands, print and websites for Hyderabad businesses since 2014. Today design and engineering sit in one team — so the people who design your product also build it.',
 		cta: { label: 'About the studio', href: '/about/' },

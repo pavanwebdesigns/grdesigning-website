@@ -1,0 +1,40 @@
+---
+import SectionLabel from './SectionLabel.astro';
+
+interface Props {
+	label: string;
+	title: string;
+	titleId: string;
+	intro?: string;
+	ink?: boolean;
+	class?: string;
+}
+
+const { label, title, titleId, intro, ink = false, class: className = '' } = Astro.props;
+---
+
+<div class:list={['mx-auto max-w-[40rem] text-center', className]}>
+	<SectionLabel label={label} ink={ink} class="justify-center" />
+	<h2
+		id={titleId}
+		class:list={[
+			'mt-[var(--space-3)] font-display text-[length:var(--text-section)] font-semibold tracking-[var(--tracking-display)]',
+			ink ? 'text-paper' : 'text-ink',
+		]}
+	>
+		{title}
+	</h2>
+	{
+		intro && (
+			<p
+				class:list={[
+					'mx-auto mt-[var(--space-3)] max-w-[60ch] text-[length:var(--text-body)]',
+					ink ? 'text-paper/70' : 'text-muted',
+				]}
+			>
+				{intro}
+			</p>
+		)
+	}
+	<slot />
+</div>

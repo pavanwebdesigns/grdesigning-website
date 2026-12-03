@@ -7,6 +7,7 @@ import DraftBadge from '../components/DraftBadge.astro';
 import LogoMarquee from '../components/home/LogoMarquee.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import AboutTimeline from '../components/visuals/AboutTimeline.astro';
 import TeamAvatar from '../components/visuals/TeamAvatar.astro';
 import { aboutPage, getAboutMilestones } from '../data/about';
@@ -36,30 +37,23 @@ const description = cleanYear
 
 	<Section aria-labelledby="story-heading">
 		<Container>
-			<div class="mb-[var(--space-6)] flex flex-wrap items-center gap-[var(--space-3)]">
-				<h2
-					id="story-heading"
-					class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-					data-reveal
-				>
-					Our story
-				</h2>
-			</div>
+			<SectionHeader label="About" title="Our story" titleId="story-heading" />
 
-			{/* Story prose paragraphs */}
-			<div class="max-w-[68ch] space-y-[var(--space-5)]">
+			<div class="mx-auto mt-[var(--space-10)] max-w-[68ch] space-y-[var(--space-5)] text-center">
 				{aboutPage.story.map((para) => (
 					<p class="text-muted">{para}</p>
 				))}
 			</div>
 
-			<AboutTimeline size="story" milestones={milestones} />
+			<div class="mt-[var(--space-10)]">
+				<AboutTimeline size="story" milestones={milestones} />
+			</div>
 
 			{
 				milestones.length > 0 && (
 					<ol class="mt-[var(--space-10)] grid list-none grid-cols-1 gap-[var(--space-6)] p-0 md:grid-cols-2">
 						{milestones.map((m, i) => (
-							<li class="border-t border-line pt-[var(--space-4)]">
+							<li class="surface-card">
 								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 									{String(i + 1).padStart(2, '0')}
 								</p>
@@ -75,31 +69,18 @@ const description = cleanYear
 
 	<Section aria-labelledby="principles-heading">
 		<Container>
-			<div class="mb-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-3)]">
-				<h2
-					id="principles-heading"
-					class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-					data-reveal
-				>
-					What we believe
-				</h2>
-			</div>
-			<ol class="list-none space-y-[var(--space-10)] p-0">
+			<SectionHeader label="Principles" title="What we believe" titleId="principles-heading" />
+			<ol class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-6)] p-0 md:grid-cols-2">
 				{
 					aboutPage.principles.map((p, i) => (
-						<li class="grid gap-[var(--space-4)] border-t border-line pt-[var(--space-8)] md:grid-cols-12 md:gap-[var(--space-8)]">
-							<p
-								class="font-display text-[clamp(4rem,8vw,7rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)] md:col-span-3"
-								aria-hidden="true"
-							>
+						<li class="surface-card">
+							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 								{String(i + 1).padStart(2, '0')}
 							</p>
-							<div class="md:col-span-9">
-								<h3 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
-									{p.title}
-								</h3>
-								<p class="mt-[var(--space-3)] max-w-2xl text-muted">{p.body}</p>
-							</div>
+							<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+								{p.title}
+							</h3>
+							<p class="mt-[var(--space-3)] text-muted">{p.body}</p>
 						</li>
 					))
 				}
@@ -145,22 +126,18 @@ const description = cleanYear
 
 	<Section aria-labelledby="team-heading">
 		<Container>
-			<div class="mb-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-3)]">
-				<h2
-					id="team-heading"
-					class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-					data-reveal
-				>
-					Team
-				</h2>
-				{/* A5 — Kiran's title still needs confirmation */}
-				{aboutPage.team.some((m) => hasConfirmNote(m.role)) && <DraftBadge />}
-			</div>
+			<SectionHeader label="Team" title="People behind the work" titleId="team-heading">
+				{aboutPage.team.some((m) => hasConfirmNote(m.role)) && (
+					<div class="mt-[var(--space-3)] flex justify-center">
+						<DraftBadge />
+					</div>
+				)}
+			</SectionHeader>
 
-			<div class="grid gap-[var(--space-8)] sm:grid-cols-2 lg:grid-cols-3">
+			<div class="mt-[var(--space-10)] grid gap-[var(--space-6)] sm:grid-cols-2 lg:grid-cols-3">
 				{
 					aboutPage.team.map((member) => (
-						<article>
+						<article class="surface-card">
 							<div class="max-w-[12rem]">
 								<TeamAvatar initials={member.initials} clay={member.clay} />
 							</div>
@@ -176,12 +153,11 @@ const description = cleanYear
 						</article>
 					))
 				}
-				{/* Photo slot — hidden until a real studio photo exists */}
 				{
 					aboutPage.photoSlot.show && (
-						<article class="flex flex-col">
+						<article class="surface-card flex flex-col">
 							<div
-								class="flex aspect-square max-w-[12rem] items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-line bg-surface px-[var(--space-4)] text-center"
+								class="flex aspect-square max-w-[12rem] items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-line bg-paper px-[var(--space-4)] text-center"
 								aria-hidden="true"
 							>
 								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">

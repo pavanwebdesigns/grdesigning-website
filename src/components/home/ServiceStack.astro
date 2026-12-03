@@ -2,153 +2,53 @@
 import type { CollectionEntry } from 'astro:content';
 import Container from '../Container.astro';
 import Section from '../Section.astro';
-import SectionLabel from '../SectionLabel.astro';
+import SectionHeader from '../SectionHeader.astro';
 import ServiceIcon from '../icons/ServiceIcon.astro';
-import ServiceVisual from '../visuals/ServiceVisual.astro';
 
 interface Props {
 	services: CollectionEntry<'services'>[];
 }
 
 const { services } = Astro.props;
-
-const groupLabel: Record<string, 'DESIGN' | 'BUILD'> = {
-	'ui-ux': 'DESIGN',
-	web: 'BUILD',
-	apps: 'BUILD',
-	branding: 'DESIGN',
-};
-
-type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 ---
 
 {
 	services.length > 0 && (
-		<Section ink class="overflow-x-clip" aria-labelledby="services-heading" data-services-section data-bg-morph="ink">
+		<Section aria-labelledby="services-heading">
 			<Container>
-				<SectionLabel label="Services" ink />
-				<h2 id="services-heading" class="mt-[var(--space-4)] max-w-xl text-paper">
-					Design + Build
-				</h2>
+				<SectionHeader
+					label="Services"
+					title="Design + Build"
+					titleId="services-heading"
+					intro="One team designs and ships websites, apps, portals, CRMs and brands."
+				/>
 
-				<div
-					class="mt-[var(--space-12)] flex flex-col gap-[var(--space-6)] lg:gap-[var(--space-16)]"
-					data-service-stack
-				>
-					{services.map((service, index) => (
-						<article
-							class="service-card rounded-[var(--radius-lg)] border border-paper/20 bg-ink p-[var(--space-8)] text-paper shadow-[0_20px_60px_rgba(0,0,0,0.25)] lg:origin-top"
-							style={`--i: ${index}; z-index: ${index + 1}`}
-							data-service-card
-						>
-							<div
-								class="service-card__inner relative transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)]"
-								data-service-card-inner
+				<ul class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-6)] p-0 sm:grid-cols-2">
+					{services.map((service) => (
+						<li>
+							<a
+								href={`/services/${service.id}/`}
+								class="surface-card group flex h-full flex-col text-ink no-underline"
+								data-astro-prefetch
 							>
-								<span
-									class="pointer-events-none absolute -right-1 -top-2 font-display text-[clamp(4rem,9vw,8rem)] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-paper)_28%,transparent)]"
-									aria-hidden="true"
-								>
-									{String(index + 1).padStart(2, '0')}
+								<span class="inline-flex text-accent">
+									<ServiceIcon name={service.data.icon} />
 								</span>
-
-								<div class="relative flex flex-col gap-[var(--space-8)] lg:flex-row lg:items-center lg:gap-[var(--space-10)]">
-									<div class="order-1 w-full max-w-[420px] shrink-0 lg:order-2 lg:ml-auto">
-										<ServiceVisual variant={service.data.key as VisualVariant} />
-									</div>
-
-									<div class="order-2 min-w-0 flex-1 lg:order-1">
-										<div class="flex flex-wrap items-start justify-between gap-[var(--space-4)]">
-											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-paper/70">
-												{groupLabel[service.data.key] ?? 'DESIGN'}
-											</p>
-											<span
-												class="inline-flex transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)]"
-												data-service-icon
-											>
-												<ServiceIcon name={service.data.icon} class="text-accent" />
-											</span>
-										</div>
-
-										<h3 class="service-card__title relative mt-[var(--space-6)] max-w-[18ch] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-paper">
-											{service.data.title}
-										</h3>
-										<p class="service-card__intro relative mt-[var(--space-3)] max-w-2xl text-[length:var(--text-body)] text-on-ink">
-											{service.data.intro}
-										</p>
-										<ul class="relative mt-[var(--space-6)] grid list-none gap-x-[var(--space-6)] gap-y-[var(--space-3)] p-0 sm:grid-cols-2">
-											{service.data.includes.slice(0, 4).map((item) => (
-												<li class="font-mono text-[length:var(--text-small)] text-on-ink before:mr-[var(--space-2)] before:text-accent before:content-['•']">
-													{item}
-												</li>
-											))}
-										</ul>
-										<a
-											href={`/services/${service.id}/`}
-											class="link-draw relative mt-[var(--space-8)] inline-flex items-center gap-[var(--space-2)] text-[length:var(--text-small)] font-semibold text-accent no-underline"
-										>
-											Explore
-											<span
-												class="inline-block transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)]"
-												data-service-arrow
-												aria-hidden="true"
-											>
-												→
-											</span>
-										</a>
-									</div>
-								</div>
-							</div>
-						</article>
+								<h3 class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent-text">
+									{service.data.title}
+								</h3>
+								<p class="mt-[var(--space-2)] line-clamp-2 flex-1 text-[length:var(--text-small)] text-muted">
+									{service.data.intro}
+								</p>
+								<span class="mt-[var(--space-4)] inline-flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink underline decoration-accent underline-offset-2">
+									Explore
+									<span aria-hidden="true">→</span>
+								</span>
+							</a>
+						</li>
 					))}
-				</div>
+				</ul>
 			</Container>
 		</Section>
 	)
 }
-
-<style>
-	/* Phase 12 — sibling card titles/bodies share line count at ≥1024 */
-	@media (min-width: 1024px) {
-		.service-card__title {
-			min-height: calc(2 * var(--leading-heading) * 1em);
-		}
-
-		.service-card__intro {
-			min-height: calc(3 * var(--leading-body) * 1em);
-		}
-
-		[data-service-card] {
-			position: sticky;
-			top: calc(var(--header-height) + var(--space-6) + (var(--i, 0) * 1.5rem));
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			[data-service-card]:hover [data-service-card-inner] {
-				transform: translateY(-4px);
-			}
-
-			[data-service-card]:hover [data-service-icon] {
-				transform: rotate(8deg);
-			}
-
-			[data-service-card]:hover [data-service-arrow] {
-				transform: translateX(6px);
-			}
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		[data-service-card] {
-			position: static;
-			top: auto;
-		}
-
-		[data-service-card-inner],
-		[data-service-icon],
-		[data-service-arrow] {
-			transition: none !important;
-			transform: none !important;
-		}
-	}
-</style>

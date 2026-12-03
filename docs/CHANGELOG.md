@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 13 — Organised layout system (3 Dec 2026)
+
+- Restored brand `--color-accent: #ff5a1f`; added `--color-accent-text` (#e84e12 light / #ff5a1f dark) for large accent text only
+- One container (1200px), section rhythm (120/80/64), shared `SectionHeader` + `.surface-card`
+- Home: compact hero Build crop; 2×2 work cards (no full showcases); light 2×2 services (no pin); centred industries; 5-col process (no horizontal pin); about teaser two plain lines
+- Applied card/header rhythm to /work/, /services/, /industries/, /about/, /blog/
+- Home @1440×900: **12,870 → 6,350px**; no pinned sections; Lighthouse mobile Perf 97 · A11y 100 · BP 100 · SEO 100 · CLS 0
+
 ## Phase 12.1 — Solid rotator + blog date filter (3 Dec 2026)
 
 - Hero rotator: solid `--color-accent` fill (no outline); reduced-motion “digital products” same; accent token `#e84e12` for ≥3:1 on paper (was 2.81:1)

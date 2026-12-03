@@ -12,7 +12,7 @@ const { label, class: className = '', ink = false } = Astro.props;
 
 <p
 	class:list={[
-		'section-label font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)]',
+		'section-label inline-flex font-mono text-[length:var(--text-label)] font-normal uppercase tracking-[var(--tracking-label)]',
 		ink ? 'text-paper/70' : 'text-muted',
 		className,
 	]}

@@ -10,8 +10,10 @@
 	/* ≥ 4.5:1 on paper and on surface/ink washes (Phase 5a a11y) */
 	--color-muted: #5a5956;
 	--color-line: #e2dfd8;
-	/* #e84e12: ≥3:1 on paper for large accent type (Phase 12.1); was #ff5a1f at 2.81:1 */
-	--color-accent: #e84e12;
+	/* Brand orange restored (Phase 13.0). Fills/buttons use this. */
+	--color-accent: #ff5a1f;
+	/* Large accent text only — ≥3:1 on paper (Phase 13.0). */
+	--color-accent-text: #e84e12;
 	--color-accent-ink: #0e0e10;
 	/* Body text on ink sections — ≥ 4.5:1 on --color-ink */
 	--color-on-ink: #b8b5ae;
@@ -52,9 +54,11 @@
 	--space-20: 5rem; /* 80 */
 	--space-24: 6rem; /* 96 */
 
-	--section-padding-y: clamp(4rem, 10vw, 10rem);
-	--container-max: 1440px;
+	/* Phase 13 — one section rhythm: 120 / 80 / 64 */
+	--section-padding-y: clamp(4rem, 6vw, 7.5rem);
+	--container-max: 75rem; /* 1200px */
 	--gutter: clamp(1rem, 4vw, 3rem);
+	--text-section: clamp(2rem, 3.2vw, 3rem); /* ~32–48px section h2 */
 
 	/* Radius */
 	--radius-sm: 8px;
@@ -87,7 +91,9 @@
 	--color-surface: #1a1a1e;
 	--color-muted: #a8a59e;
 	--color-line: #2e2e33;
-	--color-accent: #e84e12;
+	--color-accent: #ff5a1f;
+	/* Dark paper is near-black — brand orange already ≥3:1 */
+	--color-accent-text: #ff5a1f;
 	--color-accent-ink: #0e0e10;
 	--color-on-ink: #5c5a55;
 }

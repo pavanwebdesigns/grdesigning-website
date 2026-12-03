@@ -3,13 +3,12 @@ import type { CollectionEntry } from 'astro:content';
 import Button from '../Button.astro';
 import Container from '../Container.astro';
 import DraftBadge from '../DraftBadge.astro';
-import ProjectCard from '../ProjectCard.astro';
-import ProjectShowcase from '../showcase/ProjectShowcase.astro';
+import DeviceFrame from '../showcase/DeviceFrame.astro';
 import Section from '../Section.astro';
-import SectionLabel from '../SectionLabel.astro';
+import SectionHeader from '../SectionHeader.astro';
 import Tag from '../Tag.astro';
 import { isDraftWork } from '../../lib/content';
-import { serviceLabels, workStatusPill, workTypeLabels } from '../../lib/seo';
+import { workStatusPill, workTypeLabels } from '../../lib/seo';
 
 interface Props {
 	projects: CollectionEntry<'work'>[];
@@ -22,138 +21,81 @@ const { projects } = Astro.props;
 	projects.length > 0 && (
 		<Section aria-labelledby="selected-work-heading">
 			<Container>
-				<SectionLabel label="Selected work" />
-				<div class="mt-[var(--space-4)] flex flex-wrap items-end justify-between gap-[var(--space-4)]">
-					<h2 id="selected-work-heading" class="max-w-xl">
-						Work we’re proud to put our name on
-					</h2>
-					<Button href="/work/" variant="ghost">
-						View all work
-					</Button>
-				</div>
+				<SectionHeader
+					label="Selected work"
+					title="Work we’re proud to put our name on"
+					titleId="selected-work-heading"
+				/>
 
-				<div class="mt-[var(--space-12)] flex flex-col gap-[var(--space-16)] lg:gap-[var(--space-24)]">
-					{projects.map((project, i) => {
+				<ul class="mt-[var(--space-8)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 md:grid-cols-2">
+					{projects.map((project) => {
 						const { data } = project;
 						const draft = isDraftWork(project);
-						const displayIndex = String(i + 1).padStart(2, '0');
-						const textRight = i % 2 === 1;
 						const showcase = data.showcase;
-						const demo =
-							project.id === 'schooldesk-erp' && !showcase?.screenshot
-								? ('schooldesk' as const)
-								: undefined;
+						const screenshot = showcase?.screenshot;
+						const frame = showcase?.frame === 'phone' ? 'phone' : 'browser';
 
-						if (showcase) {
-							return (
-								<article
-									class:list={[
-										'flex flex-col gap-[var(--space-8)]',
-										textRight && 'lg:items-end',
-									]}
+						return (
+							<li>
+								<a
+									href={`/work/${project.id}/`}
+									class="surface-card home-work-card group flex h-full flex-col gap-[var(--space-3)] !p-[var(--space-4)] text-ink no-underline"
 									data-project-card
+									data-astro-prefetch
 								>
-									<div
-										class:list={[
-											'max-w-xl',
-											textRight && 'lg:text-right lg:self-end',
-										]}
-									>
-										<div
-											class:list={[
-												'flex flex-wrap items-center gap-[var(--space-3)]',
-												textRight && 'lg:justify-end',
-											]}
-										>
-											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-												({displayIndex})
-											</p>
+									{screenshot ? (
+										<DeviceFrame
+											variant={frame}
+											src={screenshot}
+											alt={`${data.title} screenshot`}
+											url={showcase?.url}
+											status={data.status}
+											class="w-full max-w-none !rounded-[var(--radius-md)] shadow-none"
+										/>
+									) : (
+										<div class="aspect-[16/9] overflow-hidden rounded-[var(--radius-md)] bg-line" />
+									)}
+
+									<div>
+										<div class="flex flex-wrap items-center gap-[var(--space-2)]">
 											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 												{data.client}
 											</p>
-											<span
-												class="font-mono text-[length:var(--text-label)] text-muted"
-												aria-hidden="true"
-											>
-												·
-											</span>
-											<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-												{data.year}
-											</p>
 											{draft && <DraftBadge />}
 										</div>
-										<h3
-											class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]"
-											data-reveal
-										>
-											<a
-												href={`/work/${project.id}/`}
-												class="text-ink no-underline hover:text-accent"
-												data-astro-prefetch
-											>
-												{data.title}
-											</a>
+										<h3 class="mt-[var(--space-1)] font-display text-[length:var(--text-body)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent-text md:text-[length:var(--text-h3)]">
+											{data.title}
 										</h3>
-										<p class="mt-[var(--space-3)] text-[length:var(--text-body)] text-muted">
+										<p class="mt-[var(--space-1)] line-clamp-1 text-[length:var(--text-small)] text-muted">
 											{data.summary}
 										</p>
-										<div
-											class:list={[
-												'mt-[var(--space-4)] flex flex-wrap gap-[var(--space-2)]',
-												textRight && 'lg:justify-end',
-											]}
-										>
+										<div class="mt-[var(--space-2)] flex flex-wrap gap-[var(--space-2)]">
 											<Tag>{workTypeLabels[data.type]}</Tag>
 											<Tag>{workStatusPill(data.status, data.statusPill)}</Tag>
-											{data.services.map((s) => (
-												<Tag>{serviceLabels[s] ?? s}</Tag>
-											))}
-										</div>
-										<div
-											class:list={[
-												'mt-[var(--space-6)]',
-												textRight && 'lg:flex lg:justify-end',
-											]}
-										>
-											<Button href={`/work/${project.id}/`} variant="ghost">
-												View case study
-											</Button>
 										</div>
 									</div>
-
-									<div class="w-full">
-										<ProjectShowcase
-											title={data.title}
-											frame={showcase.frame}
-											screenshot={showcase.screenshot}
-											url={showcase.url}
-											status={data.status}
-											cards={showcase.cards}
-											demo={demo}
-											eager={i === 0}
-										/>
-									</div>
-								</article>
-							);
-						}
-
-						return (
-							<ProjectCard
-								project={project}
-								index={i}
-								featuredLayout={i === 0}
-								alternate={i > 0 && i % 2 === 0}
-							/>
+								</a>
+							</li>
 						);
 					})}
-				</div>
+				</ul>
 
-				<div class="mt-[var(--space-12)] flex justify-center lg:mt-[var(--space-16)]">
+				<div class="mt-[var(--space-8)] flex justify-center">
 					<Button href="/work/" variant="secondary">
-						View all work
+						View all work →
 					</Button>
 				</div>
 			</Container>
 		</Section>
 	)
 }
+
+<style>
+	.home-work-card :global([data-showcase-frame-clip]) {
+		aspect-ratio: 16 / 9;
+	}
+
+	.home-work-card :global([data-showcase-frame] > div:first-child) {
+		padding-block: 0.5rem;
+	}
+</style>

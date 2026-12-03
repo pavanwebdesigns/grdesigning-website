@@ -4,10 +4,10 @@ import Container from '../../components/Container.astro';
 import CTASection from '../../components/home/CTASection.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
-import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
+import ServiceIcon from '../../components/icons/ServiceIcon.astro';
 import { getServices } from '../../lib/content';
-import { breadcrumbJsonLd, serviceGroupLabel } from '../../lib/seo';
-import { foundingYearClean, site } from '../../data/site';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import { foundingYearClean } from '../../data/site';
 
 const services = await getServices();
 
@@ -21,8 +21,6 @@ const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
 	{ name: 'Services', path: '/services/' },
 ]);
-
-type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 ---
 
 <BaseLayout title="Services" description={intro}>
@@ -34,63 +32,40 @@ type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 		<Container>
 			<h2 id="services-list-heading" class="sr-only">Our services</h2>
 
-			<div class="flex flex-col gap-[var(--space-16)] lg:gap-[var(--space-24)]">
+			<ul class="m-0 grid list-none grid-cols-1 gap-[var(--space-6)] p-0 sm:grid-cols-2">
 				{
-					services.map((service, i) => {
-						const group = serviceGroupLabel[service.data.key] ?? 'DESIGN';
-						const reverse = i % 2 === 1;
-						return (
-							<article class="grid items-center gap-[var(--space-8)] lg:grid-cols-12 lg:gap-[var(--space-12)]">
-								<div
-									class:list={[
-										'lg:col-span-6',
-										reverse ? 'lg:order-2' : 'lg:order-1',
-									]}
-								>
-									<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										{group}
-										<span aria-hidden="true"> · </span>
-										{String(i + 1).padStart(2, '0')}
-									</p>
-									<h2
-										class="mt-[var(--space-3)] max-w-[16ch] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-										data-reveal
-									>
-										{service.data.title}
-									</h2>
-									<p class="mt-[var(--space-4)] max-w-xl text-muted">{service.data.intro}</p>
-									<ul class="mt-[var(--space-6)] grid list-none gap-[var(--space-2)] p-0 sm:grid-cols-2">
-										{service.data.includes.slice(0, 4).map((item) => (
-											<li class="flex gap-[var(--space-2)] text-[length:var(--text-small)] text-muted">
-												<span class="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-												<span>{item}</span>
-											</li>
-										))}
-									</ul>
-									<a
-										href={`/services/${service.id}/`}
-										class="mt-[var(--space-6)] inline-flex font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:underline"
-										data-astro-prefetch
-									>
-										Explore →
-									</a>
-								</div>
-								<div
-									class:list={[
-										'w-full max-w-[420px] lg:col-span-6',
-										reverse ? 'lg:order-1' : 'lg:order-2 lg:ml-auto',
-									]}
-								>
-									<ServiceVisual
-										variant={service.data.key as VisualVariant}
-										class="aspect-[4/3] w-full max-w-none"
-									/>
-								</div>
-							</article>
-						);
-					})
+					services.map((service) => (
+						<li>
+							<a
+								href={`/services/${service.id}/`}
+								class="surface-card group flex h-full flex-col text-ink no-underline"
+								data-astro-prefetch
+							>
+								<span class="inline-flex text-accent">
+									<ServiceIcon name={service.data.icon} />
+								</span>
+								<h2 class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent-text">
+									{service.data.title}
+								</h2>
+								<p class="mt-[var(--space-2)] line-clamp-2 flex-1 text-[length:var(--text-small)] text-muted">
+									{service.data.intro}
+								</p>
+								<ul class="mt-[var(--space-4)] grid list-none gap-[var(--space-2)] p-0">
+									{service.data.includes.slice(0, 3).map((item) => (
+										<li class="flex gap-[var(--space-2)] text-[length:var(--text-small)] text-muted">
+											<span class="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+											<span>{item}</span>
+										</li>
+									))}
+								</ul>
+								<span class="mt-[var(--space-4)] inline-flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink underline decoration-accent underline-offset-2">
+									Explore →
+								</span>
+							</a>
+						</li>
+					))
 				}
-			</div>
+			</ul>
 		</Container>
 	</Section>
 

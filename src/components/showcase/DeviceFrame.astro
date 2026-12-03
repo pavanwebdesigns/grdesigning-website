@@ -64,10 +64,7 @@ const barLabel = isPrivate
 				<span class="size-2.5 rounded-full bg-paper/25" />
 				<span class="size-2.5 rounded-full bg-paper/15" />
 				<span
-					class:list={[
-						'ml-[var(--space-3)] flex min-w-0 flex-1 items-center rounded-[var(--radius-pill)] bg-paper/10 px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)]',
-						isPreview || isDemo || isPrivate ? 'text-paper/45' : 'text-paper/70',
-					]}
+					class="ml-[var(--space-3)] flex min-w-0 flex-1 items-center rounded-[var(--radius-pill)] bg-paper/10 px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] text-paper/70"
 				>
 					<span class="truncate">{barLabel}</span>
 				</span>
