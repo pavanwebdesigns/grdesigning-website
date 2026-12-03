@@ -786,3 +786,12 @@ Source: **https://admin.littleintellects.in/** — SchoolDesk demo instance with
 3. Same real dashboard screenshot replaces the code-built dashboard in: Home featured SchoolDesk card, Work grid SchoolDesk card, Education page "SchoolDesk at a glance" (keep the animated enquiry toast on top of the screenshot).
 4. Facts you may add (verified on the demo): 16 modules (Dashboard, Reports, Enquiries, Students, Attendance, Fees & Payments, Communication, Day Care, Transport, Classes & Timetable, Exams & Reports, Calendar & Events, Staff & HR, Finance, Inventory, Settings); 5 roles (Admin, Principal, Accountant, Teacher, Parent); branch switcher (Alkapur Township / Narsingi). Do NOT quote the sample numbers (440 students, ₹18.4L…) as real results.
 Commit as `Phase 10b: SchoolDesk real screenshots`.
+
+### 10b.1 — SchoolDesk screenshots are all the SAME image (browser review of `0dd6f8a`, Claude, 3 Dec)
+md5: dashboard/enquiries/fees/attendance/students-desktop.webp are byte-identical (e4b4523c…). They all show the Dashboard with the "DEMO TOUR · STEP 1 OF 10" popup dimming the page — the tour blocked navigation. `parent-mobile.webp` shows the ADMIN dashboard (logout never happened).
+1. Before the first capture click the tour's "Skip" (or set whatever localStorage flag the app uses to mark the tour done). Navigate by clicking the sidebar links, then wait for that page's own heading ("Enquiries & Admissions", "Fees & Payments", "Attendance", "Students") before capturing.
+2. Parent: open the avatar menu → log out (or clear storage and reload `#/login`), click "Parent" quick access, wait for the parent home, capture at 390×844.
+3. After capturing, compute md5 of every file and FAIL the script if any two are identical. Also fail if any capture contains the text "DEMO TOUR".
+4. Rebuild; case study gallery must show 5 different screens + parent mobile.
+5. Enquiry email (9b): the staging mail arrived (Inbox → Updates) but is sent as `noreply@grdesigning.com` from Pavan's Hostinger — that domain's SPF doesn't cover this server, so it may land in spam later. Staging From = `noreply@iampavan.com`; production From = a mailbox on the production host's domain (`[CONFIRM A11 with Kiran]`, add A11 to CONTENT_FINAL.md Open answers).
+Commit `Phase 10b.1: distinct SchoolDesk screens`.

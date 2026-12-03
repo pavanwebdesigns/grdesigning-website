@@ -79,3 +79,4 @@ Draft posts stay drafts (not in production). Their placeholders are allowed on s
 - A8 Typical timelines OK?
 - A9 Ownership after payment — agreed?
 - A10 One-line testimonial from Naveen (Little Intellects) and any other happy client
+- A11 Production host: which mailbox can send website emails (e.g. noreply@grdesigning.com on Kiran's hosting) and does PHP mail() work there?
