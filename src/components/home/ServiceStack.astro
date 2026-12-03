@@ -4,17 +4,28 @@ import Container from '../Container.astro';
 import Section from '../Section.astro';
 import SectionHeader from '../SectionHeader.astro';
 import ServiceIcon from '../icons/ServiceIcon.astro';
+import ServiceVisual from '../visuals/ServiceVisual.astro';
 
 interface Props {
 	services: CollectionEntry<'services'>[];
 }
 
+/** Short 2-line blurbs for the home grid (Phase 13.2) — from each service intro. */
+const HOME_SERVICE_BLURBS: Record<string, string> = {
+	'ui-ux': 'UX audits, wireframes, UI and prototypes for products people enjoy.',
+	web: 'Business sites, CMS, e-commerce, landing pages and SEO.',
+	apps: 'Custom web apps, portals and CRMs your team likes using.',
+	branding: 'Identity, guidelines, packaging and social creatives.',
+};
+
 const { services } = Astro.props;
+
+type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 ---
 
 {
 	services.length > 0 && (
-		<Section aria-labelledby="services-heading">
+		<Section ink class="overflow-x-clip" aria-labelledby="services-heading" data-bg-morph="ink">
 			<Container>
 				<SectionHeader
 					index="03"
@@ -22,34 +33,55 @@ const { services } = Astro.props;
 					title="Design + Build"
 					titleId="services-heading"
 					intro="One team designs and ships websites, apps, portals, CRMs and brands."
+					ink
 				/>
 
-				<ul class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-6)] p-0 sm:grid-cols-2">
-					{services.map((service) => (
-						<li>
-							<a
-								href={`/services/${service.id}/`}
-								class="surface-card group flex h-full flex-col text-ink no-underline"
-								data-astro-prefetch
-							>
-								<span class="inline-flex text-accent">
-									<ServiceIcon name={service.data.icon} />
-								</span>
-								<h3 class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent-text">
-									{service.data.title}
-								</h3>
-								<p class="mt-[var(--space-2)] line-clamp-2 flex-1 text-[length:var(--text-small)] text-muted">
-									{service.data.intro}
-								</p>
-								<span class="mt-[var(--space-4)] inline-flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink underline decoration-accent underline-offset-2">
-									Explore
-									<span aria-hidden="true">→</span>
-								</span>
-							</a>
-						</li>
-					))}
+				<ul class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 sm:grid-cols-2">
+					{services.map((service) => {
+						const blurb = HOME_SERVICE_BLURBS[service.data.key] ?? service.data.intro;
+						return (
+							<li>
+								<a
+									href={`/services/${service.id}/`}
+									class="service-hybrid group grid h-full grid-cols-1 items-center gap-[var(--space-5)] rounded-[var(--radius-md)] border border-paper/15 bg-paper/[0.04] p-[var(--space-5)] text-paper no-underline transition-[transform,border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-paper/30 hover:shadow-[0_12px_32px_rgba(0,0,0,0.28)] md:grid-cols-[1.1fr_0.9fr] md:gap-[var(--space-4)]"
+									data-astro-prefetch
+								>
+									<div class="order-2 min-w-0 md:order-1">
+										<span class="inline-flex text-accent">
+											<ServiceIcon name={service.data.icon} class="h-8 w-8" />
+										</span>
+										<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-paper">
+											{service.data.title}
+										</h3>
+										<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-on-ink">{blurb}</p>
+										<span class="mt-[var(--space-4)] inline-flex items-center gap-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-paper underline decoration-accent underline-offset-2">
+											Explore
+											<span aria-hidden="true">→</span>
+										</span>
+									</div>
+									<div class="order-1 w-full md:order-2">
+										<ServiceVisual
+											variant={service.data.key as VisualVariant}
+											class="aspect-[4/3] w-full max-w-none"
+											static
+										/>
+									</div>
+								</a>
+							</li>
+						);
+					})}
 				</ul>
 			</Container>
 		</Section>
 	)
 }
+
+<style>
+	@media (prefers-reduced-motion: reduce) {
+		.service-hybrid,
+		.service-hybrid:hover {
+			transition: none;
+			transform: none;
+		}
+	}
+</style>

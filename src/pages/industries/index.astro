@@ -47,11 +47,13 @@ const description =
 						<li>
 							<a
 								href={industry.href}
-								class="surface-card group flex h-full flex-col gap-[var(--space-3)] text-ink no-underline"
+								class="surface-card group flex h-full flex-col gap-[var(--space-4)] text-ink no-underline"
 								data-reveal
 							>
-								<span class="inline-flex items-center gap-[var(--space-2)] text-accent">
-									<IndustryIcon name={industry.icon} class="h-5 w-5" />
+								<span class="inline-flex items-center gap-[var(--space-3)]">
+									<span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-accent/10 text-accent">
+										<IndustryIcon name={industry.icon} class="h-8 w-8" />
+									</span>
 									<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										{industry.count === 1 ? '1 project' : `${industry.count} projects`}
 									</span>

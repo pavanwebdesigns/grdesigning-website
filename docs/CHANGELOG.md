@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 13.2 — Rich services, process, industries (3 Dec 2026)
+
+- Services: dark band + 2×2 hybrid cards with mini ServiceVisual (~40%); no pin (875px @1440)
+- Process: outlined 01–05 numerals, hover/focus fills accent; 5-col row (530px @1440)
+- Industries chips 48px tall (24px icon in 40px accent-tint tile); /industries/ icons 32px in 56px tile
+- Home height 6,578px; Lighthouse mobile Perf 96 · A11y 100 · BP 100 · SEO 100 · CLS 0
+
 ## Phase 13.1 — No truncation + numbering (3 Dec 2026)
 
 - Home work + process: removed line-clamp; short blurbs that fit ≤2 lines (SchoolDesk / Little Daffodils / O'Luna / Stock Analyzer + 5 process steps)

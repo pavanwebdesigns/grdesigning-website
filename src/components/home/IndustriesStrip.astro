@@ -39,9 +39,11 @@ const linked = chips.map((chip) => {
 						<li>
 							<a
 								href={item.href}
-								class="inline-flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] border border-line bg-surface px-[var(--space-4)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline transition-[transform,box-shadow,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_12px_32px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+								class="inline-flex h-12 items-center gap-[var(--space-3)] rounded-[var(--radius-sm)] border border-line bg-surface py-[var(--space-1)] pl-[var(--space-1)] pr-[var(--space-4)] font-sans text-base font-semibold text-ink no-underline transition-[transform,box-shadow,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_12px_32px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
 							>
-								<IndustryIcon name={item.icon} class="h-4 w-4 text-accent" />
+								<span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-accent/10 text-accent">
+									<IndustryIcon name={item.icon} class="h-6 w-6" />
+								</span>
 								{item.label}
 							</a>
 						</li>

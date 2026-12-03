@@ -15,21 +15,22 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 		<SectionHeader index="05" label="Process" title="How we work" titleId="process-heading" />
 
 		<ol
-			class="process-grid mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-4)] p-0 sm:grid-cols-3 lg:grid-cols-5"
+			class="process-grid mt-[var(--space-8)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 sm:grid-cols-3 lg:grid-cols-5 lg:gap-[var(--space-4)]"
 			data-process
 		>
 			{
 				steps.map((step, i) => (
-					<li class="relative">
-						{
-							i < steps.length - 1 && (
-								<span
-									class="process-connector pointer-events-none absolute left-[calc(50%+1.25rem)] right-[-0.5rem] top-[1.25rem] hidden h-px bg-line lg:block"
-									aria-hidden="true"
-								/>
-							)
-						}
-						<article class="surface-card flex h-full flex-col gap-[var(--space-3)]">
+					<li>
+						<article
+							class="process-step group flex h-full flex-col gap-[var(--space-3)] rounded-[var(--radius-md)] outline-none focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-paper"
+							tabindex="0"
+						>
+							<p
+								class="process-step__num font-display text-[6rem] font-semibold leading-none tracking-[var(--tracking-display)] text-transparent [-webkit-text-stroke:1px_var(--color-ink)] transition-[color,-webkit-text-fill-color,-webkit-text-stroke-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out)] group-hover:text-accent group-hover:[-webkit-text-fill-color:var(--color-accent)] group-hover:[-webkit-text-stroke-color:transparent] group-focus-within:text-accent group-focus-within:[-webkit-text-fill-color:var(--color-accent)] group-focus-within:[-webkit-text-stroke-color:transparent]"
+								aria-hidden="true"
+							>
+								{String(i + 1).padStart(2, '0')}
+							</p>
 							<ProcessIcon variant={step.key as IconVariant} class="h-8 w-8 shrink-0" />
 							<h3 class="font-display text-[length:var(--text-body)] font-semibold tracking-[var(--tracking-display)]">
 								{step.title}
@@ -59,6 +60,12 @@ type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
 
 		.process-grid > li:nth-child(5) {
 			grid-column: 4 / span 2;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.process-step__num {
+			transition: none;
 		}
 	}
 </style>
