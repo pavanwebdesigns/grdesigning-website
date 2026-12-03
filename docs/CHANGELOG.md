@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 14b — Two-line hero (3 Dec 2026)
+
+- ≥1024px: H1 is exactly 2 lines — "We design & build [word]" / "people enjoy using."; no `text-wrap: balance`; full container width
+- Rotator slot fixed to widest word ("websites"), left-aligned; 768–1023 stays 3 lines
+- Hero @1440 ~1,093px (≈ one line shorter)
+
 ## Phase 14 — Service pages related work (3 Dec 2026)
 
 - Related work on all service pages: every publishable project for that service key (featured/order first, then archive); branding with 0 projects hides the section

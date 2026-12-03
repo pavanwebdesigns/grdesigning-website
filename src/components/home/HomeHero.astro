@@ -36,7 +36,7 @@ const {
 	</div>
 
 	<Container>
-		<div class="mx-auto flex max-w-[61.25rem] flex-col items-center text-center">
+		<div class="mx-auto flex w-full max-w-[61.25rem] flex-col items-center text-center lg:max-w-none">
 			{
 				includeDrafts && (
 					<p class="mb-[var(--space-4)]">
@@ -61,44 +61,47 @@ const {
 				<span class="hero-badge__shine pointer-events-none absolute inset-y-0 left-0 w-1/3" aria-hidden="true" />
 			</a>
 
+			{/* Phase 14b: ≥1024 = 2 lines (lead + rotating inline); 768–1023 = 3 lines; <768 = stacked mobile */}
 			<h1
 				id="home-hero-title"
-				class="hero-title font-display font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
+				class="hero-title w-full font-display font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
 				data-hero-title
 			>
 				<span class="sr-only">{headline}</span>
 				<span class="hero-title__visual" aria-hidden="true">
-					<span class="hero-title__line block" data-hero-line>{line1}</span>
-					<span class="hero-rotate-mask mx-auto block overflow-hidden" data-hero-rotate-mask>
-					<span class="hero-rotate block" data-hero-rotate>
-						<span class="hero-rotate__sizer" data-hero-rotate-sizer>
-							{rotateWords.map((word) => (
-								<span class="hero-word hero-word--accent whitespace-nowrap">{word}</span>
-							))}
-							<span class="hero-word hero-word--accent hero-rotate__rm whitespace-nowrap">
-								{reducedMotionWord}
-							</span>
-						</span>
-						<span class="hero-rotate__viewport" data-hero-rotate-viewport>
-							{rotateWords.map((word, i) => (
-								<span
-									class="hero-rotate__word hero-word hero-word--accent whitespace-nowrap"
-									data-hero-rotate-word
-									data-active={i === 0 ? 'true' : undefined}
-								>
-									{word}
+					<span class="hero-title__lead">
+						<span class="hero-title__line" data-hero-line>{line1}</span>
+						<span class="hero-rotate-mask overflow-hidden" data-hero-rotate-mask>
+							<span class="hero-rotate" data-hero-rotate>
+								<span class="hero-rotate__sizer" data-hero-rotate-sizer>
+									{rotateWords.map((word) => (
+										<span class="hero-word hero-word--accent whitespace-nowrap">{word}</span>
+									))}
+									<span class="hero-word hero-word--accent hero-rotate__rm whitespace-nowrap">
+										{reducedMotionWord}
+									</span>
 								</span>
-							))}
-							<span
-								class="hero-rotate__word hero-word hero-word--accent hero-rotate__rm whitespace-nowrap"
-								data-hero-rotate-static
-							>
-								{reducedMotionWord}
+								<span class="hero-rotate__viewport" data-hero-rotate-viewport>
+									{rotateWords.map((word, i) => (
+										<span
+											class="hero-rotate__word hero-word hero-word--accent whitespace-nowrap"
+											data-hero-rotate-word
+											data-active={i === 0 ? 'true' : undefined}
+										>
+											{word}
+										</span>
+									))}
+									<span
+										class="hero-rotate__word hero-word hero-word--accent hero-rotate__rm whitespace-nowrap"
+										data-hero-rotate-static
+									>
+										{reducedMotionWord}
+									</span>
+								</span>
 							</span>
 						</span>
 					</span>
-					</span>
-					<span class="hero-title__line block" data-hero-line>
+					<span class="hero-title__line hero-title__tail" data-hero-line>
 						{line3Before}{' '}
 						<span class="relative inline-block whitespace-nowrap">
 							{markWord}
@@ -200,8 +203,10 @@ const {
 
 <style>
 	.hero-title {
+		/* Phase 14b — no text-wrap:balance (it forced a 3-line reflow on desktop) */
 		font-size: clamp(2.25rem, 7vw, 4.75rem);
-		text-wrap: balance;
+		text-wrap: unset;
+		max-width: none;
 	}
 
 	.hero-build-crop {
@@ -219,6 +224,35 @@ const {
 		gap: 0;
 	}
 
+	/* Default / tablet: stacked lead (line1 then rotator) → 3 lines with tail */
+	.hero-title__lead {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 100%;
+	}
+
+	.hero-title__line {
+		display: block;
+	}
+
+	/* ≥1024: line 1 = "We design & build [word]"; line 2 = "people enjoy using." */
+	@media (min-width: 1024px) {
+		.hero-title__lead {
+			flex-direction: row;
+			flex-wrap: nowrap;
+			align-items: baseline;
+			justify-content: center;
+			gap: 0.28em;
+			white-space: nowrap;
+			max-width: none;
+		}
+
+		.hero-title__lead .hero-title__line {
+			display: inline;
+		}
+	}
+
 	/* Phase 13.0 — solid accent-text (≥3:1); fills/buttons keep --color-accent */
 	.hero-word--accent {
 		color: var(--color-accent-text);
@@ -227,9 +261,10 @@ const {
 		paint-order: normal;
 	}
 
+	/* Fixed slot = widest word; words left-aligned (Phase 14b — no width animation) */
 	.hero-rotate {
 		display: grid;
-		justify-items: center;
+		justify-items: start;
 		width: max-content;
 		max-width: 100%;
 	}
@@ -241,7 +276,7 @@ const {
 
 	.hero-rotate__sizer {
 		display: grid;
-		justify-items: center;
+		justify-items: start;
 		visibility: hidden;
 		pointer-events: none;
 	}
@@ -253,7 +288,7 @@ const {
 	.hero-rotate__viewport {
 		position: relative;
 		display: grid;
-		justify-items: center;
+		justify-items: start;
 		overflow: hidden;
 		width: 100%;
 		height: 100%;
@@ -261,6 +296,7 @@ const {
 
 	.hero-rotate__word {
 		grid-area: 1 / 1;
+		justify-self: start;
 		will-change: transform;
 		visibility: hidden;
 	}
