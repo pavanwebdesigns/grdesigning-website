@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 8d.2-C — Stock Analyzer fixes (3 Dec 2026)
+
+- Challenge replaced with Pavan’s factual brief; year → 2026; Overview notes ~3 months / 52 commits
+- Approach: dropped redundant demo-ticker sentence (disclaimer remains in body)
+- Re-imported screenshots after 8d.2-A.1 (realistic chart, no win-rate zeros, Demo mode chip)
+
 ## Phase 9a — Layout fixes (3 Dec 2026)
 
 - Footer: removed duplicate CTA; “Designing” solid `--color-on-ink` (no outline); founding year → `[CONFIRM founding year with Kiran]`

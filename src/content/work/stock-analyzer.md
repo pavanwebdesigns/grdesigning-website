@@ -1,14 +1,15 @@
 ---
 title: Stock Analyzer
 client: GR Designing
-year: 2025
+year: 2026
 industry: Fintech
 services:
   - apps
   - ui-ux
 summary: >-
   A private market-data dashboard: live prices, an indicator-based scoring
-  engine and a screener, built as a fast installable web app.
+  engine and a screener, built as a fast installable web app. Built over about
+  three months (52 commits).
 cover: ../../assets/work/stock-analyzer/analyze-nova-desktop.webp
 coverColor: '#1a2f3a'
 gallery:
@@ -17,15 +18,15 @@ gallery:
   - ../../assets/work/stock-analyzer/screener-breakouts-desktop.webp
   - ../../assets/work/stock-analyzer/dashboard-desktop.webp
 challenge: >-
-  Day-to-day market watching was split across terminals, spreadsheets and ad-hoc
-  charts. We needed one private place for live prices, an indicator score with a
-  clear breakdown, and a screener — without turning it into a public product.
+  Pavan wanted one private place to test a swing-trading scoring idea on the
+  Nifty 50 — live prices, a transparent score and a screener — and to measure it
+  honestly with paper trades and backtests before risking real money.
 approach: >-
   We built a React + Vite web app with a Node/Express API: WebSocket live prices
   over a Nifty 50 universe, an indicator score with per-signal breakdown,
   screener views for breakouts and mean reversion, plus backtest/optimiser,
   trade journal, AI weekly review, push notifications, PDF reports and an
-  installable PWA. Screenshots use fictional demo tickers only.
+  installable PWA.
 featured: true
 order: 8
 permissionConfirmed: true
