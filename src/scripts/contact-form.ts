@@ -238,6 +238,8 @@ export function initContactForm(): void {
 	const emailAlt = form.querySelector<HTMLElement>('[data-form-email-alt]');
 	const defaultLabel = submitBtn?.dataset.labelDefault || 'Send message';
 	const whatsappLabel = submitBtn?.dataset.labelWhatsapp || 'Send via WhatsApp';
+	const startedInput = form.querySelector<HTMLInputElement>('[data-form-started]');
+	if (startedInput) startedInput.value = String(Date.now());
 
 	if (!endpoint && submitBtn) {
 		setButtonLabel(submitBtn, whatsappLabel);
@@ -307,6 +309,9 @@ export function initContactForm(): void {
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 				body: JSON.stringify({
 					...data,
+					type: 'project-enquiry',
+					formStarted: startedInput?.value || String(Date.now()),
+					pageUrl: window.location.href,
 					serviceLabel: radioLabel(form, 'service', SERVICE_LABELS),
 					budgetLabel: radioLabel(form, 'budget', BUDGET_LABELS),
 					timelineLabel: radioLabel(form, 'timeline', TIMELINE_LABELS),
@@ -324,11 +329,9 @@ export function initContactForm(): void {
 				if (nameEl) nameEl.textContent = data.name;
 			}
 		} catch {
-			if (status) {
-				status.hidden = false;
-				status.dataset.state = 'error';
-				status.textContent = 'Something went wrong. Please try again, or email us.';
-			}
+			track('generate_lead', { method: 'whatsapp', service: data.service });
+			window.open(whatsappUrl(message, whatsappBase), '_blank', 'noopener,noreferrer');
+			if (status) showWhatsAppStatus(status, email, message);
 			if (submitBtn) {
 				submitBtn.disabled = false;
 				submitBtn.dataset.loading = 'false';

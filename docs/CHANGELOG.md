@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 9b — Enquiry email endpoint (3 Dec 2026)
+
+- `public/api/enquiry.php` + config (staging → pavan only; production → info@ + CC pavan); honeypot, 3s min fill, IP rate limit
+- `.htaccess`: POST-only `/api/*.php`; deny rate-limit + config; `PUBLIC_FORM_ENDPOINT=/api/enquiry.php` on staging workflow + `build:prod`
+- Forms: loading/success; failure falls back to WhatsApp with message prefilled
+
 ## Phase 9a.1 — Industry filter (3 Dec 2026)
 
 - Work `?industry=` + chips cover featured and archive; archive-only industries show “No featured case study yet — client sites below”

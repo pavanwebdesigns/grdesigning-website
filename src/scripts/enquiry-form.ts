@@ -122,6 +122,9 @@ export function initEnquiryForm(): void {
 	const defaultLabel = submitBtn?.dataset.labelDefault || 'Send message';
 	const whatsappLabel = submitBtn?.dataset.labelWhatsapp || 'Send via WhatsApp';
 
+	const startedInput = form.querySelector<HTMLInputElement>('[data-form-started]');
+	if (startedInput) startedInput.value = String(Date.now());
+
 	if (!endpoint && submitBtn) setButtonLabel(submitBtn, whatsappLabel);
 	if (emailAlt) emailAlt.hidden = Boolean(endpoint);
 
@@ -168,7 +171,12 @@ export function initEnquiryForm(): void {
 			const res = await fetch(endpoint, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-				body: JSON.stringify({ ...data, type: 'general-enquiry' }),
+				body: JSON.stringify({
+					...data,
+					type: 'general-enquiry',
+					formStarted: startedInput?.value || String(Date.now()),
+					pageUrl: window.location.href,
+				}),
 			});
 			if (!res.ok) throw new Error('Request failed');
 			track('generate_lead', { method: 'endpoint', form: 'general' });

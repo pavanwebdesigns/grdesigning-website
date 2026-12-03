@@ -18,6 +18,7 @@ Send this list to Kiran. Tick when received.
 ## Access
 - [ ] Where is grdesigning.com hosted (Hostinger / GoDaddy / other)? Domain registrar login or DNS access
 - [ ] Email for enquiry form delivery
+- [ ] [CONFIRM] production host runs PHP and allows mail() — else switch to SMTP
 
 ## Nice to have
 - [ ] Studio / team photos (real, not stock)
