@@ -27,11 +27,12 @@ const showHours = showDraftMarkers || !hoursUnconfirmed;
 >
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 
-	<PageHero label="Contact" labelIndex="01" title="Start a project">
-		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
-			Tell us what you’re building. We’ll reply with next steps — {site.responseTime}
-		</p>
-	</PageHero>
+	<PageHero
+		label="Contact"
+		labelIndex="01"
+		title="Start a project"
+		intro={`Tell us what you’re building. We’ll reply with next steps — ${site.responseTime}`}
+	/>
 
 	<Section aria-labelledby="enquiry-heading">
 		<Container>

@@ -5,6 +5,7 @@ import { industriesWithProjects, industryHref } from '../lib/industries';
 import ConfirmCopy from './ConfirmCopy.astro';
 import Container from './Container.astro';
 import IndustryIcon from './IndustryIcon.astro';
+import LogoTagline from './LogoTagline.astro';
 import NavIcon from './NavIcon.astro';
 import { showDraftMarkers } from '../lib/drafts';
 import { hasConfirmNote } from '../lib/confirm-text';
@@ -141,16 +142,13 @@ const serviceIcon = {
 		</div>
 	</Container>
 
-	{/* Split wordmark — cropped to ~top 70% */}
+	{/* Wordmark + tagline — cropped to ~top 70% */}
 	<div class="footer-wordmark-clip overflow-hidden" aria-hidden="true">
 		<Container class="!px-[var(--gutter)]">
-			<p
-				class="footer-wordmark w-full max-w-full whitespace-nowrap font-display font-semibold leading-none tracking-[var(--tracking-display)]"
-				data-footer-wordmark
-			>
-				<span class="footer-wordmark__gr text-accent">GR</span>
-				<span class="footer-wordmark__designing text-[var(--color-on-ink)]"> Designing</span>
-			</p>
+			<div class="footer-wordmark w-full max-w-full" data-footer-wordmark>
+				{/* text-paper tracks bg-ink in both themes (on-ink is for muted body copy) */}
+				<LogoTagline class="footer-logo text-paper" />
+			</div>
 		</Container>
 	</div>
 
@@ -181,27 +179,22 @@ const serviceIcon = {
 
 <style>
 	.footer-wordmark-clip {
-		/* Crop to roughly the top 70% of the wordmark */
-		font-size: clamp(3.25rem, 16vw, 14rem);
-		max-height: 0.7em;
+		/* Crop to roughly the top 70% — wordmark reads large, tagline peeking */
+		max-height: clamp(4.5rem, 14vw, 11rem);
 	}
 
 	.footer-wordmark {
-		font-size: 1em;
 		width: 100%;
 	}
 
-	.footer-wordmark__designing,
-	.footer-wordmark__designing :global(.footer-char) {
-		color: var(--color-on-ink);
-		-webkit-text-fill-color: var(--color-on-ink);
-		-webkit-text-stroke: 0;
-		paint-order: normal;
+	.footer-logo :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
 	}
 
-	@media (max-width: 639px) {
-		.footer-wordmark-clip {
-			font-size: clamp(2.75rem, 18vw, 5rem);
-		}
+	/* Tagline: muted paper on ink band (theme muted token is for paper surfaces) */
+	.footer-logo :global(path[fill*='--color-muted']) {
+		fill: color-mix(in oklab, var(--color-paper) 45%, transparent);
 	}
 </style>

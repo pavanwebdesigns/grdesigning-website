@@ -30,11 +30,12 @@ const showHours = showDraftMarkers || !hoursUnconfirmed;
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd())} />
 
-	<PageHero label="Contact" labelIndex="01" title="Let's talk">
-		<p class="mt-[var(--space-4)] max-w-2xl text-muted">
-			Whether you have a brief ready or just a question — pick a path below.
-		</p>
-	</PageHero>
+	<PageHero
+		label="Contact"
+		labelIndex="01"
+		title="Let's talk"
+		intro="Whether you have a brief ready or just a question — pick a path below."
+	/>
 
 	<Section aria-labelledby="contact-paths-heading">
 		<Container>

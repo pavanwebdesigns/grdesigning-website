@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 15.8 — New logo + contact intro alignment (4 Dec 2026)
+
+- Montserrat path wordmark: GR accent 700 + DESIGNING currentColor 300; tagline footer/OG only; dark-tile favicon
+- `Logo.astro` / `LogoTagline.astro` inline SVGs; Header brand + footer wordmark wired; OG regenerated
+- PageHero intros centred (contact/start-a-project use `intro` prop; slot pages centred)
+
 ## Phase 15.7 — Theme toggle + favicon (4 Dec 2026)
 
 - Theme toggle: remove `hidden` from moon SVG (Tailwind v4 `[hidden]` preflight); aria-label / aria-pressed update on toggle

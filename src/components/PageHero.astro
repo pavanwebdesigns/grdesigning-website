@@ -32,7 +32,9 @@ const longTitle = title.length > 40;
 			{title}
 		</h1>
 		{intro && <p class="mx-auto mt-[var(--space-4)] max-w-[60ch] text-muted">{intro}</p>}
-		<slot />
+		<div class="mx-auto flex w-full max-w-[40rem] flex-col items-center text-center empty:mt-0 empty:hidden [&:not(:empty)]:mt-[var(--space-4)]">
+			<slot />
+		</div>
 		<div class="mx-auto mt-[var(--space-8)] h-px w-full max-w-[40rem] bg-line" aria-hidden="true" />
 	</Container>
 </header>

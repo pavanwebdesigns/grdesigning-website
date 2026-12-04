@@ -4,8 +4,8 @@ import { getPublishableWork, getServices, hasBlog } from '../lib/content';
 import { industriesWithProjects, industryHref } from '../lib/industries';
 import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
-import GrMonogram from './GrMonogram.astro';
 import IndustryIcon from './IndustryIcon.astro';
+import Logo from './Logo.astro';
 import MobileMenu from './MobileMenu.astro';
 import NavChevron from './NavChevron.astro';
 import NavIcon from './NavIcon.astro';
@@ -67,17 +67,10 @@ function oneLine(intro: string) {
 		>
 			<a
 				href="/"
-				class="group relative z-[1] flex shrink-0 items-center gap-[var(--space-3)] text-ink no-underline"
-				aria-label={`${site.name} home`}
+				class="group relative z-[1] flex shrink-0 items-center text-ink no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+				aria-label="GR Designing — home"
 			>
-				<span
-					class="inline-flex h-9 w-9 items-center justify-center transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:rotate-90 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
-				>
-					<GrMonogram class="h-8 w-8" />
-				</span>
-				<span class="font-display text-[length:var(--text-small)] font-semibold tracking-[var(--tracking-display)] sm:text-[length:var(--text-h3)]">
-					{site.name}
-				</span>
+				<Logo class="logo-header text-[18px] lg:text-[22px]" />
 			</a>
 
 			<nav

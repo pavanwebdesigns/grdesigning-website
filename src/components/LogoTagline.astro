@@ -1,0 +1,31 @@
+---
+/**
+ * Phase 15.8 — Wordmark + "DESIGN & DEVELOPMENT" tagline (footer / OG source).
+ */
+import logoSvg from '../assets/brand/logo-tagline.svg?raw';
+
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const inner = logoSvg
+	.replace(/<\?xml[^>]*>\s*/i, '')
+	.replace(/\srole="img"/, '')
+	.replace(/\saria-label="[^"]*"/, '');
+---
+
+<span
+	class:list={['logo-tagline inline-flex w-full items-center justify-center text-ink', className]}
+	aria-hidden="true"
+	set:html={inner}
+/>
+
+<style>
+	.logo-tagline :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>

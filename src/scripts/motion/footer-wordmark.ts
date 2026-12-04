@@ -1,7 +1,4 @@
-import { SplitText } from 'gsap/SplitText';
 import { gsap, type MotionConditions } from './gsap';
-
-gsap.registerPlugin(SplitText);
 
 export function init(conditions: MotionConditions): (() => void) | void {
 	const wordmark = document.querySelector<HTMLElement>('[data-footer-wordmark]');
@@ -11,27 +8,25 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	if (conditions.reduceMotion) return;
 
-	const split = SplitText.create(wordmark, {
-		type: 'chars',
-		mask: 'chars',
-		charsClass: 'footer-char',
-		autoSplit: true,
-		onSplit(self) {
-			return gsap.from(self.chars, {
-				yPercent: 100,
-				duration: 0.7,
-				stagger: 0.02,
-				ease: 'power3.out',
-				scrollTrigger: {
-					trigger: wordmark,
-					start: 'top 90%',
-					once: true,
-				},
-			});
+	const paths = wordmark.querySelectorAll('path');
+	if (!paths.length) return;
+
+	const tween = gsap.from(paths, {
+		y: 24,
+		opacity: 0,
+		duration: 0.7,
+		stagger: 0.05,
+		ease: 'power3.out',
+		scrollTrigger: {
+			trigger: wordmark,
+			start: 'top 95%',
+			once: true,
 		},
 	});
 
 	return () => {
-		split.revert();
+		tween.scrollTrigger?.kill();
+		tween.kill();
+		gsap.set(paths, { clearProps: 'transform,opacity' });
 	};
 }

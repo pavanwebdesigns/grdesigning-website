@@ -101,7 +101,7 @@ if (gallery.length > 0) {
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(creativeWork)} />
 
 	<PageHero label="Case study" title={data.title}>
-		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
+		<div class="flex flex-wrap items-center justify-center gap-[var(--space-3)]">
 			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 				{data.client}
 				<span aria-hidden="true"> · </span>
@@ -111,7 +111,7 @@ if (gallery.length > 0) {
 			</p>
 			{draft && <DraftBadge />}
 		</div>
-		<div class="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-3)]">
+		<div class="mt-[var(--space-4)] flex flex-wrap items-center justify-center gap-[var(--space-3)]">
 			<Tag>{workTypeLabels[data.type]}</Tag>
 			<Tag>{statusLabel}</Tag>
 			{data.build === 'theme' && <Tag>Theme customisation + development</Tag>}

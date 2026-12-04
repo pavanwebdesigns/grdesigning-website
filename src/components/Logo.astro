@@ -1,0 +1,35 @@
+---
+/**
+ * Phase 15.8 — Inline wordmark so currentColor + CSS tokens work in both themes.
+ * Source paths: src/assets/brand/logo.svg (regenerate via `node scripts/build-logo.mjs`).
+ */
+import logoSvg from '../assets/brand/logo.svg?raw';
+
+interface Props {
+	class?: string;
+	/** Decorative when nested in a labelled link */
+	decorative?: boolean;
+}
+
+const { class: className = '', decorative = true } = Astro.props;
+
+/** Strip XML header; keep inner svg for inlining. */
+const inner = logoSvg
+	.replace(/<\?xml[^>]*>\s*/i, '')
+	.replace(/\srole="img"/, '')
+	.replace(/\saria-label="[^"]*"/, '');
+---
+
+<span
+	class:list={['logo inline-flex items-center text-ink', className]}
+	aria-hidden={decorative ? 'true' : undefined}
+	set:html={inner}
+/>
+
+<style>
+	.logo :global(svg) {
+		display: block;
+		height: 1em;
+		width: auto;
+	}
+</style>
