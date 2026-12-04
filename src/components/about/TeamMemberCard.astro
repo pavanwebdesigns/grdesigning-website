@@ -1,10 +1,14 @@
 ---
 /**
- * Phase 15 — team card: real photo if present, else refined monogram tile.
+ * Phase 15.1 — illustrated team avatar (4:5), full colour; monogram if no file.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import ConfirmCopy from '../ConfirmCopy.astro';
+import { stripConfirmNotes } from '../../lib/confirm-text';
+import kiraannAvatar from '../../assets/team/kiraann.webp';
+import pavanAvatar from '../../assets/team/pavan.webp';
+import bhanuAvatar from '../../assets/team/bhanu.webp';
 
 interface Props {
 	name: string;
@@ -17,33 +21,36 @@ interface Props {
 
 const { name, slug, role, bio, initials, linkedinHref } = Astro.props;
 
-const photoModules = import.meta.glob<{ default: ImageMetadata }>(
-	'/src/assets/team/*.{jpg,jpeg,webp}',
-	{ eager: true },
-);
+const avatars: Record<string, ImageMetadata> = {
+	kiraann: kiraannAvatar,
+	pavan: pavanAvatar,
+	bhanu: bhanuAvatar,
+};
 
-const photo =
-	photoModules[`/src/assets/team/${slug}.webp`]?.default ??
-	photoModules[`/src/assets/team/${slug}.jpg`]?.default ??
-	photoModules[`/src/assets/team/${slug}.jpeg`]?.default;
+const avatar = avatars[slug];
+const roleClean = stripConfirmNotes(role);
+const alt = `Illustrated portrait of ${name}, ${roleClean}`;
 ---
 
-<article class="team-card surface-card mx-auto w-full max-w-[20rem] !p-[var(--space-5)] text-center">
+<article class="team-card surface-card mx-auto w-full max-w-[18rem] text-center">
 	{
-		photo ? (
-			<div class="team-card__photo mx-auto aspect-square w-full max-w-[10rem] overflow-hidden rounded-[var(--radius-lg)]">
+		avatar ? (
+			<div class="team-card__frame mx-auto w-full max-w-[14rem]">
 				<Image
-					src={photo}
-					alt={`${name}, ${role.replace(/\s*\[CONFIRM[^\]]*\]/gi, '').trim()}`}
-					width={480}
-					height={480}
-					class="team-card__img size-full object-cover"
+					src={avatar}
+					alt={alt}
+					width={400}
+					height={500}
+					widths={[400, 800]}
+					sizes="(min-width: 1024px) 220px, 56vw"
+					formats={['webp']}
+					class="team-card__img size-full"
 					loading="lazy"
 				/>
 			</div>
 		) : (
 			<div
-				class="team-card__mono mx-auto flex aspect-square w-full max-w-[10rem] items-center justify-center rounded-[var(--radius-lg)] border border-line bg-paper"
+				class="team-card__mono mx-auto flex aspect-[4/5] w-full max-w-[14rem] items-center justify-center rounded-[var(--radius-md)] border border-line bg-paper"
 				aria-hidden="true"
 			>
 				<span class="font-display text-[length:var(--text-h1)] font-semibold tracking-[var(--tracking-display)] text-ink/65">
@@ -61,7 +68,11 @@ const photo =
 		as="p"
 		class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted"
 	/>
-	<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{bio}</p>
+	{
+		bio && (
+			<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{bio}</p>
+		)
+	}
 	{
 		linkedinHref && (
 			<p class="mt-[var(--space-3)]">
@@ -79,21 +90,62 @@ const photo =
 </article>
 
 <style>
+	.team-card {
+		transition:
+			transform 200ms var(--ease-out),
+			box-shadow 200ms var(--ease-out),
+			border-color 200ms var(--ease-out);
+	}
+
+	.team-card__frame {
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		background: var(--color-paper);
+	}
+
+	:global([data-theme='dark']) .team-card__frame {
+		background: var(--color-surface);
+		padding: 8px;
+	}
+
 	.team-card__img {
-		filter: grayscale(1);
-		transition: filter var(--duration-base) var(--ease-out);
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+		border-radius: calc(var(--radius-md) - 2px);
+		transform: scale(1);
+		transition: transform 200ms var(--ease-out);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.team-card:hover .team-card__img {
-			filter: grayscale(0);
+		.team-card:hover,
+		.team-card:focus-within {
+			transform: translateY(-4px);
+		}
+
+		.team-card:hover .team-card__img,
+		.team-card:focus-within .team-card__img {
+			transform: scale(1.03);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.team-card,
 		.team-card__img {
-			filter: none;
 			transition: none;
+		}
+
+		.team-card:hover,
+		.team-card:focus-within {
+			transform: none;
+		}
+
+		.team-card:hover .team-card__img,
+		.team-card:focus-within .team-card__img {
+			transform: none;
 		}
 	}
 </style>

@@ -153,7 +153,7 @@ export function articleJsonLd(input: {
 	path: string;
 	date: Date;
 	updated?: Date;
-	author: 'Kiran' | 'Pavan';
+	author: 'Kiraann' | 'Pavan';
 }) {
 	return {
 		'@context': 'https://schema.org',

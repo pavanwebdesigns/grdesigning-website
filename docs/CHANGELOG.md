@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 15.1 — Team avatars + Kiraann (4 Dec 2026)
+
+- Visitor spelling **Kiraann** (About story/timeline/team, HeroBuildFrame cursor, blog author enum, CONTENT_FINAL)
+- Team of 3: Kiraann, Pavan, Bhanu — illustrated WebP avatars (4:5, full colour, dark-mode surface tile); removed photoSlot / grayscale photo markup
+- Bhanu: UI/UX Designer · “Designs interfaces and user flows.”
+
 ## Phase 15 — About page (4 Dec 2026)
 
 - Hero: 2-line H1 (≥1024) + centred intro; fanned real-work strip (SchoolDesk, Little Daffodils, O’Luna floor, WorkUtilities) with parallax

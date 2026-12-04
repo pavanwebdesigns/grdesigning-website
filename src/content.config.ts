@@ -139,7 +139,7 @@ const blog = defineCollection({
 			updated: z.coerce.date().optional(),
 			tags: z.array(z.string()).default([]),
 			cover: image().optional(),
-			author: z.enum(['Kiran', 'Pavan']),
+			author: z.enum(['Kiraann', 'Pavan']),
 			draft: z.boolean().default(true),
 		}),
 });

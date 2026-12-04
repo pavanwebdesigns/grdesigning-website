@@ -71,4 +71,4 @@ showcase:
       position: br
 ---
 
-Redesign is on school.iampavan.com until the school launches littledaffodilspreschool.com. Client permission (through Kiran) must be on file before `permissionConfirmed: true`. Use real school photos only when approved.
+Redesign is on school.iampavan.com until the school launches littledaffodilspreschool.com. Client permission (through Kiraann) must be on file before `permissionConfirmed: true`. Use real school photos only when approved.

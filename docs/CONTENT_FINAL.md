@@ -27,19 +27,19 @@ Source of facts: the current grdesigning.com (© 2014, Begumpet address, service
 - Hero intro: "We design and build websites, apps, portals and CRMs — and the brands behind them — from our studio in Begumpet, Hyderabad."
 - **Our story** (3 short paragraphs):
   1. "GR Designing began in 2014 as a branding and design studio in Begumpet — logos, brochures, advertising and websites for Hyderabad businesses."
-  2. "As clients' needs moved online, so did the work. In 2026 Kiran and Pavan brought design and engineering into one team, so the studio now takes a product from first sketch to launch: websites, school ERPs, client portals and CRMs."
+  2. "As clients' needs moved online, so did the work. In 2026 Kiraann and Pavan brought design and engineering into one team, so the studio now takes a product from first sketch to launch: websites, school ERPs, client portals and CRMs."
   3. "We're still small on purpose. You talk to the people who design and build your product — no hand-offs, no lost intent."
 - Milestones (timeline):
   - 2014 — "Studio begins" — "Branding, print and websites for local businesses."
   - 2014–2025 — "Brands & websites" — "Logos, campaigns and sites across education, healthcare, real estate and more."
-  - 2026 — "Design + build in one team" — "Kiran and Pavan join forces; apps, portals and CRMs join the services."
+  - 2026 — "Design + build in one team" — "Kiraann and Pavan join forces; apps, portals and CRMs join the services."
   - 2026 — "SchoolDesk" — "Our own school ERP, piloting with a Hyderabad preschool."
 - Principles bodies: use the existing sentences, just drop the "PLACEHOLDER —" prefix (they are true statements of how we work).
-- Team:
-  - Kiran — "Founder · Design lead" — "Leads brand and product design." — Open answer A5 (title wording).
+- Team (visitor spelling **Kiraann**):
+  - Kiraann — "Founder · Design lead" — "Leads brand and product design." — Open answer A5 (title wording).
   - Pavan — "Design & engineering" — "UI/UX designer and full-stack developer, 8+ years building websites and web apps."
-  - **Remove the WebArrow note completely** (Pavan, 3 Dec: no other business on the GR site).
-- Team photo slot: hide until a real photo exists (no grey box in production).
+  - Bhanu — "UI/UX Designer" — "Designs interfaces and user flows."
+  - Illustrated avatars in `src/assets/team/` (kiraann.webp, pavan.webp, bhanu.webp) — no team photo slot.
 - "What you always get": keep the 5 items, they stay DRAFT until A6.
 
 ## Services (src/content/services/*.md)
@@ -68,15 +68,15 @@ Remove the 3 placeholder testimonial files from the build (move to docs/parked-w
 Draft posts stay drafts (not in production). Their placeholders are allowed on staging only.
 
 ---
-## Open answers (Pavan/Kiran) — the only allowed [CONFIRM] items
+## Open answers (Pavan/Kiraann) — the only allowed [CONFIRM] items
 - A1 Founding year — is it 2014? (current site footer says © 2014)
 - A2 Office hours
-- A3 Projects delivered (Pavan's count + Kiran's count, rounded DOWN, e.g. 150+). The current grdesigning.com says "3321 projects / 1323 clients" — Kiran: are those real?
+- A3 Projects delivered (Pavan's count + Kiraann's count, rounded DOWN, e.g. 150+). The current grdesigning.com says "3321 projects / 1323 clients" — Kiraann: are those real?
 - A4 Clients count (same method)
-- A5 Kiran's title wording
-- A6 "What you always get" — Kiran agrees with all 5?
+- A5 Kiraann's title wording
+- A6 "What you always get" — Kiraann agrees with all 5?
 - A7 Do we offer native mobile apps?
 - A8 Typical timelines OK?
 - A9 Ownership after payment — agreed?
 - A10 One-line testimonial from Naveen (Little Intellects) and any other happy client
-- A11 Production host: which mailbox can send website emails (e.g. noreply@grdesigning.com on Kiran's hosting) and does PHP mail() work there?
+- A11 Production host: which mailbox can send website emails (e.g. noreply@grdesigning.com on Kiraann's hosting) and does PHP mail() work there?

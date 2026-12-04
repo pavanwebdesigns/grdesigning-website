@@ -12,7 +12,7 @@ export const aboutPage = {
 	 */
 	story: [
 		'GR Designing began in 2014 as a branding and design studio in Begumpet \u2014 logos, brochures, advertising and websites for Hyderabad businesses.',
-		'As clients\u2019 needs moved online, so did the work. In 2026 Kiran and Pavan brought design and engineering into one team, so the studio now takes a product from first sketch to launch: websites, school ERPs, client portals and CRMs.',
+		'As clients\u2019 needs moved online, so did the work. In 2026 Kiraann and Pavan brought design and engineering into one team, so the studio now takes a product from first sketch to launch: websites, school ERPs, client portals and CRMs.',
 		'We\u2019re still small on purpose. You talk to the people who design and build your product \u2014 no hand-offs, no lost intent.',
 	],
 	/** Vertical timeline (Phase 15) — year + title + one line. */
@@ -30,7 +30,7 @@ export const aboutPage = {
 		{
 			year: '2026',
 			title: 'Design + build in one team',
-			detail: 'Kiran and Pavan join forces; apps, portals and CRMs join the services.',
+			detail: 'Kiraann and Pavan join forces; apps, portals and CRMs join the services.',
 		},
 		{
 			year: '2026',
@@ -62,9 +62,9 @@ export const aboutPage = {
 	],
 	team: [
 		{
-			name: 'Kiran',
-			slug: 'kiran',
-			/** Title wording: confirm with Kiran [CONFIRM A5]. */
+			name: 'Kiraann',
+			slug: 'kiraann',
+			/** Title wording: confirm with Kiraann [CONFIRM A5]. */
 			role: 'Founder · Design lead [CONFIRM A5]',
 			bio: 'Leads brand and product design.',
 			initials: 'K',
@@ -76,14 +76,15 @@ export const aboutPage = {
 			bio: 'UI/UX designer and full-stack developer, 8+ years building websites and web apps.',
 			initials: 'P',
 		},
+		{
+			name: 'Bhanu',
+			slug: 'bhanu',
+			role: 'UI/UX Designer',
+			bio: 'Designs interfaces and user flows.',
+			initials: 'B',
+		},
 	],
-	photoSlot: {
-		/** Set show: true when a real studio / team photo is available. */
-		show: false,
-		label: 'Team photo',
-		note: 'Real studio / team photo lands here.',
-	},
-	/** Trust list — DRAFT until Kiran confirms each item [CONFIRM A6]. */
+	/** Trust list — DRAFT until Kiraann confirms each item [CONFIRM A6]. */
 	alwaysGet: {
 		title: 'What you always get',
 		items: [
@@ -93,7 +94,7 @@ export const aboutPage = {
 			{ label: 'Handover notes', icon: 'handover' as const },
 			{ label: 'Post-launch support period', icon: 'support' as const },
 		],
-		confirmNote: '[CONFIRM A6 — Kiran to confirm all 5 items before publishing]',
+		confirmNote: '[CONFIRM A6 — Kiraann to confirm all 5 items before publishing]',
 	},
 } as const;
 

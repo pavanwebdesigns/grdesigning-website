@@ -49,7 +49,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const codeLines = qa<HTMLElement>(frame, '[data-hb-code-line]');
 	const codeLinesM = qa<HTMLElement>(frame, '[data-hb-code-line-m]');
 	const swatch = q<HTMLElement>(frame, '[data-hb-swatch]');
-	const cursorK = q<HTMLElement>(frame, '[data-hb-cursor="kiran"]');
+	const cursorK = q<HTMLElement>(frame, '[data-hb-cursor="kiraann"]');
 	const cursorP = q<HTMLElement>(frame, '[data-hb-cursor="pavan"]');
 	const perf = q<HTMLElement>(frame, '[data-hb-perf]');
 	const perfRing = q<SVGCircleElement>(frame, '[data-hb-perf-ring]');
