@@ -73,7 +73,7 @@ export const aboutPage = {
 			name: 'Pavan',
 			slug: 'pavan',
 			role: 'Design & engineering',
-			bio: 'UI/UX designer and full-stack developer, 8+ years building websites and web apps.',
+			bio: 'UI/UX designer and full-stack developer — designs and builds websites and web apps.',
 			initials: 'P',
 		},
 		{

@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 15.3 — About trims (4 Dec 2026)
+
+- Pavan bio: drop “8+ years”; now “UI/UX designer and full-stack developer — designs and builds websites and web apps.”
+- Removed Visit the studio from About (address stays in footer); page ends Team → CTA → footer
+
 ## Phase 15.1 — Team avatars + Kiraann (4 Dec 2026)
 
 - Visitor spelling **Kiraann** (About story/timeline/team, HeroBuildFrame cursor, blog author enum, CONTENT_FINAL)

@@ -9,7 +9,6 @@ import SectionHeader from '../components/SectionHeader.astro';
 import AboutHero from '../components/about/AboutHero.astro';
 import AboutVerticalTimeline from '../components/about/AboutVerticalTimeline.astro';
 import TeamMemberCard from '../components/about/TeamMemberCard.astro';
-import VisitStudio from '../components/about/VisitStudio.astro';
 import AboutIcon from '../components/icons/AboutIcon.astro';
 import { aboutPage, getAboutMilestones } from '../data/about';
 import { breadcrumbJsonLd } from '../lib/seo';
@@ -26,7 +25,6 @@ const breadcrumbs = breadcrumbJsonLd([
 const linkedIn = site.socials.find((s) => s.label === 'LinkedIn' && s.active && s.href);
 const linkedinHref = linkedIn?.href;
 const teamIndex = includeDrafts ? '05' : '04';
-const visitIndex = includeDrafts ? '06' : '05';
 
 const cleanYear = foundingYearClean();
 const description = cleanYear
@@ -158,6 +156,5 @@ const description = cleanYear
 		</Container>
 	</Section>
 
-	<VisitStudio index={visitIndex} />
 	<CTASection />
 </BaseLayout>
