@@ -7,24 +7,15 @@ export const home = {
 		/** Screen-reader H1 + SEO sentence (Phase 11b). */
 		headline: 'We design and build websites, apps, portals, CRMs and brands people enjoy using.',
 		line1: 'We design & build',
-		/** Outlined slide-up rotator (Phase 11b). */
-		rotateWords: ['websites', 'apps', 'portals', 'CRMs', 'brands'] as const,
-		/** Static line-2 under prefers-reduced-motion. */
-		reducedMotionWord: 'digital products',
-		line3Before: 'people',
-		/** Word that receives the hand-drawn underline (M13) */
-		markWord: 'enjoy',
-		line3After: 'using.',
+		/** Stage-driven word cycle (Phase 16). */
+		rotateWords: ['websites', 'apps', 'portals'] as const,
+		/** Static word under prefers-reduced-motion (matches first stage). */
+		reducedMotionWord: 'websites',
+		line3: 'people enjoy using.',
 		subline:
 			'UI/UX, websites, apps, portals, CRMs and brand identity — designed and built by one team in Hyderabad.',
 		primaryCta: { label: 'Start a project', href: '/start-a-project/' },
 		secondaryCta: { label: 'See our work', href: '/work/' },
-		badge: {
-			chip: 'New',
-			label: 'School ERP for preschools — see how it works →',
-			href: '/work/schooldesk-erp/',
-		},
-		metaRow: 'Hyderabad · Design + Build · Websites, apps, portals, CRMs',
 	},
 	/**
 	 * Verified stats only render in production.

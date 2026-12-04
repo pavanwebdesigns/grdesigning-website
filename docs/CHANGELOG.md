@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 16 — Hero assemble (4 Dec 2026)
+
+- Full-width centred hero: stage-driven word cycle (websites → apps → portals); removed NEW badge, enjoy mark, mono meta, HeroShapes, HeroBuildFrame
+- New canvas assemble stage (`HeroAssemble` + `hero-assemble.ts`) ported from `docs/prototypes/hero-assemble-v2.html` — fictional preschool sample screens only
+- Fold: whole stage visible at 1440×900; short desktop (max-height 800px) uses h1 ≤52px and stage `aspect-ratio: 3/1`
+
 ## Phase 15.5 — Nav dropdowns (4 Dec 2026)
 
 - Industries dropdown: 2-column grid, wider panel clamped on-screen; oneLine as muted sans; `data-lenis-prevent` + `overscroll-contain`

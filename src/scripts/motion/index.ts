@@ -29,15 +29,9 @@ const lazyModules: LazyModule[] = [
 		priority: 'idle',
 	},
 	{
-		name: 'hero-shapes',
-		selector: '[data-hero-shapes]',
-		load: () => import('./hero-shapes'),
-		priority: 'high',
-	},
-	{
-		name: 'hero-build',
-		selector: '[data-hero-build-frame]',
-		load: () => import('./hero-build'),
+		name: 'hero-assemble',
+		selector: '[data-hero-assemble]',
+		load: () => import('./hero-assemble'),
 		priority: 'high',
 	},
 	{

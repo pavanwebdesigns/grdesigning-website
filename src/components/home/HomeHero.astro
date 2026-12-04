@@ -4,27 +4,24 @@ import Container from '../Container.astro';
 import DraftBadge from '../DraftBadge.astro';
 import { home } from '../../data/home';
 import { includeDrafts } from '../../lib/drafts';
-import HeroBuildFrame from './HeroBuildFrame.astro';
-import HeroShapes from './HeroShapes.astro';
+import HeroAssemble from './HeroAssemble.astro';
 
 const {
 	headline,
 	line1,
 	rotateWords,
 	reducedMotionWord,
-	line3Before,
-	markWord,
-	line3After,
+	line3,
 	subline,
 	primaryCta,
 	secondaryCta,
-	badge,
-	metaRow,
 } = home.hero;
+
+const firstWord = rotateWords[0];
 ---
 
 <section
-	class="hero-v2 relative overflow-x-clip pt-[calc(var(--header-height)+var(--space-3))] pb-[var(--space-8)] md:pt-[calc(var(--header-height)+var(--space-5))] lg:pb-[var(--space-10)]"
+	class="hero-v2 relative overflow-x-clip"
 	data-home-hero
 	data-page-hero
 	aria-labelledby="home-hero-title"
@@ -32,36 +29,22 @@ const {
 	{/* Blueprint grid + soft accent glow */}
 	<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
 		<div class="hero-v2__grid absolute inset-0" />
-		<div class="hero-v2__glow absolute left-1/2 top-[58%] h-[min(70vw,42rem)] w-[min(90vw,56rem)] -translate-x-1/2 -translate-y-1/2" />
+		<div
+			class="hero-v2__glow absolute left-1/2 top-[58%] h-[min(70vw,42rem)] w-[min(90vw,56rem)] -translate-x-1/2 -translate-y-1/2"
+		/>
 	</div>
 
 	<Container>
-		<div class="mx-auto flex w-full max-w-[61.25rem] flex-col items-center text-center lg:max-w-none">
+		<div class="mx-auto flex w-full flex-col items-center text-center">
 			{
 				includeDrafts && (
-					<p class="mb-[var(--space-4)]">
+					<p class="mb-[var(--space-2)]">
 						<DraftBadge />
 					</p>
 				)
 			}
 
-			<a
-				href={badge.href}
-				class="hero-badge group relative mb-[var(--space-4)] inline-flex max-w-full items-center gap-[var(--space-3)] overflow-hidden rounded-[var(--radius-pill)] border border-line bg-paper py-[var(--space-2)] pl-[var(--space-2)] pr-[var(--space-4)] no-underline shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ink)_6%,transparent)] transition-colors duration-[var(--duration-fast)] hover:border-ink/20"
-				data-astro-prefetch
-			>
-				<span
-					class="relative z-[1] rounded-[var(--radius-pill)] bg-accent px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--tracking-label)] text-accent-ink"
-				>
-					{badge.chip}
-				</span>
-				<span class="relative z-[1] truncate text-left font-sans text-[length:var(--text-small)] font-medium text-ink">
-					{badge.label}
-				</span>
-				<span class="hero-badge__shine pointer-events-none absolute inset-y-0 left-0 w-1/3" aria-hidden="true" />
-			</a>
-
-			{/* Phase 14b: ≥1024 = 2 lines (lead + rotating inline); 768–1023 = 3 lines; <768 = stacked mobile */}
+			{/* ≥1024: 2 lines — "We design & build {word}" / "people enjoy using." */}
 			<h1
 				id="home-hero-title"
 				class="hero-title w-full font-display font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
@@ -71,67 +54,20 @@ const {
 				<span class="hero-title__visual" aria-hidden="true">
 					<span class="hero-title__lead">
 						<span class="hero-title__line" data-hero-line>{line1}</span>
-						<span class="hero-rotate-mask overflow-hidden" data-hero-rotate-mask>
-							<span class="hero-rotate" data-hero-rotate>
-								<span class="hero-rotate__sizer" data-hero-rotate-sizer>
-									{rotateWords.map((word) => (
-										<span class="hero-word hero-word--accent whitespace-nowrap">{word}</span>
-									))}
-									<span class="hero-word hero-word--accent hero-rotate__rm whitespace-nowrap">
-										{reducedMotionWord}
-									</span>
-								</span>
-								<span class="hero-rotate__viewport" data-hero-rotate-viewport>
-									{rotateWords.map((word, i) => (
-										<span
-											class="hero-rotate__word hero-word hero-word--accent whitespace-nowrap"
-											data-hero-rotate-word
-											data-active={i === 0 ? 'true' : undefined}
-										>
-											{word}
-										</span>
-									))}
-									<span
-										class="hero-rotate__word hero-word hero-word--accent hero-rotate__rm whitespace-nowrap"
-										data-hero-rotate-static
-									>
-										{reducedMotionWord}
-									</span>
-								</span>
+						<span class="hero-word-slot overflow-hidden">
+							<span class="hero-word hero-word--accent" data-hero-word>{firstWord}</span>
+							<span class="hero-word hero-word--accent hero-word--rm" data-hero-word-static>
+								{reducedMotionWord}
 							</span>
 						</span>
 					</span>
-					<span class="hero-title__line hero-title__tail" data-hero-line>
-						{line3Before}{' '}
-						<span class="relative inline-block whitespace-nowrap">
-							{markWord}
-							<svg
-								class="pointer-events-none absolute left-0 top-[90%] h-[0.35em] w-full overflow-visible"
-								viewBox="0 0 120 12"
-								fill="none"
-								aria-hidden="true"
-								data-mark
-								data-hero-mark
-								preserveAspectRatio="none"
-							>
-								<path
-									data-mark-path
-									d="M2 8 C30 2, 50 11, 70 6 S105 3, 118 7"
-									stroke="var(--color-accent)"
-									stroke-width="2.5"
-									stroke-linecap="round"
-									fill="none"
-								/>
-							</svg>
-						</span>{' '}
-						{line3After}
-					</span>
+					<span class="hero-title__line hero-title__tail" data-hero-line>{line3}</span>
 				</span>
 			</h1>
 
-			<p class="mt-[var(--space-4)] max-w-[60ch] text-muted">{subline}</p>
+			<p class="hero-sub mt-[var(--space-3)] max-w-[60ch] text-muted">{subline}</p>
 
-			<div class="mt-[var(--space-6)] flex flex-wrap items-center justify-center gap-[var(--space-4)]">
+			<div class="hero-ctas mt-[var(--space-4)] flex flex-wrap items-center justify-center gap-[var(--space-3)]">
 				<Button href={primaryCta.href} variant="primary" magnetic>
 					{primaryCta.label}
 				</Button>
@@ -139,58 +75,15 @@ const {
 					{secondaryCta.label}
 				</Button>
 			</div>
-
-			<p
-				class="mt-[var(--space-4)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
-			>
-				{metaRow}
-			</p>
 		</div>
 
-		{/* The Build frame — ≤1000px wide, ~520px tall (Phase 13) */}
-		<div class="relative mx-auto mt-[var(--space-6)] w-full max-w-[62.5rem] overflow-visible">
-			<div class="hero-build-stage relative overflow-visible" data-hero-build-stage>
-				<div class="hero-build-crop overflow-hidden rounded-[var(--radius-lg)]" data-hero-build-tilt>
-					<HeroBuildFrame />
-				</div>
-				<HeroShapes />
-			</div>
-
-			<div class="mt-[var(--space-6)]" data-hb-stages>
-				<div class="mx-auto mb-[var(--space-3)] h-1 max-w-md overflow-hidden rounded-[var(--radius-pill)] bg-line">
-					<span class="block h-full w-0 origin-left rounded-[var(--radius-pill)] bg-accent" data-hb-progress />
-				</div>
-				<div class="flex flex-wrap items-center justify-center gap-[var(--space-2)]">
-					{
-						['01 Wireframe', '02 Design', '03 Build', '04 Launch'].map((label, i) => (
-							<span
-								class="rounded-[var(--radius-pill)] border border-line px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
-								data-hb-chip
-								data-hb-chip-i={String(i)}
-							>
-								{label}
-							</span>
-						))
-					}
-					<button
-						type="button"
-						class="hidden rounded-[var(--radius-pill)] border border-line px-[var(--space-3)] py-[var(--space-1)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-ink"
-						data-hb-replay
-						aria-label="Replay the build animation"
-					>
-						↻ Replay
-					</button>
-				</div>
-			</div>
-
-			<p class="sr-only">
-				Animation showing a website being designed, built and launched.
-			</p>
+		<div class="hero-stage-wrap mx-auto mt-[clamp(0.75rem,2.2vh,1.5rem)] w-full">
+			<HeroAssemble />
 		</div>
 	</Container>
 
 	<p
-		class="pointer-events-none absolute bottom-[var(--space-6)] left-1/2 hidden -translate-x-1/2 flex-col items-center gap-[var(--space-2)] md:flex"
+		class="pointer-events-none absolute bottom-[var(--space-4)] left-1/2 hidden -translate-x-1/2 flex-col items-center gap-[var(--space-2)] md:flex"
 		aria-hidden="true"
 		data-scroll-hint
 	>
@@ -202,19 +95,21 @@ const {
 </section>
 
 <style>
+	.hero-v2 {
+		padding-top: calc(var(--header-height) + 0.5rem);
+		padding-bottom: var(--space-5);
+	}
+
+	@media (min-width: 768px) {
+		.hero-v2 {
+			padding-top: calc(var(--header-height) + 0.75rem);
+		}
+	}
+
 	.hero-title {
-		/* Phase 14b — no text-wrap:balance (it forced a 3-line reflow on desktop) */
-		font-size: clamp(2.25rem, 7vw, 4.75rem);
+		font-size: clamp(2.25rem, 4.2vw, 3.75rem);
 		text-wrap: unset;
 		max-width: none;
-	}
-
-	.hero-build-crop {
-		max-height: 30rem; /* 480px — Phase 13 ≤1.3 screens */
-	}
-
-	.hero-build-crop :global([data-hero-build-frame]) {
-		max-height: 30rem;
 	}
 
 	.hero-title__visual {
@@ -224,21 +119,35 @@ const {
 		gap: 0;
 	}
 
-	/* Default / tablet: stacked lead (line1 then rotator) → 3 lines with tail */
 	.hero-title__lead {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
+		display: inline;
 		max-width: 100%;
 	}
 
 	.hero-title__line {
-		display: block;
+		display: inline;
+	}
+
+	.hero-word-slot {
+		display: inline-block;
+		vertical-align: baseline;
+	}
+
+	/* Mobile / tablet: natural wrap */
+	@media (max-width: 1023px) {
+		.hero-title__lead {
+			display: block;
+		}
+
+		.hero-title__tail {
+			display: block;
+		}
 	}
 
 	/* ≥1024: line 1 = "We design & build [word]"; line 2 = "people enjoy using." */
 	@media (min-width: 1024px) {
 		.hero-title__lead {
+			display: flex;
 			flex-direction: row;
 			flex-wrap: nowrap;
 			align-items: baseline;
@@ -251,79 +160,114 @@ const {
 		.hero-title__lead .hero-title__line {
 			display: inline;
 		}
+
+		/* SplitText wraps lines in block .hero-line — keep them inline in the lead row */
+		.hero-title__lead :global(.hero-line),
+		.hero-title__lead :global(.hero-line-mask) {
+			display: inline-block !important;
+		}
+
+		.hero-title__tail {
+			display: block;
+		}
 	}
 
-	/* Phase 13.0 — solid accent-text (≥3:1); fills/buttons keep --color-accent */
+	/* 1440×900 class — compress without changing the 5/2 stage */
+	@media (min-width: 900px) and (max-height: 900px) {
+		.hero-v2 {
+			padding-top: calc(var(--header-height) + 0.25rem);
+			padding-bottom: var(--space-3);
+		}
+
+		.hero-title {
+			font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+		}
+
+		.hero-sub {
+			margin-top: var(--space-2);
+			font-size: var(--text-small);
+		}
+
+		.hero-ctas {
+			margin-top: var(--space-3);
+		}
+
+		.hero-stage-wrap {
+			margin-top: var(--space-3);
+		}
+
+		[data-scroll-hint] {
+			display: none !important;
+		}
+	}
+
+	/* Fold: 1280×720 / max-height 800 — h1 ≤52px, stage 3/1 */
+	@media (min-width: 900px) and (max-height: 800px) {
+		.hero-v2 {
+			padding-top: calc(var(--header-height) - 0.25rem);
+			padding-bottom: var(--space-2);
+		}
+
+		.hero-title {
+			font-size: min(2.5rem, 40px);
+		}
+
+		.hero-sub {
+			margin-top: 0.25rem;
+			font-size: 0.8125rem;
+			line-height: 1.35;
+			max-width: 52ch;
+		}
+
+		.hero-ctas {
+			margin-top: 0.4rem;
+		}
+
+		.hero-ctas :global(a) {
+			min-height: 2.25rem;
+			padding-block: 0.4rem;
+		}
+
+		.hero-stage-wrap {
+			margin-top: 0.35rem;
+		}
+
+		[data-scroll-hint] {
+			display: none !important;
+		}
+	}
+
 	.hero-word--accent {
 		color: var(--color-accent-text);
 		-webkit-text-fill-color: var(--color-accent-text);
-		-webkit-text-stroke: 0;
-		paint-order: normal;
+		display: inline-block;
+		transition:
+			opacity 0.3s,
+			transform 0.3s,
+			filter 0.3s;
 	}
 
-	/* Fixed slot = widest word; words left-aligned (Phase 14b — no width animation) */
-	.hero-rotate {
-		display: grid;
-		justify-items: start;
-		width: max-content;
-		max-width: 100%;
+	.hero-word--accent.is-out {
+		opacity: 0;
+		transform: translateY(0.22em);
+		filter: blur(4px);
 	}
 
-	.hero-rotate__sizer,
-	.hero-rotate__viewport {
-		grid-area: 1 / 1;
-	}
-
-	.hero-rotate__sizer {
-		display: grid;
-		justify-items: start;
-		visibility: hidden;
-		pointer-events: none;
-	}
-
-	.hero-rotate__sizer > span {
-		grid-area: 1 / 1;
-	}
-
-	.hero-rotate__viewport {
-		position: relative;
-		display: grid;
-		justify-items: start;
-		overflow: hidden;
-		width: 100%;
-		height: 100%;
-	}
-
-	.hero-rotate__word {
-		grid-area: 1 / 1;
-		justify-self: start;
-		will-change: transform;
-		visibility: hidden;
-	}
-
-	/* No-JS / first paint: show the first word until GSAP takes over */
-	.hero-rotate__word:first-child,
-	.hero-rotate__word[data-active] {
-		visibility: visible;
-	}
-
-	/* Reduced motion: static "digital products"; hide rotator words via CSS too */
-	.hero-rotate__rm {
+	.hero-word--rm {
 		display: none;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-rotate__word:not([data-hero-rotate-static]) {
+		.hero-word--accent:not(.hero-word--rm) {
 			display: none;
 		}
 
-		.hero-rotate__rm {
-			display: block;
+		.hero-word--rm {
+			display: inline-block;
 			visibility: visible;
-		}
-
-		.hero-rotate__sizer > span:not(.hero-rotate__rm) {
-			display: none;
+			opacity: 1;
+			transform: none;
+			filter: none;
 		}
 	}
 
@@ -343,31 +287,6 @@ const {
 		);
 	}
 
-	.hero-build-stage {
-		perspective: 1200px;
-		overflow: visible;
-	}
-
-	.hero-badge__shine {
-		background: linear-gradient(
-			105deg,
-			transparent 30%,
-			color-mix(in srgb, var(--color-paper) 55%, transparent) 50%,
-			transparent 70%
-		);
-		transform: translateX(-120%);
-	}
-
-	@keyframes hero-badge-shine {
-		0%,
-		72% {
-			transform: translateX(-120%);
-		}
-		100% {
-			transform: translateX(220%);
-		}
-	}
-
 	@keyframes scroll-hint {
 		0% {
 			transform: scaleY(0.35);
@@ -384,10 +303,6 @@ const {
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.hero-badge__shine {
-			animation: hero-badge-shine 6s var(--ease-in-out) infinite;
-		}
-
 		[data-scroll-hint-line] {
 			animation: scroll-hint 1.6s var(--ease-in-out) infinite;
 		}
