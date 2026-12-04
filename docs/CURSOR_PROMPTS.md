@@ -1011,3 +1011,30 @@ Bug: in the Industries dropdown (Header.astro, `#header-industries-panel`) the m
 2. **"More" panel (lg, below xl):** same fix — 2 columns for the industries part; `overscroll-contain`.
 3. **Scroll fix everywhere:** add `data-lenis-prevent` to every element that scrolls inside a fixed/absolute layer (both dropdown lists, MobileMenu panel, any modal). Wheel over the list scrolls the list; at its end the page must NOT scroll (overscroll-contain).
 4. Keyboard: arrow/Tab order stays row by row; Esc closes; focus ring visible. Check light + dark. Report commit + Actions run.
+
+## PHASE 16 — Hero "Assemble" (approved by Pavan, 4 Dec 2026)
+Source of truth: `docs/prototypes/hero-assemble-v2.html` (open it in a browser; default = full-width mode). Port its behaviour, timings, physics constants, shape data and copy EXACTLY into the Astro site. The prototype's mode switch, its fake nav and its fonts are NOT shipped. Commit `Phase 16: hero assemble`.
+
+### 16.1 What the hero becomes (full width, 12 columns, centred)
+- Keep: the section wrapper, blueprint grid + glow background, `Start a project` + `See our work` buttons, subline, sr-only full headline, the "intro once per session" rule for the text reveal.
+- Headline = 2 lines on ≥1024: "We design & build **{word}**" / "people enjoy using." — `{word}` cycles `websites → apps → portals` and is DRIVEN BY THE STAGE (stage enters a shape → word swaps with the prototype's fade/blur, 260ms). Set `home.hero.rotateWords = ['websites','apps','portals']`; drop CRMs/brands from the rotation (they stay in the subline). Remove the independent GSAP word timer. 768–1023 and mobile: same text, natural wrap (prototype mobile rules).
+- Remove from the hero: NEW badge, the "enjoy" hand-drawn mark, the mono meta row, `HeroShapes` floating shapes, `HeroBuildFrame` + `hero-build.ts` (and their `motion/index.ts` entry). Delete the files if nothing else imports them (`hero-shapes.ts`, `HeroVisual.astro` too if unused). The SchoolDesk badge link moves nowhere — the portal screen is now the SchoolDesk pitch.
+
+### 16.2 Stage
+- New `src/components/home/HeroAssemble.astro` + `src/scripts/motion/hero-assemble.ts` (vanilla TS, canvas 2D, NO new dependencies, no GSAP inside the loop) + `src/data/hero-assemble.ts` (the 3 shapes: `word`, `box`, `items[]` with `r`, `d`, `w`, `acc`, `k`, `sat`, `html` content as structured fields, chart points `C`).
+- Overlay screens are rendered by Astro at build time from the data (real HTML, `aria-hidden="true"`), positioned with inline `left/top/width/height` %. JS only samples dot targets and toggles `.show`. Satellite cards render only on ≥900px.
+- Stage: full container width, `aspect-ratio: 5/2` on ≥900, `1/1` below; `container-type: size`; all inner type sizes in `cqh` exactly as in the prototype (mobile: multiply the inner type scale by 1.25 — prototype text is too small on phones).
+- Dots: N = 460 (≥700px wide) / 260 (smaller); spring k 0.02–0.046, damping 0.84, pointer repel radius 90px; 7% ambient dots; accent dots on accent items. Timings: form 1500ms → show 3800ms → leave 450ms, loop. Ink/accent colours read from tokens; re-read on theme change.
+- Tabs under the stage ("Website · Parent app · Office portal") with progress bars, `role="tablist"`, click jumps to that shape. Under the tabs, small muted caption: "Sample screens for a fictional preschool."
+- **All stage content is fictional sample data** (Sunrise Preschool, names, ₹ amounts, counts). Do not replace any of it with real client data or real metrics (Facts rule). `SchoolDesk` in the portal sidebar stays (our product).
+
+### 16.3 Fold, performance, accessibility (hard requirements)
+- At 1440×900 the headline, buttons and the WHOLE stage are visible without scrolling. At 1280×720 (and any `min-width:900px and max-height:800px`): h1 max 52px, tighter gaps, stage `aspect-ratio: 3/1` — whole stage still visible. Screenshot both in the report.
+- No CLS: stage box reserved by aspect-ratio before JS. Start the dot loop after `requestIdleCallback` (fallback 300ms) AND fonts ready; first paint shows the website screen statically (so LCP is the h1, never the canvas).
+- Pause the loop when the stage is off-screen (IntersectionObserver) or tab hidden; DPR capped at 2; no per-frame allocations.
+- `prefers-reduced-motion`: no canvas loop, no word swap; show the website screen static with word = "websites" (same as the static first paint); tabs still switch screens and the word instantly.
+- Stage has `role="img"`-style `aria-label` ("Animated preview: one fictional preschool shown as a website, a parent app and an office portal"); overlays `aria-hidden`; tabs keyboard-usable with visible focus.
+- Lighthouse mobile on staging: Performance ≥ 95, A11y 100 (today 96/100/100/100). Report the numbers.
+
+### 16.4 Check + report
+Light + dark, 1440×900, 1280×720, 1024, 390. Report: commit, Actions run, Lighthouse scores, the two fold screenshots' result, list of deleted files.
