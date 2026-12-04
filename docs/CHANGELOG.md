@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 15 — About page (4 Dec 2026)
+
+- Hero: 2-line H1 (≥1024) + centred intro; fanned real-work strip (SchoolDesk, Little Daffodils, O’Luna floor, WorkUtilities) with parallax
+- Our story: 2-col prose + vertical scrubbed timeline; removed horizontal timeline box + duplicate milestone cards
+- Principles: 4 icon cards in one row; always-get: 5 icon cards (draft-gated A6); team: 2 centred monogram cards (photo-ready)
+- Replaced Clients marquee with Visit the studio (address/phone/email + Maps link; hours hidden until A2)
+- Height @1440: staging+drafts 4,200px · prod 3,842px; Lighthouse mobile Perf 95 · A11y 100 · CLS 0
+
 ## Phase 14c.1 — Ship backdrop-filter (3 Dec 2026)
 
 - Header glass: write only unprefixed `backdrop-filter` (hand-writing both collapsed to `-webkit-` only; Chrome ignored it)

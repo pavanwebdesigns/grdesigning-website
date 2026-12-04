@@ -1,0 +1,65 @@
+---
+/**
+ * Phase 15 — Visit the studio (replaces Clients marquee on About).
+ * Hours only when A2 is confirmed (no [CONFIRM] on site.hours).
+ */
+import Container from '../Container.astro';
+import SectionHeader from '../SectionHeader.astro';
+import { site } from '../../data/site';
+import { hasConfirmNote } from '../../lib/confirm-text';
+
+interface Props {
+	index?: string;
+}
+
+const { index = '05' } = Astro.props;
+const showHours = !hasConfirmNote(site.hours);
+---
+
+<section class="pb-[var(--space-10)] pt-[var(--space-6)] md:pb-[var(--space-12)]" aria-labelledby="visit-heading">
+	<Container>
+		<SectionHeader label="Studio" title="Visit the studio" titleId="visit-heading" index={index} />
+
+		<div class="mx-auto mt-[var(--space-6)] max-w-[36rem]" data-reveal>
+			<div class="surface-card text-center sm:text-left">
+				<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+					Begumpet · Hyderabad
+				</p>
+				<p class="mt-[var(--space-3)] text-[length:var(--text-body)] text-ink">
+					{site.address.line1}<br />
+					{site.address.line2}<br />
+					{site.address.line3}
+				</p>
+
+				<ul class="mt-[var(--space-5)] m-0 flex list-none flex-col gap-[var(--space-2)] p-0 sm:flex-row sm:flex-wrap sm:gap-x-[var(--space-6)]">
+					<li>
+						<a href={site.phoneHref} class="link-draw text-ink no-underline hover:text-accent">
+							{site.phone}
+						</a>
+					</li>
+					<li>
+						<a href={site.emailHref} class="link-draw text-ink no-underline hover:text-accent">
+							{site.email}
+						</a>
+					</li>
+					{
+						showHours && (
+							<li class="text-muted">{site.hours}</li>
+						)
+					}
+				</ul>
+
+				<p class="mt-[var(--space-6)]">
+					<a
+						href={site.address.mapsUrl}
+						class="link-draw inline-flex items-center gap-[var(--space-2)] font-medium text-ink no-underline"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Open in Google Maps ↗
+					</a>
+				</p>
+			</div>
+		</div>
+	</Container>
+</section>

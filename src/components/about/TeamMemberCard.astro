@@ -1,0 +1,99 @@
+---
+/**
+ * Phase 15 — team card: real photo if present, else refined monogram tile.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ConfirmCopy from '../ConfirmCopy.astro';
+
+interface Props {
+	name: string;
+	slug: string;
+	role: string;
+	bio: string;
+	initials: string;
+	linkedinHref?: string;
+}
+
+const { name, slug, role, bio, initials, linkedinHref } = Astro.props;
+
+const photoModules = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/team/*.{jpg,jpeg,webp}',
+	{ eager: true },
+);
+
+const photo =
+	photoModules[`/src/assets/team/${slug}.webp`]?.default ??
+	photoModules[`/src/assets/team/${slug}.jpg`]?.default ??
+	photoModules[`/src/assets/team/${slug}.jpeg`]?.default;
+---
+
+<article class="team-card surface-card mx-auto w-full max-w-[20rem] !p-[var(--space-5)] text-center">
+	{
+		photo ? (
+			<div class="team-card__photo mx-auto aspect-square w-full max-w-[10rem] overflow-hidden rounded-[var(--radius-lg)]">
+				<Image
+					src={photo}
+					alt={`${name}, ${role.replace(/\s*\[CONFIRM[^\]]*\]/gi, '').trim()}`}
+					width={480}
+					height={480}
+					class="team-card__img size-full object-cover"
+					loading="lazy"
+				/>
+			</div>
+		) : (
+			<div
+				class="team-card__mono mx-auto flex aspect-square w-full max-w-[10rem] items-center justify-center rounded-[var(--radius-lg)] border border-line bg-paper"
+				aria-hidden="true"
+			>
+				<span class="font-display text-[length:var(--text-h1)] font-semibold tracking-[var(--tracking-display)] text-ink/65">
+					{initials}
+				</span>
+			</div>
+		)
+	}
+
+	<h3 class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+		{name}
+	</h3>
+	<ConfirmCopy
+		text={role}
+		as="p"
+		class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted"
+	/>
+	<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{bio}</p>
+	{
+		linkedinHref && (
+			<p class="mt-[var(--space-3)]">
+				<a
+					href={linkedinHref}
+					class="link-draw text-[length:var(--text-small)] font-medium text-ink no-underline"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					LinkedIn ↗
+				</a>
+			</p>
+		)
+	}
+</article>
+
+<style>
+	.team-card__img {
+		filter: grayscale(1);
+		transition: filter var(--duration-base) var(--ease-out);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.team-card:hover .team-card__img {
+			filter: grayscale(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.team-card__img {
+			filter: none;
+			transition: none;
+		}
+	}
+</style>

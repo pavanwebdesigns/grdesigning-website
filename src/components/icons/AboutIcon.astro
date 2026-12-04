@@ -1,0 +1,118 @@
+---
+/**
+ * Small outline icons for About principles / always-get cards (Phase 15).
+ * Tokens only — currentColor.
+ */
+interface Props {
+	name:
+		| 'clarity'
+		| 'team'
+		| 'timeline'
+		| 'lasting'
+		| 'quote'
+		| 'updates'
+		| 'ownership'
+		| 'handover'
+		| 'support';
+	class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+---
+
+<svg
+	class:list={['about-icon size-6 shrink-0 text-accent', className]}
+	viewBox="0 0 24 24"
+	fill="none"
+	xmlns="http://www.w3.org/2000/svg"
+	aria-hidden="true"
+>
+	{
+		name === 'clarity' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="3" />
+				<path d="M12 5 V7" />
+				<path d="M12 17 V19" />
+				<path d="M5 12 H7" />
+				<path d="M17 12 H19" />
+				<path d="M7.05 7.05 L8.46 8.46" />
+				<path d="M15.54 15.54 L16.95 16.95" />
+				<path d="M7.05 16.95 L8.46 15.54" />
+				<path d="M15.54 8.46 L16.95 7.05" />
+			</g>
+		)
+	}
+	{
+		name === 'team' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M8 10 L4 14 L8 18" />
+				<path d="M16 10 L20 14 L16 18" />
+				<path d="M14 7 L10 17" />
+			</g>
+		)
+	}
+	{
+		name === 'timeline' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="8" />
+				<path d="M12 8 V12 L15 14" />
+			</g>
+		)
+	}
+	{
+		name === 'lasting' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 4 L19 7.5 V13.5 C19 17 15.5 19.5 12 20.5 C8.5 19.5 5 17 5 13.5 V7.5 Z" />
+				<path d="M9 12 L11 14 L15 10" />
+			</g>
+		)
+	}
+	{
+		name === 'quote' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M7 4 H17 A2 2 0 0 1 19 6 V16 A2 2 0 0 1 17 18 H11 L7 21 V18 H7 A2 2 0 0 1 5 16 V6 A2 2 0 0 1 7 4 Z" />
+				<path d="M9 9 H15" />
+				<path d="M9 12 H13" />
+			</g>
+		)
+	}
+	{
+		name === 'updates' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="4" y="5" width="16" height="15" rx="2" />
+				<path d="M8 3 V7" />
+				<path d="M16 3 V7" />
+				<path d="M4 10 H20" />
+				<path d="M8 14 H12" />
+			</g>
+		)
+	}
+	{
+		name === 'ownership' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M8 11 V8 A4 4 0 0 1 16 8 V11" />
+				<rect x="5" y="11" width="14" height="9" rx="2" />
+				<path d="M12 14 V17" />
+			</g>
+		)
+	}
+	{
+		name === 'handover' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M8 4 H14 L18 8 V20 A1 1 0 0 1 17 21 H8 A1 1 0 0 1 7 20 V5 A1 1 0 0 1 8 4 Z" />
+				<path d="M14 4 V8 H18" />
+				<path d="M10 12 H15" />
+				<path d="M10 15 H14" />
+			</g>
+		)
+	}
+	{
+		name === 'support' && (
+			<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="8" />
+				<path d="M12 8 V12" />
+				<path d="M12 15.5 V16" />
+			</g>
+		)
+	}
+</svg>

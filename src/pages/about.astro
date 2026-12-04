@@ -4,23 +4,29 @@ import Container from '../components/Container.astro';
 import CTASection from '../components/home/CTASection.astro';
 import ConfirmCopy from '../components/ConfirmCopy.astro';
 import DraftBadge from '../components/DraftBadge.astro';
-import LogoMarquee from '../components/home/LogoMarquee.astro';
-import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import AboutTimeline from '../components/visuals/AboutTimeline.astro';
-import TeamAvatar from '../components/visuals/TeamAvatar.astro';
+import AboutHero from '../components/about/AboutHero.astro';
+import AboutVerticalTimeline from '../components/about/AboutVerticalTimeline.astro';
+import TeamMemberCard from '../components/about/TeamMemberCard.astro';
+import VisitStudio from '../components/about/VisitStudio.astro';
+import AboutIcon from '../components/icons/AboutIcon.astro';
 import { aboutPage, getAboutMilestones } from '../data/about';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { includeDrafts } from '../lib/drafts';
 import { site, foundingYearClean } from '../data/site';
 import { hasConfirmNote } from '../lib/confirm-text';
 
-const { items: milestones, draft: milestonesDraft } = getAboutMilestones();
+const { items: milestones } = getAboutMilestones();
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
 	{ name: 'About', path: '/about/' },
 ]);
+
+const linkedIn = site.socials.find((s) => s.label === 'LinkedIn' && s.active && s.href);
+const linkedinHref = linkedIn?.href;
+const teamIndex = includeDrafts ? '05' : '04';
+const visitIndex = includeDrafts ? '06' : '05';
 
 const cleanYear = foundingYearClean();
 const description = cleanYear
@@ -31,56 +37,49 @@ const description = cleanYear
 <BaseLayout title="About" description={description}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 
-	<PageHero label="About" labelIndex="01" title={aboutPage.hero.title}>
-		<p class="mt-[var(--space-4)] max-w-2xl text-muted">{aboutPage.hero.intro}</p>
-	</PageHero>
+	<AboutHero />
 
-	<Section aria-labelledby="story-heading">
+	<Section class="!py-[var(--space-10)] md:!py-[var(--space-12)]" aria-labelledby="story-heading">
 		<Container>
-			<SectionHeader label="About" title="Our story" titleId="story-heading" />
+			<SectionHeader label="About" title="Our story" titleId="story-heading" index="02" />
 
-			<div class="mx-auto mt-[var(--space-10)] max-w-[68ch] space-y-[var(--space-5)] text-center">
-				{aboutPage.story.map((para) => (
-					<p class="text-muted">{para}</p>
-				))}
+			<div
+				class="mt-[var(--space-6)] grid gap-[var(--space-8)] lg:grid-cols-2 lg:gap-[var(--space-10)] lg:items-start"
+			>
+				<div class="space-y-[var(--space-5)]" data-reveal-group>
+					{
+						aboutPage.story.map((para) => (
+							<p class="text-muted" data-reveal>
+								{para}
+							</p>
+						))
+					}
+				</div>
+
+				<div data-reveal>
+					<AboutVerticalTimeline milestones={milestones} />
+				</div>
 			</div>
-
-			<div class="mt-[var(--space-10)]">
-				<AboutTimeline size="story" milestones={milestones} />
-			</div>
-
-			{
-				milestones.length > 0 && (
-					<ol class="mt-[var(--space-10)] grid list-none grid-cols-1 gap-[var(--space-6)] p-0 md:grid-cols-2">
-						{milestones.map((m, i) => (
-							<li class="surface-card">
-								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									{String(i + 1).padStart(2, '0')}
-								</p>
-								<p class="mt-[var(--space-2)] font-semibold">{m.label}</p>
-								<p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">{m.detail}</p>
-							</li>
-						))}
-					</ol>
-				)
-			}
 		</Container>
 	</Section>
 
-	<Section aria-labelledby="principles-heading">
+	<Section class="!py-[var(--space-10)] md:!py-[var(--space-12)]" aria-labelledby="principles-heading">
 		<Container>
-			<SectionHeader label="Principles" title="What we believe" titleId="principles-heading" />
-			<ol class="mt-[var(--space-10)] m-0 grid list-none grid-cols-1 gap-[var(--space-6)] p-0 md:grid-cols-2">
+			<SectionHeader label="Principles" title="What we believe" titleId="principles-heading" index="03" />
+			<ol
+				class="mt-[var(--space-6)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 sm:grid-cols-2 lg:grid-cols-4"
+				data-reveal-group
+			>
 				{
-					aboutPage.principles.map((p, i) => (
-						<li class="surface-card">
-							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-								{String(i + 1).padStart(2, '0')}
-							</p>
+					aboutPage.principles.map((p) => (
+						<li class="surface-card" data-reveal>
+							<span class="inline-flex size-10 items-center justify-center rounded-[var(--radius-md)] bg-surface">
+								<AboutIcon name={p.icon} />
+							</span>
 							<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
 								{p.title}
 							</h3>
-							<p class="mt-[var(--space-3)] text-muted">{p.body}</p>
+							<p class="mt-[var(--space-3)] text-[length:var(--text-small)] text-muted">{p.body}</p>
 						</li>
 					))
 				}
@@ -90,43 +89,46 @@ const description = cleanYear
 
 	{
 		includeDrafts && (
-			<Section aria-labelledby="always-get-heading">
+			<Section class="!py-[var(--space-10)] md:!py-[var(--space-12)]" aria-labelledby="always-get-heading">
 				<Container>
-					<div class="mb-[var(--space-8)] flex flex-wrap items-center gap-[var(--space-3)]">
-						<h2
-							id="always-get-heading"
-							class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
-							data-reveal
-						>
-							{aboutPage.alwaysGet.title}
-						</h2>
-						<DraftBadge />
-					</div>
-					<ul class="list-none space-y-[var(--space-4)] border-t border-line p-0 pt-[var(--space-8)]">
+					<SectionHeader
+						label="Working with us"
+						title={aboutPage.alwaysGet.title}
+						titleId="always-get-heading"
+						index="04"
+					>
+						{includeDrafts && (
+							<div class="mt-[var(--space-3)] flex justify-center">
+								<DraftBadge />
+							</div>
+						)}
+					</SectionHeader>
+
+					<ul
+						class="mt-[var(--space-6)] m-0 grid list-none grid-cols-1 gap-[var(--space-3)] p-0 sm:grid-cols-2 lg:grid-cols-5"
+						data-reveal-group
+					>
 						{aboutPage.alwaysGet.items.map((item) => (
-							<li class="flex gap-[var(--space-4)] border-b border-line pb-[var(--space-4)]">
-								<span
-									class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
-									aria-hidden="true"
-								>
-									—
+							<li class="surface-card flex flex-col items-center gap-[var(--space-2)] !p-[var(--space-4)] text-center" data-reveal>
+								<span class="inline-flex size-10 items-center justify-center rounded-[var(--radius-md)] bg-surface">
+									<AboutIcon name={item.icon} />
 								</span>
-								<span class="font-semibold">{item}</span>
+								<span class="text-[length:var(--text-small)] font-semibold text-ink">{item.label}</span>
 							</li>
 						))}
 					</ul>
 					<ConfirmCopy
 						text={aboutPage.alwaysGet.confirmNote}
-						class="mt-[var(--space-6)] max-w-2xl text-[length:var(--text-small)] text-muted"
+						class="mx-auto mt-[var(--space-4)] max-w-2xl text-center text-[length:var(--text-small)] text-muted"
 					/>
 				</Container>
 			</Section>
 		)
 	}
 
-	<Section aria-labelledby="team-heading">
+	<Section class="!py-[var(--space-10)] md:!py-[var(--space-12)]" aria-labelledby="team-heading">
 		<Container>
-			<SectionHeader label="Team" title="People behind the work" titleId="team-heading">
+			<SectionHeader label="Team" title="People behind the work" titleId="team-heading" index={teamIndex}>
 				{aboutPage.team.some((m) => hasConfirmNote(m.role)) && (
 					<div class="mt-[var(--space-3)] flex justify-center">
 						<DraftBadge />
@@ -134,46 +136,28 @@ const description = cleanYear
 				)}
 			</SectionHeader>
 
-			<div class="mt-[var(--space-10)] grid gap-[var(--space-6)] sm:grid-cols-2 lg:grid-cols-3">
+			<div
+				class="mx-auto mt-[var(--space-6)] grid max-w-[44rem] grid-cols-1 gap-[var(--space-5)] sm:grid-cols-2"
+				data-reveal-group
+			>
 				{
 					aboutPage.team.map((member) => (
-						<article class="surface-card">
-							<div class="max-w-[12rem]">
-								<TeamAvatar initials={member.initials} clay={member.clay} />
-							</div>
-							<h3 class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
-								{member.name}
-							</h3>
-							<ConfirmCopy
-								text={member.role}
-								as="p"
-								class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted"
+						<div data-reveal>
+							<TeamMemberCard
+								name={member.name}
+								slug={member.slug}
+								role={member.role}
+								bio={member.bio}
+								initials={member.initials}
+								linkedinHref={linkedinHref}
 							/>
-							<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{member.bio}</p>
-						</article>
+						</div>
 					))
-				}
-				{
-					aboutPage.photoSlot.show && (
-						<article class="surface-card flex flex-col">
-							<div
-								class="flex aspect-square max-w-[12rem] items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-line bg-paper px-[var(--space-4)] text-center"
-								aria-hidden="true"
-							>
-								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									{aboutPage.photoSlot.label}
-								</p>
-							</div>
-							<p class="mt-[var(--space-4)] max-w-[16rem] text-[length:var(--text-small)] text-muted">
-								{aboutPage.photoSlot.note}
-							</p>
-						</article>
-					)
 				}
 			</div>
 		</Container>
 	</Section>
 
-	<LogoMarquee labelIndex="04" label="Clients" />
+	<VisitStudio index={visitIndex} />
 	<CTASection />
 </BaseLayout>

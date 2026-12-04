@@ -1,0 +1,188 @@
+---
+/**
+ * Phase 15 — About hero: 2-line H1 (≥1024), centred intro, fanned real-work strip.
+ */
+import type { ImageMetadata } from 'astro';
+import Container from '../Container.astro';
+import SectionLabel from '../SectionLabel.astro';
+import DeviceFrame from '../showcase/DeviceFrame.astro';
+import { aboutPage } from '../../data/about';
+import schoolDesk from '../../assets/work/schooldesk/dashboard-desktop.webp';
+import littleDaffodils from '../../assets/work/little-daffodils/desktop-1440-fold.webp';
+import olunaFloor from '../../assets/work/oluna-restaurant-pos/waiter-floor-desktop-1440-fold.webp';
+import workutilities from '../../assets/work/workutilities/desktop-1440-fold.webp';
+
+const strip: {
+	src: ImageMetadata;
+	alt: string;
+	url?: string;
+	status?: 'live' | 'pilot' | 'in-development' | 'concept' | 'delivered' | 'private';
+}[] = [
+	{
+		src: schoolDesk,
+		alt: 'SchoolDesk ERP dashboard',
+		status: 'pilot',
+	},
+	{
+		src: littleDaffodils,
+		alt: 'Little Daffodils preschool website',
+		url: 'https://school.iampavan.com',
+		status: 'delivered',
+	},
+	{
+		src: olunaFloor,
+		alt: "O'Luna restaurant POS floor view",
+		status: 'concept',
+	},
+	{
+		src: workutilities,
+		alt: 'WorkUtilities.com tools site',
+		url: 'https://workutilities.com',
+		status: 'live',
+	},
+];
+---
+
+<header
+	class="about-hero overflow-x-clip pt-[calc(var(--header-height)+var(--space-8))] pb-[var(--space-6)] md:pt-[calc(var(--header-height)+var(--space-10))] md:pb-[var(--space-8)]"
+	data-page-hero
+	aria-labelledby="about-hero-title"
+>
+	<Container class="text-center">
+		<SectionLabel index="01" label="About" class="justify-center" />
+
+		<h1
+			id="about-hero-title"
+			class="about-hero__title mx-auto mt-[var(--space-3)] w-full font-display font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-ink"
+		>
+			<span class="sr-only">{aboutPage.hero.title}</span>
+			<span class="about-hero__visual" aria-hidden="true">
+				<span class="about-hero__line">{aboutPage.hero.line1}</span>
+				<span class="about-hero__line">{aboutPage.hero.line2}</span>
+			</span>
+		</h1>
+
+		<p class="mx-auto mt-[var(--space-4)] max-w-[60ch] text-center text-muted">
+			{aboutPage.hero.intro}
+		</p>
+	</Container>
+
+	<div class="about-hero__strip mt-[var(--space-8)]" data-reveal-group aria-hidden="true">
+		<div class="about-hero__fan">
+			{
+				strip.map((item, i) => (
+					<div
+						class="about-hero__card home-work-card"
+						data-reveal
+						style={`--fan-i: ${i}`}
+					>
+						<DeviceFrame
+							variant="browser"
+							src={item.src}
+							alt={item.alt}
+							url={item.url}
+							status={item.status}
+							loading={i < 2 ? 'eager' : 'lazy'}
+							class="about-hero__frame"
+						/>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</header>
+
+<style>
+	.about-hero__title {
+		font-size: clamp(2rem, 5.5vw, 3.75rem);
+		text-wrap: unset;
+		max-width: none;
+	}
+
+	.about-hero__visual {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0;
+	}
+
+	.about-hero__line {
+		display: block;
+	}
+
+	@media (min-width: 1024px) {
+		.about-hero__visual {
+			gap: 0;
+		}
+	}
+
+	.about-hero__strip {
+		position: relative;
+		width: 100%;
+		padding-inline: var(--gutter);
+	}
+
+	.about-hero__fan {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		min-height: 12.5rem;
+		max-width: 72rem;
+		margin-inline: auto;
+		padding-block: var(--space-3) var(--space-1);
+	}
+
+	.about-hero__card {
+		width: min(42%, 18rem);
+		flex-shrink: 0;
+		margin-inline: -1.25rem;
+		transform: translateY(calc(var(--fan-i) * 0.4rem)) rotate(calc((var(--fan-i) - 1.5) * 2.4deg));
+		transform-origin: 50% 100%;
+		z-index: calc(4 - var(--fan-i));
+		filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--color-ink) 12%, transparent));
+	}
+
+	.about-hero__card:nth-child(1) {
+		z-index: 1;
+	}
+	.about-hero__card:nth-child(2) {
+		z-index: 3;
+	}
+	.about-hero__card:nth-child(3) {
+		z-index: 4;
+	}
+	.about-hero__card:nth-child(4) {
+		z-index: 2;
+	}
+
+	@media (min-width: 768px) {
+		.about-hero__fan {
+			min-height: 16rem;
+		}
+
+		.about-hero__card {
+			width: min(28%, 16.5rem);
+			margin-inline: -1.75rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.about-hero__fan {
+			min-height: 16.5rem;
+		}
+
+		.about-hero__card {
+			width: min(25%, 17rem);
+			margin-inline: -2rem;
+			transform: translateY(calc(var(--fan-i) * 0.55rem)) rotate(calc((var(--fan-i) - 1.5) * 2.8deg));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.about-hero__card {
+			transform: none;
+			margin-inline: calc(var(--space-2) * -1);
+		}
+	}
+</style>

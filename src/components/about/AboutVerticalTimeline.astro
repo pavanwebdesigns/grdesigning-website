@@ -1,0 +1,106 @@
+---
+/**
+ * Phase 15 — vertical story timeline; line draws on scroll via about-timeline.ts.
+ */
+interface Milestone {
+	year: string;
+	title: string;
+	detail: string;
+}
+
+interface Props {
+	milestones: readonly Milestone[];
+	class?: string;
+}
+
+const { milestones, class: className = '' } = Astro.props;
+---
+
+<ol
+	class:list={['about-vtimeline relative m-0 list-none p-0', className]}
+	data-about-timeline
+>
+	{/* Track + scrubbed progress line */}
+	<span class="about-vtimeline__track" aria-hidden="true">
+		<span class="about-vtimeline__progress" data-at-progress />
+	</span>
+
+	{
+		milestones.map((m, i) => (
+			<li class="about-vtimeline__item" data-at-item>
+				<span class="about-vtimeline__dot" data-at-dot aria-hidden="true" />
+				<div class="about-vtimeline__body">
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						{m.year}
+					</p>
+					<h3 class="mt-[var(--space-1)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] text-ink">
+						{m.title}
+					</h3>
+					<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{m.detail}</p>
+				</div>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.about-vtimeline {
+		--about-tl-gutter: 1.25rem;
+		padding-left: calc(var(--about-tl-gutter) + 0.75rem);
+	}
+
+	.about-vtimeline__track {
+		position: absolute;
+		left: 0.35rem;
+		top: 0.35rem;
+		bottom: 0.35rem;
+		width: 2px;
+		border-radius: 999px;
+		background: var(--color-line);
+		overflow: hidden;
+	}
+
+	.about-vtimeline__progress {
+		display: block;
+		width: 100%;
+		height: 100%;
+		transform-origin: top center;
+		transform: scaleY(0);
+		background: var(--color-accent);
+		border-radius: inherit;
+		will-change: transform;
+	}
+
+	.about-vtimeline__item {
+		position: relative;
+		padding-bottom: var(--space-5);
+	}
+
+	.about-vtimeline__item:last-child {
+		padding-bottom: 0;
+	}
+
+	.about-vtimeline__dot {
+		position: absolute;
+		left: calc(-1 * var(--about-tl-gutter) - 0.75rem + 0.35rem);
+		top: 0.35rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-left: -0.25rem;
+		border-radius: 999px;
+		border: 2px solid var(--color-accent);
+		background: var(--color-paper);
+		box-shadow: 0 0 0 3px var(--color-paper);
+		transform: scale(0.6);
+		opacity: 0.45;
+	}
+
+	:global([data-theme='dark']) .about-vtimeline__dot {
+		background: var(--color-surface);
+		box-shadow: 0 0 0 3px var(--color-surface);
+	}
+
+	.about-vtimeline__body {
+		max-width: 36ch;
+	}
+</style>
