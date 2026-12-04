@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 15.7 — Theme toggle + favicon (4 Dec 2026)
+
+- Theme toggle: remove `hidden` from moon SVG (Tailwind v4 `[hidden]` preflight); aria-label / aria-pressed update on toggle
+- Temporary favicon: orange “gr” tile SVG + favicon.ico + apple-touch-icon.png
+
 ## Phase 15.6 — Page title scale (4 Dec 2026)
 
 - New `--text-page-title` (40→64px) for every inner-page h1; `--text-display-xl` remains home-hero only

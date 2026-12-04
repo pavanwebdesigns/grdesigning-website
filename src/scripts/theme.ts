@@ -20,6 +20,9 @@ export function applyTheme(theme: Theme): void {
 	document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
 		const pressed = theme === 'dark';
 		btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+		btn.setAttribute('aria-label', pressed ? 'Switch to light mode' : 'Switch to dark mode');
+		const label = btn.querySelector<HTMLElement>('[data-theme-toggle-label]');
+		if (label) label.textContent = pressed ? 'Light mode' : 'Dark mode';
 	});
 }
 
