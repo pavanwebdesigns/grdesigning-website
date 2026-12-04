@@ -1038,3 +1038,17 @@ Source of truth: `docs/prototypes/hero-assemble-v2.html` (open it in a browser; 
 
 ### 16.4 Check + report
 Light + dark, 1440×900, 1280×720, 1024, 390. Report: commit, Actions run, Lighthouse scores, the two fold screenshots' result, list of deleted files.
+
+### 15.6 — Inner-page heading size (Pavan, 4 Dec 2026)
+Measured on staging at 1440×900: `/industries/education/` h1 = 115px, 8 lines, 875px tall (fills the whole screen); `/industries/` h1 = 115px. Cause: `--text-display-xl` (clamp(3rem, 8vw, 8rem)) is used for every inner-page h1 via `PageHero.astro`, `education.astro`, `services/[slug].astro`, `work/[slug].astro`, `404.astro`. Commit `Phase 15.6: page title scale`.
+1. New token in `src/styles/tokens.css`: `--text-page-title: clamp(2.5rem, 4.2vw, 4rem);` (40→64px). `--text-display-xl` stays ONLY for the home hero (Phase 16 owns it).
+2. Replace `md:text-[length:var(--text-display-xl)]` / `text-display-xl` with `--text-page-title` in PageHero, industries/education, services/[slug], work/[slug], 404. Any h1 longer than 40 characters additionally gets `max-width: 22ch` and `text-wrap: balance`.
+3. Targets at 1440×900: every inner-page h1 ≤ 3 lines, and on two-column heroes (education) the h1 + intro + buttons + the right visual all fit above the fold. At 390: h1 ≤ 5 lines, no word broken.
+4. Check all inner pages (industries, education, services ×4, work index + 2 case studies, about, blog index + 1 post, contact, start-a-project, 404) at 1440 / 1024 / 390. Report a table: page → h1 font-size px → lines at 1440. Report commit + Actions run.
+
+### 16.2 — Hero assemble: restore prototype speed (Claude review of 16.1, 4 Dec 2026)
+Bug from `22e82af` ("cap ~30fps — keeps TBT down without changing physics feel"): the physics is stepped once per DRAWN frame, so a 30fps draw cap runs the spring, damping, `dotA` fade and repel at HALF speed. Result on staging: at 1500ms the dots are still scattered when the screen fades in, and dots still sit on the UI during "show" (fade too slow). The feel no longer matches `docs/prototypes/hero-assemble-v2.html`. Commit `Phase 16.2: fixed-timestep physics`.
+1. **Fixed timestep:** keep a time accumulator; run the physics + `dotA` lerp in fixed 16.667ms steps (max 4 steps per rAF, drop the rest after a long pause/tab return), independent of the draw rate. Phase timers (`form/show/leave`) stay wall-clock as now.
+2. **Draw rate:** 60fps on desktop (`pointer:fine` and `innerWidth ≥ 700`); 30fps draw cap only on touch / `innerWidth < 700` / `navigator.hardwareConcurrency <= 4`. Lighthouse mobile must stay ≥ 95 (it measures the mobile path, which keeps the cap).
+3. **Dot shape:** circles (arc) on desktop like the prototype; the cheaper square dots only on the capped mobile path.
+4. **Verify against the prototype side by side** (same window size 1440×900, foreground tab): at 1.5s after the loop starts the website outline is formed; at show the dots are invisible within ~0.5s; the website shows 3 cards (Programs, Branches, Admissions) + 2 satellites; the loop period is ~5.75s per shape. Record a 20s screen capture of each (staging vs prototype) and attach both GIF/MP4 paths in the report. Report commit + Actions run + Lighthouse mobile.
