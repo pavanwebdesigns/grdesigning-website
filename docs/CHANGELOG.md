@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 15.5 — Nav dropdowns (4 Dec 2026)
+
+- Industries dropdown: 2-column grid, wider panel clamped on-screen; oneLine as muted sans; `data-lenis-prevent` + `overscroll-contain`
+- More panel (lg): same 2-col industries layout; mobile menu scroll panels also Lenis-prevented
+
 ## Phase 15.4 — Industries groups (4 Dec 2026)
 
 - Regrouped to 7 industries (education → products) with tags, needs, oneLine; old work filter slugs alias to business/products

@@ -184,13 +184,17 @@ function oneLine(intro: string) {
 
 					<div
 						id="header-industries-panel"
-						class="invisible absolute left-1/2 top-[calc(100%+var(--space-4))] z-[70] w-[min(22rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+						class="invisible absolute left-0 top-[calc(100%+var(--space-4))] z-[70] w-[min(40rem,calc(100vw-2*var(--gutter)))] rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
 						role="region"
 						aria-label="Industries"
 						hidden
 						data-dropdown-panel
+						data-dropdown-clamp
 					>
-						<ul class="m-0 flex max-h-[min(70vh,28rem)] list-none flex-col gap-[var(--space-1)] overflow-y-auto p-0">
+						<ul
+							class="m-0 grid max-h-[min(70vh,32rem)] list-none grid-cols-2 gap-[var(--space-1)] overflow-y-auto overscroll-contain p-0"
+							data-lenis-prevent
+						>
 							{
 								industryNav.map((industry) => (
 									<li>
@@ -206,7 +210,7 @@ function oneLine(intro: string) {
 												<span class="block font-sans text-[length:var(--text-small)] font-semibold">
 													{industry.name}
 												</span>
-												<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												<span class="mt-[var(--space-1)] block font-sans text-[length:var(--text-small)] text-muted">
 													{industry.oneLine}
 												</span>
 											</span>
@@ -275,68 +279,76 @@ function oneLine(intro: string) {
 
 					<div
 						id="header-more-panel"
-						class="invisible absolute left-1/2 top-[calc(100%+var(--space-4))] z-[70] w-[min(20rem,calc(100vw-2*var(--gutter)))] -translate-x-1/2 rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
+						class="invisible absolute left-0 top-[calc(100%+var(--space-4))] z-[70] w-[min(36rem,calc(100vw-2*var(--gutter)))] rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
 						role="region"
 						aria-label="More"
 						hidden
 						data-dropdown-panel
+						data-dropdown-clamp
 					>
-						<ul class="flex max-h-[min(60vh,24rem)] list-none flex-col gap-[var(--space-1)] overflow-y-auto p-0">
-							{
-								industryNav.map((industry) => (
-									<li>
-										<a
-											href={industryHref(industry)}
-											class="flex items-start gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline hover:bg-surface"
-											data-dropdown-link
-										>
-											<IndustryIcon name={industry.icon} class="mt-[2px] text-accent" />
-											<span>
-												<span class="block font-sans text-[length:var(--text-small)] font-semibold">
-													{industry.name}
+						<div
+							class="max-h-[min(60vh,32rem)] overflow-y-auto overscroll-contain"
+							data-lenis-prevent
+						>
+							<ul class="m-0 grid list-none grid-cols-2 gap-[var(--space-1)] p-0">
+								{
+									industryNav.map((industry) => (
+										<li>
+											<a
+												href={industryHref(industry)}
+												class="flex items-start gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline hover:bg-surface"
+												data-dropdown-link
+											>
+												<IndustryIcon name={industry.icon} class="mt-[2px] text-accent" />
+												<span>
+													<span class="block font-sans text-[length:var(--text-small)] font-semibold">
+														{industry.name}
+													</span>
+													<span class="mt-[var(--space-1)] block font-sans text-[length:var(--text-small)] text-muted">
+														{industry.oneLine}
+													</span>
 												</span>
-												<span class="mt-[var(--space-1)] block font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-													{industry.oneLine}
-												</span>
-											</span>
-										</a>
-									</li>
-								))
-							}
-							<li>
-								<a
-									href="/industries/"
-									class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:bg-surface"
-									data-dropdown-link
-								>
-									All industries →
-								</a>
-							</li>
-							{
-								showBlog && (
-									<li>
-										<a
-											href="/blog/"
-											class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
-											data-dropdown-link
-										>
-											<NavIcon name="notebook" class="text-accent" />
-											Blog
-										</a>
-									</li>
-								)
-							}
-							<li>
-								<a
-									href="/contact/"
-									class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
-									data-dropdown-link
-								>
-									<NavIcon name="mail" class="text-accent" />
-									Contact
-								</a>
-							</li>
-						</ul>
+											</a>
+										</li>
+									))
+								}
+							</ul>
+							<ul class="mt-[var(--space-2)] flex list-none flex-col gap-[var(--space-1)] border-t border-line p-0 pt-[var(--space-2)]">
+								<li>
+									<a
+										href="/industries/"
+										class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:bg-surface"
+										data-dropdown-link
+									>
+										All industries →
+									</a>
+								</li>
+								{
+									showBlog && (
+										<li>
+											<a
+												href="/blog/"
+												class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
+												data-dropdown-link
+											>
+												<NavIcon name="notebook" class="text-accent" />
+												Blog
+											</a>
+										</li>
+									)
+								}
+								<li>
+									<a
+										href="/contact/"
+										class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
+										data-dropdown-link
+									>
+										<NavIcon name="mail" class="text-accent" />
+										Contact
+									</a>
+								</li>
+							</ul>
+						</div>
 					</div>
 				</div>
 			</nav>
@@ -443,6 +455,30 @@ function oneLine(intro: string) {
 				),
 			).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
 
+		const resetPanelPosition = (panel: HTMLElement) => {
+			panel.style.left = '';
+			panel.style.right = '';
+		};
+
+		/** Keep wider industries/More panels inside the viewport (Phase 15.5). */
+		const clampPanel = (panel: HTMLElement) => {
+			if (!panel.hasAttribute('data-dropdown-clamp')) return;
+			resetPanelPosition(panel);
+			requestAnimationFrame(() => {
+				const rect = panel.getBoundingClientRect();
+				const gutter = 16;
+				if (rect.right > window.innerWidth - gutter) {
+					panel.style.left = 'auto';
+					panel.style.right = '0';
+				}
+				const after = panel.getBoundingClientRect();
+				if (after.left < gutter) {
+					panel.style.left = '0';
+					panel.style.right = 'auto';
+				}
+			});
+		};
+
 		const closeDropdown = (root: HTMLElement) => {
 			const trigger = root.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
 			const panel = root.querySelector<HTMLElement>('[data-dropdown-panel]');
@@ -451,6 +487,7 @@ function oneLine(intro: string) {
 			root.dataset.open = 'false';
 			panel.hidden = true;
 			panel.classList.add('invisible', 'opacity-0');
+			resetPanelPosition(panel);
 		};
 
 		const openDropdown = (root: HTMLElement) => {
@@ -464,6 +501,7 @@ function oneLine(intro: string) {
 			root.dataset.open = 'true';
 			panel.hidden = false;
 			panel.classList.remove('invisible', 'opacity-0');
+			clampPanel(panel);
 		};
 
 		const scheduleOpen = (root: HTMLElement) => {
@@ -551,6 +589,14 @@ function oneLine(intro: string) {
 			dropdowns.forEach((root) => {
 				if (!target || root.contains(target)) return;
 				closeDropdown(root);
+			});
+		});
+
+		window.addEventListener('resize', () => {
+			dropdowns.forEach((root) => {
+				const open = root.querySelector('[data-dropdown-trigger]')?.getAttribute('aria-expanded') === 'true';
+				const panel = root.querySelector<HTMLElement>('[data-dropdown-panel]');
+				if (open && panel) clampPanel(panel);
 			});
 		});
 	}
