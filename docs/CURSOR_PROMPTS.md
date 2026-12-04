@@ -966,3 +966,41 @@ Commit `Phase 15.3: about trims`.
 1. **Pavan bio** (`src/data/about.ts` line ~76): replace `'UI/UX designer and full-stack developer, 8+ years building websites and web apps.'` with `'UI/UX designer and full-stack developer — designs and builds websites and web apps.'` No year count anywhere in team bios.
 2. **Remove "Visit the studio"** from /about/ — the address is already in the footer. Delete `<VisitStudio … />` and its `visitIndex` from `src/pages/about.astro`, delete `src/components/about/VisitStudio.astro` if nothing else imports it. Section numbers must stay continuous (no gap). The page should end: Team → the normal CTA band → footer. Check the map/LocalBusiness data still lives where it did before (contact page / layout), only the About section goes.
 3. Check /about/ at 1440 and 390, light + dark. Report commit + Actions run.
+
+### 15.4 — Industries page: 7 groups, rich cards, honest counts (Pavan approved, 4 Dec 2026)
+Why: 11 of 12 industries have exactly 1 project, and 9 of those projects are drafts (`permissionConfirmed: false`), so a production build shows "0 projects" on most cards. Fix = fewer, fuller groups + proof on each card + an honest rule for empty counts. NO new dedicated industry pages in this phase (thin pages hurt SEO); Education keeps its page. Commit `Phase 15.4: industries groups`.
+
+1. **Regroup `src/data/industries.ts` into 7 groups** (this list drives /industries/, nav, footer, home strip and the /work/ filter — update all of them):
+   | slug | name | icon | tags (sub-types, shown as chips) | match (regex on work `industry`) |
+   |---|---|---|---|---|
+   | `education` | Education | education | Preschools · Schools · Ed-tech | education\|preschool\|ed-?tech\|school |
+   | `healthcare` | Healthcare | healthcare | Clinics · Healthcare services | health |
+   | `restaurants` | Restaurants & food | restaurant | Restaurants · POS & kitchen ops | restaurant\|food |
+   | `realty` | Real estate & construction | realty | Realty · Construction | real estate\|construction\|realty |
+   | `business` | Business & corporate | corporate | Marketing agencies · Corporate groups · IT training · Import & export | marketing\|agency\|corporate\|training\|import\|export |
+   | `ngos` | NGOs & foundations | ngo | NGOs · Foundations | ngo\|foundation |
+   | `products` | Digital products | tools | Fintech · Online tools · Games | tax\|fintech\|productivity\|online tools\|entertainment\|games |
+   Old slugs must keep working: `/work/?industry=agencies|corporate|training|trade` → `business`; `fintech|tools|games` → `products` (alias map in `src/lib/industries.ts`, used by the work filter). Keep the unused icons in `IndustryIcon` (no deletions needed).
+   Add fields per group: `tags: string[]`, `needs: string[]` (exactly 3), `oneLine` (keep ≤ 48 chars).
+
+2. **`needs` copy (use exactly; this is what the business usually needs, NOT a claim about a specific client):**
+   - Education: "Admissions enquiries that reach the office the same day" · "Branch pages with maps, contacts and timings" · "Fees, attendance and parent updates in one system"
+   - Healthcare: "Services and doctors explained in plain words" · "One-tap call, WhatsApp and directions" · "Trust signals: credentials, photos, real reviews"
+   - Restaurants & food: "A menu that loads fast on any phone" · "Orders and table flow your staff can run" · "Location, timings and call buttons up front"
+   - Real estate & construction: "Project pages with plans, gallery and location" · "Enquiry forms that capture every lead" · "Proof of delivered projects"
+   - Business & corporate: "Who you are and what you do in ten seconds" · "Service pages written for how clients search" · "Enquiries that land in the right inbox"
+   - NGOs & foundations: "The cause and the impact, up front" · "Clear ways to donate, volunteer or contact" · "Events and updates that are easy to post"
+   - Digital products (our own): "Simple screens people come back to" · "Fast on a phone, no install needed" · "Designed, built and run by our own team"
+   oneLine: Education "Preschools, schools and ed-tech" · Healthcare "Clinics and healthcare services" · Restaurants "Restaurant POS and kitchen ops" · Realty "Realty and construction websites" · Business "Agencies, groups, institutes and trade" · NGOs "NGO and foundation websites" · Products "Our own tools, apps and games".
+
+3. **/industries/ card (rich):** icon + name + oneLine + tag chips + the 3 `needs` as a short list + "Our work" row: up to 3 publishable project names from that group (link to `/work/<slug>/` for featured, or the live URL for archive with `liveUrl`), and ONE thumbnail = the first publishable project's real screenshot (never `placeholder-work-*.png`; if none, no image). Card link: Education → `/industries/education/`; others → `/work/?industry=<slug>`.
+   **Honest count rule:** count = publishable projects in the current build (`getPublishableWork`, same as today). Count ≥ 1 → "N project(s)". Count 0 → hide the number and the "Our work" row, show the text link "Ask for examples →" to `/start-a-project/?industry=<slug>`, card link goes there too. Never print "0 projects" anywhere (also check nav/footer/home strip).
+   Layout: 2 columns on desktop (cards are taller now), 1 on mobile; Education card first; equal heights per row; keep `surface-card`, `data-reveal`.
+
+4. **Two new sections on /industries/ under the grid** (use `SectionHeader`, continuous numbering):
+   - "How we work with your industry" — 3 steps: (1) "Learn how you run" — "Who calls you, what they ask, what slows the office down." (2) "Design for your customer" — "Pages, forms and screens in the words your customers use." (3) "Build, launch, stay" — "Hosting, small changes and support after launch."
+   - "Don't see your industry?" — one line "We start from how your business runs, not from a template." + primary button "Talk to us" → `/start-a-project/` + WhatsApp secondary. Then the normal CTA band is NOT repeated (remove `CTASection` from this page if it duplicates).
+
+5. **SEO:** page title "Industries — websites, apps & ERP for Hyderabad businesses"; description lists the 7 groups; add `ItemList` JSON-LD of the 7 groups (name + url). No CONFIRM text in JSON-LD.
+
+6. Check: staging build (drafts visible) AND `build:prod` (drafts hidden) — paste the /industries/ card counts from BOTH builds in the report. /work/ filter with old and new slugs. 1440 / 1024 / 390, light + dark. Report commit + Actions run.
