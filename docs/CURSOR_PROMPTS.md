@@ -1066,3 +1066,9 @@ Logo = Pavan's wordmark "GR DESIGNING" in site colours (Claude's canvas, board D
 3. **OG image:** regenerate `public/og-default.jpg` (1200×630) — paper background, centred `logo-tagline`, nothing else.
 4. **Contact intro not centred:** `src/pages/contact.astro` passes its intro `<p>` through PageHero's slot with `max-w-2xl` but no `mx-auto`, so at 1440 it sits left (x 163–835 while the h1 is centred). Use PageHero's `intro` prop instead of the slot. Then grep every page that passes text through PageHero's `<slot />` and do the same (or add `mx-auto text-center`), so every inner-page hero is centred.
 5. Check header/footer/favicon in light + dark at 1440 / 390; tab icon in light + dark browser UI. Report commit + Actions run + screenshot paths.
+
+### 15.9 — Hero clean-up: caption + scroll hint (Pavan, 4 Dec 2026)
+Commit `Phase 15.9: hero clean-up`.
+1. Remove the caption `<p class="ha-note">Sample screens for a fictional preschool.</p>` from `HeroAssemble.astro` and its CSS. Because the caption is gone, the stage must not look like a real client: in `src/data/hero-assemble.ts` change the browser URL `sunrisepreschool.in` → `yourschool.in`. Everything else in the stage stays fictional sample data (Facts rule) — no real client names, no real numbers.
+2. Remove the "Scroll" hint from `HomeHero.astro`: the `[data-scroll-hint]` markup, its CSS (incl. `@keyframes scroll-hint`) and any script that targets `data-scroll-hint` / `data-scroll-hint-line`.
+3. Re-check the fold at 1440×900 and 1280×720 (the freed space may let the tabs sit fully above the fold at 720 — report it). Report commit + Actions run.
