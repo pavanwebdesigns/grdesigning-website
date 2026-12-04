@@ -113,16 +113,17 @@ function sample(shape: HeroAssembleShape, n: number, W: number, H: number, wide:
 	return pts as Particle[];
 }
 
-function runIdle(cb: () => void, timeout = 300): void {
+/** Idle when available (timeout = latest start); no-ric fallback = 300ms (Phase 16.3). */
+function runIdle(cb: () => void, idleTimeout = 2500): void {
 	const ric = (
 		window as Window & {
 			requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
 		}
 	).requestIdleCallback;
 	if (typeof ric === 'function') {
-		ric(cb, { timeout });
+		ric(cb, { timeout: idleTimeout });
 	} else {
-		window.setTimeout(cb, timeout);
+		window.setTimeout(cb, 300);
 	}
 }
 
@@ -285,11 +286,19 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		});
 	}
 
+	let lastDraw = 0;
+	const FRAME_MS = 1000 / 30; // cap ~30fps — keeps TBT down without changing physics feel
+	const pointerLive = () => mx > -1e3;
+
 	function frame(now: number) {
 		if (!running || stopped) {
 			raf = 0;
 			return;
 		}
+		raf = requestAnimationFrame(frame);
+		if (now - lastDraw < FRAME_MS) return;
+		lastDraw = now;
+
 		const el = now - t0;
 		if (phase === 'form' && el > DUR.form) show(now);
 		else if (phase === 'show' && el > DUR.show) leave(now);
@@ -297,19 +306,23 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 		dotA += (dotT - dotA) * (dotT > dotA ? 0.12 : 0.06);
 		const tt = now * 0.0011;
+		const repel = pointerLive();
 		for (const p of P) {
-			const tx = p.fx * W + Math.sin(tt + p.ph) * (p.amb ? 6 : 0.7);
-			const ty = p.fy * H + Math.cos(tt * 1.3 + p.ph) * (p.amb ? 6 : 0.7);
+			const ambAmp = p.amb ? 6 : 0.7;
+			const tx = p.fx * W + Math.sin(tt + p.ph) * ambAmp;
+			const ty = p.fy * H + Math.cos(tt * 1.3 + p.ph) * ambAmp;
 			p.vx += (tx - p.x) * p.k;
 			p.vy += (ty - p.y) * p.k;
-			const dx = p.x - mx;
-			const dy = p.y - my;
-			const d2 = dx * dx + dy * dy;
-			if (d2 < 8100) {
-				const d = Math.sqrt(d2) || 1;
-				const f = (1 - d / 90) * 2.2;
-				p.vx += (dx / d) * f;
-				p.vy += (dy / d) * f;
+			if (repel) {
+				const dx = p.x - mx;
+				const dy = p.y - my;
+				const d2 = dx * dx + dy * dy;
+				if (d2 < 8100) {
+					const d = Math.sqrt(d2) || 1;
+					const f = (1 - d / 90) * 2.2;
+					p.vx += (dx / d) * f;
+					p.vy += (dy / d) * f;
+				}
 			}
 			p.vx *= 0.84;
 			p.vy *= 0.84;
@@ -317,25 +330,42 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			p.y += p.vy;
 		}
 
-		ctx!.setTransform(DPR, 0, 0, DPR, 0, 0);
-		ctx!.clearRect(0, 0, W, H);
-		const draw = (col: string, a: number, test: (p: Particle) => boolean) => {
-			ctx!.fillStyle = col;
-			ctx!.globalAlpha = a;
-			ctx!.beginPath();
-			for (const p of P) {
-				if (test(p)) {
-					ctx!.moveTo(p.x + p.r, p.y);
-					ctx!.arc(p.x, p.y, p.r, 0, 6.283);
-				}
-			}
-			ctx!.fill();
-		};
-		draw(ink, 0.32, (p) => p.amb && !p.acc);
-		draw(acc, 0.5, (p) => p.amb && p.acc);
-		draw(ink, dotA * 0.78, (p) => !p.amb && !p.acc);
-		draw(acc, dotA, (p) => !p.amb && p.acc);
-		raf = requestAnimationFrame(frame);
+		const c = ctx!;
+		c.setTransform(DPR, 0, 0, DPR, 0, 0);
+		c.clearRect(0, 0, W, H);
+
+		// One pass → four buckets (avoids 4× particle scans + arc())
+		c.beginPath();
+		for (const p of P) {
+			if (p.amb && !p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+		}
+		c.fillStyle = ink;
+		c.globalAlpha = 0.32;
+		c.fill();
+
+		c.beginPath();
+		for (const p of P) {
+			if (p.amb && p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+		}
+		c.fillStyle = acc;
+		c.globalAlpha = 0.5;
+		c.fill();
+
+		c.beginPath();
+		for (const p of P) {
+			if (!p.amb && !p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+		}
+		c.fillStyle = ink;
+		c.globalAlpha = dotA * 0.78;
+		c.fill();
+
+		c.beginPath();
+		for (const p of P) {
+			if (!p.amb && p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+		}
+		c.fillStyle = acc;
+		c.globalAlpha = dotA;
+		c.fill();
 	}
 
 	function startLoop() {
@@ -446,12 +476,14 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const onLeave = () => {
 		mx = my = -1e4;
 	};
-	stage.addEventListener('pointermove', onMove);
-	stage.addEventListener('pointerleave', onLeave);
-	cleanups.push(() => {
-		stage.removeEventListener('pointermove', onMove);
-		stage.removeEventListener('pointerleave', onLeave);
-	});
+	if (conditions.isFinePointer) {
+		stage.addEventListener('pointermove', onMove);
+		stage.addEventListener('pointerleave', onLeave);
+		cleanups.push(() => {
+			stage.removeEventListener('pointermove', onMove);
+			stage.removeEventListener('pointerleave', onLeave);
+		});
+	}
 
 	const mo = new MutationObserver(colors);
 	mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -463,7 +495,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 
 	const boot = () => {
 		const fontsReady = document.fonts?.ready ?? Promise.resolve();
-		void fontsReady.then(() => runIdle(startLoop, 300));
+		void fontsReady.then(() => runIdle(startLoop));
 	};
 	boot();
 
