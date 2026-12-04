@@ -1004,3 +1004,10 @@ Why: 11 of 12 industries have exactly 1 project, and 9 of those projects are dra
 5. **SEO:** page title "Industries — websites, apps & ERP for Hyderabad businesses"; description lists the 7 groups; add `ItemList` JSON-LD of the 7 groups (name + url). No CONFIRM text in JSON-LD.
 
 6. Check: staging build (drafts visible) AND `build:prod` (drafts hidden) — paste the /industries/ card counts from BOTH builds in the report. /work/ filter with old and new slugs. 1440 / 1024 / 390, light + dark. Report commit + Actions run.
+
+### 15.5 — Nav dropdowns: 2-column industries + scroll fix (Pavan, 4 Dec 2026)
+Bug: in the Industries dropdown (Header.astro, `#header-industries-panel`) the mouse wheel scrolls the whole page, not the list. Cause: Lenis smooth scroll captures wheel events; the list has `overflow-y-auto` but no `data-lenis-prevent`. Commit `Phase 15.5: nav dropdowns`.
+1. **Industries panel (xl+):** 2-column grid instead of one long list — `grid grid-cols-2 gap-[var(--space-1)]`, panel width `min(40rem, calc(100vw - 2*var(--gutter)))`. 7 groups = 4 rows, so NO inner scroll on normal screens; keep `max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain` only as a fallback for short windows. Drop the mono uppercase oneLine under each name → use the normal small muted sans (oneLine reads easier, and 2 columns need less height). Footer row "All industries →" spans both columns. Make sure the wider panel doesn't run off-screen at 1280: anchor it so its right edge stays inside the container (left-aligned to the trigger, or clamp with JS), check 1280 and 1440.
+2. **"More" panel (lg, below xl):** same fix — 2 columns for the industries part; `overscroll-contain`.
+3. **Scroll fix everywhere:** add `data-lenis-prevent` to every element that scrolls inside a fixed/absolute layer (both dropdown lists, MobileMenu panel, any modal). Wheel over the list scrolls the list; at its end the page must NOT scroll (overscroll-contain).
+4. Keyboard: arrow/Tab order stays row by row; Esc closes; focus ring visible. Check light + dark. Report commit + Actions run.
