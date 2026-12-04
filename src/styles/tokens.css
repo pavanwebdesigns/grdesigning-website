@@ -27,7 +27,10 @@
 	--text-label: 0.875rem;
 	--tracking-label: 0.08em;
 
+	/* Home hero only (Phase 16). Inner pages use --text-page-title. */
 	--text-display-xl: clamp(3rem, 8vw, 8rem);
+	/* Inner-page H1 — 40→64px (Phase 15.6) */
+	--text-page-title: clamp(2.5rem, 4.2vw, 4rem);
 	--text-h1: clamp(2.5rem, 5vw, 5rem);
 	--text-h2: clamp(2rem, 3.5vw, 3.5rem);
 	--text-h3: clamp(1.5rem, 2vw, 2rem);

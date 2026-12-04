@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 15.6 — Page title scale (4 Dec 2026)
+
+- New `--text-page-title` (40→64px) for every inner-page h1; `--text-display-xl` remains home-hero only
+- PageHero / education / services / 404 (+ About hero) switched; titles >40 chars use `max-width: 22ch` + `text-wrap: balance`
+
 ## Phase 16.1 — Hero assemble canvas perf (4 Dec 2026)
 
 - Idle-deferred start (ric timeout 2.5s / 300ms fallback), ~30fps draw cap, rect dots, fine-pointer-only repel

@@ -87,7 +87,10 @@ const startHref = `/start-a-project/?service=${data.key}`;
 						{group}
 					</p>
 					<h1
-						class="mt-[var(--space-4)] max-w-[16ch] font-display text-[length:var(--text-display-xl)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)]"
+						class:list={[
+							'mt-[var(--space-4)] font-display text-[length:var(--text-page-title)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)]',
+							data.title.length > 40 ? 'max-w-[22ch] text-balance' : 'max-w-[16ch]',
+						]}
 						data-reveal
 					>
 						{data.title}

@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { label, labelIndex, title, intro, class: className = '' } = Astro.props;
+const longTitle = title.length > 40;
 ---
 
 <header
@@ -22,7 +23,12 @@ const { label, labelIndex, title, intro, class: className = '' } = Astro.props;
 >
 	<Container class="text-center">
 		<SectionLabel index={labelIndex} label={label} class="justify-center" />
-		<h1 class="mx-auto mt-[var(--space-3)] max-w-[18ch] font-display text-[length:var(--text-h1)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)] md:text-[length:var(--text-display-xl)]">
+		<h1
+			class:list={[
+				'mx-auto mt-[var(--space-3)] font-display text-[length:var(--text-page-title)] font-semibold leading-[var(--leading-display)] tracking-[var(--tracking-display)]',
+				longTitle ? 'max-w-[22ch] text-balance' : 'max-w-[18ch]',
+			]}
+		>
 			{title}
 		</h1>
 		{intro && <p class="mx-auto mt-[var(--space-4)] max-w-[60ch] text-muted">{intro}</p>}
