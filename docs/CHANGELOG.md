@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 15.9 — Hero clean-up (4 Dec 2026)
+
+- Removed “Sample screens…” caption; stage URL `sunrisepreschool.in` → `yourschool.in`
+- Removed Scroll hint (markup, CSS, keyframes)
+
 ## Phase 15.8 — New logo + contact intro alignment (4 Dec 2026)
 
 - Montserrat path wordmark: GR accent 700 + DESIGNING currentColor 300; tagline footer/OG only; dark-tile favicon

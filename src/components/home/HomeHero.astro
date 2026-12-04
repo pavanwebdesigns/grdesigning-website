@@ -81,17 +81,6 @@ const firstWord = rotateWords[0];
 			<HeroAssemble />
 		</div>
 	</Container>
-
-	<p
-		class="pointer-events-none absolute bottom-[var(--space-4)] left-1/2 hidden -translate-x-1/2 flex-col items-center gap-[var(--space-2)] md:flex"
-		aria-hidden="true"
-		data-scroll-hint
-	>
-		<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-			Scroll
-		</span>
-		<span class="block h-8 w-px origin-top bg-ink/40" data-scroll-hint-line />
-	</p>
 </section>
 
 <style>
@@ -195,10 +184,6 @@ const firstWord = rotateWords[0];
 		.hero-stage-wrap {
 			margin-top: var(--space-3);
 		}
-
-		[data-scroll-hint] {
-			display: none !important;
-		}
 	}
 
 	/* Fold: 1280×720 / max-height 800 — h1 ≤52px, stage 3/1 */
@@ -230,10 +215,6 @@ const firstWord = rotateWords[0];
 
 		.hero-stage-wrap {
 			margin-top: 0.35rem;
-		}
-
-		[data-scroll-hint] {
-			display: none !important;
 		}
 	}
 
@@ -285,26 +266,5 @@ const firstWord = rotateWords[0];
 			color-mix(in srgb, var(--color-accent) 10%, transparent) 0%,
 			transparent 70%
 		);
-	}
-
-	@keyframes scroll-hint {
-		0% {
-			transform: scaleY(0.35);
-			opacity: 0.35;
-		}
-		50% {
-			transform: scaleY(1);
-			opacity: 1;
-		}
-		100% {
-			transform: scaleY(0.35);
-			opacity: 0.35;
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		[data-scroll-hint-line] {
-			animation: scroll-hint 1.6s var(--ease-in-out) infinite;
-		}
 	}
 </style>

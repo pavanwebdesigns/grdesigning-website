@@ -65,7 +65,7 @@ export const HERO_ASSEMBLE_SHAPES: HeroAssembleShape[] = [
 				r: [0.02, 0.04, 0.96, 0.09],
 				d: 'line0',
 				k: 'chrome',
-				html: '<i></i><i></i><i></i><span>sunrisepreschool.in</span>',
+				html: '<i></i><i></i><i></i><span>yourschool.in</span>',
 			},
 			{
 				r: [0.07, 0.19, 0.48, 0.15],
