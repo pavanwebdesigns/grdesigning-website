@@ -175,7 +175,18 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const params = new URLSearchParams(window.location.search);
 	const typeParam = params.get('type') || 'all';
 	const serviceParam = params.get('filter') || 'all';
-	const industryParam = params.get('industry') || 'all';
+	/** Phase 15.4 — old slugs (agencies, fintech, …) resolve to the new group. */
+	const industryAliases: Record<string, string> = {
+		agencies: 'business',
+		corporate: 'business',
+		training: 'business',
+		trade: 'business',
+		fintech: 'products',
+		tools: 'products',
+		games: 'products',
+	};
+	const rawIndustry = params.get('industry') || 'all';
+	const industryParam = industryAliases[rawIndustry] ?? rawIndustry;
 	activeType = typeChips.some((c) => c.dataset.filterChip === typeParam) ? typeParam : 'all';
 	activeService = serviceChips.some((c) => c.dataset.filterChip === serviceParam)
 		? serviceParam

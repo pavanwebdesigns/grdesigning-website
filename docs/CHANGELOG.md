@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 15.4 — Industries groups (4 Dec 2026)
+
+- Regrouped to 7 industries (education → products) with tags, needs, oneLine; old work filter slugs alias to business/products
+- Rich /industries/ cards: chips + needs + Our work + thumbnail; count 0 → “Ask for examples →” (never “0 projects”)
+- Added How we work / Don’t see your industry sections; removed duplicate CTA on this page; ItemList JSON-LD
+
 ## Phase 15.3 — About trims (4 Dec 2026)
 
 - Pavan bio: drop “8+ years”; now “UI/UX designer and full-stack developer — designs and builds websites and web apps.”

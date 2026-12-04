@@ -1,8 +1,14 @@
 import type { CollectionEntry } from 'astro:content';
-import { industries, type Industry, type IndustryIcon } from '../data/industries';
+import type { ImageMetadata } from 'astro';
+import {
+	industries,
+	INDUSTRY_ALIASES,
+	type Industry,
+	type IndustryIcon,
+} from '../data/industries';
 
 export type { Industry, IndustryIcon };
-export { industries };
+export { industries, INDUSTRY_ALIASES };
 
 export type IndustryChip = {
 	id: string;
@@ -10,12 +16,29 @@ export type IndustryChip = {
 	icon: IndustryIcon;
 };
 
+/** Map legacy filter slugs (and pass-through current ones). */
+export function resolveIndustrySlug(slug: string): string {
+	if (!slug || slug === 'all') return slug;
+	return INDUSTRY_ALIASES[slug] ?? slug;
+}
+
+export function getIndustryBySlug(slug: string): Industry | undefined {
+	const resolved = resolveIndustrySlug(slug);
+	return industries.find((item) => item.slug === resolved);
+}
+
 export function industryForWork(entry: CollectionEntry<'work'>): Industry | undefined {
 	return industries.find((item) => item.match.test(entry.data.industry));
 }
 
+/** Canonical browse URL (education page or work filter). */
 export function industryHref(industry: Industry): string {
 	return industry.href ?? `/work/?industry=${industry.slug}`;
+}
+
+/** Card / CTA URL when the group has no publishable work in this build. */
+export function industryEmptyHref(industry: Industry): string {
+	return `/start-a-project/?industry=${industry.slug}`;
 }
 
 export function countByIndustry(entries: CollectionEntry<'work'>[]): Map<string, number> {
@@ -41,4 +64,30 @@ export function industriesFromWork(entries: CollectionEntry<'work'>[]): Industry
 		label: item.name,
 		icon: item.icon,
 	}));
+}
+
+/** Up to 3 publishable projects for a group (canonical order). */
+export function workForIndustry(
+	entries: CollectionEntry<'work'>[],
+	industry: Industry,
+): CollectionEntry<'work'>[] {
+	return entries.filter((entry) => industryForWork(entry)?.slug === industry.slug).slice(0, 3);
+}
+
+function assetLooksPlaceholder(image: ImageMetadata): boolean {
+	const src = String(image.src ?? '');
+	return /placeholder-work/i.test(src);
+}
+
+/** First real screenshot/cover for a project — never placeholder-work-*.png. */
+export function workThumbnail(entry: CollectionEntry<'work'>): ImageMetadata | undefined {
+	const shot = entry.data.showcase?.screenshot ?? entry.data.cover;
+	if (!shot || assetLooksPlaceholder(shot)) return undefined;
+	return shot;
+}
+
+export function workProjectHref(entry: CollectionEntry<'work'>): string | undefined {
+	if (entry.data.tier === 'featured') return `/work/${entry.id}/`;
+	if (entry.data.liveUrl) return entry.data.liveUrl;
+	return undefined;
 }

@@ -1,22 +1,28 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
 import Container from '../../components/Container.astro';
-import CTASection from '../../components/home/CTASection.astro';
-import IndustryIcon from '../../components/IndustryIcon.astro';
+import IndustryGroupCard from '../../components/industries/IndustryGroupCard.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
 import { industries } from '../../data/industries';
+import { site } from '../../data/site';
 import { getPublishableWork } from '../../lib/content';
-import { countByIndustry, industryHref } from '../../lib/industries';
+import {
+	countByIndustry,
+	industryHref,
+	workForIndustry,
+} from '../../lib/industries';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 const work = await getPublishableWork();
 const counts = countByIndustry(work);
 
 const cards = industries.map((industry) => ({
-	...industry,
+	industry,
 	count: counts.get(industry.slug) ?? 0,
-	href: industryHref(industry),
+	projects: workForIndustry(work, industry),
 }));
 
 const breadcrumbs = breadcrumbJsonLd([
@@ -24,16 +30,44 @@ const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Industries', path: '/industries/' },
 ]);
 
+const title = 'Industries — websites, apps & ERP for Hyderabad businesses';
 const description =
-	'Industries GR Designing builds for — education, healthcare, restaurants, real estate, agencies and more.';
+	'Education, healthcare, restaurants & food, real estate & construction, business & corporate, NGOs & foundations, and digital products — websites, apps and ERP shaped for how each industry works.';
+
+const itemList = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	itemListElement: industries.map((industry, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: industry.name,
+		url: new URL(industryHref(industry), site.url).href,
+	})),
+};
+
+const howSteps = [
+	{
+		title: 'Learn how you run',
+		body: 'Who calls you, what they ask, what slows the office down.',
+	},
+	{
+		title: 'Design for your customer',
+		body: 'Pages, forms and screens in the words your customers use.',
+	},
+	{
+		title: 'Build, launch, stay',
+		body: 'Hosting, small changes and support after launch.',
+	},
+] as const;
 ---
 
-<BaseLayout title="Industries" description={description}>
+<BaseLayout title={title} description={description}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
 
 	<PageHero
 		label="Industries"
-		labelIndex="04"
+		labelIndex="01"
 		title="Industries we build for"
 		intro="From schools and clinics to agencies and trade — products and sites shaped for how each industry actually works."
 	/>
@@ -41,46 +75,65 @@ const description =
 	<Section pad={false} class="pb-[var(--section-padding-y)]" aria-labelledby="industries-grid-heading">
 		<Container>
 			<h2 id="industries-grid-heading" class="sr-only">All industries</h2>
-			<ul class="m-0 grid list-none grid-cols-1 gap-[var(--space-4)] p-0 sm:grid-cols-2 lg:grid-cols-3">
+			<ul
+				class="m-0 grid list-none grid-cols-1 items-stretch gap-[var(--space-6)] p-0 lg:grid-cols-2"
+				data-reveal-group
+			>
 				{
-					cards.map((industry) => (
-						<li>
-							<a
-								href={industry.href}
-								class="surface-card group flex h-full flex-col gap-[var(--space-4)] text-ink no-underline"
-								data-reveal
-							>
-								<span class="inline-flex items-center gap-[var(--space-3)]">
-									<span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-accent/10 text-accent">
-										<IndustryIcon name={industry.icon} class="h-8 w-8" />
-									</span>
-									<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										{industry.count === 1 ? '1 project' : `${industry.count} projects`}
-									</span>
-								</span>
-								<span class="industry-card__title font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)] group-hover:text-accent-text">
-									{industry.name}
-								</span>
-								<span class="industry-card__body text-[length:var(--text-small)] text-muted">{industry.oneLine}</span>
-							</a>
-						</li>
+					cards.map((card) => (
+						<IndustryGroupCard
+							industry={card.industry}
+							count={card.count}
+							projects={card.projects}
+						/>
 					))
 				}
 			</ul>
 		</Container>
 	</Section>
 
-	<CTASection />
+	<Section class="!py-[var(--space-10)] md:!py-[var(--space-12)]" aria-labelledby="how-industry-heading">
+		<Container>
+			<SectionHeader
+				label="Process"
+				title="How we work with your industry"
+				titleId="how-industry-heading"
+				index="02"
+			/>
+			<ol
+				class="mt-[var(--space-8)] m-0 grid list-none grid-cols-1 gap-[var(--space-5)] p-0 md:grid-cols-3"
+				data-reveal-group
+			>
+				{
+					howSteps.map((step, i) => (
+						<li class="surface-card" data-reveal>
+							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+								{String(i + 1).padStart(2, '0')}
+							</p>
+							<h3 class="mt-[var(--space-3)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+								{step.title}
+							</h3>
+							<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{step.body}</p>
+						</li>
+					))
+				}
+			</ol>
+		</Container>
+	</Section>
+
+	<Section class="!py-[var(--space-10)] md:!py-[var(--space-12)]" aria-labelledby="other-industry-heading">
+		<Container>
+			<SectionHeader
+				label="Next step"
+				title="Don't see your industry?"
+				titleId="other-industry-heading"
+				index="03"
+				intro="We start from how your business runs, not from a template."
+			/>
+			<div class="mt-[var(--space-8)] flex flex-wrap items-center justify-center gap-[var(--space-4)]" data-reveal>
+				<Button href="/start-a-project/" variant="primary">Talk to us</Button>
+				<Button href={site.whatsappHref} variant="secondary">WhatsApp</Button>
+			</div>
+		</Container>
+	</Section>
 </BaseLayout>
-
-<style>
-	@media (min-width: 1024px) {
-		.industry-card__title {
-			min-height: calc(2 * var(--leading-heading) * 1em);
-		}
-
-		.industry-card__body {
-			min-height: calc(2 * var(--leading-body) * 1em);
-		}
-	}
-</style>
