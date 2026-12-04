@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 16.1 — Hero assemble canvas perf (4 Dec 2026)
+
+- Idle-deferred start (ric timeout 2.5s / 300ms fallback), ~30fps draw cap, rect dots, fine-pointer-only repel
+
 ## Phase 16 — Hero assemble (4 Dec 2026)
 
 - Full-width centred hero: stage-driven word cycle (websites → apps → portals); removed NEW badge, enjoy mark, mono meta, HeroShapes, HeroBuildFrame
