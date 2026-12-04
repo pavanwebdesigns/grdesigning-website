@@ -930,3 +930,19 @@ Fix, commit `Phase 14c.1: ship backdrop-filter`:
 1. In `Header.astro` write ONLY the standard property (`backdrop-filter: …`) in the base and pill rules — let Lightning CSS add the `-webkit-` prefix for Safari from the browserslist targets. Remove the hand-written `-webkit-backdrop-filter` lines and the `backdrop-filter: none` base declaration (use `backdrop-filter: blur(0)` or just omit it).
 2. After `npm run build`, grep `dist/_astro/*.css` and confirm BOTH `backdrop-filter:blur(` and `-webkit-backdrop-filter:blur(` exist for `[data-pill=true]`. Report the grep output.
 3. Also fix the CI warning: `npm ci` fails on lockfile drift and falls back to `npm install`. Run `rm -rf node_modules && npm install && npm ci` locally, commit the updated `package-lock.json` (AGENTS.md dependency rule).
+
+## PHASE 15 — About page (browser review at 1440, Claude, 4 Dec 2026)
+Current page: 4,717px. Problems found:
+- Hero H1 centred but the intro paragraph sits left-aligned and offset under it; large empty area below the hero.
+- "Our story" timeline graphic: the milestone labels run into each other ("2014 — Studio begins2014–2025 — Brands & website…"), the box is mostly empty gradient, and the same 4 milestones are then repeated again as cards right below it (duplicate content).
+- "What you always get": plain dash list, left-aligned while every other header is centred (and still unconfirmed by Kiran — A6).
+- Team: two big "K"/"P" initial circles in a 3-column grid — reads as placeholder, leaves an empty third column.
+- Clients marquee repeats Home; no "where to find us" although we have a real Begumpet office.
+Commit `Phase 15: about page`, use the Phase 13 system (container, SectionHeader, surface-card, 13.3 reveals). Target ≤ 4,200px at 1440.
+1. **Hero:** H1 "A design & development studio in Hyderabad." in 2 lines at ≥1024px (same approach as 14b), intro centred under it (max 60ch). Below it a **real-work strip**: 4 real screenshots (SchoolDesk dashboard, Little Daffodils, O'Luna floor view, WorkUtilities) in browser frames, slightly overlapping/fanned, 1:1 scroll parallax (13.3 style). No stock photos.
+2. **Our story:** 2 columns — left: the 3 story paragraphs; right: a VERTICAL timeline (2014 Studio begins → 2014–2025 Brands & websites → 2026 Design + build in one team → 2026 SchoolDesk), dot + year + title + one line, line draws with scroll. Delete the horizontal timeline box AND the duplicate milestone cards.
+3. **What we believe:** keep the 4 principles, 4 equal cards in one row (2×2 on tablet), each with an icon instead of "01–04".
+4. **What you always get:** 5 small cards in one row (icon + one line), centred SectionHeader. Keep the existing draft gating (shown on staging, hidden in production until A6 is confirmed).
+5. **Team:** 2 cards centred (no empty third column). Photo slot: if `src/assets/team/kiran.(jpg|webp)` / `pavan.(jpg|webp)` exist, show the real photo (square, 1:1, grayscale → colour on hover); otherwise a refined monogram (initial in the brand font on a subtle surface tile, not a big orange/black circle). Add role + one line + LinkedIn link if `site.ts` has it.
+6. **Visit us:** replace the Clients marquee here with a "Visit the studio" section: address card (Begumpet address, phone, email, hours only if A2 confirmed) + "Open in Google Maps ↗" link (no heavy map embed). 
+7. Final CTA unchanged. Check 1440 / 1024 / 390, light + dark. Report height + Lighthouse + Actions run.
