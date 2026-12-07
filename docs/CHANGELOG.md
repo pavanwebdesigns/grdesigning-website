@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 17 — Production build pipeline (7 Dec 2026)
+
+- Manual `deploy-production.yml` (workflow_dispatch + `v*` tags) → branch `deploy-production` only; never staging/main
+- `build:prod` + strict placeholder guard + item-2 dist checks; A11 From from env/external file (unset fails the job)
+- Enquiry production From no longer invents `noreply@grdesigning.com`; LocalBusiness JSON-LD omits unconfirmed hours (A2)
+
 ## Phase 15.9 — Hero clean-up (4 Dec 2026)
 
 - Removed “Sample screens…” caption; stage URL `sunrisepreschool.in` → `yourschool.in`

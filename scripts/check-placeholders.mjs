@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Fail production builds if public HTML still contains PLACEHOLDER or non-A#
- * [CONFIRM …] markers. Allowed: [CONFIRM A1] … [CONFIRM A99] (Phase 10 open answers).
- * Staging keeps all confirm markers visible for review.
+ * Fail production builds if dist still contains PLACEHOLDER or [CONFIRM …]
+ * (A# included — Phase 15.2). Staging skips this check.
+ *
+ * Phase 17 — also fail when production mail From (A11) is unset. Do not invent
+ * the address; set ENQUIRY_FROM (or confirm A11) before a green production job.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,60 +19,61 @@ if (siteEnv === 'staging') {
 	process.exit(0);
 }
 
-/** Allowed open-answer markers from docs/CONTENT_FINAL.md */
-const allowedConfirm = /\[CONFIRM A\d+\]/gi;
+const SCAN_EXT = new Set(['.html', '.xml', '.txt', '.json', '.webmanifest']);
 
 /** @param {string} dir */
-async function walkHtml(dir) {
+async function walk(dir) {
 	/** @type {string[]} */
 	const files = [];
 	const entries = await readdir(dir, { withFileTypes: true });
 	for (const entry of entries) {
 		const full = path.join(dir, entry.name);
 		if (entry.isDirectory()) {
-			files.push(...(await walkHtml(full)));
-		} else if (entry.isFile() && entry.name.endsWith('.html')) {
+			files.push(...(await walk(full)));
+		} else if (entry.isFile() && SCAN_EXT.has(path.extname(entry.name))) {
 			files.push(full);
 		}
 	}
 	return files;
 }
 
-const htmlFiles = await walkHtml(dist);
-/** @type {Array<{ file: string, matches: string[] }>} */
+const files = await walk(dist);
+/** @type {Array<{ file: string, context: string }>} */
 const hits = [];
-/** @type {Set<string>} */
-const blockingA = new Set();
 
-for (const file of htmlFiles) {
+for (const file of files) {
 	const text = await readFile(file, 'utf8');
-	const withoutAllowed = text.replace(allowedConfirm, '');
-	const found = withoutAllowed.match(/PLACEHOLDER|\[CONFIRM[^\]]*\]/g) ?? [];
-	if (found.length === 0) {
-		const aMarks = text.match(allowedConfirm) ?? [];
-		for (const m of aMarks) blockingA.add(m);
-		continue;
+	const re = /PLACEHOLDER|\[CONFIRM[^\]]*\]/gi;
+	let match;
+	while ((match = re.exec(text)) !== null) {
+		const start = Math.max(0, match.index - 20);
+		const end = Math.min(text.length, match.index + match[0].length + 40);
+		hits.push({
+			file: path.relative(root, file),
+			context: text.slice(start, end).replace(/\s+/g, ' '),
+		});
 	}
-	const unique = [...new Set(found.map((m) => m.slice(0, 48)))];
-	hits.push({ file: path.relative(root, file), matches: unique });
-	const aMarks = text.match(allowedConfirm) ?? [];
-	for (const m of aMarks) blockingA.add(m);
 }
 
 if (hits.length > 0) {
 	console.error(
-		'check-placeholders: production HTML still contains PLACEHOLDER or non-A# [CONFIRM — fix copy or keep it on staging only.\n',
+		'check-placeholders: production dist still contains PLACEHOLDER or [CONFIRM …] — fail.\n',
 	);
 	for (const hit of hits) {
-		console.error(`  ${hit.file}: ${hit.matches.join(', ')}`);
+		console.error(`  ${hit.file}: …${hit.context}…`);
 	}
 	process.exit(1);
 }
 
-if (blockingA.size > 0) {
-	console.log(
-		`check-placeholders: ok with open answers still present: ${[...blockingA].sort().join(', ')}`,
+/** A11 — production From mailbox; never invent (CONTENT_FINAL open answer). */
+const enquiryFrom = (process.env.ENQUIRY_FROM || '').trim();
+if (!enquiryFrom || /CONFIRM/i.test(enquiryFrom)) {
+	console.error(
+		'check-placeholders: [CONFIRM A11] production mail From is not set.\n' +
+			'  Set ENQUIRY_FROM to the confirmed mailbox (or drop a config file outside public_html).\n' +
+			'  Do not invent an address — confirm with Kiraann first.',
 	);
-} else {
-	console.log(`check-placeholders: ok (${htmlFiles.length} HTML files)`);
+	process.exit(1);
 }
+
+console.log(`check-placeholders: ok (${files.length} files; ENQUIRY_FROM set)`);

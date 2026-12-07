@@ -1,3 +1,4 @@
+import { hasConfirmNote, stripConfirmNotes } from './confirm-text';
 import { site } from '../data/site';
 
 export type BreadcrumbItem = {
@@ -119,6 +120,9 @@ export function faqPageJsonLd(faqs: Array<{ question: string; answer: string }>)
 }
 
 export function localBusinessJsonLd() {
+	/** Phase 15.2 — never emit [CONFIRM] in JSON-LD; omit unconfirmed hours (A2). */
+	const hoursConfirmed = !hasConfirmNote(site.hours) && !site.hours.includes('PLACEHOLDER');
+
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'LocalBusiness',
@@ -139,7 +143,7 @@ export function localBusinessJsonLd() {
 			latitude: site.geo.latitude,
 			longitude: site.geo.longitude,
 		},
-		openingHours: site.hours,
+		...(hoursConfirmed ? { openingHours: stripConfirmNotes(site.hours) } : {}),
 		areaServed: {
 			'@type': 'City',
 			name: 'Hyderabad',

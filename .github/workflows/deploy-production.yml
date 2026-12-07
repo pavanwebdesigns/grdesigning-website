@@ -1,0 +1,51 @@
+name: Deploy production
+
+# Production is NEVER deploy-staging or main.
+# Manual only (+ optional version tags). Do not attach a domain to deploy-production here.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build production
+        env:
+          PUBLIC_SITE_ENV: production
+          PUBLIC_INCLUDE_DRAFTS: 'false'
+          PUBLIC_SHOW_DRAFT_MARKERS: 'false'
+          PUBLIC_FORM_ENDPOINT: /api/enquiry.php
+          # A11 — set repo secret ENQUIRY_FROM when Kiraann confirms the mailbox. Unset → guard fails.
+          ENQUIRY_FROM: ${{ secrets.ENQUIRY_FROM }}
+        run: npm run build:prod
+
+      - name: Publish dist to deploy-production
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy-production
+          publish_dir: ./dist
+          force_orphan: false
+          commit_message: 'production build ${{ github.sha }}'
