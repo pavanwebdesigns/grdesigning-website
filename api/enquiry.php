@@ -178,9 +178,17 @@ $lines[] = 'Message:';
 $lines[] = $message;
 $body = implode("\n", $lines);
 
-$from = (string) $config['from'];
+$from = (string) ($config['from'] ?? '');
 $fromName = (string) $config['from_name'];
 $to = (string) $config['to'];
+
+// Production From is [CONFIRM A11] until set outside public_html / ENQUIRY_FROM — do not invent.
+if ($from === '' || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
+	http_response_code(503);
+	echo json_encode(['ok' => false, 'error' => 'mail_from_unconfigured']);
+	exit;
+}
+
 $headers = [];
 $headers[] = 'From: ' . sprintf('%s <%s>', $fromName, $from);
 $headers[] = 'MIME-Version: 1.0';
