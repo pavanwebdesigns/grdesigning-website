@@ -38,7 +38,9 @@ const { src, alt, variant = 'browser', class: className = '' } = Astro.props;
 							alt={alt}
 							widths={[640, 960, 1280, 1600]}
 							sizes="(min-width: 1024px) 70vw, 100vw"
-							formats={['avif', 'webp']}
+							formats={['webp']}
+							fallbackFormat="webp"
+							quality={80}
 							loading="lazy"
 							class="h-full w-full object-cover object-top"
 						/>
@@ -62,7 +64,9 @@ const { src, alt, variant = 'browser', class: className = '' } = Astro.props;
 							alt={alt}
 							widths={[390, 780, 1170]}
 							sizes="(min-width: 768px) 20rem, 70vw"
-							formats={['avif', 'webp']}
+							formats={['webp']}
+							fallbackFormat="webp"
+							quality={80}
 							loading="lazy"
 							class="h-full w-full object-cover object-top"
 						/>

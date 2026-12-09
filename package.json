@@ -7,8 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "build:prod": "PUBLIC_SITE_ENV=production PUBLIC_INCLUDE_DRAFTS=false PUBLIC_SHOW_DRAFT_MARKERS=false PUBLIC_FORM_ENDPOINT=/api/enquiry.php astro build && node scripts/check-production.mjs && node scripts/check-placeholders.mjs",
+    "build": "astro build && node scripts/check-images.mjs",
+    "build:prod": "PUBLIC_SITE_ENV=production PUBLIC_INCLUDE_DRAFTS=false PUBLIC_SHOW_DRAFT_MARKERS=false PUBLIC_FORM_ENDPOINT=/api/enquiry.php astro build && node scripts/check-images.mjs && node scripts/check-production.mjs && node scripts/check-placeholders.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "screenshots": "node scripts/screenshots.mjs"

@@ -75,11 +75,13 @@ function bindClicks(): void {
 			if (!anchor) return;
 			const href = anchor.getAttribute('href') ?? '';
 			if (/wa\.me|whatsapp\.com|whatsapp:/i.test(href) || anchor.hasAttribute('data-whatsapp-fab')) {
-				track('click_whatsapp');
+				track('click_whatsapp', {
+					source: anchor.hasAttribute('data-whatsapp-fab') ? 'floating' : 'link',
+				});
 				return;
 			}
 			if (href.startsWith('tel:')) {
-				track('click_phone');
+				track('click_call');
 				return;
 			}
 			if (href.startsWith('mailto:')) {

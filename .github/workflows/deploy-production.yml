@@ -31,12 +31,21 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Check GA4 variable
+        env:
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
+        run: |
+          if [ -z "$PUBLIC_GA4_ID" ]; then
+            echo "::warning::PUBLIC_GA4_ID repo variable is empty — production build will ship without GA4"
+          fi
+
       - name: Build production
         env:
           PUBLIC_SITE_ENV: production
           PUBLIC_INCLUDE_DRAFTS: 'false'
           PUBLIC_SHOW_DRAFT_MARKERS: 'false'
           PUBLIC_FORM_ENDPOINT: /api/enquiry.php
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
           # A11 — set repo secret ENQUIRY_FROM when Kiraann confirms the mailbox. Unset → guard fails.
           ENQUIRY_FROM: ${{ secrets.ENQUIRY_FROM }}
         run: npm run build:prod

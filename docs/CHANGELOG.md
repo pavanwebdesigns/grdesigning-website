@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 18 — Analytics + redirects + image sizes (9 Dec 2026)
+
+- Production workflow passes `PUBLIC_GA4_ID` from repo variable (warns if empty; never hard-coded); staging stays GA-free
+- Contact events: verified `generate_lead` fires once per valid submit; `tel:` links track `click_call`; floating WhatsApp tracks `click_whatsapp`; documented in `docs/ANALYTICS.md`
+- `public/.htaccess`: single-hop HTTPS + `www.grdesigning.com` → `https://grdesigning.com`; exact-match 301s for `/index.html`, `/index.php`, `/services.html`, `/contact.html`, `/about.html`, `/portfolio.html`
+- Image pipeline: `fallbackFormat="webp"` + `quality={80}` across all `<Picture>`/`<Image>` components; `scripts/check-images.mjs` fails builds if any `dist/_astro` raster image > 600 kB or grows larger than its source
+
 ## Phase 17 — Production build pipeline (7 Dec 2026)
 
 - Manual `deploy-production.yml` (workflow_dispatch + `v*` tags) → branch `deploy-production` only; never staging/main

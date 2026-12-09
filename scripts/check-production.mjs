@@ -129,6 +129,21 @@ for (const slug of draftSlugs) {
 if (leaked.length) fail(`draft work pages in dist/work/: ${leaked.join(', ')}`);
 else ok(`no draft work pages (${draftSlugs.length} drafts excluded)`);
 
+// --- .htaccess redirects + www → non-www (Phase 18) ---
+const htaccessPath = path.join(dist, '.htaccess');
+try {
+	const ht = await readFile(htaccessPath, 'utf8');
+	const hasWwwRule = /www\\\.grdesigning\\\.com/i.test(ht) && /https:\/\/%1%\{REQUEST_URI\}/i.test(ht);
+	const oldPaths = ['services\\.html', 'contact\\.html', 'about\\.html', 'portfolio\\.html', 'index\\.html', 'index\\.php'];
+	const missingRedirects = oldPaths.filter((p) => !ht.includes(p));
+	if (!hasWwwRule) fail('.htaccess missing single-hop www.grdesigning.com → https://grdesigning.com rule');
+	else ok('.htaccess has single-hop www → non-www rule (note: live www 301 can only be tested on production)');
+	if (missingRedirects.length) fail(`.htaccess missing 301 rules: ${missingRedirects.join(', ')}`);
+	else ok('.htaccess has all 6 exact-match old-URL 301 redirects');
+} catch {
+	fail('.htaccess missing from dist/');
+}
+
 console.log('check-production:');
 for (const line of passes) console.log(`  ✓ ${line}`);
 for (const line of failures) console.error(`  ✗ ${line}`);
