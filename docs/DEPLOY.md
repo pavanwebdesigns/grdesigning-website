@@ -28,7 +28,7 @@ Per environment (`staging` / `production`), same names:
 
 | Name | Kind | Notes |
 |------|------|--------|
-| `FTP_SERVER` | secret | required |
+| `FTP_SERVER` | secret | required — Hostinger **FTP hostname only** (e.g. `ftp.gr.iampavan.com` or `srvXXXX.hostinger.com`). No `ftp://`, path, or port. |
 | `FTP_USERNAME` | secret | required |
 | `FTP_PASSWORD` | secret | required |
 | `FTP_SERVER_DIR` | secret | optional, default `./` (must end with `/`) |

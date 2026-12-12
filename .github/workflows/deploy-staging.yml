@@ -72,21 +72,39 @@ jobs:
             echo "skipped=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # Strip schemes/paths/ports people paste from hPanel (never echo the host).
+          HOST="$FTP_SERVER"
+          HOST="${HOST#ftps://}"
+          HOST="${HOST#ftp://}"
+          HOST="${HOST#FTPS://}"
+          HOST="${HOST#FTP://}"
+          HOST="${HOST%%/*}"
+          HOST="${HOST%%:*}"
+          if [ -z "$HOST" ]; then
+            echo "::error::FTP_SERVER is empty after sanitising. Use the Hostinger FTP hostname only (e.g. ftp.example.com or srvXXXX.hostinger.com), not a URL."
+            exit 1
+          fi
+          if ! getent hosts "$HOST" >/dev/null 2>&1 && ! host "$HOST" >/dev/null 2>&1; then
+            echo "::error::FTP_SERVER hostname does not resolve (ENOTFOUND). In hPanel → Files → FTP Accounts, copy the FTP hostname (often ftp.<domain> or srvXXXX.hostinger.com). Length=${#HOST}."
+            exit 1
+          fi
           DIR="${FTP_SERVER_DIR:-./}"
           case "$DIR" in
             */) ;;
             *) DIR="${DIR}/" ;;
           esac
           PROTO="${FTP_PROTOCOL:-ftps}"
+          echo "host=$HOST" >> "$GITHUB_OUTPUT"
           echo "protocol=$PROTO" >> "$GITHUB_OUTPUT"
           echo "server_dir=$DIR" >> "$GITHUB_OUTPUT"
           echo "skipped=false" >> "$GITHUB_OUTPUT"
+          echo "FTP preflight ok (protocol=$PROTO, host length=${#HOST})"
 
       - name: FTP deploy
         if: steps.ftp.outputs.skipped != 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.ftp.outputs.host }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ steps.ftp.outputs.protocol }}
