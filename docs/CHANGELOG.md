@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 22 — FTP deploy from GitHub Actions (13 Dec 2026)
+
+- `dist/version.json` after every build; staging footer shows `build <sha> · <date>`
+- Staging + production workflows: environment FTP upload (`SamKirkland/FTP-Deploy-Action@v4.3.5`), wrong-server `SITE_URL` guard, live `version.json` proof
+- Removed Hostinger webhook step from staging; `docs/DEPLOY.md`; `scripts/stale-files.mjs`
+- `.htaccess` denies `.ftp-deploy-sync-state.json`
+
 ## Phase 21 — Client websites live (12 Dec 2026)
 
 - `permissionConfirmed: true` on 10 client sites; role → “Website design & development”; unconfirmed years omitted

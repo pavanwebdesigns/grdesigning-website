@@ -21,6 +21,18 @@ RewriteRule ^contact\.html$ /contact/ [L,R=301,NC]
 RewriteRule ^about\.html$ /about/ [L,R=301,NC]
 RewriteRule ^portfolio\.html$ /work/ [L,R=301,NC]
 
+# Phase 22 — hide FTP-Deploy-Action sync state (403)
+<Files ".ftp-deploy-sync-state.json">
+	Require all denied
+</Files>
+# Apache 2.2 fallback (some Hostinger stacks)
+<IfModule !mod_authz_core.c>
+	<Files ".ftp-deploy-sync-state.json">
+		Order allow,deny
+		Deny from all
+	</Files>
+</IfModule>
+
 # Enquiry API: POST only; block rate-limit store and config
 RewriteRule ^api/rate-limit/ - [F,L]
 RewriteRule ^api/enquiry-config\.php$ - [F,L]

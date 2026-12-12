@@ -9,6 +9,7 @@ import LogoTagline from './LogoTagline.astro';
 import NavIcon from './NavIcon.astro';
 import { showDraftMarkers } from '../lib/drafts';
 import { hasConfirmNote } from '../lib/confirm-text';
+import { isStaging } from '../lib/site-env';
 
 const year = new Date().getFullYear();
 const showBlog = await hasBlog();
@@ -16,6 +17,19 @@ const services = await getServices();
 const work = await getPublishableWork();
 /** Hide unconfirmed “Since …” when draft markers are off (Phase 11a). */
 const showSince = showDraftMarkers || !hasConfirmNote(String(site.foundingYear));
+/** Phase 22 — staging-only build stamp (production: no visible stamp). */
+const buildSha = String(import.meta.env.PUBLIC_BUILD_SHA || '').trim();
+const buildAt = String(import.meta.env.PUBLIC_BUILD_AT || '').trim();
+const shortSha = buildSha ? buildSha.slice(0, 7) : '';
+const stampDate = buildAt
+	? new Date(buildAt).toLocaleDateString('en-GB', {
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric',
+			timeZone: 'UTC',
+		})
+	: '';
+const showBuildStamp = isStaging && Boolean(shortSha && stampDate);
 // Footer shows only the first 5 priority industries (by slug).
 const FOOTER_INDUSTRY_SLUGS = ['education', 'healthcare', 'restaurants', 'realty', 'business'];
 const allIndustryLinks = industriesWithProjects(work);
@@ -174,6 +188,13 @@ const serviceIcon = {
 			<span aria-hidden="true"> · </span>
 			<a href="/privacy/" class="link-draw text-paper/50 no-underline hover:text-accent">Privacy</a>
 		</p>
+		{
+			showBuildStamp && (
+				<p class="mt-[var(--space-2)] font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] text-paper/40">
+					build {shortSha} · {stampDate}
+				</p>
+			)
+		}
 	</Container>
 </footer>
 

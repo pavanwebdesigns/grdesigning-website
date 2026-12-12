@@ -4,6 +4,12 @@ name: Deploy production
 # Manual only (+ optional version tags). Do not attach a domain to deploy-production here.
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Git ref to build and deploy (rollback = last good commit SHA)'
+        required: false
+        default: main
+        type: string
   push:
     tags:
       - 'v*'
@@ -18,9 +24,16 @@ concurrency:
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && (inputs.ref || 'main') || github.ref }}
+
+      - name: Resolve deploy sha
+        id: meta
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node 24
         uses: actions/setup-node@v5
@@ -48,6 +61,8 @@ jobs:
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
           # A11 — set repo secret ENQUIRY_FROM when Kiraann confirms the mailbox. Unset → guard fails.
           ENQUIRY_FROM: ${{ secrets.ENQUIRY_FROM }}
+          GITHUB_SHA: ${{ steps.meta.outputs.sha }}
+          PUBLIC_BUILD_SHA: ${{ steps.meta.outputs.sha }}
         run: npm run build:prod
 
       - name: Publish dist to deploy-production
@@ -57,4 +72,102 @@ jobs:
           publish_branch: deploy-production
           publish_dir: ./dist
           force_orphan: false
-          commit_message: 'production build ${{ github.sha }}'
+          commit_message: 'production build ${{ steps.meta.outputs.sha }}'
+
+      - name: Wrong-server guard
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ "$SITE_URL" != "https://grdesigning.com" ]; then
+            echo "::error::Wrong-server guard: production expects vars.SITE_URL=https://grdesigning.com (got '${SITE_URL:-<empty>}'). Refusing FTP upload."
+            exit 1
+          fi
+          echo "SITE_URL ok: $SITE_URL"
+
+      - name: Require FTP secrets
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+          FTP_PROTOCOL: ${{ secrets.FTP_PROTOCOL }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::FTP_SERVER / FTP_USERNAME / FTP_PASSWORD required in production environment — failing."
+            exit 1
+          fi
+          DIR="${FTP_SERVER_DIR:-./}"
+          case "$DIR" in
+            */) ;;
+            *) DIR="${DIR}/" ;;
+          esac
+          PROTO="${FTP_PROTOCOL:-ftps}"
+          echo "protocol=$PROTO" >> "$GITHUB_OUTPUT"
+          echo "server_dir=$DIR" >> "$GITHUB_OUTPUT"
+        id: ftp
+
+      - name: FTP deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ steps.ftp.outputs.protocol }}
+          local-dir: ./dist/
+          server-dir: ${{ steps.ftp.outputs.server_dir }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+
+      - name: Prove live (version.json + smoke)
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          EXPECT_SHA: ${{ steps.meta.outputs.sha }}
+        run: |
+          set -e
+          CB=$(date +%s)
+          OK=0
+          for i in 1 2 3 4 5 6; do
+            echo "Attempt $i/6…"
+            BODY=$(curl -fsS -H 'Cache-Control: no-cache' "${SITE_URL}/version.json?cb=${CB}-${i}" || true)
+            if [ -n "$BODY" ]; then
+              echo "$BODY"
+              GOT=$(node -e 'const j=JSON.parse(process.argv[1]); process.stdout.write(String(j.sha||""))' "$BODY" || true)
+              if [ "$GOT" = "$EXPECT_SHA" ]; then
+                echo "Live version.json sha matches $EXPECT_SHA"
+                OK=1
+                break
+              fi
+              echo "sha mismatch: got '${GOT}' want '${EXPECT_SHA}'"
+            else
+              echo "fetch failed or empty"
+            fi
+            if [ "$i" -lt 6 ]; then sleep 10; fi
+          done
+          if [ "$OK" != "1" ]; then
+            echo "::error::version.json on ${SITE_URL} did not match this run's sha after 6 tries"
+            exit 1
+          fi
+
+          for path in / /work/ /contact/; do
+            CODE=$(curl -o /dev/null -sS -w '%{http_code}' -H 'Cache-Control: no-cache' "${SITE_URL}${path}")
+            echo "${path} → ${CODE}"
+            if [ "$CODE" != "200" ]; then
+              echo "::error::${SITE_URL}${path} returned ${CODE}, expected 200"
+              exit 1
+            fi
+          done
+
+          HOME_HTML=$(curl -fsS -H 'Cache-Control: no-cache' "${SITE_URL}/")
+          if echo "$HOME_HTML" | grep -qi 'noindex'; then
+            echo "::error::home HTML contains noindex"
+            exit 1
+          fi
+
+          SYNC_CODE=$(curl -o /dev/null -sS -w '%{http_code}' -H 'Cache-Control: no-cache' "${SITE_URL}/.ftp-deploy-sync-state.json" || true)
+          echo ".ftp-deploy-sync-state.json → ${SYNC_CODE}"
+          if [ "$SYNC_CODE" != "403" ]; then
+            echo "::error::expected 403 for /.ftp-deploy-sync-state.json, got ${SYNC_CODE}"
+            exit 1
+          fi

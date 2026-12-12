@@ -15,6 +15,7 @@ concurrency:
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
+    environment: staging
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -33,6 +34,8 @@ jobs:
           PUBLIC_SITE_ENV: staging
           PUBLIC_INCLUDE_DRAFTS: 'true'
           PUBLIC_FORM_ENDPOINT: /api/enquiry.php
+          GITHUB_SHA: ${{ github.sha }}
+          PUBLIC_BUILD_SHA: ${{ github.sha }}
         run: npm run build
 
       - name: Publish dist to deploy-staging
@@ -45,14 +48,82 @@ jobs:
           force_orphan: false
           commit_message: 'staging build ${{ github.sha }}'
 
-      - name: Trigger Hostinger deploy webhook
+      - name: Wrong-server guard
         env:
-          HOOK: ${{ secrets.HOSTINGER_WEBHOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
-          sleep 10
-          if [ -n "$HOOK" ]; then
-            curl -fsS -X POST "$HOOK"
-            echo "Hostinger deploy triggered"
-          else
-            echo "::warning::HOSTINGER_WEBHOOK_URL secret not set"
+          if [ "$SITE_URL" != "https://gr.iampavan.com" ]; then
+            echo "::error::Wrong-server guard: staging expects vars.SITE_URL=https://gr.iampavan.com (got '${SITE_URL:-<empty>}'). Refusing FTP upload."
+            exit 1
+          fi
+          echo "SITE_URL ok: $SITE_URL"
+
+      - name: FTP upload
+        id: ftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+          FTP_PROTOCOL: ${{ secrets.FTP_PROTOCOL }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::warning::FTP_SERVER / FTP_USERNAME / FTP_PASSWORD missing in staging environment — skipping FTP upload."
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DIR="${FTP_SERVER_DIR:-./}"
+          case "$DIR" in
+            */) ;;
+            *) DIR="${DIR}/" ;;
+          esac
+          PROTO="${FTP_PROTOCOL:-ftps}"
+          echo "protocol=$PROTO" >> "$GITHUB_OUTPUT"
+          echo "server_dir=$DIR" >> "$GITHUB_OUTPUT"
+          echo "skipped=false" >> "$GITHUB_OUTPUT"
+
+      - name: FTP deploy
+        if: steps.ftp.outputs.skipped != 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ steps.ftp.outputs.protocol }}
+          local-dir: ./dist/
+          server-dir: ${{ steps.ftp.outputs.server_dir }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+
+      - name: Prove live (version.json)
+        if: steps.ftp.outputs.skipped != 'true'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          EXPECT_SHA: ${{ github.sha }}
+        run: |
+          set -e
+          CB=$(date +%s)
+          OK=0
+          for i in 1 2 3 4 5 6; do
+            echo "Attempt $i/6…"
+            BODY=$(curl -fsS -H 'Cache-Control: no-cache' "${SITE_URL}/version.json?cb=${CB}-${i}" || true)
+            if [ -n "$BODY" ]; then
+              echo "$BODY"
+              GOT=$(node -e 'const j=JSON.parse(process.argv[1]); process.stdout.write(String(j.sha||""))' "$BODY" || true)
+              if [ "$GOT" = "$EXPECT_SHA" ]; then
+                echo "Live version.json sha matches $EXPECT_SHA"
+                OK=1
+                break
+              fi
+              echo "sha mismatch: got '${GOT}' want '${EXPECT_SHA}'"
+            else
+              echo "fetch failed or empty"
+            fi
+            if [ "$i" -lt 6 ]; then sleep 10; fi
+          done
+          if [ "$OK" != "1" ]; then
+            echo "::error::version.json on ${SITE_URL} did not match this run's sha after 6 tries"
+            exit 1
           fi
