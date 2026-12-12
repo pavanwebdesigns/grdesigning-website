@@ -1098,3 +1098,45 @@ Facts from GSC/GA4 (Grok, 9 Dec): Domain property `sc-domain:grdesigning.com` ve
 
 ### 19.1 — Remove "Acme Co" from the header mini-visual (Claude audit, 12 Dec 2026)
 Live audit of all 20 production pages: every page shows the text "Leads 128 · Open 24 · Won 9 · New lead · Won · Acme Co · Deal closed" from the Services dropdown CRM mini-visual. "Acme Co" is a placeholder company name and reads fake on a real agency site. Replace it with clearly generic sample labels that name no company: "New enquiry · Website" / "Proposal sent" / "Project won". Keep the numbers as obviously illustrative (no "clients", "revenue" or real-sounding claims). Grep the whole repo for "Acme" and remove every occurrence. Commit `Phase 19.1: remove Acme placeholder`.
+
+## PHASE 20 — Product concepts: HR Portal, ATS, Talent Matcher, Restaurant POS (Pavan, 12 Dec 2026)
+Screens are ready in `docs/incoming/{hr-portal,ats,matcher,restaurant}/` (20 PNGs, already cleaned by Claude: no Webmobilez / Yantra / O'Luna names, no tool watermark). Commit `Phase 20: product concepts`. Ship target: production TODAY, so keep scope tight.
+
+### Facts & honesty rules (hard — Facts rule in AGENTS.md applies)
+- HR Portal, ATS, Talent Matcher were designed and front-end developed by **Pavan at Webmobilez**. Display permission is granted; **no code, no raw design files and no links to Webmobilez systems** go into this repo or the site.
+- All 4 are shown as **concepts**, never as GR client projects. No client names, no outcomes, no numbers, no testimonials. The sample data inside the screenshots is fictional — say so in one small line on each page.
+- Design was AI-assisted (UX Pilot) — the credit line must say "AI-assisted".
+- Restaurant POS: anonymised version of the old `oluna-restaurant-pos` entry. After this phase the strings "O'Luna", "O'Sole", "OLuna", "Osole" must not appear anywhere in `src/` or `dist/` (grep both, case-insensitive). The old `src/assets/work/oluna-restaurant-pos/` images contain the brand → stop using them (delete the folder if nothing else imports it).
+
+### 1. Schema (`src/content.config.ts`)
+- `type`: add `'concept'` → `z.enum(['client', 'product', 'concept'])`.
+- New optional field `credit: z.string()` — one line shown under the title on cards and case pages.
+- Concepts count as publishable (`permissionConfirmed: true`), but must NEVER appear in: home "Selected work", client-logo marquee, industries "N projects" counts, or any "projects delivered" stat.
+
+### 2. Assets
+Copy each folder to `src/assets/work/<slug>/` (keep file names). Render through the existing WebP pipeline (≤ 600 kB guard). `restaurant-01-floor-view.png` is a tall page (1024×2686): use it only in the gallery, with a fixed-height frame and `object-position: top`; never as a cover.
+
+### 3. Four work entries (`src/content/work/`)
+| slug | title | type | status | industry | services | cover | credit |
+|---|---|---|---|---|---|---|---|
+| `hr-portal` | HR Portal | concept | concept | HR & recruitment | ui-ux, apps | hr-portal-02-dashboard | Product design (AI-assisted) & front-end development by Pavan at Webmobilez |
+| `ats-enterprise` | ATS — Applicant Tracking System | concept | concept | HR & recruitment | ui-ux, apps | ats-02-analytics-overview | same as above |
+| `talent-matcher` | Talent Matcher — JD to résumé matching | concept | concept | HR & recruitment | ui-ux, apps | matcher-02-analysis-report | same as above |
+| `restaurant-pos` | Restaurant POS, Kitchen Display & Admin | concept | concept | Restaurants | ui-ux, apps | restaurant-06-admin-overview | Product concept — design (AI-assisted) & front-end development by our team |
+Rename `oluna-restaurant-pos.md` → `restaurant-pos.md` (it was never in production, no redirect needed). Remove every [CONFIRM] from it.
+
+**Summaries (use exactly):**
+- HR Portal: "An employee self-service portal: shifts and attendance, leave requests with live balance, payslips, holidays and expense claims — on one dashboard."
+- ATS: "Recruitment workspace for hiring teams: pipeline analytics, recruiter performance, activity logs and an internal training library."
+- Talent Matcher: "Upload a job description and a batch of résumés; the tool scores each candidate against the JD and shows matched skills, partial matches and gaps with evidence from the résumé."
+- Restaurant POS: "Three connected apps for one restaurant group: floor and ordering for service staff, a kitchen display for each station, and an owner dashboard for sales across branches."
+
+Each case page: summary, a "What's inside" list (3–5 bullets taken ONLY from what the screenshots show), the gallery in file order, the credit line, and the small line "Screens use sample data."
+
+### 4. Where they show
+- `/work/`: a separate section **"Product concepts"** below client work, with a "Concept" badge on each card. Filter chip "Concepts".
+- Services → Apps, Portals & CRM and UI/UX: include them in related work, with the Concept badge, AFTER real client/product work.
+- Industries: add "HR & recruitment" to the **Business & corporate** group regex (`hr|recruit`); restaurants already map. Concepts are excluded from the group project counts (rule above) but may appear in a card's "Our work" row with the Concept badge.
+
+### 5. Checks
+`npm run build` + `npm run build:prod` pass; image guard passes; grep for O'Luna/O'Sole/Webmobilez/Yantra/uxpilot in `src/` and `dist/` returns nothing; home Selected work unchanged; industries counts unchanged in production. Check /work/ and the 4 case pages at 1440 and 390, light + dark. Report commit, Actions run, the grep output, and the page URLs.
