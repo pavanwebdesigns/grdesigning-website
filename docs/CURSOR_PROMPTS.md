@@ -1140,3 +1140,16 @@ Each case page: summary, a "What's inside" list (3–5 bullets taken ONLY from w
 
 ### 5. Checks
 `npm run build` + `npm run build:prod` pass; image guard passes; grep for O'Luna/O'Sole/Webmobilez/Yantra/uxpilot in `src/` and `dist/` returns nothing; home Selected work unchanged; industries counts unchanged in production. Check /work/ and the 4 case pages at 1440 and 390, light + dark. Report commit, Actions run, the grep output, and the page URLs.
+
+### 21 — Show client websites in production (Pavan decision, 12 Dec 2026)
+Pavan decided the client websites should be visible in production. Commit `Phase 21: client websites live`. Run AFTER Phase 20, in the same session.
+1. Set `permissionConfirmed: true` for: `little-daffodils`, `little-intellects`, `fk-healthcare`, `saanvi-group`, `amma-devi-foundation`, `lorven-realty`, `digital-strategiez`, `atla-imports-exports`, `peerlearnz`, `vedas-rapsh-tech`.
+2. **Remove every `[CONFIRM …]` from these 10 files** (production guard fails otherwise). Do NOT invent replacements:
+   - `role`: "Website design & development" (Pavan built these).
+   - `year`: if the value is only a guess marked [CONFIRM], delete the `year` field (and make the card/case page render nicely without a year).
+   - summary: keep only the plain description sentence; delete the bracketed notes. `digital-strategiez`: keep "Marketing site for a digital agency in Troy, Michigan."
+   - Delete any "challenge"/"approach" text that is only a placeholder.
+3. **Real covers:** every one of these has screenshots in `src/assets/work/<slug>/` (`desktop-1440-fold.webp`, `mobile-390-fold.webp`, full pages). Set `cover` to `desktop-1440-fold.webp` and `gallery` to [desktop-1440-full, mobile-390-full] — no `placeholder-work-*.png` may remain on any of the 10. Industries cards must now show these thumbnails.
+4. **Little Daffodils:** `liveUrl` → `https://www.littledaffodilspreschool.com` (it still points to school.iampavan.com — a staging URL must never appear in production). Re-capture its screenshots from the live .com site with `scripts/screenshots.mjs` (the current ones are from staging).
+5. Archive tier stays as is (archive cards link to `liveUrl` when present, else to the case page). Industries counts now include these projects — check that no card says "Ask for examples" any more where a project exists.
+6. Checks: `build:prod` guard passes; grep `dist/` for `school.iampavan.com` and `CONFIRM` → nothing; /work/ in production build lists the 10 + 4 products + 4 concepts. Report commit, Actions run, and the production-build /work/ list.
