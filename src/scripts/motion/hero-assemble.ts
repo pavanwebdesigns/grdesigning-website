@@ -286,26 +286,26 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		});
 	}
 
+	/** Phase 16.2 — physics at fixed 60Hz; draw may be capped on mobile. */
+	const STEP_MS = 1000 / 60;
+	const MAX_STEPS = 4;
+	let lastFrame = 0;
 	let lastDraw = 0;
-	const FRAME_MS = 1000 / 30; // cap ~30fps — keeps TBT down without changing physics feel
+	let accum = 0;
+	let simTime = 0;
+
+	function useCappedPath(): boolean {
+		const fine = window.matchMedia('(pointer: fine)').matches;
+		const cores = navigator.hardwareConcurrency || 4;
+		return !fine || window.innerWidth < 700 || cores <= 4;
+	}
+
 	const pointerLive = () => mx > -1e3;
 
-	function frame(now: number) {
-		if (!running || stopped) {
-			raf = 0;
-			return;
-		}
-		raf = requestAnimationFrame(frame);
-		if (now - lastDraw < FRAME_MS) return;
-		lastDraw = now;
-
-		const el = now - t0;
-		if (phase === 'form' && el > DUR.form) show(now);
-		else if (phase === 'show' && el > DUR.show) leave(now);
-		else if (phase === 'leave' && el > DUR.leave) enter((cur + 1) % 3, now);
-
+	function stepPhysics(dtWall: number) {
+		simTime += dtWall;
 		dotA += (dotT - dotA) * (dotT > dotA ? 0.12 : 0.06);
-		const tt = now * 0.0011;
+		const tt = simTime * 0.0011;
 		const repel = pointerLive();
 		for (const p of P) {
 			const ambAmp = p.amb ? 6 : 0.7;
@@ -329,43 +329,87 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			p.x += p.vx;
 			p.y += p.vy;
 		}
+	}
 
+	function drawDots(useCircles: boolean) {
 		const c = ctx!;
 		c.setTransform(DPR, 0, 0, DPR, 0, 0);
 		c.clearRect(0, 0, W, H);
 
-		// One pass → four buckets (avoids 4× particle scans + arc())
-		c.beginPath();
-		for (const p of P) {
-			if (p.amb && !p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-		}
+		const plot = (test: (p: Particle) => boolean) => {
+			c.beginPath();
+			for (const p of P) {
+				if (!test(p)) continue;
+				if (useCircles) {
+					c.moveTo(p.x + p.r, p.y);
+					c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+				} else {
+					c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+				}
+			}
+		};
+
+		plot((p) => p.amb && !p.acc);
 		c.fillStyle = ink;
 		c.globalAlpha = 0.32;
 		c.fill();
 
-		c.beginPath();
-		for (const p of P) {
-			if (p.amb && p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-		}
+		plot((p) => p.amb && p.acc);
 		c.fillStyle = acc;
 		c.globalAlpha = 0.5;
 		c.fill();
 
-		c.beginPath();
-		for (const p of P) {
-			if (!p.amb && !p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-		}
+		plot((p) => !p.amb && !p.acc);
 		c.fillStyle = ink;
 		c.globalAlpha = dotA * 0.78;
 		c.fill();
 
-		c.beginPath();
-		for (const p of P) {
-			if (!p.amb && p.acc) c.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-		}
+		plot((p) => !p.amb && p.acc);
 		c.fillStyle = acc;
 		c.globalAlpha = dotA;
 		c.fill();
+	}
+
+	function frame(now: number) {
+		if (!running || stopped) {
+			raf = 0;
+			return;
+		}
+		raf = requestAnimationFrame(frame);
+
+		// Phase timers stay wall-clock (independent of physics step rate).
+		const el = now - t0;
+		if (phase === 'form' && el > DUR.form) show(now);
+		else if (phase === 'show' && el > DUR.show) leave(now);
+		else if (phase === 'leave' && el > DUR.leave) enter((cur + 1) % 3, now);
+
+		const capped = useCappedPath();
+		const drawMs = capped ? 1000 / 30 : 1000 / 60;
+
+		if (!lastFrame) lastFrame = now;
+		let delta = now - lastFrame;
+		lastFrame = now;
+		// Drop backlog after a long pause / tab return
+		if (delta > STEP_MS * MAX_STEPS * 2) delta = STEP_MS * MAX_STEPS;
+		accum += delta;
+
+		let steps = 0;
+		while (accum >= STEP_MS && steps < MAX_STEPS) {
+			stepPhysics(STEP_MS);
+			accum -= STEP_MS;
+			steps += 1;
+		}
+		if (steps === MAX_STEPS) accum = 0;
+
+		if (now - lastDraw < drawMs) return;
+		lastDraw = now;
+		drawDots(!capped);
+	}
+
+	function resetClock(now: number) {
+		lastFrame = now;
+		lastDraw = 0;
+		accum = 0;
 	}
 
 	function startLoop() {
@@ -382,6 +426,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		enter(0, now);
 		started = true;
 		running = !document.hidden;
+		resetClock(now);
 		if (running) raf = requestAnimationFrame(frame);
 	}
 
@@ -451,7 +496,9 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const io = new IntersectionObserver((es) => {
 		running = Boolean(es[0]?.isIntersecting) && !document.hidden;
 		if (running && started && !raf) {
-			t0 = performance.now();
+			const now = performance.now();
+			t0 = now;
+			resetClock(now);
 			raf = requestAnimationFrame(frame);
 		}
 	});
@@ -461,7 +508,9 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	const onVis = () => {
 		running = !document.hidden;
 		if (running && started && !raf) {
-			t0 = performance.now();
+			const now = performance.now();
+			t0 = now;
+			resetClock(now);
 			raf = requestAnimationFrame(frame);
 		}
 	};

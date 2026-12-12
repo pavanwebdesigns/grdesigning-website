@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 16.2 — Fixed-timestep hero physics (12 Dec 2026)
+
+- Physics + `dotA` run at fixed 16.667ms steps (max 4/rAF), independent of draw rate
+- Draw: 60fps on fine-pointer desktop ≥700px; 30fps cap on touch / narrow / ≤4 cores
+- Circles on desktop; square dots only on the capped path
+
 ## Phase 18 — Analytics + redirects + image sizes (9 Dec 2026)
 
 - Production workflow passes `PUBLIC_GA4_ID` from repo variable (warns if empty; never hard-coded); staging stays GA-free
