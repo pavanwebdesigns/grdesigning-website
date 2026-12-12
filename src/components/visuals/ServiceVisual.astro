@@ -151,13 +151,13 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 						</div>
 						<div class="mt-auto grid grid-cols-2 gap-[var(--space-2)]" data-sv-kanban>
 							<div class="rounded-[var(--radius-sm)] border border-line bg-surface p-[var(--space-2)]" data-sv-col-new>
-								<p class="mb-[var(--space-1)] font-mono text-[0.55rem] uppercase text-muted">New lead</p>
+								<p class="mb-[var(--space-1)] font-mono text-[0.55rem] uppercase text-muted">New</p>
 								{!isStatic && (
 									<div
 										class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-sans text-[length:var(--text-label)] font-medium"
 										data-sv-kanban-card
 									>
-										Acme Co
+										New enquiry · Website
 									</div>
 								)}
 							</div>
@@ -168,7 +168,7 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 										class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-2)] py-[var(--space-1)] font-sans text-[length:var(--text-label)] font-medium"
 										data-sv-kanban-card
 									>
-										Acme Co
+										Project won
 									</div>
 								) : (
 									<div class="h-6" data-sv-won-slot />
@@ -182,7 +182,7 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 							]}
 							data-sv-toast
 						>
-							Deal closed
+							Proposal sent
 						</div>
 					</div>
 				</div>

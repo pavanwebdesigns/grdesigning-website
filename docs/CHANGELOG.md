@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 19.1 — Remove Acme placeholder (12 Dec 2026)
+
+- Services CRM mini-visual: “Acme Co” / “Deal closed” → “New enquiry · Website” / “Proposal sent” / “Project won”
+
 ## Phase 15.10 — Hero progress bars (12 Dec 2026)
 
 - Replaced “Website · Parent app · Office portal” labels with 3 slim progress bars (40×3px, 12px gap, 44×24 hit area)
