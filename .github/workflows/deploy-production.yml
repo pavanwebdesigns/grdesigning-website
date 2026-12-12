@@ -92,36 +92,8 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
           FTP_PROTOCOL: ${{ secrets.FTP_PROTOCOL }}
-        run: |
-          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
-            echo "::error::FTP_SERVER / FTP_USERNAME / FTP_PASSWORD required in production environment — failing."
-            exit 1
-          fi
-          HOST="$FTP_SERVER"
-          HOST="${HOST#ftps://}"
-          HOST="${HOST#ftp://}"
-          HOST="${HOST#FTPS://}"
-          HOST="${HOST#FTP://}"
-          HOST="${HOST%%/*}"
-          HOST="${HOST%%:*}"
-          if [ -z "$HOST" ]; then
-            echo "::error::FTP_SERVER is empty after sanitising. Use the Hostinger FTP hostname only."
-            exit 1
-          fi
-          if ! getent hosts "$HOST" >/dev/null 2>&1 && ! host "$HOST" >/dev/null 2>&1; then
-            echo "::error::FTP_SERVER hostname does not resolve (ENOTFOUND). Copy the FTP hostname from hPanel → Files → FTP Accounts. Length=${#HOST}."
-            exit 1
-          fi
-          DIR="${FTP_SERVER_DIR:-./}"
-          case "$DIR" in
-            */) ;;
-            *) DIR="${DIR}/" ;;
-          esac
-          PROTO="${FTP_PROTOCOL:-ftps}"
-          echo "host=$HOST" >> "$GITHUB_OUTPUT"
-          echo "protocol=$PROTO" >> "$GITHUB_OUTPUT"
-          echo "server_dir=$DIR" >> "$GITHUB_OUTPUT"
-          echo "FTP preflight ok (protocol=$PROTO, host length=${#HOST})"
+          REQUIRE_FTP: 'true'
+        run: node scripts/ftp-preflight.mjs
 
       - name: FTP deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
