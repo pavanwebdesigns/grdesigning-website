@@ -88,9 +88,13 @@ const visitLabel = data.status === 'delivered' ? 'Preview ↗' : 'Visit site ↗
 
 	<div>
 		<div class="flex flex-wrap items-center gap-[var(--space-2)]">
-			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-				{data.client}
-			</p>
+			{
+				data.type !== 'concept' && (
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						{data.client}
+					</p>
+				)
+			}
 			{draft && <DraftBadge />}
 		</div>
 		<h3 class="mt-[var(--space-1)] font-display text-[length:var(--text-body)] font-semibold tracking-[var(--tracking-display)] md:text-[length:var(--text-h3)]">
@@ -108,10 +112,16 @@ const visitLabel = data.status === 'delivered' ? 'Preview ↗' : 'Visit site ↗
 				)
 			}
 		</h3>
-		{oneLine && <p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">{oneLine}</p>}
+		{
+			data.credit ? (
+				<p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">{data.credit}</p>
+			) : (
+				oneLine && <p class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">{oneLine}</p>
+			)
+		}
 		<div class="mt-[var(--space-2)] flex flex-wrap gap-[var(--space-2)]">
 			<Tag>{workTypeLabels[data.type]}</Tag>
-			<Tag>{statusLabel}</Tag>
+			{data.type !== 'concept' && <Tag>{statusLabel}</Tag>}
 		</div>
 		{
 			data.liveUrl && (

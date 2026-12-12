@@ -94,12 +94,18 @@ const statusLabel = workStatusPill(data.status, data.statusPill);
 					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 						({displayIndex})
 					</p>
-					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-						{data.client}
-					</p>
-					<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
-						·
-					</span>
+					{
+						data.type !== 'concept' && (
+							<>
+								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									{data.client}
+								</p>
+								<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
+									·
+								</span>
+							</>
+						)
+					}
 					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 						{data.year}
 					</p>
@@ -113,9 +119,14 @@ const statusLabel = workStatusPill(data.status, data.statusPill);
 						{data.title}
 					</a>
 				</h2>
+				{
+					data.credit && (
+						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{data.credit}</p>
+					)
+				}
 				<div class="mt-[var(--space-3)] flex flex-wrap gap-[var(--space-2)]">
 					<Tag>{workTypeLabels[data.type]}</Tag>
-					<Tag>{statusLabel}</Tag>
+					{data.type !== 'concept' && <Tag>{statusLabel}</Tag>}
 				</div>
 			</div>
 		</article>

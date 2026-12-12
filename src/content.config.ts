@@ -53,13 +53,17 @@ const work = defineCollection({
 			featured: z.boolean().default(false),
 			order: z.number(),
 			permissionConfirmed: z.boolean(),
-			/** client = built for a client; product = our own product (CASE_STUDIES / D13). */
-			type: z.enum(['client', 'product']),
+			/** client = client work; product = our product; concept = product concept (not client work). */
+			type: z.enum(['client', 'product', 'concept']),
 			role: z.string(),
 			stack: z.array(z.string()).default([]),
 			status: z.enum(['live', 'pilot', 'in-development', 'concept', 'delivered', 'private']),
 			/** Override status pill text (e.g. Little Daffodils → "Launching soon"). */
 			statusPill: z.string().min(1).optional(),
+			/** One-line credit under the title (concepts). */
+			credit: z.string().optional(),
+			/** Short “What’s inside” bullets for concept case pages (from screenshots only). */
+			whatsInside: z.array(z.string()).min(3).max(5).optional(),
 			/** featured = case study; archive = /work/ "More client work" only. */
 			tier: z.enum(['featured', 'archive']).default('featured'),
 			/** theme → label as "Theme customisation + development", never "custom design". */
@@ -76,6 +80,7 @@ const work = defineCollection({
 		})
 			.superRefine((data, ctx) => {
 				if (data.tier !== 'featured') return;
+				if (data.type === 'concept') return;
 				if (!data.challenge?.trim()) {
 					ctx.addIssue({
 						code: z.ZodIssueCode.custom,

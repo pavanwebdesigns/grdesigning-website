@@ -12,7 +12,8 @@ import { industriesWithProjects, industryForWork } from '../../lib/industries';
 import { breadcrumbJsonLd, serviceLabels } from '../../lib/seo';
 
 const all = await getPublishableWork();
-const projects = all.filter((p) => p.data.tier !== 'archive');
+const projects = all.filter((p) => p.data.tier !== 'archive' && p.data.type !== 'concept');
+const concepts = all.filter((p) => p.data.type === 'concept' && p.data.tier !== 'archive');
 const archive = all.filter((p) => p.data.tier === 'archive');
 
 const serviceFilterDefs = [
@@ -25,22 +26,28 @@ const serviceFilterDefs = [
 const typeFilterDefs = [
 	{ key: 'client', label: 'Client work' },
 	{ key: 'product', label: 'Our products' },
+	{ key: 'concept', label: 'Concepts' },
 ] as const;
 
+const serviceSource = [...projects, ...concepts];
 const serviceCounts: Record<string, number> = {};
 for (const key of ['ui-ux', 'web', 'apps', 'branding'] as const) {
-	serviceCounts[key] = projects.filter((p) => p.data.services.includes(key)).length;
+	serviceCounts[key] = serviceSource.filter((p) => p.data.services.includes(key)).length;
 }
 
 const typeCounts: Record<string, number> = {
 	client: projects.filter((p) => p.data.type === 'client').length,
 	product: projects.filter((p) => p.data.type === 'product').length,
+	concept: concepts.length,
 };
 
 const industryChips = industriesWithProjects(all).map((industry) => ({
 	key: industry.slug,
 	label: industry.name,
-	count: all.filter((p) => industryForWork(p)?.slug === industry.slug).length,
+	/** Industry chip counts exclude concepts (Phase 20). */
+	count: all.filter(
+		(p) => p.data.type !== 'concept' && industryForWork(p)?.slug === industry.slug,
+	).length,
 }));
 
 const serviceChips = serviceFilterDefs.filter((f) => serviceCounts[f.key] > 0);
@@ -60,6 +67,8 @@ const breadcrumbs = breadcrumbJsonLd([
 
 const description =
 	'Products, websites and brands we’ve designed and built — selected work from GR Designing in Hyderabad.';
+
+const allVisibleCount = projects.length + concepts.length;
 ---
 
 <BaseLayout title="Work" description={description}>
@@ -77,7 +86,7 @@ const description =
 			<h2 id="work-grid-heading" class="sr-only">Project grid</h2>
 
 			{
-				projects.length === 0 ? (
+				projects.length === 0 && concepts.length === 0 ? (
 					<div class="max-w-xl">
 						<p class="text-muted">Our case studies are being prepared.</p>
 						<div class="mt-[var(--space-8)]">
@@ -105,7 +114,7 @@ const description =
 							>
 								All
 								<span class="font-mono text-[length:var(--text-label)] tracking-[var(--tracking-label)] opacity-70">
-									({projects.length})
+									({allVisibleCount})
 								</span>
 							</button>
 
@@ -206,28 +215,65 @@ const description =
 							No featured case study yet — client sites below
 						</p>
 
-						<div
-							class="mt-[var(--space-12)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-x-[var(--space-8)] md:gap-y-[var(--space-16)]"
-							data-work-grid
-						>
-							{projects.map((project, i) => (
+						{
+							projects.length > 0 && (
 								<div
-									class:list={['min-w-0', i === 0 && 'is-span-full']}
-									data-work-item
-									data-work-tier="featured"
-									data-work-services={project.data.services.join(',')}
-									data-work-type={project.data.type}
-									data-work-industry={industryForWork(project)?.slug ?? ''}
+									class="mt-[var(--space-12)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-x-[var(--space-8)] md:gap-y-[var(--space-16)]"
+									data-work-grid
 								>
-									<ProjectCard project={project} index={i} grid />
+									{projects.map((project, i) => (
+										<div
+											class:list={['min-w-0', i === 0 && 'is-span-full']}
+											data-work-item
+											data-work-tier="featured"
+											data-work-services={project.data.services.join(',')}
+											data-work-type={project.data.type}
+											data-work-industry={industryForWork(project)?.slug ?? ''}
+										>
+											<ProjectCard project={project} index={i} grid />
+										</div>
+									))}
 								</div>
-							))}
-						</div>
+							)
+						}
 					</>
 				)
 			}
 		</Container>
 	</Section>
+
+	{
+		concepts.length > 0 && (
+			<Section aria-labelledby="work-concepts-heading" data-work-concepts>
+				<Container>
+					<h2
+						id="work-concepts-heading"
+						class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+						data-reveal
+					>
+						Product concepts
+					</h2>
+					<p class="mt-[var(--space-3)] max-w-2xl text-muted">
+						UI concepts and product explorations — not client case studies.
+					</p>
+					<div class="mt-[var(--space-10)] grid grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 md:gap-x-[var(--space-8)] md:gap-y-[var(--space-16)]">
+						{concepts.map((project, i) => (
+							<div
+								class="min-w-0"
+								data-work-item
+								data-work-tier="featured"
+								data-work-services={project.data.services.join(',')}
+								data-work-type={project.data.type}
+								data-work-industry={industryForWork(project)?.slug ?? ''}
+							>
+								<ProjectCard project={project} index={i} grid />
+							</div>
+						))}
+					</div>
+				</Container>
+			</Section>
+		)
+	}
 
 	{
 		archive.length > 0 && (

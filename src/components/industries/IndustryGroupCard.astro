@@ -21,7 +21,8 @@ interface Props {
 }
 
 const { industry, count, projects } = Astro.props;
-const empty = count === 0;
+/** Count excludes concepts; Our work may still list them (Phase 20). */
+const empty = projects.length === 0;
 const href = empty ? industryEmptyHref(industry) : industryHref(industry);
 const thumbEntry = projects.find((p) => workThumbnail(p));
 const thumb = thumbEntry ? workThumbnail(thumbEntry) : undefined;
@@ -43,7 +44,7 @@ const countLabel = count === 1 ? '1 project' : `${count} projects`;
 				<IndustryIcon name={industry.icon} class="h-7 w-7" />
 			</a>
 			{
-				!empty && (
+				count > 0 && (
 					<span class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 						{countLabel}
 					</span>
@@ -123,19 +124,25 @@ const countLabel = count === 1 ? '1 project' : `${count} projects`;
 						<ul class="m-0 min-w-0 flex-1 list-none space-y-[var(--space-1)] p-0">
 							{projects.map((project) => {
 								const projectHref = workProjectHref(project);
+								const isConcept = project.data.type === 'concept';
 								return (
-									<li class="truncate text-[length:var(--text-small)] font-medium">
+									<li class="flex min-w-0 items-baseline gap-[var(--space-2)] text-[length:var(--text-small)] font-medium">
 										{projectHref ? (
 											<a
 												href={projectHref}
-												class="text-ink no-underline hover:text-accent-text hover:underline"
+												class="min-w-0 truncate text-ink no-underline hover:text-accent-text hover:underline"
 												target={projectHref.startsWith('http') ? '_blank' : undefined}
 												rel={projectHref.startsWith('http') ? 'noopener noreferrer' : undefined}
 											>
 												{project.data.title}
 											</a>
 										) : (
-											<span class="text-ink">{project.data.title}</span>
+											<span class="min-w-0 truncate text-ink">{project.data.title}</span>
+										)}
+										{isConcept && (
+											<span class="shrink-0 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												Concept
+											</span>
 										)}
 									</li>
 								);

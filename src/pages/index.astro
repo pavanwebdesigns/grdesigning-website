@@ -12,14 +12,14 @@ import CTASection from '../components/home/CTASection.astro';
 import { getFeaturedWork, getServices } from '../lib/content';
 import { foundingYearClean } from '../data/site';
 
-/** Home Selected work: 4 compact cards (Phase 13 preferred order). */
+/** Home Selected work: 4 compact cards (Phase 13 preferred order). Concepts never listed (Phase 20). */
 const HOME_FEATURED_SLUGS = [
 	'schooldesk-erp',
 	'little-daffodils',
-	'oluna-restaurant-pos',
+	'workutilities',
 	'stock-analyzer',
 ] as const;
-const featured = await getFeaturedWork();
+const featured = (await getFeaturedWork()).filter((p) => p.data.type !== 'concept');
 const preferred = HOME_FEATURED_SLUGS.map((id) => featured.find((p) => p.id === id)).filter(
 	(p): p is NonNullable<typeof p> => Boolean(p),
 );

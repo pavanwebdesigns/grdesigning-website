@@ -32,19 +32,22 @@ export async function getFeaturedWork(): Promise<CollectionEntry<'work'>[]> {
 	return entries.filter((entry) => entry.data.featured);
 }
 
-/** Related work for a service key: non-archive first (by order), then archive (Phase 14). */
+/** Related work for a service key: client/product first, then archive, then concepts (Phase 20). */
 export function relatedWorkForService(
 	entries: CollectionEntry<'work'>[],
 	serviceKey: string,
 ): CollectionEntry<'work'>[] {
 	const related = entries.filter((entry) => entry.data.services.includes(serviceKey as never));
 	const primary = related
-		.filter((entry) => entry.data.tier !== 'archive')
+		.filter((entry) => entry.data.tier !== 'archive' && entry.data.type !== 'concept')
 		.sort((a, b) => a.data.order - b.data.order);
 	const archive = related
 		.filter((entry) => entry.data.tier === 'archive')
 		.sort((a, b) => a.data.order - b.data.order);
-	return [...primary, ...archive];
+	const concepts = related
+		.filter((entry) => entry.data.type === 'concept' && entry.data.tier !== 'archive')
+		.sort((a, b) => a.data.order - b.data.order);
+	return [...primary, ...archive, ...concepts];
 }
 
 /** Count line for Related work SectionHeader intro (Phase 14). */
@@ -127,12 +130,14 @@ export async function getClientWordmarks(): Promise<{ name: string; draft: boole
 	// Exclude self-initiated / internal projects
 	const INTERNAL = 'GR Designing';
 
+	const eligible = all.filter((e) => e.data.type !== 'concept');
+
 	if (!includeDrafts) {
-		const confirmed = all.filter((e) => e.data.permissionConfirmed);
+		const confirmed = eligible.filter((e) => e.data.permissionConfirmed);
 		const unique = [...new Set(confirmed.map((e) => e.data.client).filter((c) => c !== INTERNAL))];
 		return unique.map((name) => ({ name, draft: false }));
 	} else {
-		const unique = [...new Set(all.map((e) => e.data.client).filter((c) => c !== INTERNAL))];
+		const unique = [...new Set(eligible.map((e) => e.data.client).filter((c) => c !== INTERNAL))];
 		return unique.map((name) => ({ name, draft: true }));
 	}
 }

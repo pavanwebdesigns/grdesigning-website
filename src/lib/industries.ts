@@ -44,6 +44,8 @@ export function industryEmptyHref(industry: Industry): string {
 export function countByIndustry(entries: CollectionEntry<'work'>[]): Map<string, number> {
 	const counts = new Map<string, number>();
 	for (const entry of entries) {
+		/** Concepts never inflate “N projects” counts (Phase 20). */
+		if (entry.data.type === 'concept') continue;
 		const industry = industryForWork(entry);
 		if (!industry) continue;
 		counts.set(industry.slug, (counts.get(industry.slug) ?? 0) + 1);
@@ -66,12 +68,15 @@ export function industriesFromWork(entries: CollectionEntry<'work'>[]): Industry
 	}));
 }
 
-/** Up to 3 publishable projects for a group (canonical order). */
+/** Up to 3 publishable projects for a group — client/product first, then concepts. */
 export function workForIndustry(
 	entries: CollectionEntry<'work'>[],
 	industry: Industry,
 ): CollectionEntry<'work'>[] {
-	return entries.filter((entry) => industryForWork(entry)?.slug === industry.slug).slice(0, 3);
+	const matched = entries.filter((entry) => industryForWork(entry)?.slug === industry.slug);
+	const primary = matched.filter((entry) => entry.data.type !== 'concept');
+	const concepts = matched.filter((entry) => entry.data.type === 'concept');
+	return [...primary, ...concepts].slice(0, 3);
 }
 
 function assetLooksPlaceholder(image: ImageMetadata): boolean {

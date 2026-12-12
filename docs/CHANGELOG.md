@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 20 — Product concepts (12 Dec 2026)
+
+- Schema: `type: concept`, optional `credit` + `whatsInside`; concepts publishable, excluded from home Selected work, logo marquee and industry project counts
+- Four concept case studies: `hr-portal`, `ats-enterprise`, `talent-matcher`, `restaurant-pos` (renamed from oluna; old brand assets removed)
+- `/work/`: “Product concepts” section + Concepts filter chip; Concept badge on cards / related / industries Our work
+- Business & corporate industry match adds `hr|recruit`
+
 ## Phase 19.1 — Remove Acme placeholder (12 Dec 2026)
 
 - Services CRM mini-visual: “Acme Co” / “Deal closed” → “New enquiry · Website” / “Proposal sent” / “Project won”

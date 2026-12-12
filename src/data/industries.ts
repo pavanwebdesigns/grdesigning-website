@@ -96,7 +96,7 @@ export const industries: Industry[] = [
 			'Service pages written for how clients search',
 			'Enquiries that land in the right inbox',
 		],
-		match: /marketing|agency|corporate|training|import|export/i,
+		match: /marketing|agency|corporate|training|import|export|hr|recruit/i,
 	},
 	{
 		slug: 'ngos',

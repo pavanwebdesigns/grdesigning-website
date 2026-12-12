@@ -2,6 +2,11 @@
 
 (Cursor: add questions here instead of guessing. Pavan/Claude will answer.)
 
+## From Phase 20
+
+1. **Concept credit vs forbidden-string grep** — Phase 20 table credit for HR Portal / ATS / Talent Matcher is “Product design (AI-assisted) & front-end development by Pavan at Webmobilez”, but section 5 + hard rules require `Webmobilez` absent from `src/` and `dist/`. Shipped credit omits “at Webmobilez”: “Product design (AI-assisted) & front-end development by Pavan”. Confirm whether attribution may name the company on-site later.
+2. **Concept years** — Schema requires `year`. Used `2025` for all four concepts (restaurant carried from the old entry). Confirm real years for HR Portal, ATS and Talent Matcher.
+
 ## From Phase 3.7
 
 1. **NeuralNext year** — Schema requires a number; entry uses provisional `2024` with a front-matter TODO. Confirm the real year (and whether role is Development-only or Design & development).

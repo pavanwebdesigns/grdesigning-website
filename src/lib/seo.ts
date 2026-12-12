@@ -49,9 +49,10 @@ export const serviceLabels: Record<string, string> = {
 	branding: 'Branding',
 };
 
-export const workTypeLabels: Record<'client' | 'product', string> = {
+export const workTypeLabels: Record<'client' | 'product' | 'concept', string> = {
 	client: 'Client',
 	product: 'Product',
+	concept: 'Concept',
 };
 
 export const workStatusLabels: Record<

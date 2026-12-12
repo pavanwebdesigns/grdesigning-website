@@ -36,15 +36,19 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		(c): c is HTMLButtonElement => Boolean(c),
 	);
 	const featuredCards = gsap.utils.toArray<HTMLElement>(
-		document.querySelectorAll('[data-work-item][data-work-tier="featured"]'),
+		document.querySelectorAll('[data-work-grid] [data-work-item][data-work-tier="featured"]'),
+	);
+	const conceptCards = gsap.utils.toArray<HTMLElement>(
+		document.querySelectorAll('[data-work-concepts] [data-work-item]'),
 	);
 	const archiveCards = gsap.utils.toArray<HTMLElement>(
 		document.querySelectorAll('[data-work-item][data-work-tier="archive"]'),
 	);
-	const cards = [...featuredCards, ...archiveCards];
+	const cards = [...featuredCards, ...conceptCards, ...archiveCards];
 	const empty = document.querySelector<HTMLElement>('[data-work-empty-filter]');
 	const featuredEmpty = document.querySelector<HTMLElement>('[data-work-featured-empty]');
 	const featuredGrid = document.querySelector<HTMLElement>('[data-work-grid]');
+	const conceptsSection = document.querySelector<HTMLElement>('[data-work-concepts]');
 	const archiveSection = document.querySelector<HTMLElement>('[data-work-archive]');
 	if (chips.length === 0 || cards.length === 0) return;
 
@@ -119,15 +123,21 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		setChipState();
 
 		const featuredMatches = featuredCards.filter(matchesCard);
+		const conceptMatches = conceptCards.filter(matchesCard);
 		const archiveMatches = archiveCards.filter(matchesCard);
-		const anyMatch = featuredMatches.length + archiveMatches.length > 0;
+		const anyMatch =
+			featuredMatches.length + conceptMatches.length + archiveMatches.length > 0;
 
 		const run = () => {
 			featuredCards.forEach((card) => setVisible(card, featuredMatches.includes(card)));
+			conceptCards.forEach((card) => setVisible(card, conceptMatches.includes(card)));
 			archiveCards.forEach((card) => setVisible(card, archiveMatches.includes(card)));
 			updateSpan();
 
-			const featuredOnlyEmpty = featuredMatches.length === 0 && archiveMatches.length > 0;
+			const featuredOnlyEmpty =
+				featuredMatches.length === 0 &&
+				archiveMatches.length > 0 &&
+				conceptMatches.length === 0;
 			const filtersIdle =
 				activeType === 'all' && activeService === 'all' && activeIndustry === 'all';
 
@@ -136,8 +146,14 @@ export function init(conditions: MotionConditions): (() => void) | void {
 				featuredEmpty.classList.toggle('hidden', !featuredOnlyEmpty);
 			}
 			if (featuredGrid) {
-				featuredGrid.hidden = featuredOnlyEmpty;
-				featuredGrid.classList.toggle('hidden', featuredOnlyEmpty);
+				const showFeatured = featuredMatches.length > 0;
+				featuredGrid.hidden = !showFeatured && featuredOnlyEmpty;
+				featuredGrid.classList.toggle('hidden', !showFeatured && featuredOnlyEmpty);
+			}
+			if (conceptsSection) {
+				const showConcepts = filtersIdle || conceptMatches.length > 0;
+				conceptsSection.hidden = !showConcepts;
+				conceptsSection.classList.toggle('hidden', !showConcepts);
 			}
 			if (archiveSection) {
 				const showArchive = filtersIdle || archiveMatches.length > 0;
@@ -157,7 +173,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			return;
 		}
 
-		const state = Flip.getState(featuredCards);
+		const state = Flip.getState([...featuredCards, ...conceptCards]);
 		run();
 		Flip.from(state, {
 			duration: 0.6,

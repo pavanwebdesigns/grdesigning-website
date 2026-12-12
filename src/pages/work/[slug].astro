@@ -47,21 +47,30 @@ const testimonialEntry =
 const testimonial =
 	testimonialEntry && testimonialEntry.data.verified ? testimonialEntry : null;
 
+const isConcept = data.type === 'concept';
 const gallery = data.gallery ?? [];
 const shots = getWorkScreenshots(project.id);
 const hasShots = shots.hasAny;
 const hasOutcome = Boolean(data.outcome?.trim());
 const hasResults = Boolean(data.results && data.results.length > 0);
+const hasWhatsInside = Boolean(data.whatsInside && data.whatsInside.length > 0);
 const hasSolution = hasShots || gallery.length > 0;
+const tallGallerySrc = /restaurant-01-floor-view/i;
 
-const toc = [
-	{ id: 'overview', label: 'Overview' },
-	...(data.challenge?.trim() ? [{ id: 'challenge', label: 'Challenge' }] : []),
-	...(data.approach?.trim() ? [{ id: 'approach', label: 'Approach' }] : []),
-	...(hasSolution ? [{ id: 'solution', label: 'Solution' }] : []),
-	...(hasOutcome ? [{ id: 'outcome', label: 'Outcome' }] : []),
-	...(hasResults ? [{ id: 'results', label: 'Results' }] : []),
-];
+const toc = isConcept
+	? [
+			{ id: 'overview', label: 'Overview' },
+			...(hasWhatsInside ? [{ id: 'inside', label: "What's inside" }] : []),
+			...(hasSolution ? [{ id: 'gallery', label: 'Screens' }] : []),
+		]
+	: [
+			{ id: 'overview', label: 'Overview' },
+			...(data.challenge?.trim() ? [{ id: 'challenge', label: 'Challenge' }] : []),
+			...(data.approach?.trim() ? [{ id: 'approach', label: 'Approach' }] : []),
+			...(hasSolution ? [{ id: 'solution', label: 'Solution' }] : []),
+			...(hasOutcome ? [{ id: 'outcome', label: 'Outcome' }] : []),
+			...(hasResults ? [{ id: 'results', label: 'Results' }] : []),
+		];
 
 const breadcrumbs = breadcrumbJsonLd([
 	{ name: 'Home', path: '/' },
@@ -100,20 +109,37 @@ if (gallery.length > 0) {
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(creativeWork)} />
 
-	<PageHero label="Case study" title={data.title}>
+	<PageHero label={isConcept ? 'Product concept' : 'Case study'} title={data.title}>
 		<div class="flex flex-wrap items-center justify-center gap-[var(--space-3)]">
 			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-				{data.client}
-				<span aria-hidden="true"> · </span>
-				{data.year}
-				<span aria-hidden="true"> · </span>
-				{data.industry}
+				{isConcept ? (
+					<>
+						{data.year}
+						<span aria-hidden="true"> · </span>
+						{data.industry}
+					</>
+				) : (
+					<>
+						{data.client}
+						<span aria-hidden="true"> · </span>
+						{data.year}
+						<span aria-hidden="true"> · </span>
+						{data.industry}
+					</>
+				)}
 			</p>
 			{draft && <DraftBadge />}
 		</div>
+		{
+			data.credit && (
+				<p class="mt-[var(--space-3)] max-w-2xl text-center text-[length:var(--text-small)] text-muted">
+					{data.credit}
+				</p>
+			)
+		}
 		<div class="mt-[var(--space-4)] flex flex-wrap items-center justify-center gap-[var(--space-3)]">
 			<Tag>{workTypeLabels[data.type]}</Tag>
-			<Tag>{statusLabel}</Tag>
+			{!isConcept && <Tag>{statusLabel}</Tag>}
 			{data.build === 'theme' && <Tag>Theme customisation + development</Tag>}
 			{data.services.map((s) => <Tag>{serviceLabels[s] ?? s}</Tag>)}
 			{
@@ -225,14 +251,27 @@ if (gallery.length > 0) {
 							Overview
 						</h2>
 						<div class="mt-[var(--space-6)] grid gap-[var(--space-8)] md:grid-cols-2">
-							<ConfirmCopy text={data.summary} class="text-muted" />
+							<div>
+								<ConfirmCopy text={data.summary} class="text-muted" />
+								{
+									isConcept && (
+										<p class="mt-[var(--space-4)] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+											Screens use sample data.
+										</p>
+									)
+								}
+							</div>
 							<dl class="grid gap-[var(--space-4)]">
-								<div>
-									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										Client
-									</dt>
-									<dd class="mt-[var(--space-1)] font-semibold">{data.client}</dd>
-								</div>
+								{
+									!isConcept && (
+										<div>
+											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												Client
+											</dt>
+											<dd class="mt-[var(--space-1)] font-semibold">{data.client}</dd>
+										</div>
+									)
+								}
 								<div>
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										Year
@@ -251,12 +290,16 @@ if (gallery.length > 0) {
 									</dt>
 									<dd class="mt-[var(--space-1)] font-semibold">{workTypeLabels[data.type]}</dd>
 								</div>
-								<div>
-									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										Status
-									</dt>
-									<dd class="mt-[var(--space-1)] font-semibold">{statusLabel}</dd>
-								</div>
+								{
+									!isConcept && (
+										<div>
+											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												Status
+											</dt>
+											<dd class="mt-[var(--space-1)] font-semibold">{statusLabel}</dd>
+										</div>
+									)
+								}
 								{
 									data.build === 'theme' && (
 										<div>
@@ -273,7 +316,7 @@ if (gallery.length > 0) {
 									(showDraftMarkers || !isConfirmOnly(data.role)) && (
 										<div>
 											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-												Role
+												{isConcept ? 'Credit' : 'Role'}
 											</dt>
 											{hasConfirmNote(data.role) ? (
 												<ConfirmCopy
@@ -282,7 +325,7 @@ if (gallery.length > 0) {
 													class="mt-[var(--space-1)] font-semibold"
 												/>
 											) : (
-												<dd class="mt-[var(--space-1)] font-semibold">{data.role}</dd>
+												<dd class="mt-[var(--space-1)] font-semibold">{data.credit ?? data.role}</dd>
 											)}
 										</div>
 									)
@@ -318,7 +361,26 @@ if (gallery.length > 0) {
 					</section>
 
 					{
-						data.challenge?.trim() &&
+						isConcept && hasWhatsInside && data.whatsInside && (
+							<section id="inside" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+								<h2
+									class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+									data-reveal
+								>
+									What’s inside
+								</h2>
+								<ul class="mt-[var(--space-4)] max-w-2xl list-disc space-y-[var(--space-2)] pl-[var(--space-5)] text-muted">
+									{data.whatsInside.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							</section>
+						)
+					}
+
+					{
+						!isConcept &&
+							data.challenge?.trim() &&
 							(showDraftMarkers || !isConfirmOnly(data.challenge)) && (
 							<section id="challenge" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
 								<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
@@ -330,7 +392,7 @@ if (gallery.length > 0) {
 					}
 
 					{
-						data.approach?.trim() && (
+						!isConcept && data.approach?.trim() && (
 							<section id="approach" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
 								<h2 class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]" data-reveal>
 									Approach
@@ -345,15 +407,18 @@ if (gallery.length > 0) {
 
 					{
 						hasSolution && (
-							<section id="solution" class="scroll-mt-[calc(var(--header-height)+var(--space-6))]">
+							<section
+								id={isConcept ? 'gallery' : 'solution'}
+								class="scroll-mt-[calc(var(--header-height)+var(--space-6))]"
+							>
 								<h2
 									class="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
 									data-reveal
 								>
-									Solution
+									{isConcept ? 'Screens' : 'Solution'}
 								</h2>
 								<div class="mt-[var(--space-8)] flex flex-col gap-[var(--space-10)]">
-									{hasShots && (
+									{!isConcept && hasShots && (
 										<div class="grid items-start gap-[var(--space-8)] lg:grid-cols-12">
 											{(shots.desktopFull || shots.desktopFold) && (
 												<div class="lg:col-span-8">
@@ -376,50 +441,55 @@ if (gallery.length > 0) {
 										</div>
 									)}
 
-									{galleryBlocks.map((block) =>
-										block.type === 'full' ? (
-											<div
-												class="overflow-hidden rounded-[var(--radius-md)] bg-line"
-												data-gallery-reveal
-											>
-												<div class="aspect-[16/10] overflow-hidden" data-project-clip>
-													<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
-														<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
+									{isConcept
+										? gallery.map((img, i) => {
+												const srcPath = typeof img === 'object' && img && 'src' in img ? String(img.src) : '';
+												const isTall =
+													tallGallerySrc.test(srcPath) ||
+													(project.id === 'restaurant-pos' && i === 0);
+												return (
+													<div
+														class="overflow-hidden rounded-[var(--radius-md)] bg-line"
+														data-gallery-reveal
+													>
+														<div
+															class:list={[
+																'overflow-hidden',
+																isTall ? 'h-[min(70vh,36rem)]' : 'aspect-[16/10]',
+															]}
+														>
 															<Picture
-																src={block.images[0]}
-																alt={`Gallery image for ${data.title}`}
-																widths={[640, 960, 1280, 1600]}
+																src={img}
+																alt={`${data.title} — screen ${i + 1}`}
+																widths={isTall ? [640, 960, 1280] : [640, 960, 1280, 1600]}
 																sizes="(min-width: 1024px) 70vw, 100vw"
 																formats={['webp']}
 																fallbackFormat="webp"
 																quality={80}
 																loading="lazy"
-																class="h-full w-full object-cover"
+																class:list={[
+																	'w-full',
+																	isTall ? 'h-full object-cover object-top' : 'h-full object-cover object-top',
+																]}
 															/>
 														</div>
 													</div>
-												</div>
-											</div>
-										) : (
-											<div
-												class:list={[
-													'grid gap-[var(--space-6)]',
-													block.images.length > 1 ? 'md:grid-cols-2' : 'grid-cols-1',
-												]}
-											>
-												{block.images.map((img) => (
+												);
+											})
+										: galleryBlocks.map((block) =>
+												block.type === 'full' ? (
 													<div
 														class="overflow-hidden rounded-[var(--radius-md)] bg-line"
 														data-gallery-reveal
 													>
-														<div class="aspect-[4/3] overflow-hidden" data-project-clip>
+														<div class="aspect-[16/10] overflow-hidden" data-project-clip>
 															<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
 																<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
 																	<Picture
-																		src={img}
+																		src={block.images[0]}
 																		alt={`Gallery image for ${data.title}`}
-																		widths={[480, 800, 1200]}
-																		sizes="(min-width: 768px) 35vw, 100vw"
+																		widths={[640, 960, 1280, 1600]}
+																		sizes="(min-width: 1024px) 70vw, 100vw"
 																		formats={['webp']}
 																		fallbackFormat="webp"
 																		quality={80}
@@ -430,10 +500,40 @@ if (gallery.length > 0) {
 															</div>
 														</div>
 													</div>
-												))}
-											</div>
-										),
-									)}
+												) : (
+													<div
+														class:list={[
+															'grid gap-[var(--space-6)]',
+															block.images.length > 1 ? 'md:grid-cols-2' : 'grid-cols-1',
+														]}
+													>
+														{block.images.map((img) => (
+															<div
+																class="overflow-hidden rounded-[var(--radius-md)] bg-line"
+																data-gallery-reveal
+															>
+																<div class="aspect-[4/3] overflow-hidden" data-project-clip>
+																	<div class="h-[116%] w-full will-change-transform" data-project-image-wrap>
+																		<div class="h-full w-full scale-[1.25] will-change-transform" data-project-media>
+																			<Picture
+																				src={img}
+																				alt={`Gallery image for ${data.title}`}
+																				widths={[480, 800, 1200]}
+																				sizes="(min-width: 768px) 35vw, 100vw"
+																				formats={['webp']}
+																				fallbackFormat="webp"
+																				quality={80}
+																				loading="lazy"
+																				class="h-full w-full object-cover"
+																			/>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														))}
+													</div>
+												),
+											)}
 								</div>
 							</section>
 						)
