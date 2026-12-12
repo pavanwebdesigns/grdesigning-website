@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 15.10 — Hero progress bars (12 Dec 2026)
+
+- Replaced “Website · Parent app · Office portal” labels with 3 slim progress bars (40×3px, 12px gap, 44×24 hit area)
+- Bars keep tablist behaviour + aria-labels; reduced-motion skips fill animation
+
 ## Phase 16.2 — Fixed-timestep hero physics (12 Dec 2026)
 
 - Physics + `dotA` run at fixed 16.667ms steps (max 4/rAF), independent of draw rate
