@@ -1,21 +1,22 @@
 ---
 title: Saanvi Group
 client: Saanvi Group
-year: 2024
 industry: Corporate groups
 services:
   - web
 summary: >-
   Corporate site for a multi-vertical group spanning infrastructure, healthcare
-  tech and EV mobility. [CONFIRM year] [CONFIRM role]
-cover: ./placeholder-work-1.png
+  tech and EV mobility.
+cover: ../../assets/work/saanvi-group/desktop-1440-fold.webp
 coverColor: '#2c3e50'
-gallery: []
+gallery:
+  - ../../assets/work/saanvi-group/desktop-1440-full.webp
+  - ../../assets/work/saanvi-group/mobile-390-full.webp
 featured: false
 order: 14
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: '[CONFIRM role]'
+role: Website design & development
 stack:
   - HTML
   - Tailwind CSS
@@ -24,5 +25,3 @@ status: delivered
 tier: archive
 build: custom
 ---
-
-Archive entry from Batch 2. Never link saanvigroup.com (domain for sale).

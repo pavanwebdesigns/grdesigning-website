@@ -25,7 +25,8 @@ const work = defineCollection({
 		z.object({
 			title: z.string(),
 			client: z.string(),
-			year: z.number().int(),
+			/** Optional when year is unconfirmed — omit rather than invent (Phase 21). */
+			year: z.number().int().optional(),
 			industry: z.string(),
 			services: z.array(serviceEnum).min(1),
 			summary: z.string(),

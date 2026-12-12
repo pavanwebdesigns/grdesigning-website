@@ -1,22 +1,20 @@
 ---
 title: Digital Strategiez
 client: Digital Strategiez
-year: 2024
 industry: Marketing agencies
 services:
   - web
-summary: >-
-  Marketing site for a digital agency in Troy, Michigan. [CONFIRM year]
-  [CONFIRM brand — local logo also says Synapse digital media]
-  [CONFIRM role and engagement type]
-cover: ./placeholder-work-1.png
+summary: Marketing site for a digital agency in Troy, Michigan.
+cover: ../../assets/work/digital-strategiez/desktop-1440-fold.webp
 coverColor: '#1e3a5f'
-gallery: []
+gallery:
+  - ../../assets/work/digital-strategiez/desktop-1440-full.webp
+  - ../../assets/work/digital-strategiez/mobile-390-full.webp
 featured: false
 order: 11
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: '[CONFIRM role]'
+role: Website design & development
 stack:
   - HTML
   - Bootstrap
@@ -26,5 +24,3 @@ tier: archive
 build: custom
 liveUrl: https://digitalstrategiez.com
 ---
-
-Archive entry from Batch 2. Confirm brand naming and permission before publish.

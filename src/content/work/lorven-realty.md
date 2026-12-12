@@ -1,21 +1,21 @@
 ---
 title: Lorven Realty
 client: Lorven Realty
-year: 2024
 industry: Real estate & construction
 services:
   - web
 summary: >-
   Site for a smart-home construction company with packages and a cost calculator.
-  [CONFIRM year] [CONFIRM role]
-cover: ./placeholder-work-1.png
+cover: ../../assets/work/lorven-realty/desktop-1440-fold.webp
 coverColor: '#3d4a3a'
-gallery: []
+gallery:
+  - ../../assets/work/lorven-realty/desktop-1440-full.webp
+  - ../../assets/work/lorven-realty/mobile-390-full.webp
 featured: false
 order: 13
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: '[CONFIRM role]'
+role: Website design & development
 stack:
   - HTML
   - Bootstrap
@@ -23,5 +23,3 @@ status: delivered
 tier: archive
 build: custom
 ---
-
-Archive entry from Batch 2. No public live URL until one passes the quality gate.

@@ -8,9 +8,11 @@ services:
 summary: >-
   A new website for a two-branch preschool in Hyderabad, with a blog for search
   visibility and a franchise enquiry page.
-cover: ./placeholder-work-2.png
+cover: ../../assets/work/little-intellects/desktop-1440-fold.webp
 coverColor: '#3a2f28'
-gallery: []
+gallery:
+  - ../../assets/work/little-intellects/desktop-1440-full.webp
+  - ../../assets/work/little-intellects/mobile-390-full.webp
 challenge: >-
   The school had outgrown its previous site. It needed both branches presented
   clearly, a way to attract parents through search, and a page to capture
@@ -21,13 +23,12 @@ approach: >-
   added a blog for SEO and a franchise enquiry page, and we look after the site
   through monthly maintenance so content keeps growing.
 outcome: >-
-  Live on littleintellects.in, with ongoing blog and content updates. [CONFIRM:
-  any enquiry or traffic numbers + a 1–2 line quote from Naveen]
+  Live on littleintellects.in, with ongoing blog and content updates.
 featured: true
 order: 4
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: Theme customisation & development
+role: Website design & development
 stack:
   - HTML5 theme
   - GitHub → Hostinger auto-deploy

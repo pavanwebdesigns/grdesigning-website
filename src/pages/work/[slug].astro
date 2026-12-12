@@ -114,15 +114,23 @@ if (gallery.length > 0) {
 			<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 				{isConcept ? (
 					<>
-						{data.year}
-						<span aria-hidden="true"> · </span>
+						{data.year != null && (
+							<>
+								{data.year}
+								<span aria-hidden="true"> · </span>
+							</>
+						)}
 						{data.industry}
 					</>
 				) : (
 					<>
 						{data.client}
-						<span aria-hidden="true"> · </span>
-						{data.year}
+						{data.year != null && (
+							<>
+								<span aria-hidden="true"> · </span>
+								{data.year}
+							</>
+						)}
 						<span aria-hidden="true"> · </span>
 						{data.industry}
 					</>
@@ -272,12 +280,16 @@ if (gallery.length > 0) {
 										</div>
 									)
 								}
-								<div>
-									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-										Year
-									</dt>
-									<dd class="mt-[var(--space-1)] font-semibold">{data.year}</dd>
-								</div>
+								{
+									data.year != null && (
+										<div>
+											<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+												Year
+											</dt>
+											<dd class="mt-[var(--space-1)] font-semibold">{data.year}</dd>
+										</div>
+									)
+								}
 								<div>
 									<dt class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 										Industry

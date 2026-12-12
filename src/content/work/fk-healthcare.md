@@ -1,26 +1,24 @@
 ---
 title: FK Healthcare Services
 client: FK Healthcare Services
-year: 2024
 industry: Healthcare
 services:
   - web
 summary: >-
   Website for a hospital licensing, compliance and revenue-cycle services firm.
-  [CONFIRM year] [CONFIRM role and engagement type]
-cover: ./placeholder-work-1.png
+cover: ../../assets/work/fk-healthcare/desktop-1440-fold.webp
 coverColor: '#3a4a5c'
-gallery: []
+gallery:
+  - ../../assets/work/fk-healthcare/desktop-1440-full.webp
+  - ../../assets/work/fk-healthcare/mobile-390-full.webp
 featured: false
 order: 10
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: '[CONFIRM role]'
+role: Website design & development
 stack:
   - HTML
 status: delivered
 tier: archive
 build: custom
 ---
-
-Archive entry from Batch 2. Confirm permission before `permissionConfirmed: true`.

@@ -96,19 +96,25 @@ const statusLabel = workStatusPill(data.status, data.statusPill);
 					</p>
 					{
 						data.type !== 'concept' && (
+							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+								{data.client}
+							</p>
+						)
+					}
+					{
+						data.year != null && (
 							<>
+								{data.type !== 'concept' && (
+									<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
+										·
+									</span>
+								)}
 								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-									{data.client}
+									{data.year}
 								</p>
-								<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
-									·
-								</span>
 							</>
 						)
 					}
-					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-						{data.year}
-					</p>
 					{draft && <DraftBadge />}
 				</div>
 				<h2
@@ -184,12 +190,18 @@ const statusLabel = workStatusPill(data.status, data.statusPill);
 					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 						{data.client}
 					</p>
-					<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
-						·
-					</span>
-					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
-						{data.year}
-					</p>
+					{
+						data.year != null && (
+							<>
+								<span class="font-mono text-[length:var(--text-label)] text-muted" aria-hidden="true">
+									·
+								</span>
+								<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+									{data.year}
+								</p>
+							</>
+						)
+					}
 					{draft && <DraftBadge />}
 				</div>
 				<h3

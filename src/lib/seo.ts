@@ -22,7 +22,7 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
 export function creativeWorkJsonLd(input: {
 	name: string;
 	description: string;
-	year: number;
+	year?: number;
 	industry: string;
 	path: string;
 }) {
@@ -36,7 +36,7 @@ export function creativeWorkJsonLd(input: {
 			name: site.name,
 			url: site.url,
 		},
-		dateCreated: String(input.year),
+		...(input.year != null ? { dateCreated: String(input.year) } : {}),
 		about: input.industry,
 		url: new URL(input.path, site.url).href,
 	};

@@ -8,10 +8,12 @@ services:
 summary: >-
   A website for a preschool with five branches across Hyderabad, where every
   branch has its own mini-site.
-cover: ./placeholder-work-2.png
+cover: ../../assets/work/little-daffodils/desktop-1440-fold.webp
 coverColor: '#c45c26'
 initials: LD
-gallery: []
+gallery:
+  - ../../assets/work/little-daffodils/desktop-1440-full.webp
+  - ../../assets/work/little-daffodils/mobile-390-full.webp
 challenge: >-
   Parents search for the branch near them, so one generic page per school wasn't
   enough. The school wanted each of its five branches to have its own home and
@@ -23,24 +25,22 @@ approach: >-
   first-time visitors land on the right branch. Every push to GitHub deploys
   automatically.
 outcome: >-
-  Redesign complete; launch on littledaffodilspreschool.com pending the school's
-  go-ahead.
+  Live on littledaffodilspreschool.com.
 featured: true
 order: 2
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: Theme customisation, build system & development
+role: Website design & development
 stack:
   - HTML5 theme
   - Static build script
   - GitHub → Hostinger auto-deploy
-status: delivered
-statusPill: Launching soon
-liveUrl: https://school.iampavan.com
+status: live
+liveUrl: https://www.littledaffodilspreschool.com
 showcase:
   frame: browser
   screenshot: ../../assets/work/little-daffodils/desktop-1440-fold.webp
-  url: https://school.iampavan.com
+  url: https://www.littledaffodilspreschool.com
   cards:
     - title: Five branch mini-sites
       body: Each branch has its own pages.
@@ -70,5 +70,3 @@ showcase:
       icon: rocket
       position: br
 ---
-
-Redesign is on school.iampavan.com until the school launches littledaffodilspreschool.com. Client permission (through Kiraann) must be on file before `permissionConfirmed: true`. Use real school photos only when approved.

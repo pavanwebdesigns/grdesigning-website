@@ -1,21 +1,21 @@
 ---
 title: PEERLEARNZ
 client: PEERLEARNZ
-year: 2024
 industry: Education / Ed-tech
 services:
   - web
 summary: >-
   Site for a Hyderabad ed-tech that runs tech classes in schools for Grades 1–10.
-  [CONFIRM year] [CONFIRM role and engagement type]
-cover: ./placeholder-work-1.png
+cover: ../../assets/work/peerlearnz/desktop-1440-fold.webp
 coverColor: '#2a4a6a'
-gallery: []
+gallery:
+  - ../../assets/work/peerlearnz/desktop-1440-full.webp
+  - ../../assets/work/peerlearnz/mobile-390-full.webp
 featured: false
 order: 12
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: '[CONFIRM role]'
+role: Website design & development
 stack:
   - HTML
   - Bootstrap
@@ -25,5 +25,3 @@ tier: archive
 build: custom
 liveUrl: https://peerlearnz.com
 ---
-
-Archive entry from Batch 2. Linked from `/industries/education/` when drafts are included.

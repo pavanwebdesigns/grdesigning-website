@@ -1,26 +1,24 @@
 ---
 title: Amma Devi Foundation
 client: Amma Devi Foundation
-year: 2024
 industry: NGOs
 services:
   - web
 summary: >-
   Website for an NGO in Malakpet, Hyderabad — causes, volunteer and donate.
-  [CONFIRM year] [CONFIRM role] [CONFIRM NGO permission for any child photos]
-cover: ./placeholder-work-1.png
+cover: ../../assets/work/amma-devi-foundation/desktop-1440-fold.webp
 coverColor: '#5a3a4a'
-gallery: []
+gallery:
+  - ../../assets/work/amma-devi-foundation/desktop-1440-full.webp
+  - ../../assets/work/amma-devi-foundation/mobile-390-full.webp
 featured: false
 order: 15
-permissionConfirmed: false
+permissionConfirmed: true
 type: client
-role: '[CONFIRM role]'
+role: Website design & development
 stack:
   - ThemeForest NGO theme
 status: delivered
 tier: archive
 build: theme
 ---
-
-Archive entry from Batch 2. Theme customisation + development.

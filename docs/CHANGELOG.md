@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 21 — Client websites live (12 Dec 2026)
+
+- `permissionConfirmed: true` on 10 client sites; role → “Website design & development”; unconfirmed years omitted
+- Real `desktop-1440-fold` covers + full gallery shots; no placeholder covers on those entries
+- Little Daffodils: live URL + screenshots from littledaffodilspreschool.com (staging URL removed)
+
 ## Phase 20 — Product concepts (12 Dec 2026)
 
 - Schema: `type: concept`, optional `credit` + `whatsInside`; concepts publishable, excluded from home Selected work, logo marquee and industry project counts
