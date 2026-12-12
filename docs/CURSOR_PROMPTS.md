@@ -1153,3 +1153,59 @@ Pavan decided the client websites should be visible in production. Commit `Phase
 4. **Little Daffodils:** `liveUrl` → `https://www.littledaffodilspreschool.com` (it still points to school.iampavan.com — a staging URL must never appear in production). Re-capture its screenshots from the live .com site with `scripts/screenshots.mjs` (the current ones are from staging).
 5. Archive tier stays as is (archive cards link to `liveUrl` when present, else to the case page). Industries counts now include these projects — check that no card says "Ask for examples" any more where a project exists.
 6. Checks: `build:prod` guard passes; grep `dist/` for `school.iampavan.com` and `CONFIRM` → nothing; /work/ in production build lists the 10 + 4 products + 4 concepts. Report commit, Actions run, and the production-build /work/ list.
+
+---
+
+## PHASE 22 — Deploy by FTP from GitHub Actions; "green" must mean "live" (Claude, 13 Dec 2026)
+
+**Why:** Hostinger's GitHub app is shared by two Hostinger accounts (staging = Pavan's, production = Kiraann's). It got suspended and staging has not pulled since 4 Dec, even though `deploy-staging` has every build up to 20a9a0f. Production "Deploy production" went green while Hostinger may not have pulled. We stop depending on Hostinger pulling. GitHub Actions uploads `dist/` straight to each site over FTP, then proves the new build is live.
+
+**Do not change:** the build steps, env vars, guards (`check-images`, `check-production`, `check-placeholders`), triggers, or the `deploy-staging` / `deploy-production` branch publishing (keep them: they are our history and rollback copy).
+
+### 1. Version stamp
+- At build time write `dist/version.json`: `{ "sha": "<GITHUB_SHA or git rev-parse HEAD>", "env": "staging|production", "builtAt": "<ISO time>" }`. Small Astro integration or a post-build script; it must run for both `build` and `build:prod`.
+- Staging only: tiny footer line `build <short sha> · <date>` (muted, small). Production: no visible stamp.
+- `version.json` must pass `check-placeholders`.
+
+### 2. FTP upload step (both workflows), after "Publish dist to deploy-*"
+- Use `SamKirkland/FTP-Deploy-Action@v4.3.5` (pin this exact tag).
+- Each job gets `environment: staging` / `environment: production` (GitHub Environments). Secrets per environment, same names in both:
+  - `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (required)
+  - `FTP_SERVER_DIR` (optional, default `./`. The FTP account is rooted at the site's public_html, so `./` is correct.)
+  - `FTP_PROTOCOL` (optional, default `ftps`; allow `ftp` only if ftps fails on Hostinger. Report which one worked.)
+- `local-dir: ./dist/`, `server-dir: ${FTP_SERVER_DIR}` (must end with `/`).
+- `exclude`: `**/.git*`, `**/.git*/**`, `**/node_modules/**`.
+- **Never** use `dangerous-clean-slate`. The server holds files that are not in dist and must survive: `api/rate-limit/**`, `.well-known/**`, any `google*.html` verification file, `enquiry-mail.php` (outside public_html anyway).
+- Fail fast with a clear message if `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD` are missing. Production must fail; staging may warn and skip.
+- Never echo secrets; no `set -x` near them.
+
+### 2b. Wrong-server guard (before the FTP step, both workflows)
+Abort the job (red, no upload) unless `vars.SITE_URL` is exactly `https://gr.iampavan.com` in the staging job and exactly `https://grdesigning.com` in the production job. This stops a production build from being uploaded with staging FTP details (or the reverse) if secrets were saved at repo level instead of inside the environment.
+
+### 3. Hide the sync state file
+FTP-Deploy-Action writes `.ftp-deploy-sync-state.json` in the web root (a list of every file + hash). Add to `public/.htaccess`: deny access to `.ftp-deploy-sync-state.json` (403). Keep every existing rule unchanged.
+
+### 4. Prove it is live (both workflows, last step)
+- `SITE_URL` as an environment variable (not secret): staging `https://gr.iampavan.com`, production `https://grdesigning.com`.
+- Fetch `${SITE_URL}/version.json?cb=<timestamp>` with `Cache-Control: no-cache`, up to 6 tries, 10 s apart. Pass only if `sha` == this run's sha.
+- Production extra smoke: `/`, `/work/`, `/contact/` return 200; home HTML has no `noindex`; `/.ftp-deploy-sync-state.json` returns 403.
+- If any check fails → the job fails (red). Green = the new build is on the live server.
+
+### 5. Remove Hostinger webhook step
+Delete the "Trigger Hostinger deploy webhook" step from `deploy-staging.yml`. Leave the `HOSTINGER_WEBHOOK_URL` secret alone (Pavan deletes it later).
+
+### 6. Rollback
+`deploy-production.yml` workflow_dispatch gets an optional input `ref` (default `main`). Checkout uses it. Document in `docs/DEPLOY.md`: "to roll back, run Deploy production with ref = the last good commit".
+
+### 7. Stale files after the first run
+The servers still hold old builds (staging from 4 Dec, production from 9 Dec). FTP-Deploy-Action does not delete files it did not upload, so old pages (e.g. staging `/work/oluna-restaurant-pos/`) would stay live with old content.
+- Write `scripts/stale-files.mjs`: list paths that are in the old build but not in the new `dist/`. Old build = the `deploy-staging` commit from 4 Dec (`ae2c992` or the last one dated 4 Dec) for staging; the `deploy-production` commit from 9 Dec for production. Skip `api/rate-limit/**` and `.well-known/**`.
+- **Do not delete anything on the servers.** Put the two lists in your report. Pavan deletes them in File Manager.
+
+### 8. docs/DEPLOY.md
+One page: how staging deploys (push to main), how production deploys (Actions → Deploy production → Run), the secrets list per environment (names only), version.json check, rollback, and "Hostinger Git is NOT used any more".
+
+### Checks / report
+- Do not run Deploy production yourself. Push to main (staging runs on its own).
+- Staging run must end green with the version check passing. If it fails because secrets are missing, report that and stop. Pavan adds them.
+- Report: commit, staging Actions run URL, protocol used (ftps/ftp), staging `version.json` content, the two stale-file lists.
