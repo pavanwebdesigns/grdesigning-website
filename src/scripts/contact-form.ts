@@ -5,13 +5,14 @@ type FieldName =
 	| 'email'
 	| 'phone'
 	| 'company'
+	| 'industry'
 	| 'service'
 	| 'budget'
 	| 'timeline'
 	| 'message'
 	| 'website';
 
-const REQUIRED: FieldName[] = ['name', 'email', 'phone', 'service', 'budget', 'message'];
+const REQUIRED: FieldName[] = ['name', 'email', 'phone', 'industry', 'service', 'budget', 'message'];
 
 const SERVICE_LABELS: Record<string, string> = {
 	'ui-ux': 'UI/UX',
@@ -58,8 +59,34 @@ function fieldValue(form: HTMLFormElement, name: FieldName): string {
 	if (name === 'service' || name === 'budget' || name === 'timeline') {
 		return radioValue(form, name).trim();
 	}
-	const el = qs(form, name) as HTMLInputElement | HTMLTextAreaElement | null;
+	const el = qs(form, name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
 	return el?.value?.trim() ?? '';
+}
+
+function selectLabel(form: HTMLFormElement, name: 'industry'): string {
+	const value = fieldValue(form, name);
+	if (!value) return '';
+	const opt = form.querySelector<HTMLOptionElement>(
+		`select[name="${name}"] option[value="${CSS.escape(value)}"]`,
+	);
+	return opt?.textContent?.trim() || value;
+}
+
+/** Accept +91 / 91 / 0-prefixed / 10-digit Indian mobiles. */
+function validateIndianPhone(value: string): string | null {
+	const digits = value.replace(/\D/g, '');
+	if (digits.length === 12 && digits.startsWith('91')) return null;
+	if (digits.length === 11 && digits.startsWith('0')) return null;
+	if (digits.length === 10 && /^[6-9]/.test(digits)) return null;
+	return 'Enter a valid Indian mobile number with +91';
+}
+
+function normalisePhone(value: string): string {
+	const digits = value.replace(/\D/g, '');
+	if (digits.length === 12 && digits.startsWith('91')) return `+${digits}`;
+	if (digits.length === 11 && digits.startsWith('0')) return `+91${digits.slice(1)}`;
+	if (digits.length === 10) return `+91${digits}`;
+	return value.trim();
 }
 
 function radioLabel(form: HTMLFormElement, name: FieldName, fallbackMap: Record<string, string>) {
@@ -109,6 +136,8 @@ function validateField(form: HTMLFormElement, name: FieldName): string | null {
 				return 'Please enter your email';
 			case 'phone':
 				return 'Please enter a phone or WhatsApp number';
+			case 'industry':
+				return 'Please choose an industry';
 			case 'service':
 				return 'Please choose a service';
 			case 'budget':
@@ -123,8 +152,8 @@ function validateField(form: HTMLFormElement, name: FieldName): string | null {
 	if (name === 'email' && !validateEmail(value)) {
 		return "That email doesn't look right";
 	}
-	if (name === 'phone' && value.replace(/\D/g, '').length < 10) {
-		return 'Please enter a phone or WhatsApp number';
+	if (name === 'phone') {
+		return validateIndianPhone(value);
 	}
 	return null;
 }
@@ -151,8 +180,9 @@ function payload(form: HTMLFormElement) {
 	return {
 		name: fieldValue(form, 'name'),
 		email: fieldValue(form, 'email'),
-		phone: fieldValue(form, 'phone'),
+		phone: normalisePhone(fieldValue(form, 'phone')),
 		company: fieldValue(form, 'company'),
+		industry: fieldValue(form, 'industry'),
 		service: fieldValue(form, 'service'),
 		budget: fieldValue(form, 'budget'),
 		timeline: fieldValue(form, 'timeline'),
@@ -161,11 +191,12 @@ function payload(form: HTMLFormElement) {
 	};
 }
 
-/** Prefill body: Name, Company, Email, Phone/WhatsApp, Service, Budget, Timeline, Message */
+/** Prefill body: Name, Company, Email, Phone/WhatsApp, Industry, Service, Budget, Timeline, Message */
 function enquiryMessage(form: HTMLFormElement, data: ReturnType<typeof payload>) {
 	const service = radioLabel(form, 'service', SERVICE_LABELS);
 	const budget = radioLabel(form, 'budget', BUDGET_LABELS);
 	const timeline = radioLabel(form, 'timeline', TIMELINE_LABELS);
+	const industry = selectLabel(form, 'industry');
 
 	const lines = [
 		"Hi GR Designing, I'd like to discuss a project.",
@@ -174,6 +205,7 @@ function enquiryMessage(form: HTMLFormElement, data: ReturnType<typeof payload>)
 		data.company ? `Company: ${data.company}` : null,
 		`Email: ${data.email}`,
 		`Phone/WhatsApp: ${data.phone}`,
+		industry ? `Industry: ${industry}` : null,
 		`Service: ${service}`,
 		`Budget: ${budget}`,
 		timeline ? `Timeline: ${timeline}` : null,
@@ -247,12 +279,19 @@ export function initContactForm(): void {
 	}
 
 	const params = new URLSearchParams(window.location.search);
-	const pre = params.get('service');
-	if (pre) {
+	const preService = params.get('service');
+	if (preService) {
 		const match = form.querySelector<HTMLInputElement>(
-			`input[name="service"][value="${CSS.escape(pre)}"]`,
+			`input[name="service"][value="${CSS.escape(preService)}"]`,
 		);
 		if (match) match.checked = true;
+	}
+	const preIndustry = params.get('industry');
+	if (preIndustry) {
+		const industrySelect = form.querySelector<HTMLSelectElement>('select[name="industry"]');
+		if (industrySelect && [...industrySelect.options].some((o) => o.value === preIndustry)) {
+			industrySelect.value = preIndustry;
+		}
 	}
 
 	REQUIRED.forEach((name) => {
@@ -313,6 +352,7 @@ export function initContactForm(): void {
 					formStarted: startedInput?.value || String(Date.now()),
 					pageUrl: window.location.href,
 					serviceLabel: radioLabel(form, 'service', SERVICE_LABELS),
+					industryLabel: selectLabel(form, 'industry'),
 					budgetLabel: radioLabel(form, 'budget', BUDGET_LABELS),
 					timelineLabel: radioLabel(form, 'timeline', TIMELINE_LABELS),
 				}),

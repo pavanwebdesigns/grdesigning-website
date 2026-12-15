@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import { industries } from '../data/industries';
 import { site } from '../data/site';
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
@@ -78,10 +79,15 @@ const timelines = [
 				id="phone"
 				name="phone"
 				type="tel"
+				inputmode="tel"
 				autocomplete="tel"
+				placeholder="+91"
 				required
-				aria-describedby="error-phone"
+				aria-describedby="hint-phone error-phone"
 			/>
+			<p id="hint-phone" class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">
+				Indian mobile with +91
+			</p>
 			<p class="field-error" id="error-phone" data-error-for="phone" hidden></p>
 		</div>
 		<div>
@@ -94,6 +100,24 @@ const timelines = [
 				autocomplete="organization"
 			/>
 		</div>
+	</div>
+
+	<div>
+		<label class="field-label" for="industry">
+			Industry <span class="text-accent" aria-hidden="true">*</span>
+		</label>
+		<select
+			class="field-input"
+			id="industry"
+			name="industry"
+			required
+			aria-describedby="error-industry"
+		>
+			<option value="">Select…</option>
+			{industries.map((ind) => <option value={ind.slug}>{ind.name}</option>)}
+			<option value="other">Other</option>
+		</select>
+		<p class="field-error" id="error-industry" data-error-for="industry" hidden></p>
 	</div>
 
 	<fieldset>

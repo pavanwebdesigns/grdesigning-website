@@ -3,6 +3,7 @@ import '../styles/global.css';
 import FloatingCta from '../components/FloatingCta.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import ProjectEnquiryModal from '../components/ProjectEnquiryModal.astro';
 import SEO from '../components/SEO.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { foundingYearClean, site } from '../data/site';
@@ -74,11 +75,13 @@ const {
 		</main>
 		<Footer />
 		<FloatingCta />
+		<ProjectEnquiryModal />
 		<WhatsAppButton />
 		<script>
 			import { initMotion } from '../scripts/motion/index';
 			import '../scripts/analytics';
 			import '../scripts/theme';
+			import '../scripts/project-enquiry-modal';
 			initMotion();
 		</script>
 		<script
