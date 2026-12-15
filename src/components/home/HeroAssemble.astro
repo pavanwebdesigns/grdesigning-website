@@ -457,27 +457,52 @@ const screens = HERO_ASSEMBLE_SHAPES.map((shape) => {
 		z-index: 1;
 	}
 
+	/* SSR finals visible immediately — never an empty chart before JS. */
 	.ha-p-chart :global(path.l) {
 		fill: none;
 		stroke: var(--color-accent);
 		stroke-width: 2.4;
 		vector-effect: non-scaling-stroke;
-		clip-path: inset(0 100% 0 0);
-		transition: clip-path 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.7s;
+		clip-path: inset(0 0 0 0);
 	}
 
 	.ha-p-chart :global(path.a) {
 		fill: var(--color-accent);
-		opacity: 0;
-		transition: opacity 0.8s 1.4s;
-	}
-
-	.ha-screen.show .ha-p-chart :global(path.l) {
-		clip-path: inset(0 0 0 0);
-	}
-
-	.ha-screen.show .ha-p-chart :global(path.a) {
 		opacity: 0.12;
+	}
+
+	/* Subtle re-draw only when the stage enters (motion OK). */
+	.ha-screen.show[data-ha-chart-run] .ha-p-chart :global(path.l) {
+		animation: ha-chart-line 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+	}
+
+	.ha-screen.show[data-ha-chart-run] .ha-p-chart :global(path.a) {
+		animation: ha-chart-area 0.7s ease 0.35s both;
+	}
+
+	@keyframes ha-chart-line {
+		from {
+			clip-path: inset(0 12% 0 0);
+		}
+		to {
+			clip-path: inset(0 0 0 0);
+		}
+	}
+
+	@keyframes ha-chart-area {
+		from {
+			opacity: 0.06;
+		}
+		to {
+			opacity: 0.12;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ha-screen.show[data-ha-chart-run] .ha-p-chart :global(path.l),
+		.ha-screen.show[data-ha-chart-run] .ha-p-chart :global(path.a) {
+			animation: none;
+		}
 	}
 
 	.ha-p-row {

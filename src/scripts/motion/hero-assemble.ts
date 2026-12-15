@@ -224,23 +224,34 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		});
 	}
 
+	function formatCount(to: number, dec: number, loc: string | undefined) {
+		return loc ? Math.round(to).toLocaleString('en-IN') : to.toFixed(dec);
+	}
+
+	/** Keep SSR finals visible; nudge from ~92% → 100% (never flash 0). */
 	function counts(el: HTMLElement) {
 		el.querySelectorAll<HTMLElement>('[data-count]').forEach((n) => {
 			const to = Number(n.dataset.count);
+			if (!Number.isFinite(to)) return;
 			const dec = Number(n.dataset.dec || 0);
 			const loc = n.dataset.loc;
-			n.textContent = (0).toFixed(dec);
+			n.textContent = formatCount(to, dec, loc);
+			if (reduce) return;
+
+			const from = to * 0.92;
+			n.textContent = formatCount(from, dec, loc);
 			window.setTimeout(() => {
 				const st = performance.now();
 				const f = (t: number) => {
-					const k = Math.min(1, (t - st) / 1000);
+					const k = Math.min(1, (t - st) / 700);
 					const e = 1 - Math.pow(1 - k, 3);
-					const v = to * e;
-					n.textContent = loc ? Math.round(v).toLocaleString('en-IN') : v.toFixed(dec);
+					const v = from + (to - from) * e;
+					n.textContent = formatCount(v, dec, loc);
 					if (k < 1) requestAnimationFrame(f);
+					else n.textContent = formatCount(to, dec, loc);
 				};
 				requestAnimationFrame(f);
-			}, 450);
+			}, 200);
 		});
 	}
 
@@ -270,8 +281,17 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	function show(now: number) {
 		phase = 'show';
 		t0 = now;
-		screens[cur]?.classList.add('show');
-		if (screens[cur]) counts(screens[cur]!);
+		const screen = screens[cur];
+		if (screen) {
+			screen.classList.add('show');
+			/* Chart is SSR-final; optional subtle re-draw class (skipped under reduce). */
+			if (!reduce) {
+				screen.removeAttribute('data-ha-chart-run');
+				void screen.offsetWidth;
+				screen.setAttribute('data-ha-chart-run', 'true');
+			}
+			counts(screen);
+		}
 		dotT = 0;
 	}
 
@@ -459,9 +479,10 @@ export function init(conditions: MotionConditions): (() => void) | void {
 	});
 
 	if (reduce) {
-		// Static website screen; tabs still switch instantly.
+		// Static screens with SSR finals (counts + chart); tabs switch instantly.
 		clearShows();
 		screens[0]?.classList.add('show');
+		screens.forEach((s) => counts(s));
 		progress(0, 0);
 		setWordInstant('websites');
 		return () => {
