@@ -8,7 +8,7 @@ export const home = {
 		headline: 'We design and build websites, apps, portals, CRMs and brands people enjoy using.',
 		line1: 'We design & build',
 		/** Stage-driven word cycle (Phase 16). */
-		rotateWords: ['websites', 'apps', 'portals'] as const,
+		rotateWords: ['websites', 'apps', 'portals', 'brands'] as const,
 		/** Static word under prefers-reduced-motion (matches first stage). */
 		reducedMotionWord: 'websites',
 		line3: 'people enjoy using.',

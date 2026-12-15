@@ -56,18 +56,15 @@ const screens = HERO_ASSEMBLE_SHAPES.map((shape) => {
 
 	<div class="ha-steps" role="tablist" aria-label="Preview screens">
 		{
-			[
-				{ label: 'Show website', i: 0 },
-				{ label: 'Show app', i: 1 },
-				{ label: 'Show portal', i: 2 },
-			].map(({ label, i }) => (
+			screens.map((screen, i) => (
 				<button
 					type="button"
 					role="tab"
 					data-ha-tab
 					data-i={String(i)}
-					aria-label={label}
+					aria-label={`Show ${screen.tab}`}
 					aria-selected={i === 0 ? 'true' : 'false'}
+					title={screen.tab}
 				>
 					<i>
 						<b />
@@ -528,6 +525,124 @@ const screens = HERO_ASSEMBLE_SHAPES.map((shape) => {
 		padding: calc(0.36cqh * var(--ha-type)) calc(1.32cqh * var(--ha-type));
 		font-size: calc(1.5cqh * var(--ha-type));
 		font-weight: 700;
+	}
+
+	/* Brand & ads kit */
+	.ha-b-logo {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: calc(1cqh * var(--ha-type));
+		border: 1px solid var(--color-line);
+		border-radius: calc(1.8cqh * var(--ha-type));
+		background: var(--color-surface);
+		padding: calc(1.2cqh * var(--ha-type));
+	}
+
+	.ha-b-logo :global(svg) {
+		width: 58%;
+		height: auto;
+		display: block;
+	}
+
+	.ha-b-logo :global(b) {
+		font: 600 calc(1.8cqh * var(--ha-type)) var(--font-mono);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.ha-b-swatches {
+		display: flex;
+		align-items: center;
+		gap: calc(1.2cqh * var(--ha-type));
+		border: 1px solid var(--color-line);
+		border-radius: calc(1.56cqh * var(--ha-type));
+		background: var(--color-surface);
+		padding: 0 calc(2cqh * var(--ha-type));
+	}
+
+	.ha-b-swatches :global(i) {
+		width: calc(3.2cqh * var(--ha-type));
+		height: calc(3.2cqh * var(--ha-type));
+		border-radius: calc(0.6cqh * var(--ha-type));
+		display: block;
+	}
+
+	.ha-b-swatches :global(i.ink) {
+		background: var(--color-ink);
+	}
+
+	.ha-b-swatches :global(i.acc) {
+		background: var(--color-accent);
+	}
+
+	.ha-b-swatches :global(i.paper) {
+		background: var(--color-paper);
+		border: 1px solid var(--color-line);
+	}
+
+	.ha-b-swatches :global(i.mute) {
+		background: var(--color-muted);
+	}
+
+	.ha-b-swatches :global(span) {
+		margin-left: auto;
+		font-size: calc(1.68cqh * var(--ha-type));
+		color: var(--color-muted);
+	}
+
+	.ha-b-social {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: calc(0.6cqh * var(--ha-type));
+		border: 1px solid var(--color-line);
+		border-radius: calc(1.56cqh * var(--ha-type));
+		background: var(--color-surface);
+		padding: calc(1.6cqh * var(--ha-type));
+	}
+
+	.ha-b-social :global(em) {
+		flex: 1;
+		display: block;
+		border-radius: calc(1cqh * var(--ha-type));
+		background: var(--ha-tint);
+		font-style: normal;
+		min-height: 40%;
+	}
+
+	.ha-b-social :global(b) {
+		font: 600 calc(2.2cqh * var(--ha-type)) var(--font-display);
+		color: var(--color-ink);
+	}
+
+	.ha-b-social :global(span) {
+		font-size: calc(1.5cqh * var(--ha-type));
+		color: var(--color-muted);
+	}
+
+	.ha-b-hoard {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: calc(1cqh * var(--ha-type));
+		border-radius: calc(1.56cqh * var(--ha-type));
+		background: var(--color-accent);
+		color: var(--color-accent-ink);
+		padding: calc(2cqh * var(--ha-type));
+	}
+
+	.ha-b-hoard :global(small) {
+		font: 600 calc(1.5cqh * var(--ha-type)) var(--font-mono);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		opacity: 0.85;
+	}
+
+	.ha-b-hoard :global(b) {
+		font: 600 calc(2.6cqh * var(--ha-type)) / 1.15 var(--font-display);
 	}
 
 	.ha-sat {

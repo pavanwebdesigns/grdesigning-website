@@ -28,7 +28,7 @@ export type HeroAssembleItem = {
 };
 
 export type HeroAssembleShape = {
-	word: 'websites' | 'apps' | 'portals';
+	word: 'websites' | 'apps' | 'portals' | 'brands';
 	tab: string;
 	box: readonly [number, number];
 	items: HeroAssembleItem[];
@@ -262,6 +262,56 @@ export const HERO_ASSEMBLE_SHAPES: HeroAssembleShape[] = [
 			},
 		],
 	},
+	{
+		word: 'brands',
+		tab: 'Brand & ads',
+		box: [0.12, 0.76],
+		items: [
+			{
+				sat: true,
+				r: [0.015, 0.28, 0.14, 0.2],
+				d: 'stroke',
+				k: 'sat',
+				html: '<small>Campaign</small><b>Spring launch</b>',
+			},
+			{
+				sat: true,
+				r: [0.84, 0.52, 0.14, 0.2],
+				d: 'stroke',
+				k: 'sat',
+				html: '<small>System</small><b>One brand kit</b>',
+			},
+			{ r: [0.02, 0.04, 0.96, 0.92], d: 'stroke', k: 'frame' },
+			{
+				r: [0.08, 0.12, 0.22, 0.36],
+				d: 'fill',
+				w: 1.1,
+				acc: true,
+				k: 'b-logo',
+				html: '<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="#ff5a1f"/><path d="M58 28 A 22 22 0 1 0 58 52" stroke="#0e0e10" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M40 40 H62" stroke="#0e0e10" stroke-width="3.5" stroke-linecap="round"/></svg><b>Mark</b>',
+			},
+			{
+				r: [0.34, 0.14, 0.58, 0.14],
+				d: 'stroke',
+				k: 'b-swatches',
+				html: '<i class="ink"></i><i class="acc"></i><i class="paper"></i><i class="mute"></i><span>Palette</span>',
+			},
+			{
+				r: [0.34, 0.34, 0.28, 0.52],
+				d: 'stroke',
+				k: 'b-social',
+				html: '<em></em><b>New season</b><span>Social post · 1:1</span>',
+			},
+			{
+				r: [0.66, 0.34, 0.26, 0.52],
+				d: 'fill',
+				w: 0.9,
+				acc: true,
+				k: 'b-hoard',
+				html: '<small>Outdoor</small><b>Same mark.<br>Bigger stage.</b>',
+			},
+		],
+	},
 ];
 
 /** Map item rect into the centred box when the stage is wide (≥900). */
@@ -283,4 +333,4 @@ export function heroAssembleVisible(item: HeroAssembleItem, wide: boolean): bool
 export const HERO_ASSEMBLE_DUR = { form: 1500, show: 3800, leave: 450 } as const;
 
 export const HERO_ASSEMBLE_ARIA =
-	'Animated preview: one fictional preschool shown as a website, a parent app and an office portal';
+	'Animated preview: website, parent app, office portal, and branding & advertising kit';
