@@ -7,9 +7,9 @@ export const useKiraannTimeline =
 
 /** Live “Our story” copy (began in 2014 / one team in 2026). */
 const storyCurrent = [
-	'GR Designing began in 2014 as a branding and design studio in Begumpet \u2014 logos, brochures, advertising and websites for Hyderabad businesses.',
-	'As clients\u2019 needs moved online, so did the work. In 2026 Kiraann and Pavan brought design and engineering into one team, so the studio now takes a product from first sketch to launch: websites, school ERPs, client portals and CRMs.',
-	'We\u2019re still small on purpose. You talk to the people who design and build your product \u2014 no hand-offs, no lost intent.',
+	'Began in 2014 as a branding studio in Begumpet — logos, brochures, advertising and websites.',
+	'In 2026 design and engineering joined as one team. Websites, school ERPs, portals and CRMs — first sketch to launch.',
+	'Still small on purpose. You talk to the people who design and build your product.',
 ] as const;
 
 /** Draft story aligned to Kiraann’s 2010–2026 timeline — do not invent extra claims. */

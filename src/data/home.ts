@@ -13,7 +13,7 @@ export const home = {
 		reducedMotionWord: 'websites',
 		line3: 'people enjoy using.',
 		subline:
-			'UI/UX, websites, apps, portals, CRMs and brand identity — designed and built by one team in Hyderabad.',
+			'UI/UX, websites, apps, portals, CRMs and brands — one team in Hyderabad.',
 		primaryCta: { label: 'Start a project', href: '/start-a-project/' },
 		secondaryCta: { label: 'See our work', href: '/work/' },
 	},
@@ -61,7 +61,7 @@ export const home = {
 	aboutTeaser: {
 		yearsLine: '12+ years',
 		story:
-			'GR Designing has designed brands, print and websites for Hyderabad businesses since 2014. Today design and engineering sit in one team — so the people who design your product also build it.',
+			'Brands, print and websites since 2014. Today design and engineering sit in one team — the people who design your product also build it.',
 		cta: { label: 'About the studio', href: '/about/' },
 	},
 	finalCta: {
