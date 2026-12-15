@@ -8,9 +8,12 @@ import IndustriesStrip from '../components/home/IndustriesStrip.astro';
 import ServiceStack from '../components/home/ServiceStack.astro';
 import ProcessSteps from '../components/home/ProcessSteps.astro';
 import HomeAboutTeaser from '../components/home/HomeAboutTeaser.astro';
+import SuccessStoriesBand from '../components/home/SuccessStoriesBand.astro';
+import TestimonialSlider from '../components/home/TestimonialSlider.astro';
 import CTASection from '../components/home/CTASection.astro';
-import { getFeaturedWork, getServices } from '../lib/content';
+import { getFeaturedWork, getPublishableTestimonials, getServices } from '../lib/content';
 import { foundingYearClean } from '../data/site';
+import { isDraftTestimonial } from '../lib/content';
 
 /** Home Selected work: 4 compact cards (Phase 13 preferred order). Concepts never listed (Phase 20). */
 const HOME_FEATURED_SLUGS = [
@@ -26,6 +29,13 @@ const preferred = HOME_FEATURED_SLUGS.map((id) => featured.find((p) => p.id === 
 const extras = featured.filter((p) => !(HOME_FEATURED_SLUGS as readonly string[]).includes(p.id));
 const projects = [...preferred, ...extras].slice(0, 4);
 const services = await getServices();
+/** Real testimonials only — exclude collection stub / placeholders. */
+const testimonials = (await getPublishableTestimonials()).filter((t) => {
+	if (t.id === 'stub') return false;
+	const blob = `${t.data.quote} ${t.data.name} ${t.data.company}`;
+	if (/PLACEHOLDER|Real testimonials from clients/i.test(blob)) return false;
+	return !isDraftTestimonial(t) || Boolean(t.data.verified);
+});
 const cleanYear = foundingYearClean();
 const description = cleanYear
 	? `GR Designing is a design & development studio in Hyderabad. We design and build websites, apps, portals and CRMs — since ${cleanYear}.`
@@ -33,7 +43,7 @@ const description = cleanYear
 ---
 
 <BaseLayout title="Home" description={description} transparentHeader>
-	{/* Phase 12 order: Hero → Clients → Selected work → Services → Industries → Process → About → CTA */}
+	{/* Phase 12 order: Hero → Clients → Selected work → Services → Industries → Process → About → Success → Testimonials → CTA */}
 	<HomeHero />
 	<VelocityMarquee />
 	<LogoMarquee />
@@ -42,5 +52,7 @@ const description = cleanYear
 	<IndustriesStrip />
 	<ProcessSteps />
 	<HomeAboutTeaser />
+	<SuccessStoriesBand />
+	<TestimonialSlider testimonials={testimonials} />
 	<CTASection />
 </BaseLayout>
