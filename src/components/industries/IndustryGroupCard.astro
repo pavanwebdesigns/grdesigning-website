@@ -29,7 +29,7 @@ const thumb = thumbEntry ? workThumbnail(thumbEntry) : undefined;
 const countLabel = count === 1 ? '1 project' : `${count} projects`;
 ---
 
-<li class="h-full">
+<li class="h-full scroll-mt-[calc(var(--header-height)+var(--space-6))]" id={industry.slug}>
 	<article
 		class="industry-group-card surface-card flex h-full flex-col gap-[var(--space-4)] text-ink"
 		data-reveal

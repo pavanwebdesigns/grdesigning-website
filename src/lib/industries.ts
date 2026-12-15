@@ -36,6 +36,16 @@ export function industryHref(industry: Industry): string {
 	return industry.href ?? `/work/?industry=${industry.slug}`;
 }
 
+/**
+ * Home / footer / industries-index links (feedback-dec15):
+ * Education → dedicated page; Digital products → work filter; others → /industries/#slug.
+ */
+export function industryNavHref(industry: Industry): string {
+	if (industry.slug === 'education') return '/industries/education/';
+	if (industry.slug === 'products') return '/work/?industry=products';
+	return `/industries/#${industry.slug}`;
+}
+
 /** Card / CTA URL when the group has no publishable work in this build. */
 export function industryEmptyHref(industry: Industry): string {
 	return `/start-a-project/?industry=${industry.slug}`;

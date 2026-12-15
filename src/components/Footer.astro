@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
-import { getServices, getPublishableWork, hasBlog } from '../lib/content';
-import { industriesWithProjects, industryHref } from '../lib/industries';
+import { getServices, hasBlog } from '../lib/content';
+import { industries, industryNavHref } from '../lib/industries';
 import ConfirmCopy from './ConfirmCopy.astro';
 import Container from './Container.astro';
 import IndustryIcon from './IndustryIcon.astro';
@@ -14,7 +14,6 @@ import { isStaging } from '../lib/site-env';
 const year = new Date().getFullYear();
 const showBlog = await hasBlog();
 const services = await getServices();
-const work = await getPublishableWork();
 /** Hide unconfirmed “Since …” when draft markers are off (Phase 11a). */
 const showSince = showDraftMarkers || !hasConfirmNote(String(site.foundingYear));
 /** Phase 22 — staging-only build stamp (production: no visible stamp). */
@@ -30,13 +29,8 @@ const stampDate = buildAt
 		})
 	: '';
 const showBuildStamp = isStaging && Boolean(shortSha && stampDate);
-// Footer shows only the first 5 priority industries (by slug).
-const FOOTER_INDUSTRY_SLUGS = ['education', 'healthcare', 'restaurants', 'realty', 'business'];
-const allIndustryLinks = industriesWithProjects(work);
-const industryLinks = FOOTER_INDUSTRY_SLUGS
-	.map((slug) => allIndustryLinks.find((i) => i.slug === slug))
-	.filter((i): i is NonNullable<typeof i> => Boolean(i))
-	.slice(0, 5);
+/** Same canonical list as /industries/ and home (feedback-dec15). */
+const industryLinks = industries;
 
 const studio = [
 	{ label: 'About', href: '/about/' },
@@ -104,7 +98,7 @@ const serviceIcon = {
 						industryLinks.map((industry) => (
 							<li>
 								<a
-									href={industryHref(industry)}
+									href={industryNavHref(industry)}
 									class="link-draw inline-flex items-center gap-[var(--space-2)] text-paper no-underline hover:text-accent"
 								>
 									<IndustryIcon name={industry.icon} class="text-accent" />
