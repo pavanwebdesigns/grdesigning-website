@@ -131,18 +131,15 @@ const showHours = showDraftMarkers || !hoursUnconfirmed;
 						<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
 							Office
 						</p>
-						<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">
-							{site.address.line1}<br />
-							{site.address.line2}<br />
-							{site.address.line3}
-						</p>
 						<a
-							class="mt-[var(--space-2)] inline-block font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:underline"
+							class="mt-[var(--space-2)] inline-block text-[length:var(--text-small)] text-muted no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:text-accent"
 							href={site.address.mapsUrl}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							Open in Google Maps
+							{site.address.line1}<br />
+							{site.address.line2}<br />
+							{site.address.line3}
 						</a>
 					</li>
 					{

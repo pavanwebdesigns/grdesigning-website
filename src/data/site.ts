@@ -23,10 +23,9 @@ export const site = {
 		line1: '4th Floor, Gumidelli Commercial Complex',
 		line2: '1-10-39 to 44, Old Airport Road, Begumpet',
 		line3: 'Hyderabad, Telangana 500016',
-		mapsUrl:
-			'https://maps.google.com/?q=Gumidelli+Commercial+Complex+Old+Airport+Road+Begumpet+Hyderabad',
+		mapsUrl: 'https://maps.app.goo.gl/DvBoy2PBs35SeR29A',
 	},
-	/** Public map pin for Gumidelli Commercial Complex, Begumpet. Confirm with Kiran before publishing LocalBusiness geo. */
+	/** Google Maps short link for Gumidelli Commercial Complex, Begumpet (Kiraann feedback-dec15). */
 	geo: {
 		latitude: '17.4435',
 		longitude: '78.4710',
