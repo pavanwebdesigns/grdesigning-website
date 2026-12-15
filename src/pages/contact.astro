@@ -4,6 +4,7 @@ import Button from '../components/Button.astro';
 import Container from '../components/Container.astro';
 import ConfirmCopy from '../components/ConfirmCopy.astro';
 import DraftBadge from '../components/DraftBadge.astro';
+import CollaborationForm from '../components/CollaborationForm.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
@@ -80,6 +81,30 @@ const showHours = showDraftMarkers || !hoursUnconfirmed;
 						</p>
 					</div>
 					<EnquiryForm />
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section aria-labelledby="collaborations-heading">
+		<Container>
+			<div class="grid gap-[var(--space-8)] lg:grid-cols-12">
+				<div class="lg:col-span-4">
+					<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+						Partners
+					</p>
+					<h2
+						id="collaborations-heading"
+						class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)]"
+					>
+						Collaborations
+					</h2>
+					<p class="mt-[var(--space-3)] max-w-[36ch] text-muted">
+						Agencies, freelancers and brands — tell us how you'd like to work together.
+					</p>
+				</div>
+				<div class="lg:col-span-8">
+					<CollaborationForm />
 				</div>
 			</div>
 		</Container>
@@ -167,4 +192,5 @@ const showHours = showDraftMarkers || !hoursUnconfirmed;
 
 <script>
 	import '../scripts/enquiry-form';
+	import '../scripts/collaboration-form';
 </script>
