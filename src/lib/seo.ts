@@ -46,7 +46,7 @@ export const serviceLabels: Record<string, string> = {
 	'ui-ux': 'UI/UX',
 	web: 'Websites',
 	apps: 'Apps & Portals',
-	branding: 'Branding',
+	branding: 'Branding & Advertising',
 };
 
 export const workTypeLabels: Record<'client' | 'product' | 'concept', string> = {

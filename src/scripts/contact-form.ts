@@ -17,7 +17,7 @@ const SERVICE_LABELS: Record<string, string> = {
 	'ui-ux': 'UI/UX',
 	web: 'Website',
 	apps: 'Apps, Portals & CRM',
-	branding: 'Branding',
+	branding: 'Branding & Advertising',
 	'not-sure': 'Not sure',
 };
 
