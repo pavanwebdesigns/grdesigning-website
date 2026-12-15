@@ -1,6 +1,6 @@
 ---
 /**
- * Phase 15.1 — illustrated team avatar (4:5), full colour; monogram if no file.
+ * Team card — equal image box, name/role baseline; fixed-height bio slot (empty OK).
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -34,17 +34,17 @@ const roleClean = stripConfirmNotes(role);
 const alt = `Illustrated portrait of ${name}, ${roleClean}`;
 ---
 
-<article class="team-card surface-card mx-auto w-full max-w-[18rem] text-center">
+<article class="team-card surface-card flex h-full w-full flex-col text-center">
 	{
 		avatar ? (
-			<div class="team-card__frame mx-auto w-full max-w-[14rem]">
+			<div class="team-card__frame mx-auto w-full">
 				<Image
 					src={avatar}
 					alt={alt}
 					width={400}
 					height={500}
 					widths={[400, 800]}
-					sizes="(min-width: 1024px) 220px, 56vw"
+					sizes="(min-width: 1024px) 22vw, 44vw"
 					format="webp"
 					quality={80}
 					class="team-card__img size-full"
@@ -53,7 +53,7 @@ const alt = `Illustrated portrait of ${name}, ${roleClean}`;
 			</div>
 		) : (
 			<div
-				class="team-card__mono mx-auto flex aspect-[4/5] w-full max-w-[14rem] items-center justify-center rounded-[var(--radius-md)] border border-line bg-paper"
+				class="team-card__mono mx-auto flex aspect-[4/5] w-full items-center justify-center rounded-[var(--radius-md)] border border-line bg-paper"
 				aria-hidden="true"
 			>
 				<span class="font-display text-[length:var(--text-h1)] font-semibold tracking-[var(--tracking-display)] text-ink/65">
@@ -63,37 +63,38 @@ const alt = `Illustrated portrait of ${name}, ${roleClean}`;
 		)
 	}
 
-	<h3 class="mt-[var(--space-4)] font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
-		{name}
-	</h3>
-	<ConfirmCopy
-		text={role}
-		as="p"
-		class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted"
-	/>
-	{
-		bio && (
-			<p class="mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">{bio}</p>
-		)
-	}
-	{
-		linkedinHref && (
-			<p class="mt-[var(--space-3)]">
-				<a
-					href={linkedinHref}
-					class="link-draw text-[length:var(--text-small)] font-medium text-ink no-underline"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					LinkedIn ↗
-				</a>
-			</p>
-		)
-	}
+	<div class="mt-[var(--space-4)] flex flex-1 flex-col">
+		<h3 class="font-display text-[length:var(--text-h3)] font-semibold tracking-[var(--tracking-display)]">
+			{name}
+		</h3>
+		<ConfirmCopy
+			text={role}
+			as="p"
+			class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted"
+		/>
+		<p class="team-card__bio mt-[var(--space-2)] text-[length:var(--text-small)] text-muted">
+			{bio || '\u00a0'}
+		</p>
+		{
+			linkedinHref && (
+				<p class="mt-auto pt-[var(--space-3)]">
+					<a
+						href={linkedinHref}
+						class="link-draw text-[length:var(--text-small)] font-medium text-ink no-underline"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						LinkedIn ↗
+					</a>
+				</p>
+			)
+		}
+	</div>
 </article>
 
 <style>
 	.team-card {
+		max-width: none;
 		transition:
 			transform 200ms var(--ease-out),
 			box-shadow 200ms var(--ease-out),
@@ -105,6 +106,11 @@ const alt = `Illustrated portrait of ${name}, ${roleClean}`;
 		overflow: hidden;
 		border-radius: var(--radius-md);
 		background: var(--color-paper);
+	}
+
+	.team-card__bio {
+		/* Fixed slot so cards without a line stay even with those that have one. */
+		min-height: calc(var(--text-small) * var(--leading-body) * 2);
 	}
 
 	:global([data-theme='dark']) .team-card__frame {
