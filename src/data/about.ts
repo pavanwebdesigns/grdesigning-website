@@ -83,6 +83,13 @@ export const aboutPage = {
 			bio: 'Designs interfaces and user flows.',
 			initials: 'B',
 		},
+		{
+			name: 'Priyanka',
+			slug: 'priyanka',
+			role: 'Content & Digital Marketing Strategist',
+			bio: 'TODO(Pavan): short line for Priyanka.',
+			initials: 'P',
+		},
 	],
 	/** Trust list — DRAFT until Kiraann confirms each item [CONFIRM A6]. */
 	alwaysGet: {
