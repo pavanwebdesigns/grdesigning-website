@@ -1,50 +1,15 @@
 /**
- * Kiraann timeline draft (feedback-dec15). Off until dates are confirmed —
- * keep CURRENT story + milestones live. Flip via PUBLIC_USE_KIRAANN_TIMELINE=true.
+ * About page copy — Our story timeline published from Kiraann (feedback-dec15-2).
  */
-export const useKiraannTimeline =
-	import.meta.env.PUBLIC_USE_KIRAANN_TIMELINE === 'true';
 
-/** Live “Our story” copy (began in 2014 / one team in 2026). */
-const storyCurrent = [
-	'Began in 2014 as a branding studio in Begumpet — logos, brochures, advertising and websites.',
-	'In 2026 design and engineering joined as one team. Websites, school ERPs, portals and CRMs — first sketch to launch.',
-	'Still small on purpose. You talk to the people who design and build your product.',
-] as const;
-
-/** Kiraann story (flagged) — copy lands in feedback round 2 / Our story publish. */
-const storyKiraann = [
+/** “Our story” intro — matches the timeline below. */
+const story = [
 	'GR Designing began in 2010 as a design studio in Begumpet, Hyderabad — logos, websites, branding and advertising for local businesses.',
 	'Over the years design and development came under one roof, and the work grew into mobile apps, CRMs, web applications and portals.',
 	'We\u2019re still small on purpose. You talk to the people who design and build your product \u2014 no hand-offs, no lost intent.',
 ] as const;
 
-/** Live milestones (Phase 15). */
-const milestonesCurrent = [
-	{
-		year: '2014',
-		title: 'Studio begins',
-		detail: 'Branding, print and websites for local businesses.',
-	},
-	{
-		year: '2014–2025',
-		title: 'Brands & websites',
-		detail: 'Logos, campaigns and sites across education, healthcare, real estate and more.',
-	},
-	{
-		year: '2026',
-		title: 'Design + build in one team',
-		detail: 'Kiraann and Pavan join forces; apps, portals and CRMs join the services.',
-	},
-	{
-		year: '2026',
-		title: 'SchoolDesk',
-		detail: 'Our own school ERP, piloting with a Hyderabad preschool.',
-	},
-] as const;
-
-/** Kiraann milestones (flagged until Our story publish). */
-const milestonesKiraann = [
+const milestones = [
 	{
 		year: '2010–2011',
 		title: 'Design Studio',
@@ -86,17 +51,8 @@ export const aboutPage = {
 		intro:
 			'We design and build websites, apps, portals and CRMs — and the brands behind them — from our studio in Begumpet, Hyderabad.',
 	},
-	/**
-	 * Three short paragraphs for the "Our story" prose block.
-	 * Switches with useKiraannTimeline so intro matches the published timeline.
-	 */
-	get story() {
-		return useKiraannTimeline ? storyKiraann : storyCurrent;
-	},
-	/** Vertical timeline — live until PUBLIC_USE_KIRAANN_TIMELINE=true. */
-	get milestones() {
-		return useKiraannTimeline ? milestonesKiraann : milestonesCurrent;
-	},
+	story,
+	milestones,
 	principles: [
 		{
 			title: 'Clarity over decoration',
@@ -146,7 +102,7 @@ export const aboutPage = {
 			name: 'Priyanka',
 			slug: 'priyanka',
 			role: 'Content & Digital Marketing Strategist',
-			/** No description line by design (Kiraann). Optional line later — CLIENT-CONFIRM. */
+			/** No description line by design (Kiraann). */
 			bio: '',
 			initials: 'P',
 		},
@@ -168,6 +124,6 @@ export const aboutPage = {
 export function getAboutMilestones() {
 	return {
 		items: aboutPage.milestones,
-		draft: useKiraannTimeline as boolean,
+		draft: false as boolean,
 	};
 }

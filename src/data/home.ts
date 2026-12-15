@@ -23,7 +23,7 @@ export const home = {
 	 * Industries count is computed dynamically in StatCounter.astro from work entries.
 	 */
 	stats: [
-		{ label: 'Years designing', value: 12, suffix: '+', verified: true },
+		{ label: 'Years designing', value: 16, suffix: '+', verified: true },
 	],
 	/**
 	 * Client wordmarks are sourced from work entries in LogoMarquee.astro.
@@ -59,9 +59,9 @@ export const home = {
 		},
 	],
 	aboutTeaser: {
-		yearsLine: '12+ years',
+		yearsLine: '16+ years',
 		story:
-			'Brands, print and websites since 2014. Today design and engineering sit in one team — the people who design your product also build it.',
+			'Brands, print and websites since 2010. Today design and engineering sit in one team — the people who design your product also build it.',
 		cta: { label: 'About the studio', href: '/about/' },
 	},
 	finalCta: {

@@ -8,8 +8,8 @@ export const site = {
 	tagline: 'Design & development studio — Hyderabad',
 	url: 'https://grdesigning.com',
 	locale: 'en_IN',
-	/** Footer “Since …” — see CLIENT-CONFIRM A1 (story update may move this to 2010). */
-	foundingYear: '2014',
+	/** Footer “Since …” — matches Our story (2010). CLIENT-CONFIRM A1. */
+	foundingYear: '2010',
 	phone: '+91 98859 98556',
 	phoneHref: 'tel:+919885998556',
 	whatsapp: '+91 98859 98556',

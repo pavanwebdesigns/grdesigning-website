@@ -4,7 +4,7 @@ Items that must stay out of rendered HTML. Update this file when answers land; d
 
 | ID | Topic | Current published text | Needs confirm |
 | --- | --- | --- | --- |
-| A1 | Founding year | `2014` until story timeline publish | Footer “Since …” / meta — Kiraann timeline starts 2010–2011 |
+| A1 | Founding year | `2010` (Our story published) | Footer “Since …” / meta |
 | A2 | Studio hours | `Mon–Sat, 10:00 am – 7:00 pm IST` | Hours string with Kiraann |
 | A3 | Projects delivered | Omitted from hero/stats | Number if we ever show it |
 | A4 | Clients count | Omitted | Number if we ever show it |
