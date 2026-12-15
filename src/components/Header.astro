@@ -1,4 +1,5 @@
 ---
+import { serviceBlurbs } from '../data/service-blurbs';
 import { site } from '../data/site';
 import { getServices, hasBlog } from '../lib/content';
 import { serviceGroupLabel } from '../lib/seo';
@@ -40,8 +41,8 @@ const serviceIcon = {
 	branding: 'sparkles',
 } as const;
 
-function oneLine(intro: string) {
-	return intro.replace(/^PLACEHOLDER\s*[—–-]\s*/i, '').trim();
+function serviceMenuBlurb(key: string, intro: string) {
+	return (serviceBlurbs[key] ?? intro).replace(/^PLACEHOLDER\s*[—–-]\s*/i, '').trim();
 }
 ---
 
@@ -139,7 +140,7 @@ function oneLine(intro: string) {
 											{service.data.title}
 										</p>
 										<p class="text-[length:var(--text-label)] leading-snug text-muted">
-											{oneLine(service.data.intro)}
+											{serviceMenuBlurb(service.data.key, service.data.intro)}
 										</p>
 									</a>
 								))
