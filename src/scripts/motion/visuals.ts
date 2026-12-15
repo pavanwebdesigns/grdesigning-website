@@ -114,11 +114,11 @@ function buildWeb(root: HTMLElement): gsap.core.Timeline {
 	const scrollbar = root.querySelector<HTMLElement>('[data-sv-scrollbar]');
 	const page = root.querySelector<HTMLElement>('[data-sv-page]');
 
-	// Base: chrome always visible; page content hidden (empty browser)
+	/** Base = filled browser (never an empty black/blank panel before play). */
 	const setBase = () => {
-		gsap.set(nav, { autoAlpha: 0, y: -12 });
-		gsap.set(hero, { autoAlpha: 0, y: 12 });
-		gsap.set(cards, { autoAlpha: 0, y: 20 });
+		gsap.set(nav, { autoAlpha: 1, y: 0 });
+		gsap.set(hero, { autoAlpha: 1, y: 0 });
+		gsap.set(cards, { autoAlpha: 1, y: 0 });
 		gsap.set(scrollbar, { y: 0 });
 		gsap.set(page, { autoAlpha: 1 });
 	};
@@ -127,18 +127,18 @@ function buildWeb(root: HTMLElement): gsap.core.Timeline {
 
 	const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: REPEAT_DELAY });
 
-	tl.to(nav, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0.1)
-		.to(hero, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power3.out' }, 0.35)
-		.to(cards, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.1, ease: 'power3.out' }, 0.7)
-		.to(scrollbar, { y: 18, duration: 1.1, ease: 'power1.inOut' }, 1.3)
-		.to(scrollbar, { y: 0, duration: 0.85, ease: 'power1.inOut' }, 2.5)
-		.to({}, { duration: HOLD }, 3.4);
+	/* Subtle refresh: nudge content, then scroll the page chrome. */
+	tl.fromTo(
+		[nav, hero, ...cards],
+		{ autoAlpha: 0.55, y: 8 },
+		{ autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.06, ease: 'power3.out' },
+		0.05,
+	)
+		.to(scrollbar, { y: 18, duration: 1.1, ease: 'power1.inOut' }, 0.7)
+		.to(scrollbar, { y: 0, duration: 0.85, ease: 'power1.inOut' }, 1.9)
+		.to({}, { duration: HOLD }, 2.8);
 
-	// Crossfade back to empty chrome (nav + page content fade out; chrome stays)
-	tl.to([nav, hero, ...cards], { autoAlpha: 0, duration: CROSSFADE, ease: 'power2.inOut' }, 'return')
-		.to(nav, { y: -8, duration: CROSSFADE, ease: 'power2.inOut' }, 'return')
-		.to([hero, ...cards], { y: 8, duration: CROSSFADE, ease: 'power2.inOut' }, 'return')
-		.set(scrollbar, { y: 0 });
+	tl.to(scrollbar, { y: 0, duration: CROSSFADE, ease: 'power2.inOut' }, 'return').add(setBase);
 
 	return tl;
 }
@@ -225,38 +225,38 @@ function buildBranding(root: HTMLElement): gsap.core.Timeline {
 	const guides = gsap.utils.toArray<SVGElement>(root.querySelectorAll('[data-sv-guide]'));
 	const grid = root.querySelector<SVGElement>('[data-sv-grid-svg]');
 
+	/** Base = completed mark + swatches (SSR/static fallback — never blank). */
 	const setBase = () => {
 		gsap.set(grid, { autoAlpha: 1 });
 		gsap.set(guides, { autoAlpha: 1 });
-		if (ring) gsap.set(ring, { drawSVG: '0%', autoAlpha: 1 });
-		if (bar) gsap.set(bar, { drawSVG: '0%', autoAlpha: 1 });
-		if (fill) gsap.set(fill, { scale: 0, transformOrigin: '50% 50%', autoAlpha: 1 });
-		gsap.set(swatches, { autoAlpha: 0, y: 6 });
-		gsap.set(specimen, { autoAlpha: 0, y: 6 });
+		if (ring) gsap.set(ring, { drawSVG: '100%', autoAlpha: 1 });
+		if (bar) gsap.set(bar, { drawSVG: '100%', autoAlpha: 1 });
+		if (fill) gsap.set(fill, { scale: 1, transformOrigin: '50% 50%', autoAlpha: 1 });
+		gsap.set(swatches, { autoAlpha: 1, y: 0 });
+		gsap.set(specimen, { autoAlpha: 1, y: 0 });
 	};
 
 	setBase();
 
 	const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: REPEAT_DELAY });
 
-	// Draw G from construction grid: arc then bar
-	if (ring) tl.to(ring, { drawSVG: '100%', duration: 1.05, ease: 'power2.inOut' }, 0.15);
-	if (bar) tl.to(bar, { drawSVG: '100%', duration: 0.45, ease: 'power2.out' }, 0.95);
-	if (fill) tl.to(fill, { scale: 1, duration: 0.55, ease: 'power2.out' }, 1.35);
-
-	tl.to(swatches, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.07, ease: 'power3.out' }, 1.85)
-		.to(specimen, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 2.15)
-		.to({}, { duration: HOLD }, 2.55);
-
-	// Crossfade back to construction grid (mark + extras fade; grid stays)
-	tl.to([ring, bar, fill].filter(Boolean), { autoAlpha: 0, duration: CROSSFADE, ease: 'power2.inOut' }, 'return')
-		.to(swatches, { autoAlpha: 0, y: 4, duration: CROSSFADE, ease: 'power2.inOut' }, 'return')
-		.to(specimen, { autoAlpha: 0, y: 4, duration: CROSSFADE, ease: 'power2.inOut' }, 'return')
+	/* Soft redraw loop from the completed mark — never hard-reset to empty. */
+	tl.to(swatches, { autoAlpha: 0.35, duration: 0.35, ease: 'power2.inOut' }, 0.1)
+		.to(specimen, { autoAlpha: 0.35, duration: 0.35, ease: 'power2.inOut' }, 0.1)
+		.to([ring, bar].filter(Boolean), { autoAlpha: 0.25, duration: 0.3 }, 0.2)
+		.to(fill, { scale: 0.82, duration: 0.35, ease: 'power2.inOut' }, 0.2)
 		.add(() => {
 			if (ring) gsap.set(ring, { drawSVG: '0%', autoAlpha: 1 });
 			if (bar) gsap.set(bar, { drawSVG: '0%', autoAlpha: 1 });
-			if (fill) gsap.set(fill, { scale: 0, autoAlpha: 1 });
-		});
+		})
+		.to(ring, { drawSVG: '100%', duration: 0.9, ease: 'power2.inOut' }, 0.55)
+		.to(bar, { drawSVG: '100%', duration: 0.4, ease: 'power2.out' }, 1.2)
+		.to(fill, { scale: 1, duration: 0.45, ease: 'power2.out' }, 1.45)
+		.to(swatches, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power3.out' }, 1.75)
+		.to(specimen, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 1.95)
+		.to({}, { duration: HOLD }, 2.35);
+
+	tl.add(setBase, 'return');
 
 	return tl;
 }
@@ -337,6 +337,8 @@ export function init(conditions: MotionConditions): (() => void) | void {
 		const build = builders[variant];
 		if (!build) return;
 
+		/** Final/meaningful frame first so panels are never empty before ScrollTrigger. */
+		showFinalFrame(root, variant);
 		const tl = build(root);
 		timelines.push(tl);
 
@@ -346,7 +348,7 @@ export function init(conditions: MotionConditions): (() => void) | void {
 			tl.repeat(0);
 			const trigger = ScrollTrigger.create({
 				trigger: card,
-				start: 'top 50%',
+				start: 'top 75%',
 				once: true,
 				onEnter: () => {
 					tl.play(0);

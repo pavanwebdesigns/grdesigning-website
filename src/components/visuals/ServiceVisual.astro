@@ -289,9 +289,25 @@ const { variant, class: className = '', static: isStatic = false } = Astro.props
 <style>
 	.service-visual {
 		isolation: isolate;
+		/* Light preview panel even inside ink sections — avoid empty black boxes. */
+		background: var(--color-surface);
+		color: var(--color-ink);
 	}
 
 	.sv-stage {
+		background: var(--color-surface);
 		box-shadow: 0 12px 40px color-mix(in srgb, var(--color-ink) 18%, transparent);
+	}
+
+	/* Static fallback: branding mark readable without JS / before GSAP. */
+	.sv-logo [data-sv-logo-fill] {
+		transform-origin: 50% 50%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sv-logo [data-sv-logo-ring],
+		.sv-logo [data-sv-logo-bar] {
+			stroke-dasharray: none;
+		}
 	}
 </style>
