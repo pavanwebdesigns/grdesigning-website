@@ -35,6 +35,7 @@ export async function getStaticPaths() {
 const { service } = Astro.props;
 const { data } = service;
 
+const allServices = await getServices();
 const related = relatedWorkForService(await getPublishableWork(), data.key);
 const relatedIntro = relatedWorkCountLine(data.key, related.length);
 
@@ -46,6 +47,11 @@ const faqsForLd = faqs.map((faq) => ({
 	answer: stripConfirmNotes(faq.answer),
 }));
 const processSteps = home.process;
+
+/** Loop: UI/UX → Websites → Apps → Branding & Advertising → UI/UX (by order). */
+const currentIndex = allServices.findIndex((s) => s.id === service.id);
+const nextService =
+	currentIndex >= 0 ? allServices[(currentIndex + 1) % allServices.length] : allServices[0];
 
 type VisualVariant = 'ui-ux' | 'web' | 'apps' | 'branding';
 type IconVariant = 'discover' | 'define' | 'design' | 'build' | 'launch';
@@ -226,6 +232,31 @@ const startHref = `/start-a-project/?service=${data.key}`;
 							</details>
 						))}
 					</div>
+				</Container>
+			</Section>
+		)
+	}
+
+	{
+		nextService && (
+			<Section aria-labelledby="next-service-heading">
+				<Container>
+					<p
+						id="next-service-heading"
+						class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
+					>
+						Next
+					</p>
+					<a
+						href={`/services/${nextService.id}/`}
+						class="mt-[var(--space-3)] inline-flex max-w-prose items-baseline gap-[var(--space-2)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-ink no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:text-accent"
+						data-astro-prefetch
+					>
+						<span>
+							Know more about {nextService.data.title}
+						</span>
+						<span aria-hidden="true">→</span>
+					</a>
 				</Container>
 			</Section>
 		)
