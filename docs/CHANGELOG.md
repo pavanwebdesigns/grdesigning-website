@@ -1,12 +1,18 @@
 # Changelog
 
+## Feedback Dec 15.2 — Kiraann round 2 (`feedback-dec15`)
+
+- Review markers off rendered pages; confirms in `docs/CLIENT-CONFIRM.md`
+- Hero 4th slide Brand & ads; Branding & Advertising full copy
+- Our story 2010–2026 timeline live; team 4-up grid; next-service details panel
+- Collaboration type options; success stories band still empty/hidden
+
 ## Feedback Dec 15 — Kiraann review round (`feedback-dec15`)
 
 - Nav: Industries plain link; home shows all 7 industries from shared data
-- Branding → Branding & Advertising (+ TODO advertising copy); service next-loop
+- Branding → Branding & Advertising; service next-loop
 - Address → Maps short URL; Collaborations form; project enquiry modal + slide-in
-- Team: Priyanka; About timeline draft behind `PUBLIC_USE_KIRAANN_TIMELINE`
-- Success stories band (empty-safe); SchoolDesk SSR finals; service preview fix; readability
+- Team: Priyanka; About timeline; success stories band; SchoolDesk SSR; service previews; readability
 
 ## Phase 22 — FTP deploy from GitHub Actions (13 Dec 2026)
 
