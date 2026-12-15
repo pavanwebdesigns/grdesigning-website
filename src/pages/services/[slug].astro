@@ -241,22 +241,45 @@ const startHref = `/start-a-project/?service=${data.key}`;
 		nextService && (
 			<Section aria-labelledby="next-service-heading">
 				<Container>
-					<p
-						id="next-service-heading"
-						class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted"
-					>
-						Next
-					</p>
-					<a
-						href={`/services/${nextService.id}/`}
-						class="mt-[var(--space-3)] inline-flex max-w-prose items-baseline gap-[var(--space-2)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-ink no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)] hover:text-accent"
-						data-astro-prefetch
-					>
-						<span>
-							Know more about {nextService.data.title}
-						</span>
-						<span aria-hidden="true">→</span>
-					</a>
+					<div class="grid items-center gap-[var(--space-8)] rounded-[var(--radius-lg)] border border-line bg-surface p-[var(--space-6)] md:grid-cols-12 md:gap-[var(--space-10)] md:p-[var(--space-8)]">
+						<div class="md:col-span-7">
+							<p class="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--tracking-label)] text-muted">
+								Next service
+							</p>
+							<h2
+								id="next-service-heading"
+								class="mt-[var(--space-3)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-ink"
+							>
+								{nextService.data.title}
+							</h2>
+							<p class="mt-[var(--space-4)] max-w-prose text-left text-muted">
+								{nextService.data.intro}
+							</p>
+							{
+								nextService.data.includes?.length > 0 && (
+									<ul class="mt-[var(--space-5)] m-0 grid list-none gap-[var(--space-2)] p-0 sm:grid-cols-2">
+										{nextService.data.includes.slice(0, 4).map((item) => (
+											<li class="flex gap-[var(--space-2)] text-[length:var(--text-small)] text-ink">
+												<span class="mt-[0.35em] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+												<span>{item}</span>
+											</li>
+										))}
+									</ul>
+								)
+							}
+							<div class="mt-[var(--space-6)]">
+								<Button href={`/services/${nextService.id}/`} variant="primary">
+									Know more about {nextService.data.title} →
+								</Button>
+							</div>
+						</div>
+						<div class="md:col-span-5">
+							<ServiceVisual
+								variant={nextService.data.key as VisualVariant}
+								class="aspect-[4/3] w-full max-w-none"
+							/>
+						</div>
+					</div>
 				</Container>
 			</Section>
 		)
