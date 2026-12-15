@@ -1,5 +1,13 @@
 # Changelog
 
+## Feedback Dec 15 — Kiraann review round (`feedback-dec15`)
+
+- Nav: Industries plain link; home shows all 7 industries from shared data
+- Branding → Branding & Advertising (+ TODO advertising copy); service next-loop
+- Address → Maps short URL; Collaborations form; project enquiry modal + slide-in
+- Team: Priyanka; About timeline draft behind `PUBLIC_USE_KIRAANN_TIMELINE`
+- Success stories band (empty-safe); SchoolDesk SSR finals; service preview fix; readability
+
 ## Phase 22 — FTP deploy from GitHub Actions (13 Dec 2026)
 
 - `dist/version.json` after every build; staging footer shows `build <sha> · <date>`
