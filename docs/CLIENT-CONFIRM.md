@@ -16,7 +16,7 @@ Items that must stay out of rendered HTML. Update this file when answers land; d
 | A10 | Success stories band | Hidden (empty values) | Real stats + optional quotes — no samples |
 | A11 | Production mail From | Staging uses `noreply@iampavan.com` | Production From / SPF |
 | — | Priyanka bio | No description line (by design) | Optional short line later (Pavan) |
-| — | Collaboration types | Freelance / Agency / Printing / Content / Other | Options confirmed this round (feedback-dec15-2) |
+| — | Collaboration types | Freelance designer / developer · Agency or studio partnership · Printing / production vendor · Content creator / influencer · Other | Confirmed feedback-dec15-2 |
 
 ## Notes
 
