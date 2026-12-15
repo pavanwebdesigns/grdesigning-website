@@ -1,10 +1,8 @@
 ---
 import { site } from '../data/site';
-import { getPublishableWork, getServices, hasBlog } from '../lib/content';
-import { industriesWithProjects, industryHref } from '../lib/industries';
+import { getServices, hasBlog } from '../lib/content';
 import { serviceGroupLabel } from '../lib/seo';
 import Button from './Button.astro';
-import IndustryIcon from './IndustryIcon.astro';
 import Logo from './Logo.astro';
 import MobileMenu from './MobileMenu.astro';
 import NavChevron from './NavChevron.astro';
@@ -20,7 +18,6 @@ const { transparentOverHero = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const services = await getServices();
 const showBlog = await hasBlog();
-const industryNav = industriesWithProjects(await getPublishableWork());
 
 const homeActive = pathname === '/';
 const workActive = pathname === '/work/' || pathname.startsWith('/work/');
@@ -28,7 +25,7 @@ const servicesActive = pathname === '/services/' || pathname.startsWith('/servic
 const aboutActive = pathname === '/about/' || pathname.startsWith('/about/');
 const blogActive = pathname === '/blog/' || pathname.startsWith('/blog/');
 const contactActive = pathname === '/contact/' || pathname.startsWith('/contact/');
-const industriesActive = pathname.startsWith('/industries/');
+const industriesActive = pathname === '/industries/' || pathname.startsWith('/industries/');
 const moreActive = industriesActive || blogActive || contactActive;
 
 const navItem =
@@ -160,69 +157,15 @@ function oneLine(intro: string) {
 					</div>
 				</div>
 
-				{/* Industries — full nav (xl+) */}
-				<div class="relative hidden xl:block" data-nav-dropdown data-dropdown="industries">
-					<button
-						type="button"
-						class:list={[navTrigger, industriesActive && 'text-ink']}
-						aria-expanded="false"
-						aria-haspopup="true"
-						aria-controls="header-industries-panel"
-						data-dropdown-trigger
-					>
-						Industries
-						<NavChevron />
-						{industriesActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
-					</button>
-
-					<div
-						id="header-industries-panel"
-						class="invisible absolute left-0 top-[calc(100%+var(--space-4))] z-[70] w-[min(40rem,calc(100vw-2*var(--gutter)))] rounded-[var(--radius-md)] border border-line bg-paper p-[var(--space-3)] opacity-0 shadow-[0_16px_40px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]"
-						role="region"
-						aria-label="Industries"
-						hidden
-						data-dropdown-panel
-						data-dropdown-clamp
-					>
-						<ul
-							class="m-0 grid max-h-[min(70vh,32rem)] list-none grid-cols-2 gap-[var(--space-1)] overflow-y-auto overscroll-contain p-0"
-							data-lenis-prevent
-						>
-							{
-								industryNav.map((industry) => (
-									<li>
-										<a
-											href={industryHref(industry)}
-											class="flex items-start gap-[var(--space-3)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline transition-colors duration-[var(--duration-fast)] hover:bg-surface"
-											data-dropdown-link
-										>
-											<span class="mt-[2px] text-accent">
-												<IndustryIcon name={industry.icon} />
-											</span>
-											<span>
-												<span class="block font-sans text-[length:var(--text-small)] font-semibold">
-													{industry.name}
-												</span>
-												<span class="mt-[var(--space-1)] block font-sans text-[length:var(--text-small)] text-muted">
-													{industry.oneLine}
-												</span>
-											</span>
-										</a>
-									</li>
-								))
-							}
-						</ul>
-						<div class="mt-[var(--space-2)] border-t border-line px-[var(--space-3)] pt-[var(--space-3)]">
-							<a
-								href="/industries/"
-								class="link-draw inline-flex items-center font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline"
-								data-dropdown-link
-							>
-								All industries →
-							</a>
-						</div>
-					</div>
-				</div>
+				{/* Industries — plain link (feedback-dec15) */}
+				<a
+					href="/industries/"
+					class:list={[navItem, 'hidden xl:inline-flex', industriesActive && 'text-ink']}
+					aria-current={industriesActive ? 'page' : undefined}
+				>
+					Industries
+					{industriesActive && <span class="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent" aria-hidden="true" />}
+				</a>
 
 				<a
 					href="/about/"
@@ -279,69 +222,42 @@ function oneLine(intro: string) {
 						data-dropdown-panel
 						data-dropdown-clamp
 					>
-						<div
-							class="max-h-[min(60vh,32rem)] overflow-y-auto overscroll-contain"
-							data-lenis-prevent
-						>
-							<ul class="m-0 grid list-none grid-cols-2 gap-[var(--space-1)] p-0">
-								{
-									industryNav.map((industry) => (
-										<li>
-											<a
-												href={industryHref(industry)}
-												class="flex items-start gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] text-ink no-underline hover:bg-surface"
-												data-dropdown-link
-											>
-												<IndustryIcon name={industry.icon} class="mt-[2px] text-accent" />
-												<span>
-													<span class="block font-sans text-[length:var(--text-small)] font-semibold">
-														{industry.name}
-													</span>
-													<span class="mt-[var(--space-1)] block font-sans text-[length:var(--text-small)] text-muted">
-														{industry.oneLine}
-													</span>
-												</span>
-											</a>
-										</li>
-									))
-								}
-							</ul>
-							<ul class="mt-[var(--space-2)] flex list-none flex-col gap-[var(--space-1)] border-t border-line p-0 pt-[var(--space-2)]">
-								<li>
-									<a
-										href="/industries/"
-										class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-accent no-underline hover:bg-surface"
-										data-dropdown-link
-									>
-										All industries →
-									</a>
-								</li>
-								{
-									showBlog && (
-										<li>
-											<a
-												href="/blog/"
-												class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
-												data-dropdown-link
-											>
-												<NavIcon name="notebook" class="text-accent" />
-												Blog
-											</a>
-										</li>
-									)
-								}
-								<li>
-									<a
-										href="/contact/"
-										class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
-										data-dropdown-link
-									>
-										<NavIcon name="mail" class="text-accent" />
-										Contact
-									</a>
-								</li>
-							</ul>
-						</div>
+						<ul class="m-0 flex list-none flex-col gap-[var(--space-1)] p-0">
+							<li>
+								<a
+									href="/industries/"
+									class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
+									data-dropdown-link
+								>
+									<NavIcon name="building" class="text-accent" />
+									Industries
+								</a>
+							</li>
+							{
+								showBlog && (
+									<li>
+										<a
+											href="/blog/"
+											class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
+											data-dropdown-link
+										>
+											<NavIcon name="notebook" class="text-accent" />
+											Blog
+										</a>
+									</li>
+								)
+							}
+							<li>
+								<a
+									href="/contact/"
+									class="flex items-center gap-[var(--space-2)] rounded-[var(--radius-sm)] px-[var(--space-3)] py-[var(--space-2)] font-sans text-[length:var(--text-small)] font-semibold text-ink no-underline hover:bg-surface"
+									data-dropdown-link
+								>
+									<NavIcon name="mail" class="text-accent" />
+									Contact
+								</a>
+							</li>
+						</ul>
 					</div>
 				</div>
 			</nav>
@@ -366,7 +282,7 @@ function oneLine(intro: string) {
 						{site.cta.label}
 					</Button>
 				</div>
-				<MobileMenu services={services} showBlog={showBlog} industries={industryNav} />
+				<MobileMenu services={services} showBlog={showBlog} />
 			</div>
 		</div>
 	</div>
