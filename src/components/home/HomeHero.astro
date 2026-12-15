@@ -1,9 +1,7 @@
 ---
 import Button from '../Button.astro';
 import Container from '../Container.astro';
-import DraftBadge from '../DraftBadge.astro';
 import { home } from '../../data/home';
-import { includeDrafts } from '../../lib/drafts';
 import HeroAssemble from './HeroAssemble.astro';
 
 const {
@@ -36,14 +34,6 @@ const firstWord = rotateWords[0];
 
 	<Container>
 		<div class="mx-auto flex w-full flex-col items-center text-center">
-			{
-				includeDrafts && (
-					<p class="mb-[var(--space-2)]">
-						<DraftBadge />
-					</p>
-				)
-			}
-
 			{/* ≥1024: 2 lines — "We design & build {word}" / "people enjoy using." */}
 			<h1
 				id="home-hero-title"

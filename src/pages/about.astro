@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/Container.astro';
 import CTASection from '../components/home/CTASection.astro';
-import ConfirmCopy from '../components/ConfirmCopy.astro';
-import DraftBadge from '../components/DraftBadge.astro';
 import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import AboutHero from '../components/about/AboutHero.astro';
@@ -14,7 +12,6 @@ import { aboutPage, getAboutMilestones } from '../data/about';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { includeDrafts } from '../lib/drafts';
 import { site, foundingYearClean } from '../data/site';
-import { hasConfirmNote } from '../lib/confirm-text';
 
 const { items: milestones } = getAboutMilestones();
 const breadcrumbs = breadcrumbJsonLd([
@@ -94,13 +91,7 @@ const description = cleanYear
 						title={aboutPage.alwaysGet.title}
 						titleId="always-get-heading"
 						index="04"
-					>
-						{includeDrafts && (
-							<div class="mt-[var(--space-3)] flex justify-center">
-								<DraftBadge />
-							</div>
-						)}
-					</SectionHeader>
+					/>
 
 					<ul
 						class="mt-[var(--space-6)] m-0 grid list-none grid-cols-1 gap-[var(--space-3)] p-0 sm:grid-cols-2 lg:grid-cols-5"
@@ -115,10 +106,6 @@ const description = cleanYear
 							</li>
 						))}
 					</ul>
-					<ConfirmCopy
-						text={aboutPage.alwaysGet.confirmNote}
-						class="mx-auto mt-[var(--space-4)] max-w-2xl text-center text-[length:var(--text-small)] text-muted"
-					/>
 				</Container>
 			</Section>
 		)
@@ -126,13 +113,7 @@ const description = cleanYear
 
 	<Section class="!py-[var(--space-10)] md:!py-[var(--space-12)]" aria-labelledby="team-heading">
 		<Container>
-			<SectionHeader label="Team" title="People behind the work" titleId="team-heading" index={teamIndex}>
-				{aboutPage.team.some((m) => hasConfirmNote(m.role)) && (
-					<div class="mt-[var(--space-3)] flex justify-center">
-						<DraftBadge />
-					</div>
-				)}
-			</SectionHeader>
+			<SectionHeader label="Team" title="People behind the work" titleId="team-heading" index={teamIndex} />
 
 			<div
 				class="mx-auto mt-[var(--space-6)] grid max-w-[56rem] grid-cols-1 gap-[var(--space-5)] lg:grid-cols-3"

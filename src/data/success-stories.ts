@@ -18,10 +18,10 @@ export type SuccessQuote = {
 };
 
 export const successStats: SuccessStat[] = [
-	{ label: 'TODO(Kiraann): stat 1 label', value: '' },
-	{ label: 'TODO(Kiraann): stat 2 label', value: '' },
-	{ label: 'TODO(Kiraann): stat 3 label', value: '' },
-	{ label: 'TODO(Kiraann): stat 4 label', value: '' },
+	{ label: '', value: '' },
+	{ label: '', value: '' },
+	{ label: '', value: '' },
+	{ label: '', value: '' },
 ];
 
 /** Optional quotes for the band — empty until real names/quotes arrive. */

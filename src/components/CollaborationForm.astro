@@ -9,11 +9,12 @@ import { site } from '../data/site';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const hasEndpoint = Boolean(endpoint);
 
-/** TODO(Kiraann): confirm collaboration type options before publish. */
+/** Options from Kiraann (feedback-dec15-2). */
 const collaborationTypes = [
-	{ value: 'todo-option-1', label: 'TODO(Kiraann): option 1' },
-	{ value: 'todo-option-2', label: 'TODO(Kiraann): option 2' },
-	{ value: 'todo-option-3', label: 'TODO(Kiraann): option 3' },
+	{ value: 'freelance', label: 'Freelance designer / developer' },
+	{ value: 'agency', label: 'Agency or studio partnership' },
+	{ value: 'printing', label: 'Printing / production vendor' },
+	{ value: 'content', label: 'Content creator / influencer' },
 	{ value: 'other', label: 'Other' },
 ];
 ---

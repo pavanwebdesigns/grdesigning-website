@@ -12,10 +12,10 @@ const storyCurrent = [
 	'Still small on purpose. You talk to the people who design and build your product.',
 ] as const;
 
-/** Draft story aligned to Kiraann’s 2010–2026 timeline — do not invent extra claims. */
+/** Kiraann story (flagged) — copy lands in feedback round 2 / Our story publish. */
 const storyKiraann = [
-	'GR Designing began in 2010–2011 as a design studio in Begumpet. TODO(Kiraann): confirm founding wording once dates are signed off.',
-	'From logos and websites through branding & advertising, then a design–build team, mobile apps & CRMs, and today applications & portals — one studio, growing with what clients needed. TODO(Kiraann): polish this paragraph when the timeline is confirmed.',
+	'GR Designing began in 2010 as a design studio in Begumpet, Hyderabad — logos, websites, branding and advertising for local businesses.',
+	'Over the years design and development came under one roof, and the work grew into mobile apps, CRMs, web applications and portals.',
 	'We\u2019re still small on purpose. You talk to the people who design and build your product \u2014 no hand-offs, no lost intent.',
 ] as const;
 
@@ -43,37 +43,37 @@ const milestonesCurrent = [
 	},
 ] as const;
 
-/** Kiraann draft milestones (feedback-dec15) — titles only; details TODO until confirmed. */
+/** Kiraann milestones (flagged until Our story publish). */
 const milestonesKiraann = [
 	{
 		year: '2010–2011',
 		title: 'Design Studio',
-		detail: 'TODO(Kiraann): one-line detail for 2010–2011.',
+		detail: 'Started as a design studio in Begumpet, Hyderabad.',
 	},
 	{
 		year: '2012–2014',
 		title: 'Logo & websites',
-		detail: 'TODO(Kiraann): one-line detail for 2012–2014.',
+		detail: 'Logos and websites for local businesses.',
 	},
 	{
 		year: '2014–2016',
 		title: 'Branding & Advertising',
-		detail: 'TODO(Kiraann): one-line detail for 2014–2016.',
+		detail: 'Brand identities, print and advertising campaigns.',
 	},
 	{
 		year: '2016–2020',
 		title: 'Design–Build team',
-		detail: 'TODO(Kiraann): one-line detail for 2016–2020.',
+		detail: 'Design and development under one roof.',
 	},
 	{
 		year: '2020–2022',
 		title: 'Mobile Apps & CRMs',
-		detail: 'TODO(Kiraann): one-line detail for 2020–2022.',
+		detail: 'Mobile apps and CRMs for growing teams.',
 	},
 	{
 		year: '2022–2026',
 		title: 'Applications & Portals',
-		detail: 'TODO(Kiraann): one-line detail for 2022–2026.',
+		detail: 'Web applications, school ERPs, portals and client dashboards.',
 	},
 ] as const;
 
@@ -123,8 +123,8 @@ export const aboutPage = {
 		{
 			name: 'Kiraann',
 			slug: 'kiraann',
-			/** Title wording: confirm with Kiraann [CONFIRM A5]. */
-			role: 'Founder · Design lead [CONFIRM A5]',
+			/** CLIENT-CONFIRM A5 — title wording. */
+			role: 'Founder · Design lead',
 			bio: 'Leads brand and product design.',
 			initials: 'K',
 		},
@@ -146,11 +146,12 @@ export const aboutPage = {
 			name: 'Priyanka',
 			slug: 'priyanka',
 			role: 'Content & Digital Marketing Strategist',
-			bio: 'TODO(Pavan): short line for Priyanka.',
+			/** No description line by design (Kiraann). Optional line later — CLIENT-CONFIRM. */
+			bio: '',
 			initials: 'P',
 		},
 	],
-	/** Trust list — DRAFT until Kiraann confirms each item [CONFIRM A6]. */
+	/** Trust list — CLIENT-CONFIRM A6 before production. */
 	alwaysGet: {
 		title: 'What you always get',
 		items: [
@@ -160,7 +161,7 @@ export const aboutPage = {
 			{ label: 'Handover notes', icon: 'handover' as const },
 			{ label: 'Post-launch support period', icon: 'support' as const },
 		],
-		confirmNote: '[CONFIRM A6 — Kiraann to confirm all 5 items before publishing]',
+		confirmNote: '',
 	},
 } as const;
 

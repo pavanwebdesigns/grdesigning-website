@@ -13,9 +13,9 @@ key: web
 icon: web
 faqs:
   - question: 'How long does a website take?'
-    answer: 'Most websites take 3–6 weeks, depending on scope. You get a written timeline before we start. [CONFIRM A8]'
+    answer: 'Most websites take 3–6 weeks, depending on scope. You get a written timeline before we start.'
   - question: 'Who owns the website?'
-    answer: 'You own your domain, content and the final design and code once the project is paid for. [CONFIRM A9]'
+    answer: 'You own your domain, content and the final design and code once the project is paid for.'
   - question: 'Do you host and maintain websites?'
     answer: 'We can host and maintain it for you, or hand it over to your team with notes.'
 ---
