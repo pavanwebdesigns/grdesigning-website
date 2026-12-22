@@ -1209,3 +1209,36 @@ One page: how staging deploys (push to main), how production deploys (Actions �
 - Do not run Deploy production yourself. Push to main (staging runs on its own).
 - Staging run must end green with the version check passing. If it fails because secrets are missing, report that and stop. Pavan adds them.
 - Report: commit, staging Actions run URL, protocol used (ftps/ftp), staging `version.json` content, the two stale-file lists.
+
+---
+
+## PHASE 23 — "Start a project" popup fits the screen on desktop (Claude, 22 Dec 2026)
+
+**Problem (measured on gr.iampavan.com at 1440×900):** `.project-enquiry-modal__dialog` is 512px wide with `max-height: 640px`, but its content is 882px tall, so the popup scrolls inside while most of the screen is empty. Title is 50px. All 7 fields sit in one column. On desktop the whole form must be visible without scrolling. On mobile, scrolling inside is fine.
+
+Files: `src/components/ProjectEnquiryModal.astro`, `src/scripts/project-enquiry-modal.ts` (and its styles).
+
+### Desktop (viewport width ≥ 768px)
+1. Width: `min(760px, 100vw - 48px)`. Max height: `calc(100dvh - 48px)` — never a fixed px value.
+2. Form grid, 2 columns, 16px column gap, 16px row gap:
+   - Row 1: Name | Phone
+   - Row 2: Email (spans both columns)
+   - Row 3: Service | Industry
+   - Row 4: Message (spans both, `rows="3"`, `resize: vertical`)
+   - Row 5 (footer): short note on the left ("We reply within one working day" or the existing note), Send button on the right.
+3. Title inside the popup: 32–36px (use the existing heading token, not a new size). Eyebrow + title + one-line intro together ≤ ~110px tall.
+4. The "Indian mobile with +91" helper stays, small, directly under Phone, no extra margin below it.
+5. Inner scroll only as a fallback: the dialog keeps `overflow-y: auto`, but at viewport heights ≥ 700px the content must fit (`scrollHeight <= clientHeight`).
+6. Validation error messages must not break the fit at 1440×900 (show them inline, small; allow the fallback scroll only on shorter screens).
+
+### Mobile (< 768px)
+Keep the current single-column layout. Scrolling inside the popup is allowed. Add `data-lenis-prevent` on the scrolling element if it is not already there, so the page behind does not scroll.
+
+### Do not change
+Honeypot field (`Website`, off-screen) stays hidden and unchanged. Validation rules, submit endpoint, `generate_lead` GA event, focus trap, Esc to close, focus on Name when opened, the success state, dark mode. The full `/start-a-project/` page form is out of scope.
+
+### Checks / report
+- Playwright: open the popup at 1440×900, 1280×800, 1366×700 and 390×844, light and dark. For the three desktop sizes assert `dialog.scrollHeight <= dialog.clientHeight` and that the Send button is inside the viewport. Also open it, submit empty (errors showing) at 1440×900 and check the same.
+- Screenshots to `docs/review/phase-23/`.
+- Branch: do this on the current `feedback-dec15` branch (it is what staging shows). Push so staging deploys. Do NOT run Deploy production.
+- Report: commit, staging run URL, the four measured `scrollHeight/clientHeight` pairs.
