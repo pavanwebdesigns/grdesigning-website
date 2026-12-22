@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 23 — "Start a project" popup fits desktop (`feedback-dec15`)
+
+- Modal ≥768px: `min(760px, 100vw − 48px)` wide, `max-height: calc(100dvh − 48px)`, 2-column grid (Name | Phone, Email, Service | Industry, Message rows=3, note + Send footer)
+- Title capped at 36px; tighter field padding; small inline errors; mobile single column unchanged
+- `scripts/check-enquiry-modal.mjs` asserts no inner scroll + Send in view at 1440×900, 1280×800, 1366×700 (and 1440×900 with errors); screenshots in `docs/review/phase-23/`
+
 ## Feedback Dec 15.2 — Kiraann round 2 (`feedback-dec15`)
 
 - Review markers off rendered pages; confirms in `docs/CLIENT-CONFIRM.md`

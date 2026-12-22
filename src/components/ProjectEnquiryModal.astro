@@ -52,16 +52,16 @@ const services = [
 			</p>
 			<h2
 				id="project-enquiry-title"
-				class="mt-[var(--space-2)] font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-display)] text-ink"
+				class="project-enquiry-modal__title mt-[var(--space-2)] font-display font-semibold leading-[var(--leading-heading)] tracking-[var(--tracking-display)] text-ink"
 			>
 				Start a project
 			</h2>
-			<p class="mt-[var(--space-2)] max-w-[40ch] text-[length:var(--text-small)] text-muted">
+			<p class="mt-[var(--space-2)] max-w-[40ch] text-[length:var(--text-small)] text-muted md:max-w-none">
 				Tell us in about 30 seconds — we'll reply with next steps.
 			</p>
 
 			<form
-				class="project-enquiry-form relative mt-[var(--space-6)] flex flex-col gap-[var(--space-5)]"
+				class="project-enquiry-form relative mt-[var(--space-6)] flex flex-col gap-[var(--space-5)] md:mt-[var(--space-4)] md:grid md:grid-cols-2 md:gap-[var(--space-4)]"
 				data-project-enquiry-form
 				data-endpoint={endpoint}
 				data-whatsapp={site.whatsappHref}
@@ -99,13 +99,13 @@ const services = [
 						required
 						aria-describedby="hint-modal-phone error-modal-phone"
 					/>
-					<p id="hint-modal-phone" class="mt-[var(--space-1)] text-[length:var(--text-small)] text-muted">
+					<p id="hint-modal-phone" class="mt-[var(--space-1)] text-[length:var(--text-label)] leading-tight text-muted">
 						Indian mobile with +91
 					</p>
 					<p class="field-error" id="error-modal-phone" data-error-for="phone" hidden></p>
 				</div>
 
-				<div>
+				<div class="md:col-span-2">
 					<label class="field-label" for="modal-email">
 						Email <span class="text-accent" aria-hidden="true">*</span>
 					</label>
@@ -121,51 +121,49 @@ const services = [
 					<p class="field-error" id="error-modal-email" data-error-for="email" hidden></p>
 				</div>
 
-				<div class="grid gap-[var(--space-5)] sm:grid-cols-2">
-					<div>
-						<label class="field-label" for="modal-service">
-							Service <span class="text-accent" aria-hidden="true">*</span>
-						</label>
-						<select
-							class="field-input"
-							id="modal-service"
-							name="service"
-							required
-							aria-describedby="error-modal-service"
-						>
-							<option value="">Select…</option>
-							{services.map((opt) => <option value={opt.value}>{opt.label}</option>)}
-						</select>
-						<p class="field-error" id="error-modal-service" data-error-for="service" hidden></p>
-					</div>
-					<div>
-						<label class="field-label" for="modal-industry">
-							Industry <span class="text-accent" aria-hidden="true">*</span>
-						</label>
-						<select
-							class="field-input"
-							id="modal-industry"
-							name="industry"
-							required
-							aria-describedby="error-modal-industry"
-						>
-							<option value="">Select…</option>
-							{industries.map((ind) => <option value={ind.slug}>{ind.name}</option>)}
-							<option value="other">Other</option>
-						</select>
-						<p class="field-error" id="error-modal-industry" data-error-for="industry" hidden></p>
-					</div>
+				<div>
+					<label class="field-label" for="modal-service">
+						Service <span class="text-accent" aria-hidden="true">*</span>
+					</label>
+					<select
+						class="field-input"
+						id="modal-service"
+						name="service"
+						required
+						aria-describedby="error-modal-service"
+					>
+						<option value="">Select…</option>
+						{services.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+					</select>
+					<p class="field-error" id="error-modal-service" data-error-for="service" hidden></p>
+				</div>
+				<div>
+					<label class="field-label" for="modal-industry">
+						Industry <span class="text-accent" aria-hidden="true">*</span>
+					</label>
+					<select
+						class="field-input"
+						id="modal-industry"
+						name="industry"
+						required
+						aria-describedby="error-modal-industry"
+					>
+						<option value="">Select…</option>
+						{industries.map((ind) => <option value={ind.slug}>{ind.name}</option>)}
+						<option value="other">Other</option>
+					</select>
+					<p class="field-error" id="error-modal-industry" data-error-for="industry" hidden></p>
 				</div>
 
-				<div>
+				<div class="md:col-span-2">
 					<label class="field-label" for="modal-message">
 						Message <span class="text-accent" aria-hidden="true">*</span>
 					</label>
 					<textarea
-						class="field-input min-h-[6rem] resize-y"
+						class="field-input project-enquiry-form__message resize-y"
 						id="modal-message"
 						name="message"
-						rows="4"
+						rows="3"
 						required
 						aria-describedby="error-modal-message"
 					></textarea>
@@ -178,27 +176,30 @@ const services = [
 				</div>
 				<input type="hidden" name="formStarted" value="" data-form-started />
 
-				<div class="flex flex-wrap items-center gap-[var(--space-4)]">
+				<div class="flex flex-wrap items-center gap-[var(--space-4)] md:col-span-2 md:flex-nowrap md:justify-between">
+					<p class="order-2 m-0 text-[length:var(--text-small)] text-muted md:order-1">
+						{site.responseTime}
+						<a
+							href="/start-a-project/"
+							class="ml-[var(--space-2)] font-semibold text-muted no-underline hover:text-accent"
+							data-project-enquiry-fullpage
+						>
+							Full brief form →
+						</a>
+					</p>
 					<Button
 						type="submit"
 						variant="primary"
-						class="min-w-[10rem]"
+						class="order-1 min-w-[10rem] shrink-0 md:order-2"
 						data-label-default="Send"
 						data-label-whatsapp="Send via WhatsApp"
 					>
 						{hasEndpoint ? 'Send' : 'Send via WhatsApp'}
 					</Button>
-					<a
-						href="/start-a-project/"
-						class="font-sans text-[length:var(--text-small)] font-semibold text-muted no-underline hover:text-accent"
-						data-project-enquiry-fullpage
-					>
-						Full brief form →
-					</a>
 				</div>
 
 				<p
-					class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-4)] py-[var(--space-3)] text-[length:var(--text-small)] text-ink"
+					class="rounded-[var(--radius-sm)] border border-accent/40 bg-accent/10 px-[var(--space-4)] py-[var(--space-3)] text-[length:var(--text-small)] text-ink md:col-span-2"
 					data-form-status
 					role="status"
 					hidden
@@ -261,6 +262,45 @@ const services = [
 		background: var(--color-paper);
 		padding: var(--space-6);
 		box-shadow: 0 24px 64px color-mix(in srgb, var(--color-ink) 22%, transparent);
+	}
+
+	.project-enquiry-modal__title {
+		font-size: var(--text-h2);
+	}
+
+	.project-enquiry-form__message {
+		min-height: 6rem;
+	}
+
+	@media (min-width: 768px) {
+		.project-enquiry-modal__dialog {
+			width: min(47.5rem, 100vw - var(--space-12));
+			max-height: calc(100dvh - var(--space-12));
+			overflow-y: auto;
+			padding-block: var(--space-5);
+		}
+
+		.project-enquiry-modal__title {
+			font-size: min(var(--text-h2), 2.25rem);
+		}
+
+		.project-enquiry-modal__dialog .field-label + .field-input {
+			margin-top: var(--space-1);
+		}
+
+		.project-enquiry-modal__dialog .field-input {
+			padding-block: var(--space-2);
+		}
+
+		.project-enquiry-form__message {
+			min-height: 0;
+		}
+
+		.project-enquiry-modal__dialog .field-error {
+			margin-top: var(--space-1);
+			font-size: var(--text-label);
+			line-height: 1.3;
+		}
 	}
 
 	.project-enquiry-modal__close {
