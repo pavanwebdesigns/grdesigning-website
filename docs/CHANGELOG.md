@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 24 — Hakshala joins the team; 3 + 2 layout (`feedback-dec15`)
+
+- `about.ts` team: Hakshala (Business Analytics & Outreach, no bio line) as 5th entry; avatar `src/assets/team/hakshala.webp`
+- About team grid: lg 6-col (3 + 2, row 2 centred, capped ~1000px); below lg rows of 2 with the odd last card centred at equal width
+- Screenshots 1440 / 1024 / 768 / 390, light + dark in `docs/review/phase-24/`
+
 ## Phase 23 — "Start a project" popup fits desktop (`feedback-dec15`)
 
 - Modal ≥768px: `min(760px, 100vw − 48px)` wide, `max-height: calc(100dvh − 48px)`, 2-column grid (Name | Phone, Email, Service | Industry, Message rows=3, note + Send footer)

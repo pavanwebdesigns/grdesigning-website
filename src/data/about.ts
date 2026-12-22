@@ -106,6 +106,14 @@ export const aboutPage = {
 			bio: '',
 			initials: 'P',
 		},
+		{
+			name: 'Hakshala',
+			slug: 'hakshala',
+			role: 'Business Analytics & Outreach',
+			/** No description line — same as Priyanka. */
+			bio: '',
+			initials: 'H',
+		},
 	],
 	/** Trust list — CLIENT-CONFIRM A6 before production. */
 	alwaysGet: {

@@ -116,12 +116,20 @@ const description = cleanYear
 			<SectionHeader label="Team" title="People behind the work" titleId="team-heading" index={teamIndex} />
 
 			<div
-				class="mx-auto mt-[var(--space-6)] grid grid-cols-2 gap-[var(--space-5)] lg:max-w-none lg:grid-cols-4"
+				class="mx-auto mt-[var(--space-6)] grid grid-cols-4 gap-[var(--space-5)] lg:max-w-[62.5rem] lg:grid-cols-6"
 				data-reveal-group
 			>
 				{
-					aboutPage.team.map((member) => (
-						<div class="min-w-0 h-full" data-reveal>
+					aboutPage.team.map((member, i, all) => (
+						<div
+							class:list={[
+								'col-span-2 min-w-0 h-full',
+								i === all.length - 1 && all.length % 2 === 1 && 'col-start-2',
+								i === 3 && 'lg:col-start-2',
+								i === all.length - 1 && i !== 3 && 'lg:col-start-auto',
+							]}
+							data-reveal
+						>
 							<TeamMemberCard
 								name={member.name}
 								slug={member.slug}
