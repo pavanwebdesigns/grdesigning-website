@@ -1242,3 +1242,41 @@ Honeypot field (`Website`, off-screen) stays hidden and unchanged. Validation ru
 - Screenshots to `docs/review/phase-23/`.
 - Branch: do this on the current `feedback-dec15` branch (it is what staging shows). Push so staging deploys. Do NOT run Deploy production.
 - Report: commit, staging run URL, the four measured `scrollHeight/clientHeight` pairs.
+
+---
+
+## PHASE 24 — Add Hakshala to the team; 3 + 2 team layout (Pavan, 22 Dec 2026)
+
+**Avatar is ready:** `src/assets/team/hakshala.webp` (800×1000, 4:5, illustrated, same style and framing as the other four; Claude cropped it from Pavan's image). Do not regenerate or re-crop it.
+
+### 1. Data — `src/data/about.ts`, `team` array, add as the 5th entry
+```ts
+{
+	name: 'Hakshala',
+	slug: 'hakshala',
+	role: 'Business Analytics & Outreach',
+	/** No description line — same as Priyanka. */
+	bio: '',
+	initials: 'H',
+},
+```
+Order stays: Kiraann, Pavan, Bhanu, Priyanka, Hakshala.
+
+### 2. Avatar — `src/components/about/TeamMemberCard.astro`
+Import `hakshala.webp` and add `hakshala: hakshalaAvatar` to the `avatars` map. Alt text comes from the existing pattern.
+
+### 3. Layout — `src/pages/about.astro`, the team grid
+Desktop (lg and up): **3 cards in row 1, 2 cards in row 2, row 2 centred under row 1**, all five cards the same width.
+- Use a 6-column grid; every card `lg:col-span-2`; the 4th card `lg:col-start-2` (so cards 4 and 5 sit in columns 2–5).
+- Keep the cards about the size they are now: cap the grid at about `max-w-[1000px] mx-auto` on lg, so three across don't become huge.
+- Tablet/mobile (2 columns, current): rows of 2, and the last (5th) card centred at the same width as the others, not stretched full width.
+- Equal card heights per row stay as now (name/role baseline aligned, empty bio slot OK).
+
+### Do not change
+Other team cards, card component styling, hover/reduced-motion behaviour, dark mode, section header/index.
+
+### Checks / report
+- Screenshots of /about/ team section at 1440, 1024, 768 and 390 wide, light and dark → `docs/review/phase-24/`.
+- At 1440: row 1 = Kiraann, Pavan, Bhanu; row 2 = Priyanka, Hakshala centred; all five image boxes the same width (report the five widths).
+- Image guard passes (no file in `dist/_astro` over 600 kB).
+- Branch: `feedback-dec15`. Push so staging deploys. Do NOT run Deploy production.
