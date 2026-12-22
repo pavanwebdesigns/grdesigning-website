@@ -5,6 +5,11 @@
  *
  * Phase 17 — also fail when production mail From (A11) is unset. Do not invent
  * the address; set ENQUIRY_FROM (or confirm A11) before a green production job.
+ *
+ * Markers are case-sensitive: `PLACEHOLDER` and `[CONFIRM`. In .html files the
+ * values of `placeholder="…"` attributes (form input hints) are blanked before
+ * scanning; text, alt, title, aria-label, meta, JSON-LD and non-HTML files are
+ * scanned as-is. The self-test below runs first on every invocation.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,6 +25,35 @@ if (siteEnv === 'staging') {
 }
 
 const SCAN_EXT = new Set(['.html', '.xml', '.txt', '.json', '.webmanifest']);
+const MARKER_RE = /PLACEHOLDER|\[CONFIRM[^\]]*\]?/g;
+const INPUT_HINT_RE = /(\splaceholder\s*=\s*)("[^"]*"|'[^']*')/gi;
+
+/**
+ * @param {string} text
+ * @param {string} ext
+ * @returns {Array<{ index: number, match: string, text: string }>}
+ */
+function findMarkers(text, ext) {
+	const scanned = ext === '.html' ? text.replace(INPUT_HINT_RE, '$1""') : text;
+	return [...scanned.matchAll(MARKER_RE)].map((m) => ({
+		index: m.index ?? 0,
+		match: m[0],
+		text: scanned,
+	}));
+}
+
+const selfTest = [
+	{ html: '<input placeholder="+91">', expectHit: false },
+	{ html: '<p>Lowercase placeholder in prose is fine.</p>', expectHit: false },
+	{ html: '<p>PLACEHOLDER</p>', expectHit: true },
+	{ html: '<img alt="[CONFIRM name]">', expectHit: true },
+];
+for (const { html, expectHit } of selfTest) {
+	if (findMarkers(html, '.html').length > 0 !== expectHit) {
+		console.error(`check-placeholders: self-test failed for ${html}`);
+		process.exit(1);
+	}
+}
 
 /** @param {string} dir */
 async function walk(dir) {
@@ -42,12 +76,10 @@ const files = await walk(dist);
 const hits = [];
 
 for (const file of files) {
-	const text = await readFile(file, 'utf8');
-	const re = /PLACEHOLDER|\[CONFIRM[^\]]*\]/gi;
-	let match;
-	while ((match = re.exec(text)) !== null) {
-		const start = Math.max(0, match.index - 20);
-		const end = Math.min(text.length, match.index + match[0].length + 40);
+	const raw = await readFile(file, 'utf8');
+	for (const { index, match, text } of findMarkers(raw, path.extname(file))) {
+		const start = Math.max(0, index - 20);
+		const end = Math.min(text.length, index + match.length + 40);
 		hits.push({
 			file: path.relative(root, file),
 			context: text.slice(start, end).replace(/\s+/g, ' '),

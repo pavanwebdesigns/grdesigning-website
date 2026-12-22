@@ -1,5 +1,10 @@
 # Changelog
 
+## Release prep — `feedback-dec15` → `main` (22 Dec 2026)
+
+- `check-placeholders`: case-sensitive `PLACEHOLDER` / `[CONFIRM` markers; `placeholder="…"` input-hint values ignored in .html only; built-in self-test
+- `ENQUIRY_FROM=noreply@grdesigning.com npm run build:prod` passes all guards (images, check-production, check-placeholders)
+
 ## Phase 24 — Hakshala joins the team; 3 + 2 layout (`feedback-dec15`)
 
 - `about.ts` team: Hakshala (Business Analytics & Outreach, no bio line) as 5th entry; avatar `src/assets/team/hakshala.webp`
