@@ -1280,3 +1280,17 @@ Other team cards, card component styling, hover/reduced-motion behaviour, dark m
 - At 1440: row 1 = Kiraann, Pavan, Bhanu; row 2 = Priyanka, Hakshala centred; all five image boxes the same width (report the five widths).
 - Image guard passes (no file in `dist/_astro` over 600 kB).
 - Branch: `feedback-dec15`. Push so staging deploys. Do NOT run Deploy production.
+
+---
+
+## PHASE 22.1 — Version check must prove THIS run uploaded (Claude, 22 Dec 2026)
+
+**Why:** On 22 Dec a staging run went green although FTP uploaded into the wrong folder (`iampavan.com/public_html/public_html/gr/`). The live `version.json` had the same commit sha from an earlier Hostinger Git pull, so the sha check passed. Re-runs of the same commit can never be verified by sha alone.
+
+1. `version.json` gets two more fields: `"runId": "<GITHUB_RUN_ID>-<GITHUB_RUN_ATTEMPT>"` and keep `builtAt`. Local builds may write `"runId": "local"`.
+2. The "Prove it is live" step (both workflows) passes only if the live `runId` equals this run's `GITHUB_RUN_ID-GITHUB_RUN_ATTEMPT`. Keep the sha check too.
+3. On failure print the live `version.json` and a hint: "FTP uploaded somewhere else — check the FTP account directory and that FTP_SERVER_DIR is unset."
+4. Add a preflight after FTP login, before upload (both workflows): list the server-dir; fail if it contains a folder named `public_html` or `domains` (means the FTP root is one level too high), or if it has no `index.html` AND no `.htaccess` (means an empty/new folder) — unless the workflow was started with input `first_deploy: true`.
+5. Update `docs/DEPLOY.md` with these two rules.
+
+Branch: `feedback-dec15`. Push; do not run Deploy production. Report the staging run URL and the live `version.json`.
